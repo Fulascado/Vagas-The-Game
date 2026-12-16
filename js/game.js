@@ -1,6 +1,6 @@
-import { ExecutorCutscene } from './cutscenes.js?v=11';
-import { salvarSave } from './storage.js?v=11';
-import { CombateRua } from './battle.js?v=11';
+import { ExecutorCutscene } from './cutscenes.js?v=12';
+import { salvarSave } from './storage.js?v=12';
+import { CombateRua } from './battle.js?v=12';
 
 const DIRECOES = {
   arrowup: [0, -1], w: [0, -1],

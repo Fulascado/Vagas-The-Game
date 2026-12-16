@@ -1,8 +1,8 @@
-import { carregarSave } from './storage.js?v=11';
-import { InterfaceJogo } from './ui.js?v=11';
-import { Jogo } from './game.js?v=11';
-import { AudioJogo } from './audio.js?v=11';
-import { CatalogoSprites } from './sprites.js?v=11';
+import { carregarSave } from './storage.js?v=12';
+import { InterfaceJogo } from './ui.js?v=12';
+import { Jogo } from './game.js?v=12';
+import { AudioJogo } from './audio.js?v=12';
+import { CatalogoSprites } from './sprites.js?v=12';
 
 const canvas = document.querySelector('#game');
 const root = document.querySelector('#ui');
@@ -22,12 +22,18 @@ function atualizarBotaoAudio() {
   audioButton.textContent = audio.mutado ? '♪ Áudio: mudo (M)' : '♪ Áudio: ligado (M)';
   audioButton.setAttribute('aria-pressed', String(!audio.mutado));
 }
-function ativarAudio() { audio.iniciar(); }
-document.addEventListener('pointerdown', ativarAudio, { once: true });
-document.addEventListener('keydown', ativarAudio, { once: true });
-audioButton.addEventListener('click', async () => { await audio.iniciar(); audio.alternarMute(); atualizarBotaoAudio(); });
-window.addEventListener('keydown', async event => {
-  if (event.key.toLowerCase() === 'm') { await audio.iniciar(); audio.alternarMute(); atualizarBotaoAudio(); }
+// Celulares só liberam som quando o dedo solta a tela (touchend/pointerup/click), nunca ao encostar.
+// Os ouvintes ficam ativos porque o sistema suspende o áudio ao trocar de app ou receber ligação.
+for (const evento of ['touchend', 'pointerup', 'click', 'keydown']) {
+  document.addEventListener(evento, () => audio.iniciar(), { capture: true, passive: true });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && audio.ctx) audio.iniciar(); });
+// Se o som ainda estava parado, o primeiro toque no botão só liga, em vez de mutar.
+let tocavaAntes = false;
+document.addEventListener('pointerdown', () => { tocavaAntes = audio.ctx?.state === 'running'; }, { capture: true, passive: true });
+audioButton.addEventListener('click', () => { if (tocavaAntes || audio.mutado) audio.alternarMute(); atualizarBotaoAudio(); });
+window.addEventListener('keydown', event => {
+  if (event.key.toLowerCase() === 'm') { audio.alternarMute(); atualizarBotaoAudio(); }
 });
 
 async function carregarCapitulo(numero = 1) {
@@ -47,22 +53,22 @@ async function carregarCapitulo(numero = 1) {
 async function prepararCapitulo(numero) {
   let dadosCapitulo = dadosCapitulos.get(numero);
   if (!dadosCapitulo) {
-    const resposta = await fetch(`./data/cap${numero}.json?v=11`);
+    const resposta = await fetch(`./data/cap${numero}.json?v=12`);
     if (!resposta.ok) throw new Error(`Não foi possível carregar data/cap${numero}.json`);
     dadosCapitulo = await resposta.json();
     dadosCapitulos.set(numero, dadosCapitulo);
   }
   await Promise.all([
-    sprites.carregar('./assets/personagens.png?v=11', './assets/expressoes.png?v=11'),
+    sprites.carregar('./assets/personagens.png?v=12', './assets/expressoes.png?v=12'),
     ...(numero === 2 ? [
-      sprites.carregarOctaviano('./assets/octaviano.png?v=11'),
-      sprites.carregarAmbulantes('./assets/ambulantes.png?v=11'),
-      sprites.carregarNpcsRua('./assets/npc_rua.png?v=11'),
-      sprites.carregarFumaca('./assets/fumaca.png?v=11')
+      sprites.carregarOctaviano('./assets/octaviano.png?v=12'),
+      sprites.carregarAmbulantes('./assets/ambulantes.png?v=12'),
+      sprites.carregarNpcsRua('./assets/npc_rua.png?v=12'),
+      sprites.carregarFumaca('./assets/fumaca.png?v=12')
     ] : []),
     ...Object.entries(dadosCapitulo.cenas).map(async ([id, cena]) => {
-      fundos[id] = await carregarImagem(`${cena.fundo}?v=11`);
-      if (cena.palcoBatalha) fundos[`palcoBatalha:${id}`] = await carregarImagem(`${cena.palcoBatalha}?v=11`);
+      fundos[id] = await carregarImagem(`${cena.fundo}?v=12`);
+      if (cena.palcoBatalha) fundos[`palcoBatalha:${id}`] = await carregarImagem(`${cena.palcoBatalha}?v=12`);
     })
   ]);
   document.title = `Braulios — Capítulo ${numero}: ${dadosCapitulo.titulo}`;

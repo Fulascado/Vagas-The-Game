@@ -2,6 +2,8 @@
 export class AudioJogo {
   constructor() {
     this.ctx = null; this.master = null; this.musicGain = null; this.timer = null;
+    // Volume geral. O alto-falante do celular é fraco e precisa de bem mais que o computador.
+    this.volume = window.matchMedia?.('(pointer: coarse)').matches ? 0.7 : 0.22;
     this.mutado = false; this.cena = 'casa'; this.passo = 0;
     this.padroes = {
       casa: { bpm: 112, notas: [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 988, 880, 784, 659, 587] },
@@ -10,15 +12,18 @@ export class AudioJogo {
       batalha: { bpm: 138, notas: [523, 659, 784, 988, 784, 659, 587, 740, 880, 1175, 880, 740, 494, 622, 740, 988] }
     };
   }
-  async iniciar() {
+  iniciar() {
     if (!this.ctx) {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!AudioContext) return;
-      this.ctx = new AudioContext(); this.master = this.ctx.createGain(); this.master.gain.value = this.mutado ? 0 : 0.22; this.master.connect(this.ctx.destination);
+      // No iPhone, toca mesmo com a chave lateral no silencioso (iOS recente).
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* sem suporte */ }
+      this.ctx = new AudioContext(); this.master = this.ctx.createGain(); this.master.gain.value = this.mutado ? 0 : this.volume; this.master.connect(this.ctx.destination);
       this.musicGain = this.ctx.createGain(); this.musicGain.gain.value = 0.7; this.musicGain.connect(this.master);
       this.tocarLoop();
     }
-    if (this.ctx.state === 'suspended') await this.ctx.resume();
+    // Sem esperar: no iPhone essa promessa pode nunca terminar. O estado lá também pode ser 'interrupted'.
+    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
   }
   setCena(cena) {
     const proxima = this.padroes[cena] ? cena : 'casa';
@@ -26,7 +31,7 @@ export class AudioJogo {
     this.cena = proxima;
     if (this.ctx && this.timer) { window.clearTimeout(this.timer); this.timer = null; this.tocarLoop(); }
   }
-  setMutado(valor) { this.mutado = valor; if (this.master) this.master.gain.setTargetAtTime(valor ? 0 : 0.22, this.ctx.currentTime, 0.025); }
+  setMutado(valor) { this.mutado = valor; if (this.master) this.master.gain.setTargetAtTime(valor ? 0 : this.volume, this.ctx.currentTime, 0.025); }
   alternarMute() { this.setMutado(!this.mutado); return this.mutado; }
   tocarLoop() {
     let indice = 0;
