@@ -30,7 +30,8 @@ const PERFIS = {
   },
   cinegrafista: {
     linha: 3,
-    direcoes: { baixo: [0, 1], cima: [2, 2], direita: [3, 4], esquerda: [5, 6] }
+    direcoes: { baixo: [0, 1], cima: [2, 2], direita: [3, 4], esquerda: [3, 4] },
+    espelharEsquerda: true
   }
 };
 
@@ -133,32 +134,64 @@ export class CatalogoSprites {
     if (!perfil || !lista.length) return null;
 
     if (perfil.especiais?.[pose] !== undefined) {
-      return lista[perfil.especiais[pose]] || null;
+      const esp = lista[perfil.especiais[pose]];
+      return esp ? { ...esp, flip: false, bobY: 0 } : null;
     }
 
     const dir = ['baixo', 'cima', 'direita', 'esquerda'].includes(direcao) ? direcao : 'baixo';
-    const sequencia = perfil.direcoes[dir] || perfil.direcoes.baixo;
+    const [idleIdx, walkIdx] = perfil.direcoes[dir] || perfil.direcoes.baixo;
     const andando = pose === 'andar';
-    const passo = andando ? (Math.abs(quadro) % 2) : 0;
-    const indice = sequencia[passo] ?? sequencia[0];
-    const flip = dir === 'esquerda' && !!perfil.espelharEsquerda;
+    const vertical = dir === 'baixo' || dir === 'cima';
 
-    return lista[indice] ? { ...lista[indice], flip } : null;
+    let indice = idleIdx;
+    let flip = dir === 'esquerda' && !!perfil.espelharEsquerda;
+    let bobY = 0;
+
+    if (andando) {
+      const fase = Math.abs(quadro) % 4;
+      if (vertical) {
+        // Alterna pé esquerdo, centro, pé direito e centro sem nunca virar de lado.
+        if (fase === 0) {
+          indice = walkIdx;
+        } else if (fase === 2) {
+          indice = walkIdx;
+          flip = true;
+        } else {
+          indice = idleIdx;
+          bobY = -1.5;
+        }
+      } else {
+        // Caminhada lateral mantém o sentido da marcha e alterna passo e passagem.
+        if (fase % 2 === 0) {
+          indice = walkIdx;
+        } else {
+          indice = idleIdx;
+          bobY = -1.5;
+        }
+      }
+    }
+
+    return lista[indice] ? { ...lista[indice], flip, bobY } : null;
   }
 
   desenhar(ctx, personagem, x, y, pose, direcao, quadro) {
     const sprite = this.frame(personagem, pose, direcao, quadro);
     if (!sprite) return;
-    const altura = 58;
-    const largura = altura * (sprite.largura / sprite.altura);
+
+    // Usa a mesma escala em todos os quadros da linha para não esticar/encolher ao andar.
+    const escala = 58 / (sprite.alturaRef || sprite.altura);
+    const largura = Math.round(sprite.largura * escala);
+    const altura = Math.round(sprite.altura * escala);
+    const posY = Math.round(y - altura + (sprite.bobY || 0));
+
     ctx.imageSmoothingEnabled = false;
     ctx.save();
     if (sprite.flip) {
       ctx.translate(Math.round(x), 0);
       ctx.scale(-1, 1);
-      ctx.drawImage(sprite.canvas, -largura / 2, Math.round(y - altura), largura, altura);
+      ctx.drawImage(sprite.canvas, Math.round(-largura / 2), posY, largura, altura);
     } else {
-      ctx.drawImage(sprite.canvas, Math.round(x - largura / 2), Math.round(y - altura), largura, altura);
+      ctx.drawImage(sprite.canvas, Math.round(x - largura / 2), posY, largura, altura);
     }
     ctx.restore();
   }
@@ -251,11 +284,10 @@ function detectarSprites(folha) {
         if (data[(y * folha.width + x) * 4 + 3] > 24) colunas[x]++;
       }
     }
-    // lacunaX pequeno (3px) evita juntar dois bonecos vizinhos no mesmo quadro.
     const componentes = projectionRuns(colunas, 3, 6, 3);
     const sprites = componentes.filter(r => r.fim - r.inicio >= minLarguraSprite);
 
-    return sprites.map(r => {
+    const recortes = sprites.map(r => {
       let minY = faixa.fim, maxY = faixa.inicio;
       for (let y = faixa.inicio; y < faixa.fim; y++) {
         for (let x = r.inicio; x < r.fim; x++) {
@@ -269,6 +301,10 @@ function detectarSprites(folha) {
       const h = maxY - minY + 1;
       return w < 14 || h < 14 ? null : extrairSprite(folha, r.inicio, minY, w, h);
     }).filter(Boolean);
+
+    const alturaRef = recortes[0]?.altura || Math.max(...recortes.map(s => s.altura), 1);
+    for (const s of recortes) s.alturaRef = alturaRef;
+    return recortes;
   });
 }
 
@@ -277,7 +313,7 @@ function extrairSprite(folha, x, y, w, h) {
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(folha, x, y, w, h, 0, 0, w, h);
-  return { canvas, largura: w, altura: h };
+  return { canvas, largura: w, altura: h, alturaRef: h };
 }
 
 function mesclarIntervalos(intervalos, lacuna) {

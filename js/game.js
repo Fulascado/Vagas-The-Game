@@ -1,11 +1,11 @@
-import { ExecutorCutscene } from './cutscenes.js';
-import { salvarSave } from './storage.js';
+import { ExecutorCutscene } from './cutscenes.js?v=3';
+import { salvarSave } from './storage.js?v=3';
 
 const DIRECOES = {
-  ArrowUp: [0, -1], w: [0, -1], W: [0, -1],
-  ArrowDown: [0, 1], s: [0, 1], S: [0, 1],
-  ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0],
-  ArrowRight: [1, 0], d: [1, 0], D: [1, 0]
+  arrowup: [0, -1], w: [0, -1],
+  arrowdown: [0, 1], s: [0, 1],
+  arrowleft: [-1, 0], a: [-1, 0],
+  arrowright: [1, 0], d: [1, 0]
 };
 
 export class Jogo {
@@ -61,7 +61,7 @@ export class Jogo {
     window.addEventListener('resize', this.aoRedimensionar);
 
     this.onKeyDown = e => this.teclaBaixa(e);
-    this.onKeyUp = e => this.teclas.delete(e.key);
+    this.onKeyUp = e => this.teclas.delete(e.key.toLowerCase());
     this.onBlur = () => this.teclas.clear();
     window.addEventListener('keydown', this.onKeyDown);
     window.addEventListener('keyup', this.onKeyUp);
@@ -120,6 +120,7 @@ export class Jogo {
       prevY: this.mapa.playerStart.y,
       andandoAgora: false,
       direcao: { x: 0, y: 1 },
+      direcaoCardeal: 'baixo',
       animacao: 'parado'
     };
 
@@ -129,6 +130,7 @@ export class Jogo {
       prevX: n.x,
       prevY: n.y,
       andandoAgora: false,
+      direcaoCardeal: 'baixo',
       palette: n.dialogoId || n.id,
       animacao: 'parado'
     }));
@@ -170,7 +172,7 @@ export class Jogo {
       const pressionar = e => {
         e.preventDefault();
         botao.setPointerCapture?.(e.pointerId);
-        if (botao.dataset.key) this.teclas.add(botao.dataset.key);
+        if (botao.dataset.key) this.teclas.add(botao.dataset.key.toLowerCase());
         if (botao.dataset.action === 'interagir' && this.estado === 'jogando') {
           if (this.aguardarAvanco) {
             const fn = this.aguardarAvanco;
@@ -183,7 +185,7 @@ export class Jogo {
       };
       const soltar = e => {
         e.preventDefault();
-        if (botao.dataset.key) this.teclas.delete(botao.dataset.key);
+        if (botao.dataset.key) this.teclas.delete(botao.dataset.key.toLowerCase());
       };
       botao.addEventListener('pointerdown', pressionar);
       botao.addEventListener('pointerup', soltar);
@@ -194,24 +196,25 @@ export class Jogo {
 
   teclaBaixa(e) {
     if (this.debugSprites || this.estado !== 'jogando') return;
-    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-    if (e.key === 'Escape' && this.cutsceneAtiva) {
+    const tecla = e.key.toLowerCase();
+    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(tecla)) e.preventDefault();
+    if (tecla === 'escape' && this.cutsceneAtiva) {
       this.cutscene.pular();
       return;
     }
-    if (this.aguardarAvanco && ['e', 'E', ' ', 'Enter'].includes(e.key)) {
+    if (this.aguardarAvanco && ['e', ' ', 'enter'].includes(tecla)) {
       const fn = this.aguardarAvanco;
       this.aguardarAvanco = null;
       fn();
       return;
     }
-    if (['e', 'E', ' '].includes(e.key)) {
+    if (['e', ' '].includes(tecla)) {
       if (!this.cutsceneAtiva && !this.dialogoAtivo && !this.bloqueadoEntrada && !this.bloqueado) {
         this.interagir();
       }
       return;
     }
-    this.teclas.add(e.key);
+    if (DIRECOES[tecla]) this.teclas.add(tecla);
   }
 
   frame(agora) {
@@ -273,6 +276,8 @@ export class Jogo {
       const d = DIRECOES[tecla];
       if (d) { dx += d[0]; dy += d[1]; }
     }
+    dx = Math.sign(dx);
+    dy = Math.sign(dy);
     if (!dx && !dy) return;
 
     const modulo = Math.hypot(dx, dy);
@@ -524,25 +529,35 @@ export class Jogo {
     if (this.barrasCinema) this.desenharCinema(agora);
   }
 
+  resolverDirecao(p) {
+    const v = p.direcao || { x: 0, y: 1 };
+    const ax = Math.abs(v.x), ay = Math.abs(v.y);
+    const atual = p.direcaoCardeal || 'baixo';
+    const eraHorizontal = atual === 'esquerda' || atual === 'direita';
+
+    if (eraHorizontal ? ax >= ay * 0.85 : ax > ay * 1.15) {
+      p.direcaoCardeal = v.x < 0 ? 'esquerda' : 'direita';
+    } else {
+      p.direcaoCardeal = v.y < 0 ? 'cima' : 'baixo';
+    }
+    return p.direcaoCardeal;
+  }
+
   desenharPessoa(p, agora) {
     const c = this.ctx;
     const x = p.x * this.worldW;
     const y = p.y * this.worldH;
-    const v = p.direcao || { x: 0, y: 1 };
 
     c.fillStyle = '#0004';
     c.beginPath();
     c.ellipse(x, y + 14, p.id === 'rodrigo' ? 16 : 13, 4.5, 0, 0, Math.PI * 2);
     c.fill();
 
-    const direcao = Math.abs(v.x) > Math.abs(v.y)
-      ? (v.x < 0 ? 'esquerda' : 'direita')
-      : (v.y < 0 ? 'cima' : 'baixo');
-
+    const direcao = this.resolverDirecao(p);
     const posesEspeciais = ['tomar_cafe', 'coçar_bumbum', 'coçar_cabeca', 'ajustar_peruca'];
     const andando = !!p.andandoAgora;
     const pose = posesEspeciais.includes(p.animacao) ? p.animacao : (andando ? 'andar' : 'parado');
-    const quadro = andando ? Math.floor(agora / 160) % 2 : 0;
+    const quadro = andando ? Math.floor(agora / 135) % 4 : 0;
 
     this.sprites.desenhar(c, p, x, y + 14, pose, direcao, quadro);
     this.rotulo(p.name, x, y - 46, '#fff');

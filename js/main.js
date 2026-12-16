@@ -1,8 +1,8 @@
-import { carregarSave } from './storage.js';
-import { InterfaceJogo } from './ui.js';
-import { Jogo } from './game.js';
-import { AudioJogo } from './audio.js';
-import { CatalogoSprites } from './sprites.js';
+import { carregarSave } from './storage.js?v=3';
+import { InterfaceJogo } from './ui.js?v=3';
+import { Jogo } from './game.js?v=3';
+import { AudioJogo } from './audio.js?v=3';
+import { CatalogoSprites } from './sprites.js?v=3';
 
 const canvas = document.querySelector('#game');
 const root = document.querySelector('#ui');
@@ -29,13 +29,13 @@ window.addEventListener('keydown', async event => {
 
 async function carregarCapitulo() {
   if (!dadosCapitulo) {
-    const resposta = await fetch('./data/cap1.json');
+    const resposta = await fetch('./data/cap1.json?v=3');
     if (!resposta.ok) throw new Error('Não foi possível carregar data/cap1.json');
     dadosCapitulo = await resposta.json();
   }
   await Promise.all([
-    sprites.carregar('./assets/personagens.png', './assets/expressoes.png'),
-    ...Object.entries(dadosCapitulo.cenas).map(async ([id, cena]) => { fundos[id] = await carregarImagem(cena.fundo); })
+    sprites.carregar('./assets/personagens.png?v=3', './assets/expressoes.png?v=3'),
+    ...Object.entries(dadosCapitulo.cenas).map(async ([id, cena]) => { fundos[id] = await carregarImagem(`${cena.fundo}?v=3`); })
   ]);
   iniciarJogo();
 }
