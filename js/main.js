@@ -37,7 +37,7 @@ async function carregarCapitulo() {
 }
 function iniciarJogo() {
   root.innerHTML = '';
-  new Jogo(canvas, ui, dadosCapitulo, save, audio, sprites, fundos, () => ui.mostrarConclusao(mostrarMenu));
+  new Jogo(canvas, ui, dadosCapitulo, save, audio, sprites, fundos, resumo => ui.mostrarConclusao(mostrarMenu, resumo));
 }
 function mostrarMenu() {
   ui.mostrarMenu(carregarCapitulo, () => ui.mostrarCapitulos(save.capitulosConcluidos, mostrarMenu, carregarCapitulo));

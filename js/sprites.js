@@ -6,14 +6,14 @@ const EXPRESSOES = {
   camera_gravando: [0, 3], camera_tedio: [1, 3], camera_rindo: [2, 3], camera_focado: [3, 3]
 };
 const PERFIS = {
-  rodrigo: { linha: 0, direcoes: { baixo: [0, 1], cima: [2, 3], direita: [4, 5], esquerda: [4, 5] }, espelharEsquerda: true, especiais: { tomar_cafe: 8, coçar_bumbum: 9, coçar_cabeca: 9 } },
+  rodrigo: { linha: 0, direcoes: { baixo: [0, 1], cima: [2, 3], direita: [4, 5], esquerda: [6, 7] }, especiais: { tomar_cafe: 8, coçar_bumbum: 9, coçar_cabeca: 9 } },
   octaviano: { linha: 4, direcoes: { baixo: [0, 1], cima: [2, 2], direita: [3, 4], esquerda: [3, 4] }, espelharEsquerda: true },
   esposa: {
     casual: { linha: 1, direcoes: { baixo: [0, 1], cima: [0, 1], direita: [2, 3], esquerda: [2, 3] }, espelharEsquerda: true },
     enfermeira: { linha: 1, direcoes: { baixo: [4, 5], cima: [4, 5], direita: [6, 7], esquerda: [6, 7] }, espelharEsquerda: true }
   },
   medico: { linha: 2, direcoes: { baixo: [0, 1], cima: [2, 2], direita: [3, 4], esquerda: [3, 4] }, espelharEsquerda: true, especiais: { coçar_cabeca: 5, ajustar_peruca: 5 } },
-  cinegrafista: { linha: 3, direcoes: { baixo: [0, 1], cima: [2, 2], direita: [3, 4], esquerda: [3, 6] }, espelharEsquerda: true, leftWalkNative: 6 }
+  cinegrafista: { linha: 3, direcoes: { baixo: [0, 1], cima: [2, 2], direita: [3, 4], esquerda: [5, 6] } }
 };
 
 export class CatalogoSprites {
@@ -63,9 +63,10 @@ export class CatalogoSprites {
     const direcaoMapa = { baixo: 'baixo', cima: 'cima', direita: 'direita', esquerda: 'esquerda' };
     const sequencia = perfil.direcoes[direcaoMapa[direcao] || 'baixo'] || perfil.direcoes.baixo;
     const andar = pose === 'andar';
-    let indice = sequencia[andar ? (Math.abs(quadro) % sequencia.length) : 0];
+    const fase = Math.abs(quadro) % 4;
+    let indice = sequencia[andar ? (fase % 2) : 0];
     let flip = direcao === 'esquerda' && !!perfil.espelharEsquerda;
-    if (id === 'cinegrafista' && direcao === 'esquerda' && andar && perfil.leftWalkNative !== undefined) { indice = perfil.leftWalkNative; flip = false; }
+    if (andar && fase === 3) flip = !flip;
     return lista[indice] ? { ...lista[indice], flip } : null;
   }
   desenhar(ctx, personagem, x, y, pose, direcao, quadro) {
@@ -86,13 +87,15 @@ export class CatalogoSprites {
       ctx.fillStyle = l % 2 ? '#202c3e' : '#263445'; ctx.fillRect(0, y, largura, alturaLinha - 3);
       ctx.fillStyle = '#f6c75b'; ctx.font = 'bold 13px monospace'; ctx.fillText(`${nomes[l]} • ${lista.length} quadros`, margemX, y + 18);
       lista.forEach((sprite, i) => {
-        const x = margemX + i * larguraCelula, baseY = y + alturaLinha - 8, maxH = Math.max(22, alturaLinha - 36), h = Math.min(64, maxH), w = h * sprite.largura / sprite.altura;
+        const x = margemX + i * larguraCelula, baseY = y + alturaLinha - 29, maxH = Math.max(20, alturaLinha - 54), h = Math.min(64, maxH, (larguraCelula - 10) * sprite.altura / sprite.largura), w = h * sprite.largura / sprite.altura;
         const cx = x + larguraCelula / 2;
         ctx.fillStyle = '#667085'; ctx.fillRect(cx - w / 2 - 3, baseY - h - 3, w + 6, h + 6);
         ctx.fillStyle = '#8a94a6'; ctx.fillRect(cx - w / 2 - 3, baseY - h - 3, (w + 6) / 2, (h + 6) / 2);
         ctx.fillStyle = '#263445'; ctx.fillRect(cx, baseY - h / 2, (w + 6) / 2, (h + 6) / 2);
         ctx.drawImage(sprite.canvas, Math.round(cx - w / 2), Math.round(baseY - h), w, h);
-        ctx.fillStyle = '#d6deea'; ctx.font = '12px monospace'; ctx.textAlign = 'center'; ctx.fillText(`[${i}]`, cx, baseY + 1);
+        ctx.fillStyle = '#d6deea'; ctx.font = '10px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(nomes[l], cx, baseY + 11, Math.max(24, larguraCelula - 2));
+        ctx.fillText(`[${l}, ${i}] ${sprite.largura}×${sprite.altura}px`, cx, baseY + 23, Math.max(24, larguraCelula - 2));
       });
     }
     ctx.textAlign = 'left'; ctx.restore();
@@ -122,7 +125,8 @@ function detectarSprites(folha) {
   return faixas.map(faixa => {
     const colunas = new Uint32Array(folha.width);
     for (let y = faixa.inicio; y < faixa.fim; y++) for (let x = 0; x < folha.width; x++) if (data[(y * folha.width + x) * 4 + 3] > 12) colunas[x]++;
-    const sprites = projectionRuns(colunas, 1, 13, 0).filter(r => r.fim - r.inicio >= 12);
+    const componentes = projectionRuns(colunas, 1, 13, 0).filter(r => r.fim - r.inicio >= 12);
+    const sprites = mesclarIntervalos(componentes, 15);
     return sprites.map(r => {
       let minY = faixa.fim, maxY = faixa.inicio;
       for (let y = faixa.inicio; y < faixa.fim; y++) for (let x = r.inicio; x < r.fim; x++) if (data[(y * folha.width + x) * 4 + 3] > 12) { minY = Math.min(minY, y); maxY = Math.max(maxY, y); }

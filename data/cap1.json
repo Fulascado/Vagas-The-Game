@@ -228,7 +228,8 @@
             "dialogueName": "Rodrigo (Gordão)",
             "expressao": "confuso",
             "emote": "?",
-            "dialogue": "Olha aí o Rex, nosso cachorro fiel... peraí, a gente nem tem cachorro. Mas que ele saiu bem na foto, saiu!"
+            "dialogue": "Olha aí o Rex, nosso cachorro fiel... peraí, a gente nem tem cachorro. Mas que ele saiu bem na foto, saiu!",
+            "pista": true
           },
           {
             "id": "playboy",
@@ -311,6 +312,11 @@
           {
             "acao": "som",
             "nome": "gole_cafe"
+          },
+          {
+            "acao": "set_flag",
+            "chave": "cafeinado",
+            "valor": true
           },
           {
             "acao": "fala",
@@ -487,7 +493,8 @@
             "interactable": true,
             "expressao": "medico_panico",
             "emote": "💧",
-            "dialogue": "Esse médico, por algum motivo a cara dele me deixa irritado, só de ele falar tenho arrepios, e essa risada 'heheehe' acho que já ouvi antes..."
+            "dialogue": "Esse médico, por algum motivo a cara dele me deixa irritado, só de ele falar tenho arrepios, e essa risada 'heheehe' acho que já ouvi antes...",
+            "pista": true
           },
           {
             "id": "enfermeira",
@@ -500,7 +507,8 @@
             "interactable": true,
             "expressao": "confuso",
             "emote": "?",
-            "dialogue": "Que estranho, essa moça me parece familiar... Haaa, já vi ela no plantão do Jornal kkkk"
+            "dialogue": "Que estranho, essa moça me parece familiar... Haaa, já vi ela no plantão do Jornal kkkk",
+            "pista": true
           },
           {
             "id": "cinegrafista",
@@ -514,7 +522,8 @@
             "interactable": true,
             "expressao": "convencido",
             "emote": "!",
-            "dialogue": "Poh, mermão, esse cara com a câmera é um trabalhador nato, já faz horas que ele está com essa câmera."
+            "dialogue": "Poh, mermão, esse cara com a câmera é um trabalhador nato, já faz horas que ele está com essa câmera.",
+            "pista": true
           }
         ],
         "props": [
@@ -528,7 +537,8 @@
             "dialogueName": "Rodrigo (Gordão)",
             "expressao": "convencido",
             "emote": "!",
-            "dialogue": "No papel está escrito: “ROTEIRO - CENA 1B: Fingir que o Rodrigo tem pouco tempo”. Nossa, a recepcionista tá escrevendo uma novela com um personagem chamado Rodrigo! Que coincidência!"
+            "dialogue": "No papel está escrito: “ROTEIRO - CENA 1B: Fingir que o Rodrigo tem pouco tempo”. Nossa, a recepcionista tá escrevendo uma novela com um personagem chamado Rodrigo! Que coincidência!",
+            "pista": true
           },
           {
             "id": "bebedouro_revistas",
@@ -552,7 +562,8 @@
             "dialogueName": "Rodrigo (Gordão)",
             "expressao": "confuso",
             "emote": "?",
-            "dialogue": "Uma claquete de cinema! Deve ser algum equipamento médico com nome engraçado."
+            "dialogue": "Uma claquete de cinema! Deve ser algum equipamento médico com nome engraçado.",
+            "pista": true
           },
           {
             "id": "cartaz",
@@ -564,7 +575,8 @@
             "dialogueName": "Rodrigo (Gordão)",
             "expressao": "convencido",
             "emote": "!",
-            "dialogue": "“FESTA!” em letras gigantes. Deve ser uma campanha de conscientização sobre remédios."
+            "dialogue": "“FESTA!” em letras gigantes. Deve ser uma campanha de conscientização sobre remédios.",
+            "pista": true
           },
           {
             "id": "maca",

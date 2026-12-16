@@ -12,6 +12,8 @@ export class Jogo {
     this.estado = 'jogando'; this.debugSprites = modoDebug === 'sprites'; this.cutsceneAtiva = false; this.dialogoAtivo = false; this.bloqueado = false; this.bloqueadoEntrada = false; this.debug = modoDebug === '1'; this.barrasCinema = false; this.recAtivo = false;
     this.emCutscene = false;
     this.textoCinema = ''; this.tremerAte = 0; this.aguardarAvanco = null; this.historia = [];
+    this.pistasIgnoradas = new Set(); this.totalPistasIgnoradas = Object.values(dados.cenas).flatMap(c => [...c.mapa.props, ...c.mapa.npcs]).filter(p => p.pista).length;
+    this.cafeinado = false; this.textoFlutuante = null;
     this.ultimoTempo = 0; this.ultimoPasso = 0; this.ultimoRegistro = 0; this.segundoCenario = false;
     this.cutscene = new ExecutorCutscene(this);
     this.controlesToque = document.querySelector('#touch-controls'); this.ouvintesToque = [];
@@ -27,6 +29,7 @@ export class Jogo {
   redimensionar() {
     this.canvas.width = Math.max(1, window.innerWidth); this.canvas.height = Math.max(1, window.innerHeight);
     this.ctx.imageSmoothingEnabled = false;
+    if (this.controlesToque) this.controlesToque.hidden = this.debugSprites || !(matchMedia('(pointer: coarse)').matches || window.innerWidth < 900);
   }
   trocarCena(id) {
     const cena = this.dados.cenas[id]; if (!cena) return;
@@ -45,7 +48,7 @@ export class Jogo {
   set emCutscene(valor) { this.cutsceneAtiva = !!valor; this.bloqueadoEntrada = !!valor || this.dialogoAtivo; this.bloqueado = this.bloqueadoEntrada; }
   atualizarHUD() {
     if (!this.hud) return;
-    this.hud.innerHTML = `<div class="hud-title">${escaparHtml(this.cena.titulo)}</div><div class="hud-objective">${this.cenaId === 'casa' ? 'Tome seu café e vá à consulta.' : 'Explore a clínica e encontre a saída.'}</div><div class="hud-status">PERCEPÇÃO: -10</div><div class="hud-controls">WASD / SETAS: andar &nbsp; E / ESPAÇO: interagir</div>`;
+    this.hud.innerHTML = `<div class="hud-title">${escaparHtml(this.cena.titulo)}</div><div class="hud-objective">${this.cenaId === 'casa' ? 'Tome seu café e vá à consulta.' : 'Explore a clínica e encontre a saída.'}</div><div class="hud-status"><span>Percepção: -10</span><span>Pistas Ignoradas: ${this.pistasIgnoradas.size} / ${this.totalPistasIgnoradas}</span></div>${this.cafeinado ? '<div class="hud-buff">☕ Cafeinado (Percepção continua -10)</div>' : ''}<div class="hud-controls">WASD / SETAS: andar &nbsp; E / ESPAÇO: interagir</div>`;
   }
   encontrarPersonagem(id) { return [this.jogador, ...this.npcs].find(p => p.id === id); }
   ligarControlesToque() {
@@ -156,17 +159,28 @@ export class Jogo {
     return this.historia[this.historia.length - 1];
   }
   interagir() {
-    const perto = [...this.props, ...this.npcs].filter(p => p.interactable)
-      .map(p => ({ p, d: Math.hypot((p.x - this.jogador.x) * this.worldW, (p.y - this.jogador.y) * this.worldH) })).filter(o => o.d < 70).sort((a, b) => a.d - b.d)[0];
-    if (!perto) return;
-    const pessoa = perto.p, speakerId = pessoa.dialogueSpeaker || pessoa.palette;
+    const pessoa = this.alvoProximo(); if (!pessoa) return;
+    const speakerId = pessoa.dialogueSpeaker || pessoa.palette;
     const ator = this.encontrarPersonagem(speakerId) || this.dados.personagens[speakerId] || pessoa;
+    if (pessoa.pista) {
+      const chavePista = `${this.cenaId}:${pessoa.id}`;
+      if (!this.pistasIgnoradas.has(chavePista)) {
+        this.pistasIgnoradas.add(chavePista); this.audio?.pistaIgnorada();
+        this.textoFlutuante = { texto: '+10 PISTA IGNORADA!', inicio: performance.now() };
+        this.atualizarHUD();
+      }
+    }
     const paleta = ator.palette || speakerId, expressao = pessoa.expressao || this.sprites.expressao(ator, pessoa.dialogue, pessoa.animacao);
     const fechar = () => { this.ui.limpar(); this.aguardarAvanco = null; this.dialogoAtivo = false; this.bloqueadoEntrada = this.cutsceneAtiva; this.bloqueado = this.bloqueadoEntrada; ator.expressaoAtual = ''; };
     const retrato = this.ui.mostrarDialogo(pessoa.dialogueName || ator.name || pessoa.name, pessoa.dialogue, fechar, this.dados.dialogoPaleta[paleta]);
     ator.expressaoAtual = expressao; this.sprites.retrato(retrato, ator, expressao);
     this.definirEmote(ator, pessoa.emote || emoteDaExpressao(expressao), performance.now(), 1450);
     this.audio?.voz(paleta); this.dialogoAtivo = true; this.bloqueadoEntrada = true; this.bloqueado = true; this.aguardarAvanco = fechar;
+  }
+  alvoProximo() {
+    return [...this.props, ...this.npcs].filter(p => p.interactable)
+      .map(p => ({ p, d: Math.hypot((p.x - this.jogador.x) * this.worldW, (p.y - this.jogador.y) * this.worldH) }))
+      .filter(o => o.d < 70).sort((a, b) => a.d - b.d)[0]?.p || null;
   }
   definirEmote(pessoa, icone, agora = performance.now(), duracao = 1500) {
     if (!pessoa || !icone) return;
@@ -190,7 +204,7 @@ export class Jogo {
     if (this.hud) this.hud.innerHTML = '';
     window.removeEventListener('keydown', this.onKeyDown); window.removeEventListener('keyup', this.onKeyUp); window.removeEventListener('resize', this.aoRedimensionar);
     for (const [alvo, tipo, fn] of this.ouvintesToque) alvo.removeEventListener(tipo, fn);
-    this.aoConcluir();
+    this.aoConcluir({ pistasIgnoradas: this.pistasIgnoradas.size, totalPistas: this.totalPistasIgnoradas });
   }
   desenhar(agora) {
     const c = this.ctx, W = this.canvas.width, H = this.canvas.height, m = this.mapa;
@@ -204,6 +218,7 @@ export class Jogo {
     if (this.debug) this.desenharDebugMundo();
     for (const n of this.npcs) this.desenharPessoa(n, agora);
     this.desenharPessoa(this.jogador, agora);
+    this.desenharPromptInteracao(); this.desenharTextoFlutuante(agora);
     c.restore();
     if (this.hud) this.hud.hidden = this.barrasCinema;
     if (this.barrasCinema) this.desenharCinema(agora);
@@ -215,7 +230,7 @@ export class Jogo {
     const direcao = Math.abs(v.x) > Math.abs(v.y) ? (v.x < 0 ? 'esquerda' : 'direita') : (v.y < 0 ? 'cima' : 'baixo');
     const posesEspeciais = ['tomar_cafe', 'coçar_bumbum', 'coçar_cabeca', 'levantar'];
     const pose = posesEspeciais.includes(p.animacao) ? p.animacao : (andando ? 'andar' : 'parado');
-    const quadro = andando ? Math.floor(agora / 150) % 3 : 0;
+    const quadro = andando ? Math.floor(agora / 135) % 4 : 0;
     this.sprites.desenhar(c, p, x, y + 18, pose, direcao, quadro);
     this.rotulo(p.name, x, y - 30, '#fff');
     if (p.emote) this.desenharEmote(p.emote, x, y - 50);
@@ -226,6 +241,22 @@ export class Jogo {
   }
   rotulo(texto, x, y, cor) {
     const c = this.ctx; c.font = 'bold 10px system-ui'; const w = c.measureText(texto || '').width + 12; c.fillStyle = '#101722ed'; c.fillRect(x - w / 2, y - 13, w, 16); c.strokeStyle = '#ffffff30'; c.strokeRect(x - w / 2, y - 13, w, 16); c.fillStyle = cor; c.textAlign = 'center'; c.fillText(texto || '', x, y - 2); c.textAlign = 'left';
+  }
+  desenharPromptInteracao() {
+    const alvo = this.alvoProximo(); if (!alvo || this.dialogoAtivo || this.cutsceneAtiva) return;
+    const x = alvo.x * this.worldW, y = alvo.y * this.worldH - 72, c = this.ctx;
+    const texto = `[E] ${alvo.prop ? 'Examinar' : 'Falar'}`; c.font = 'bold 12px monospace';
+    const largura = c.measureText(texto).width + 16; c.fillStyle = '#111827ed'; c.fillRect(x - largura / 2, y - 13, largura, 22);
+    c.strokeStyle = '#f6c75b'; c.lineWidth = 2 / (this.zoomAtual || this.zoomBase); c.strokeRect(x - largura / 2, y - 13, largura, 22);
+    c.fillStyle = '#fff0bd'; c.textAlign = 'center'; c.fillText(texto, x, y + 2); c.textAlign = 'left';
+  }
+  desenharTextoFlutuante(agora) {
+    if (!this.textoFlutuante) return;
+    const decorrido = agora - this.textoFlutuante.inicio, duracao = 1700;
+    if (decorrido >= duracao) { this.textoFlutuante = null; return; }
+    const c = this.ctx, alpha = 1 - decorrido / duracao, sobe = decorrido * .025;
+    const x = this.jogador.x * this.worldW, y = this.jogador.y * this.worldH - 48 - sobe;
+    c.save(); c.globalAlpha = alpha; c.font = 'bold 14px monospace'; c.textAlign = 'center'; c.lineWidth = 3; c.strokeStyle = '#301f04'; c.strokeText(this.textoFlutuante.texto, x, y); c.fillStyle = '#ffd84a'; c.fillText(this.textoFlutuante.texto, x, y); c.restore();
   }
   desenharDebugMundo() {
     const c = this.ctx;

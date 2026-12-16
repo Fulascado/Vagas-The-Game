@@ -55,4 +55,5 @@ export class AudioJogo {
   }
   passoSom() { this.passo++; if (this.passo % 2 === 0) this.beep(95, 0.045, 'triangle', 0.045); }
   goleCafe() { this.beep(440, 0.08, 'sine', 0.07); window.setTimeout(() => this.beep(330, 0.13, 'sine', 0.08), 95); }
+  pistaIgnorada() { this.beep(880, 0.055, 'square', 0.07); window.setTimeout(() => this.beep(330, 0.11, 'square', 0.065), 75); }
 }

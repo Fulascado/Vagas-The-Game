@@ -17,6 +17,7 @@ export class ExecutorCutscene {
           case 'mover_npc': await this.mover(acao.personagem, acao.x, acao.y); break;
           case 'mover_personagem': await this.mover('rodrigo', acao.x, acao.y); break;
           case 'animacao': await this.animar(acao); break;
+          case 'set_flag': if (acao.chave === 'cafeinado') { this.jogo.cafeinado = !!acao.valor; this.jogo.atualizarHUD(); } break;
           case 'som': if (acao.nome === 'gole_cafe') this.jogo.audio?.goleCafe(); break;
           case 'musica': this.jogo.audio?.setCena(acao.cena); break;
         }
