@@ -2,12 +2,15 @@ import { carregarSave } from './storage.js';
 import { InterfaceJogo } from './ui.js';
 import { Jogo } from './game.js';
 import { AudioJogo } from './audio.js';
+import { CatalogoSprites } from './sprites.js';
 
 const canvas = document.querySelector('#game');
 const root = document.querySelector('#ui');
 const ui = new InterfaceJogo(root);
 const save = carregarSave();
 const audio = new AudioJogo();
+const sprites = new CatalogoSprites();
+const fundos = {};
 const audioButton = document.querySelector('#audio-toggle');
 let dadosCapitulo;
 
@@ -26,14 +29,26 @@ async function carregarCapitulo() {
     if (!resposta.ok) throw new Error('Não foi possível carregar data/cap1.json');
     dadosCapitulo = await resposta.json();
   }
+  await Promise.all([
+    sprites.carregar('./assets/personagens.png', './assets/expressoes.png'),
+    ...Object.entries(dadosCapitulo.cenas).map(async ([id, cena]) => { fundos[id] = await carregarImagem(cena.fundo); })
+  ]);
   iniciarJogo();
 }
 function iniciarJogo() {
   root.innerHTML = '';
-  new Jogo(canvas, ui, dadosCapitulo, save, audio, () => ui.mostrarConclusao(mostrarMenu));
+  new Jogo(canvas, ui, dadosCapitulo, save, audio, sprites, fundos, () => ui.mostrarConclusao(mostrarMenu));
 }
 function mostrarMenu() {
   ui.mostrarMenu(carregarCapitulo, () => ui.mostrarCapitulos(save.capitulosConcluidos, mostrarMenu, carregarCapitulo));
 }
 atualizarBotaoAudio();
-mostrarMenu();
+const modoDebug = new URLSearchParams(location.search).get('debug');
+if (modoDebug === 'sprites') { audioButton.hidden = true; carregarCapitulo(); }
+else mostrarMenu();
+
+function carregarImagem(caminho) {
+  return new Promise((resolve, reject) => {
+    const img = new Image(); img.onload = () => resolve(img); img.onerror = () => reject(new Error(`Não foi possível carregar ${caminho}`)); img.src = caminho;
+  });
+}

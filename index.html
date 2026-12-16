@@ -10,8 +10,18 @@
 <body>
   <main id="app" aria-label="Braulios, um RPG de comédia">
     <canvas id="game" width="960" height="600" aria-label="Tela do jogo"></canvas>
+    <div id="game-hud" aria-live="polite"></div>
     <div id="ui" aria-live="polite"></div>
     <button id="audio-toggle" type="button" aria-label="Mutar ou desmutar áudio" aria-pressed="true">♪ Áudio: ligado (M)</button>
+    <nav id="touch-controls" aria-label="Controles virtuais" hidden>
+      <div class="dpad">
+        <button type="button" data-key="ArrowUp" aria-label="Andar para cima">▲</button>
+        <button type="button" data-key="ArrowLeft" aria-label="Andar para esquerda">◀</button>
+        <button type="button" data-key="ArrowDown" aria-label="Andar para baixo">▼</button>
+        <button type="button" data-key="ArrowRight" aria-label="Andar para direita">▶</button>
+      </div>
+      <button class="touch-action" type="button" data-action="interagir" aria-label="Interagir ou avançar diálogo">E</button>
+    </nav>
   </main>
   <script type="module" src="js/main.js"></script>
 </body>

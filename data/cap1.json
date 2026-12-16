@@ -2,80 +2,723 @@
   "id": 1,
   "titulo": "O Diagnóstico",
   "dialogoPaleta": {
-    "rodrigo": { "nome": "#71d7ff", "borda": "#45bce9", "texto": "#e2f8ff", "destaque": "#9ce6ff" },
-    "esposa": { "nome": "#ff8da8", "borda": "#f06e91", "texto": "#fff0f4", "destaque": "#ffb2c3" },
-    "medico": { "nome": "#caff4f", "borda": "#a6d83c", "texto": "#f5ffdb", "destaque": "#dcff83" },
-    "cinegrafista": { "nome": "#ffd05a", "borda": "#eab63e", "texto": "#fff8df", "destaque": "#ffe28a" },
-    "narrador": { "nome": "#d1d7e0", "borda": "#9ca8b8", "texto": "#f5f7fa", "destaque": "#ffffff" }
+    "rodrigo": {
+      "nome": "#71d7ff",
+      "borda": "#45bce9",
+      "texto": "#e2f8ff",
+      "destaque": "#9ce6ff"
+    },
+    "esposa": {
+      "nome": "#ff8da8",
+      "borda": "#f06e91",
+      "texto": "#fff0f4",
+      "destaque": "#ffb2c3"
+    },
+    "medico": {
+      "nome": "#caff4f",
+      "borda": "#a6d83c",
+      "texto": "#f5ffdb",
+      "destaque": "#dcff83"
+    },
+    "cinegrafista": {
+      "nome": "#ffd05a",
+      "borda": "#eab63e",
+      "texto": "#fff8df",
+      "destaque": "#ffe28a"
+    },
+    "narrador": {
+      "nome": "#d1d7e0",
+      "borda": "#9ca8b8",
+      "texto": "#f5f7fa",
+      "destaque": "#ffffff"
+    }
   },
   "personagens": {
-    "rodrigo": { "name": "Rodrigo (Gordão)", "role": "PROTAGONISTA • PERCEPÇÃO -10", "faceId": "rodrigo", "look": "casual", "palette": "rodrigo" },
-    "esposa": { "name": "Esposa", "faceId": "esposa", "palette": "esposa" },
-    "enfermeira": { "name": "Enfermeira", "role": "SUA ESPOSA?", "faceId": "esposa", "look": "enfermeira", "palette": "esposa" },
-    "medico": { "name": "Dr. Octaviano", "role": "MÉDICO (ATOR)", "faceId": "medico", "look": "medico", "palette": "medico" },
-    "cinegrafista": { "name": "Cinegrafista", "role": "CÂMERA + BOOM", "faceId": "cinegrafista", "look": "cinegrafista", "palette": "cinegrafista" },
-    "octaviano": { "name": "Octaviano", "faceId": "octaviano", "look": "octaviano", "palette": "medico" },
-    "narrador": { "name": "Narrador", "faceId": "narrador", "palette": "narrador" }
+    "rodrigo": {
+      "name": "Rodrigo (Gordão)",
+      "role": "PROTAGONISTA • PERCEPÇÃO -10",
+      "faceId": "rodrigo",
+      "look": "casual",
+      "palette": "rodrigo"
+    },
+    "esposa": {
+      "name": "Esposa",
+      "faceId": "esposa",
+      "palette": "esposa"
+    },
+    "enfermeira": {
+      "name": "Enfermeira",
+      "role": "SUA ESPOSA?",
+      "faceId": "esposa",
+      "look": "enfermeira",
+      "palette": "esposa"
+    },
+    "medico": {
+      "name": "Dr. Octaviano",
+      "role": "MÉDICO (ATOR)",
+      "faceId": "medico",
+      "look": "medico",
+      "palette": "medico"
+    },
+    "cinegrafista": {
+      "name": "Cinegrafista",
+      "role": "CÂMERA + BOOM",
+      "faceId": "cinegrafista",
+      "look": "cinegrafista",
+      "palette": "cinegrafista"
+    },
+    "octaviano": {
+      "name": "Octaviano",
+      "faceId": "octaviano",
+      "look": "octaviano",
+      "palette": "medico"
+    },
+    "narrador": {
+      "name": "Narrador",
+      "faceId": "narrador",
+      "palette": "narrador"
+    }
   },
   "cenas": {
     "casa": {
-      "titulo": "Cena 1A — Casa do Rodrigo (Manhã)", "musica": "casa",
+      "titulo": "Cena 1A — Casa do Rodrigo (Manhã)",
+      "musica": "casa",
+      "fundo": "./assets/casa.png",
       "mapa": {
-        "width": 20, "height": 12, "wallColor": "#795d52", "floorColor": "#c8ad88", "floorAlt": "#c1a47e",
-        "walls": [ { "x": 1, "y": 1, "w": 18, "h": 1 }, { "x": 1, "y": 1, "w": 1, "h": 10 }, { "x": 18, "y": 1, "w": 1, "h": 10 }, { "x": 1, "y": 10, "w": 7, "h": 1 }, { "x": 10, "y": 10, "w": 9, "h": 1 } ],
-        "rooms": [ { "x": 2, "y": 2, "w": 16, "h": 8, "name": "CASA DO RODRIGO • MANHÃ", "color": "#ead4b4" } ],
-        "door": { "x": 8, "y": 10, "w": 2, "h": 1, "label": "CLÍNICA →", "proximaCena": "clinica" },
-        "playerStart": { "x": 6, "y": 5 },
-        "npcs": [ { "id": "esposa", "x": 16, "y": 8, "dialogoId": "esposa", "look": "casual", "color": "#c66f79", "accent": "#f1c6aa", "interactable": true,
-          "dialogue": "A esposa entra no quarto com um sorriso suspeito. — Amor, não esquece: sua consulta médica é hoje." } ],
+        "width": 1,
+        "height": 1,
+        "bounds": {
+          "x": 0.05,
+          "y": 0.14,
+          "w": 0.91,
+          "h": 0.76
+        },
+        "colliders": [
+          {
+            "x": 0.1,
+            "y": 0.43,
+            "w": 0.17,
+            "h": 0.21
+          },
+          {
+            "x": 0.2,
+            "y": 0.21,
+            "w": 0.12,
+            "h": 0.09
+          },
+          {
+            "x": 0.54,
+            "y": 0.14,
+            "w": 0.07,
+            "h": 0.34
+          },
+          {
+            "x": 0.54,
+            "y": 0.64,
+            "w": 0.07,
+            "h": 0.2
+          },
+          {
+            "x": 0.61,
+            "y": 0.15,
+            "w": 0.34,
+            "h": 0.18
+          },
+          {
+            "x": 0.72,
+            "y": 0.44,
+            "w": 0.24,
+            "h": 0.16
+          },
+          {
+            "x": 0.07,
+            "y": 0.14,
+            "w": 0.03,
+            "h": 0.76
+          },
+          {
+            "x": 0.95,
+            "y": 0.14,
+            "w": 0.03,
+            "h": 0.76
+          },
+          {
+            "x": 0.1,
+            "y": 0.82,
+            "w": 0.33,
+            "h": 0.04
+          },
+          {
+            "x": 0.51,
+            "y": 0.86,
+            "w": 0.44,
+            "h": 0.04
+          }
+        ],
+        "door": {
+          "x": 0.43,
+          "y": 0.75,
+          "w": 0.08,
+          "h": 0.15,
+          "label": "CLÍNICA →",
+          "proximaCena": "clinica"
+        },
+        "playerStart": {
+          "x": 0.3,
+          "y": 0.52
+        },
+        "npcs": [
+          {
+            "id": "esposa",
+            "x": 0.65,
+            "y": 0.66,
+            "dialogoId": "esposa",
+            "look": "casual",
+            "interactable": true,
+            "dialogueName": "Esposa",
+            "dialogueSpeaker": "esposa",
+            "expressao": "esposa_rindo",
+            "emote": "😂",
+            "dialogue": "Amor, lembra que sua consulta médica está marcada para hoje?"
+          }
+        ],
         "props": [
-          { "id": "cama", "name": "Cama desarrumada", "role": "ALARME HUMANO", "x": 5, "y": 5, "color": "#758eaa", "interactable": true, "dialogoId": "narrador", "dialogue": "Você acabou de sair da cama. O travesseiro ainda tem o formato da sua cara." },
-          { "id": "cafeteira", "name": "Cafeteira", "role": "CAFÉ FORTE", "x": 14, "y": 4, "color": "#54483e", "interactable": true, "dialogoId": "narrador", "dialogue": "A cafeteira chia. Aparentemente, ela também não dormiu bem." },
-          { "id": "porta_casa", "name": "Porta da frente", "role": "IR À CLÍNICA", "x": 9, "y": 9, "color": "#a06b44", "interactable": true, "dialogoId": "narrador", "dialogue": "Consulta médica. O que poderia dar errado?" }
+          {
+            "id": "cama",
+            "name": "Cama",
+            "x": 0.19,
+            "y": 0.55,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "neutro",
+            "emote": "...",
+            "dialogue": "Poh, mermão... acordei agora e já tem compromisso. Essa cama estava me chamando de volta."
+          },
+          {
+            "id": "cafeteira",
+            "name": "Cafeteira",
+            "x": 0.77,
+            "y": 0.49,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "cafe",
+            "emote": "!",
+            "dialogue": "Poh, mermão... café forte desse jeito devia contar como consulta."
+          },
+          {
+            "id": "tv",
+            "name": "TV",
+            "x": 0.11,
+            "y": 0.66,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "neutro",
+            "dialogue": "Poh, mermão... nem liguei a TV e já estou cansado de notícia."
+          },
+          {
+            "id": "foto_rex",
+            "name": "Porta-retrato",
+            "x": 0.26,
+            "y": 0.29,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "confuso",
+            "emote": "?",
+            "dialogue": "Olha aí o Rex, nosso cachorro fiel... peraí, a gente nem tem cachorro. Mas que ele saiu bem na foto, saiu!"
+          },
+          {
+            "id": "playboy",
+            "name": "Debaixo da cama",
+            "x": 0.22,
+            "y": 0.65,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "arrepio",
+            "emote": "💧",
+            "dialogue": "Uma edição histórica de 'artigos jornalísticos e entrevistas' dos anos 2000 guardada aqui para leitura cultural. Melhor deixar escondida antes que a patroa veja..."
+          },
+          {
+            "id": "narguile",
+            "name": "Narguilé na bancada",
+            "x": 0.88,
+            "y": 0.53,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "convencido",
+            "emote": "!",
+            "dialogue": "Poh, mermão, o narguilé já tá montado no jeito! Se o médico me liberar hoje, à noite tem sessão de duas horas!"
+          },
+          {
+            "id": "porta_casa",
+            "name": "Porta da frente",
+            "x": 0.47,
+            "y": 0.84,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "arrepio",
+            "emote": "💧",
+            "dialogue": "Poh, mermão... consulta médica. O que poderia dar errado?"
+          }
         ],
         "cutscene": [
-          { "acao": "musica", "cena": "casa" },
-          { "acao": "fade_texto", "texto": "CASA DO RODRIGO • MANHÃ", "duracao": 1000 },
-          { "acao": "fala", "personagem": "narrador", "nome": "Narrador", "texto": "Anos se passaram. O grupo se espalhou. E Rodrigo acordou sem desconfiar de absolutamente nada." },
-          { "acao": "animacao", "personagem": "rodrigo", "nome": "levantar", "duracao": 650 },
-          { "acao": "mover_personagem", "personagem": "rodrigo", "x": 13, "y": 4 },
-          { "acao": "animacao", "personagem": "rodrigo", "nome": "tomar_cafe", "duracao": 900 },
-          { "acao": "som", "nome": "gole_cafe" },
-          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "texto": "Poh, mermão... café primeiro, consulta depois." },
-          { "acao": "animacao", "personagem": "rodrigo", "nome": "coçar_bumbum", "duracao": 1100 },
-          { "acao": "mover_npc", "personagem": "esposa", "x": 12, "y": 6 },
-          { "acao": "fala", "personagem": "esposa", "nome": "Esposa", "texto": "Amor, lembra que sua consulta médica está marcada para hoje?" },
-          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "texto": "Poh, mermão, consulta de novo? Eu não aguento mais!" }
+          {
+            "acao": "musica",
+            "cena": "casa"
+          },
+          {
+            "acao": "fade_texto",
+            "texto": "CASA DO RODRIGO • MANHÃ",
+            "duracao": 1000
+          },
+          {
+            "acao": "fala",
+            "personagem": "narrador",
+            "nome": "Narrador",
+            "expressao": "neutro",
+            "texto": "ANOS SE PASSARAM... O GRUPO SE ESPALHOU. E RODRIGO ACORDOU SEM DESCONFIAR DE ABSOLUTAMENTE NADA."
+          },
+          {
+            "acao": "animacao",
+            "personagem": "rodrigo",
+            "nome": "levantar",
+            "duracao": 650
+          },
+          {
+            "acao": "mover_personagem",
+            "personagem": "rodrigo",
+            "x": 0.57,
+            "y": 0.55
+          },
+          {
+            "acao": "mover_personagem",
+            "personagem": "rodrigo",
+            "x": 0.68,
+            "y": 0.52
+          },
+          {
+            "acao": "animacao",
+            "personagem": "rodrigo",
+            "nome": "tomar_cafe",
+            "duracao": 900
+          },
+          {
+            "acao": "som",
+            "nome": "gole_cafe"
+          },
+          {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "nome": "Rodrigo (Gordão)",
+            "expressao": "cafe",
+            "emote": "!",
+            "texto": "Ahhh... café no ponto!"
+          },
+          {
+            "acao": "animacao",
+            "personagem": "rodrigo",
+            "nome": "coçar_bumbum",
+            "duracao": 1100
+          },
+          {
+            "acao": "mover_npc",
+            "personagem": "esposa",
+            "x": 0.65,
+            "y": 0.66
+          },
+          {
+            "acao": "fala",
+            "personagem": "esposa",
+            "nome": "Esposa",
+            "expressao": "esposa_rindo",
+            "emote": "😂",
+            "texto": "Amor, lembra que sua consulta médica está marcada para hoje?"
+          },
+          {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "nome": "Rodrigo (Gordão)",
+            "expressao": "bravo",
+            "emote": "💢",
+            "texto": "Poh, mermão... café primeiro, consulta depois!"
+          },
+          {
+            "acao": "mover_personagem",
+            "personagem": "rodrigo",
+            "x": 0.68,
+            "y": 0.56
+          }
+        ],
+        "walkableRegions": [
+          {
+            "x": 0.1,
+            "y": 0.33,
+            "w": 0.44,
+            "h": 0.48
+          },
+          {
+            "x": 0.61,
+            "y": 0.33,
+            "w": 0.34,
+            "h": 0.49
+          },
+          {
+            "x": 0.54,
+            "y": 0.48,
+            "w": 0.07,
+            "h": 0.16
+          },
+          {
+            "x": 0.43,
+            "y": 0.75,
+            "w": 0.08,
+            "h": 0.15
+          }
         ]
       }
     },
     "clinica": {
-      "titulo": "Cena 1B — A Clínica (O Exame)", "musica": "clinica",
+      "titulo": "Cena 1B — A Clínica (O Exame)",
+      "musica": "clinica",
+      "fundo": "./assets/clinica.png",
       "mapa": {
-        "width": 20, "height": 12, "wallColor": "#6c7988", "floorColor": "#d8d3c6", "floorAlt": "#d0cabc",
-        "walls": [ { "x": 1, "y": 1, "w": 18, "h": 1 }, { "x": 1, "y": 1, "w": 1, "h": 10 }, { "x": 18, "y": 1, "w": 1, "h": 10 }, { "x": 1, "y": 10, "w": 7, "h": 1 }, { "x": 10, "y": 10, "w": 9, "h": 1 }, { "x": 10, "y": 5, "w": 1, "h": 5 }, { "x": 13, "y": 5, "w": 1, "h": 2 } ],
-        "rooms": [ { "x": 2, "y": 2, "w": 7, "h": 7, "name": "SALA DE ESPERA", "color": "#e6e1d5" }, { "x": 11, "y": 2, "w": 7, "h": 7, "name": "CONSULTÓRIO", "color": "#e3e8dc" } ],
-        "door": { "x": 8, "y": 10, "w": 2, "h": 1, "label": "SAÍDA" },
-        "playerStart": { "x": 14, "y": 7 },
+        "width": 1,
+        "height": 1,
+        "bounds": {
+          "x": 0.04,
+          "y": 0.2,
+          "w": 0.93,
+          "h": 0.71
+        },
+        "colliders": [
+          {
+            "x": 0.04,
+            "y": 0.27,
+            "w": 0.21,
+            "h": 0.22
+          },
+          {
+            "x": 0.05,
+            "y": 0.55,
+            "w": 0.15,
+            "h": 0.31
+          },
+          {
+            "x": 0.5,
+            "y": 0.2,
+            "w": 0.05,
+            "h": 0.2
+          },
+          {
+            "x": 0.5,
+            "y": 0.49,
+            "w": 0.05,
+            "h": 0.42
+          },
+          {
+            "x": 0.78,
+            "y": 0.23,
+            "w": 0.16,
+            "h": 0.23
+          },
+          {
+            "x": 0.7,
+            "y": 0.58,
+            "w": 0.14,
+            "h": 0.15
+          },
+          {
+            "x": 0.04,
+            "y": 0.2,
+            "w": 0.93,
+            "h": 0.04
+          },
+          {
+            "x": 0.04,
+            "y": 0.89,
+            "w": 0.36,
+            "h": 0.03
+          },
+          {
+            "x": 0.5,
+            "y": 0.89,
+            "w": 0.45,
+            "h": 0.03
+          },
+          {
+            "x": 0.04,
+            "y": 0.2,
+            "w": 0.025,
+            "h": 0.71
+          },
+          {
+            "x": 0.95,
+            "y": 0.2,
+            "w": 0.025,
+            "h": 0.71
+          }
+        ],
+        "door": {
+          "x": 0.4,
+          "y": 0.76,
+          "w": 0.1,
+          "h": 0.14,
+          "label": "SAÍDA"
+        },
+        "playerStart": {
+          "x": 0.36,
+          "y": 0.45
+        },
         "npcs": [
-          { "id": "medico", "x": 15, "y": 4, "dialogoId": "medico", "look": "medico", "interactable": true, "dialogue": "Esse médico, por algum motivo a cara dele me deixa irritado, só de ele falar tenho arrepios, e essa risada 'heheehe' acho que já ouvi antes..." },
-          { "id": "enfermeira", "x": 12, "y": 7, "dialogoId": "esposa", "look": "enfermeira", "interactable": true, "dialogue": "Que estranho, essa moça me parece familiar... Haaa, já vi ela no plantão do Jornal kkkk" },
-          { "id": "cinegrafista", "x": 16, "y": 3, "dialogoId": "cinegrafista", "look": "cinegrafista", "follower": true, "interactable": true, "dialogue": "Poh, mermão, esse cara com a câmera é um trabalhador nato, já faz horas que ele está com essa câmera." }
+          {
+            "id": "medico",
+            "x": 0.76,
+            "y": 0.52,
+            "dialogoId": "medico",
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "look": "medico",
+            "interactable": true,
+            "expressao": "medico_panico",
+            "emote": "💧",
+            "dialogue": "Esse médico, por algum motivo a cara dele me deixa irritado, só de ele falar tenho arrepios, e essa risada 'heheehe' acho que já ouvi antes..."
+          },
+          {
+            "id": "enfermeira",
+            "x": 0.73,
+            "y": 0.41,
+            "dialogoId": "esposa",
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "look": "enfermeira",
+            "interactable": true,
+            "expressao": "confuso",
+            "emote": "?",
+            "dialogue": "Que estranho, essa moça me parece familiar... Haaa, já vi ela no plantão do Jornal kkkk"
+          },
+          {
+            "id": "cinegrafista",
+            "x": 0.58,
+            "y": 0.48,
+            "dialogoId": "cinegrafista",
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "look": "cinegrafista",
+            "follower": true,
+            "interactable": true,
+            "expressao": "convencido",
+            "emote": "!",
+            "dialogue": "Poh, mermão, esse cara com a câmera é um trabalhador nato, já faz horas que ele está com essa câmera."
+          }
         ],
         "props": [
-          { "id": "claquete", "name": "Claquete caída", "role": "CENA 1 • TOMADA 7", "x": 12, "y": 4, "color": "#292d32", "interactable": true, "dialogoId": "narrador", "dialogue": "Uma claquete de cinema! Você conclui que deve ser algum equipamento médico com nome engraçado." },
-          { "id": "cartaz", "name": "Cartaz suspeito", "role": "FESTA NA BRAULIOS", "x": 4, "y": 4, "color": "#f0c66d", "interactable": true, "dialogoId": "narrador", "dialogue": "“ÚLTIMA FESTA NA BRAULIOS — elenco: seus amigos”. Você acha que Braulios deve ser o nome de um remédio." }
+          {
+            "id": "roteiro_recepcao",
+            "name": "Papel na recepção",
+            "x": 0.24,
+            "y": 0.5,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "convencido",
+            "emote": "!",
+            "dialogue": "No papel está escrito: “ROTEIRO - CENA 1B: Fingir que o Rodrigo tem pouco tempo”. Nossa, a recepcionista tá escrevendo uma novela com um personagem chamado Rodrigo! Que coincidência!"
+          },
+          {
+            "id": "bebedouro_revistas",
+            "name": "Bebedouro e revistas",
+            "x": 0.17,
+            "y": 0.78,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "neutro",
+            "emote": "...",
+            "dialogue": "Copinho em formato de cone que não para em pé e revista de 2011. Agora sim dá pra ver que essa clínica é séria."
+          },
+          {
+            "id": "claquete",
+            "name": "Claquete caída",
+            "x": 0.64,
+            "y": 0.55,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "confuso",
+            "emote": "?",
+            "dialogue": "Uma claquete de cinema! Deve ser algum equipamento médico com nome engraçado."
+          },
+          {
+            "id": "cartaz",
+            "name": "Cartaz suspeito FESTA!",
+            "x": 0.31,
+            "y": 0.39,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "convencido",
+            "emote": "!",
+            "dialogue": "“FESTA!” em letras gigantes. Deve ser uma campanha de conscientização sobre remédios."
+          },
+          {
+            "id": "maca",
+            "name": "Maca de exame",
+            "x": 0.86,
+            "y": 0.36,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "arrepio",
+            "emote": "💧",
+            "dialogue": "Poh, mermão... essa maca tem umas marcas de sapato. Deve ser um procedimento novo."
+          },
+          {
+            "id": "balanca",
+            "name": "Balança",
+            "x": 0.91,
+            "y": 0.77,
+            "interactable": true,
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "confuso",
+            "emote": "?",
+            "dialogue": "A balança está desligada. Melhor assim, o diagnóstico já foi pesado o bastante."
+          }
         ],
         "cutscene": [
-          { "acao": "musica", "cena": "clinica" }, { "acao": "barras_cinema", "valor": true }, { "acao": "rec_piscando", "valor": true },
-          { "acao": "fade_texto", "texto": "CLÍNICA • O EXAME", "duracao": 900 },
-          { "acao": "fala", "personagem": "medico", "nome": "Dr. Octaviano", "texto": "Os exames são claros. Receio que você só tenha tempo para mais um rolê." },
-          { "acao": "tremer_tela", "duracao": 420 }, { "acao": "fala", "personagem": "medico", "nome": "Dr. Octaviano", "texto": "heheehe... digo, sinto muito pelo prognóstico." },
-          { "acao": "fala", "personagem": "enfermeira", "nome": "Enfermeira", "texto": "(segura o riso) Sinto muito, Rodrigo." },
-          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "texto": "Poh, mermão... tem uma equipe de filmagem aqui?" },
-          { "acao": "fala", "personagem": "medico", "nome": "Dr. Octaviano", "texto": "Novo exame de imagem! Essa câmera e o microfone boom são tecnologia médica de ponta." },
-          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "texto": "Ah, beleza. Poh, mermão, a medicina avançou bastante." },
-          { "acao": "esperar", "duracao": 250 }, { "acao": "barras_cinema", "valor": false }, { "acao": "rec_piscando", "valor": false }
+          {
+            "acao": "mover_personagem",
+            "personagem": "rodrigo",
+            "x": 0.52,
+            "y": 0.45
+          },
+          {
+            "acao": "mover_personagem",
+            "personagem": "rodrigo",
+            "x": 0.65,
+            "y": 0.5
+          },
+          {
+            "acao": "musica",
+            "cena": "clinica"
+          },
+          {
+            "acao": "barras_cinema",
+            "valor": true
+          },
+          {
+            "acao": "rec_piscando",
+            "valor": true
+          },
+          {
+            "acao": "fade_texto",
+            "texto": "CLÍNICA • O EXAME",
+            "duracao": 900
+          },
+          {
+            "acao": "fala",
+            "personagem": "medico",
+            "nome": "Dr. Octaviano",
+            "expressao": "medico_triste",
+            "emote": "💧",
+            "texto": "Os exames são claros. Receio que você só tenha tempo para mais um rolê."
+          },
+          {
+            "acao": "tremer_tela",
+            "duracao": 420
+          },
+          {
+            "acao": "fala",
+            "personagem": "medico",
+            "nome": "Dr. Octaviano",
+            "expressao": "medico_rindo",
+            "emote": "😂",
+            "texto": "heheehe... digo, sinto muito pelo prognóstico."
+          },
+          {
+            "acao": "fala",
+            "personagem": "enfermeira",
+            "nome": "Enfermeira",
+            "expressao": "enfermeira_segurando",
+            "emote": "😂",
+            "texto": "(segura o riso) Sinto muito, Rodrigo."
+          },
+          {
+            "acao": "fala",
+            "personagem": "cinegrafista",
+            "nome": "Cinegrafista",
+            "expressao": "camera_gravando",
+            "emote": "...",
+            "texto": "Câmera rodando! Som? Tudo pronto. Valendo!"
+          },
+          {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "nome": "Rodrigo (Gordão)",
+            "expressao": "arrepio",
+            "emote": "💧",
+            "texto": "Poh, mermão... tem uma equipe de filmagem aqui?"
+          },
+          {
+            "acao": "fala",
+            "personagem": "medico",
+            "nome": "Dr. Octaviano",
+            "expressao": "medico_peruca",
+            "emote": "💧",
+            "texto": "Novo exame de imagem! Essa câmera e o microfone boom são tecnologia médica de ponta."
+          },
+          {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "nome": "Rodrigo (Gordão)",
+            "expressao": "convencido",
+            "emote": "!",
+            "texto": "Ah, beleza. Poh, mermão, a medicina avançou bastante."
+          },
+          {
+            "acao": "esperar",
+            "duracao": 250
+          },
+          {
+            "acao": "barras_cinema",
+            "valor": false
+          },
+          {
+            "acao": "rec_piscando",
+            "valor": false
+          }
+        ],
+        "walkableRegions": [
+          {
+            "x": 0.05,
+            "y": 0.35,
+            "w": 0.44,
+            "h": 0.53
+          },
+          {
+            "x": 0.56,
+            "y": 0.35,
+            "w": 0.39,
+            "h": 0.53
+          },
+          {
+            "x": 0.5,
+            "y": 0.4,
+            "w": 0.06,
+            "h": 0.09
+          },
+          {
+            "x": 0.4,
+            "y": 0.76,
+            "w": 0.1,
+            "h": 0.14
+          }
         ]
       }
     }

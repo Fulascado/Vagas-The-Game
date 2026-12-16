@@ -1,167 +1,165 @@
-// Catálogo de sprites pixel art 48x48, gerado em canvas fora da tela.
-// A paleta, o contorno escuro e as proporções seguem a folha de referência.
-const TAM = 48;
-const P = {
-  contorno: '#20232b', contorno2: '#343943', pele: '#e3ae89', peleLuz: '#f5c6a0', peleSombra: '#bd8064',
-  cabelo: '#4b3026', cabeloLuz: '#76503a', barba: '#53372b', camiseta: '#272a30', camisaLuz: '#42464d', calca: '#303846', sapato: '#e4e7df',
-  azul: '#93adbd', branco: '#f5f4ed', cinza: '#737981', rosa: '#b87783', creme: '#e6d8b7', medicoAzul: '#8baebc', estetoscopio: '#596d78', dourado: '#d5aa5b'
+// Detecta silhuetas e quadros de retrato diretamente das artes do projeto.
+const EXPRESSOES = {
+  neutro: [0, 0], cafe: [1, 0], confuso: [2, 0], bravo: [3, 0], convencido: [4, 0], arrepio: [5, 0],
+  esposa_rindo: [0, 1], esposa_entediada: [1, 1], enfermeira_segurando: [2, 1], enfermeira_sorrindo: [3, 1],
+  medico_triste: [0, 2], medico_peruca: [1, 2], medico_rindo: [2, 2], medico_panico: [3, 2],
+  camera_gravando: [0, 3], camera_tedio: [1, 3], camera_rindo: [2, 3], camera_focado: [3, 3]
+};
+const PERFIS = {
+  rodrigo: { linha: 0, direcoes: { baixo: [0, 1], cima: [2, 3], direita: [4, 5], esquerda: [4, 5] }, espelharEsquerda: true, especiais: { tomar_cafe: 8, coçar_bumbum: 9, coçar_cabeca: 9 } },
+  octaviano: { linha: 4, direcoes: { baixo: [0, 1], cima: [2, 2], direita: [3, 4], esquerda: [3, 4] }, espelharEsquerda: true },
+  esposa: {
+    casual: { linha: 1, direcoes: { baixo: [0, 1], cima: [0, 1], direita: [2, 3], esquerda: [2, 3] }, espelharEsquerda: true },
+    enfermeira: { linha: 1, direcoes: { baixo: [4, 5], cima: [4, 5], direita: [6, 7], esquerda: [6, 7] }, espelharEsquerda: true }
+  },
+  medico: { linha: 2, direcoes: { baixo: [0, 1], cima: [2, 2], direita: [3, 4], esquerda: [3, 4] }, espelharEsquerda: true, especiais: { coçar_cabeca: 5, ajustar_peruca: 5 } },
+  cinegrafista: { linha: 3, direcoes: { baixo: [0, 1], cima: [2, 2], direita: [3, 4], esquerda: [3, 6] }, espelharEsquerda: true, leftWalkNative: 6 }
 };
 
 export class CatalogoSprites {
-  constructor(personagens = {}) { this.personagens = personagens; this.cache = new Map(); }
-
-  chave(personagem, pose, direcao, frame, look) {
-    return [personagem.faceId || personagem.id, look || personagem.look || '', pose, direcao, frame].join('|');
+  constructor() { this.folhaAndar = null; this.folhaExpressoes = null; this.cache = new Map(); this.promessa = null; this.porLinha = []; this.retratos = []; }
+  carregar(caminhoAndar = './assets/personagens.png', caminhoExpressoes = './assets/expressoes.png') {
+    if (this.folhaAndar && this.folhaExpressoes) return Promise.resolve(this);
+    if (this.promessa) return this.promessa;
+    this.promessa = Promise.all([carregarImagem(caminhoAndar), carregarImagem(caminhoExpressoes)]).then(([andar, expressoes]) => {
+      this.folhaAndar = prepararFolhaSprites(andar); this.folhaExpressoes = expressoes;
+      this.porLinha = detectarSprites(this.folhaAndar); this.retratos = detectarRetratos(expressoes);
+      return this;
+    });
+    return this.promessa;
   }
-  obter(personagem, pose = 'parado', direcao = 'baixo', frame = 0, look = '') {
-    const key = this.chave(personagem, pose, direcao, frame, look);
-    if (!this.cache.has(key)) this.cache.set(key, this.criar(personagem, pose, direcao, frame, look));
-    return this.cache.get(key);
-  }
-  criar(personagem, pose, direcao, frame, look) {
-    const canvas = novoCanvas(TAM, TAM), c = canvas.getContext('2d');
-    c.imageSmoothingEnabled = false;
-    const tipo = personagem.faceId || personagem.id;
-    const frente = direcao !== 'cima';
-    const lateral = direcao === 'esquerda' || direcao === 'direita';
-    const espelho = direcao === 'esquerda';
-    c.save();
-    if (espelho) { c.translate(TAM, 0); c.scale(-1, 1); }
-    if (tipo === 'rodrigo') desenharRodrigo(c, pose, frente, lateral, frame);
-    else if (tipo === 'esposa') desenharEsposa(c, look || personagem.look, pose, frente, lateral, frame);
-    else if (tipo === 'medico') desenharMedico(c, pose, frente, lateral, frame);
-    else if (tipo === 'cinegrafista') desenharCinegrafista(c, pose, frente, lateral, frame);
-    else if (tipo === 'octaviano') desenharOctaviano(c, pose, frente, lateral, frame);
-    else if (tipo === 'narrador') desenharNarrador(c);
-    else desenharRodrigo(c, pose, frente, lateral, frame);
-    c.restore();
-    return canvas;
-  }
-  desenhar(c, personagem, x, y, pose = 'parado', direcao = 'baixo', frame = 0, look = '') {
-    const sprite = this.obter(personagem, pose, direcao, frame, look);
-    c.imageSmoothingEnabled = false;
-    c.drawImage(sprite, Math.round(x - 24), Math.round(y - 24), 48, 48);
-  }
-  expressao(personagem, texto = '', animacao = '') {
-    const id = personagem?.faceId || personagem?.id;
-    const t = texto.toLowerCase();
+  idDoPersonagem(p) { const id = p?.spriteId || p?.faceId || p?.id; return id === 'enfermeira' ? 'esposa' : id; }
+  expressao(p, texto = '') {
+    const id = this.idDoPersonagem(p), t = texto.toLowerCase();
     if (id === 'rodrigo') {
-      if (animacao === 'tomar_cafe' || t.includes('café')) return 'cafe';
-      if (t.includes('poh, mermão') || t.includes('poh mermão')) return 'grito';
-      if (t.includes('estranho') || t.includes('familiar') || t.includes('?')) return 'duvida';
+      if (t.includes('café') || t.includes('cafeteira')) return 'cafe';
+      if (t.includes('rex') || t.includes('familiar') || t.includes('estranho') || t.includes('?')) return 'confuso';
+      if (t.includes('playboy') || t.includes('patroa') || t.includes('arrepio')) return 'arrepio';
+      if (t.includes('narguilé') || t.includes('narguile') || t.includes('liberar')) return 'convencido';
+      if (t.includes('poh, mermão') || t.includes('poh mermão')) return 'bravo';
       return 'neutro';
     }
-    if (id === 'esposa' && (t.includes('riso') || t.includes('kkk') || t.includes('heheehe'))) return 'rindo';
-    if (id === 'medico' && t.includes('heheehe')) return 'rindo';
-    if (id === 'medico' && (t.includes('peruca') || t.includes('ajust') || t.includes('médico'))) return 'ajeitando';
+    if (id === 'esposa') return t.includes('riso') || t.includes('kkk') ? (p?.look === 'enfermeira' ? 'enfermeira_segurando' : 'esposa_rindo') : (p?.look === 'enfermeira' ? 'enfermeira_sorrindo' : 'esposa_entediada');
+    if (id === 'medico') return t.includes('heheehe') || t.includes('risada') ? 'medico_rindo' : (t.includes('peruca') || t.includes('ajust') ? 'medico_peruca' : (t.includes('nervoso') ? 'medico_panico' : 'medico_triste'));
+    if (id === 'cinegrafista') return t.includes('microfone') || t.includes('boom') ? 'camera_tedio' : (t.includes('rindo') ? 'camera_rindo' : (t.includes('focado') ? 'camera_focado' : 'camera_gravando'));
     return 'neutro';
   }
-  retrato(canvas, personagem, expressao = 'neutro', look = '') {
-    if (!canvas || !personagem) return;
-    const c = canvas.getContext('2d'), sprite = this.obter(personagem, `retrato_${expressao}`, 'baixo', 0, look);
-    c.imageSmoothingEnabled = false; c.clearRect(0, 0, 48, 48); c.fillStyle = P.azul; c.fillRect(0, 0, 48, 48);
-    // Recorta cabeça e ombros e amplia verticalmente, como o busto da referência.
-    c.drawImage(sprite, 0, 0, 48, 30, 0, 0, 48, 48);
+  retrato(canvas, personagem, expressao = 'neutro') {
+    if (!canvas) return;
+    const id = this.idDoPersonagem(personagem), chave = EXPRESSOES[expressao] ? expressao : 'neutro';
+    const linhaAtor = id === 'rodrigo' ? 0 : id === 'esposa' ? 1 : id === 'medico' ? 2 : id === 'cinegrafista' ? 3 : -1;
+    const [coluna] = EXPRESSOES[chave], quadro = this.retratos[linhaAtor]?.[coluna];
+    if (!quadro) { canvas.hidden = true; return; }
+    canvas.hidden = false;
+    const c = canvas.getContext('2d'); c.imageSmoothingEnabled = false; c.clearRect(0, 0, 48, 48);
+    c.drawImage(this.folhaExpressoes, quadro.x + 4, quadro.y + 4, quadro.lado - 8, quadro.lado - 8, 0, 0, 48, 48);
+  }
+  frame(personagem, pose = 'parado', direcao = 'baixo', quadro = 0) {
+    const id = this.idDoPersonagem(personagem); if (id === 'narrador') return null;
+    const perfil = id === 'esposa' ? PERFIS.esposa[personagem?.look === 'enfermeira' ? 'enfermeira' : 'casual'] : PERFIS[id];
+    const lista = this.porLinha[perfil?.linha] || [];
+    if (!perfil || !lista.length) return null;
+    if (perfil.especiais?.[pose] !== undefined) return lista[perfil.especiais[pose]] || null;
+    const direcaoMapa = { baixo: 'baixo', cima: 'cima', direita: 'direita', esquerda: 'esquerda' };
+    const sequencia = perfil.direcoes[direcaoMapa[direcao] || 'baixo'] || perfil.direcoes.baixo;
+    const andar = pose === 'andar';
+    let indice = sequencia[andar ? (Math.abs(quadro) % sequencia.length) : 0];
+    let flip = direcao === 'esquerda' && !!perfil.espelharEsquerda;
+    if (id === 'cinegrafista' && direcao === 'esquerda' && andar && perfil.leftWalkNative !== undefined) { indice = perfil.leftWalkNative; flip = false; }
+    return lista[indice] ? { ...lista[indice], flip } : null;
+  }
+  desenhar(ctx, personagem, x, y, pose, direcao, quadro) {
+    const sprite = this.frame(personagem, pose, direcao, quadro); if (!sprite) return;
+    const altura = 60, largura = altura * sprite.largura / sprite.altura;
+    ctx.imageSmoothingEnabled = false; ctx.save();
+    if (sprite.flip) { ctx.translate(Math.round(x), 0); ctx.scale(-1, 1); ctx.drawImage(sprite.canvas, -largura / 2, Math.round(y - altura), largura, altura); }
+    else ctx.drawImage(sprite.canvas, Math.round(x - largura / 2), Math.round(y - altura), largura, altura);
+    ctx.restore();
+  }
+  desenharDebug(ctx, largura, altura) {
+    ctx.save(); ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#101722'; ctx.fillRect(0, 0, largura, altura);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 20px monospace'; ctx.fillText('RECORTES DE personagens.png • fundo magenta removido', 24, 32);
+    const nomes = ['Rodrigo', 'Esposa / Enfermeira', 'Médico', 'Cinegrafista', 'Octaviano'];
+    const margemX = 20, topo = 52, alturaLinha = (altura - topo - 12) / 5, colunas = Math.max(...this.porLinha.map(l => l.length), 1);
+    for (let l = 0; l < 5; l++) {
+      const y = topo + l * alturaLinha, lista = this.porLinha[l] || [], larguraCelula = (largura - margemX * 2) / Math.max(colunas, lista.length, 1);
+      ctx.fillStyle = l % 2 ? '#202c3e' : '#263445'; ctx.fillRect(0, y, largura, alturaLinha - 3);
+      ctx.fillStyle = '#f6c75b'; ctx.font = 'bold 13px monospace'; ctx.fillText(`${nomes[l]} • ${lista.length} quadros`, margemX, y + 18);
+      lista.forEach((sprite, i) => {
+        const x = margemX + i * larguraCelula, baseY = y + alturaLinha - 8, maxH = Math.max(22, alturaLinha - 36), h = Math.min(64, maxH), w = h * sprite.largura / sprite.altura;
+        const cx = x + larguraCelula / 2;
+        ctx.fillStyle = '#667085'; ctx.fillRect(cx - w / 2 - 3, baseY - h - 3, w + 6, h + 6);
+        ctx.fillStyle = '#8a94a6'; ctx.fillRect(cx - w / 2 - 3, baseY - h - 3, (w + 6) / 2, (h + 6) / 2);
+        ctx.fillStyle = '#263445'; ctx.fillRect(cx, baseY - h / 2, (w + 6) / 2, (h + 6) / 2);
+        ctx.drawImage(sprite.canvas, Math.round(cx - w / 2), Math.round(baseY - h), w, h);
+        ctx.fillStyle = '#d6deea'; ctx.font = '12px monospace'; ctx.textAlign = 'center'; ctx.fillText(`[${i}]`, cx, baseY + 1);
+      });
+    }
+    ctx.textAlign = 'left'; ctx.restore();
   }
 }
 
-function novoCanvas(w, h) {
-  if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, h);
-  const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h; return canvas;
-}
-function px(c, cor, x, y, w, h) { c.fillStyle = cor; c.fillRect(x, y, w, h); }
-function outlineBody(c, x, y, w, h, fill) { px(c, P.contorno, x, y, w, h); px(c, fill, x + 2, y + 2, w - 4, h - 4); }
-function cabeca(c, pele = P.pele, cabelo = P.cabelo, lateral = false) {
-  px(c, P.contorno, 15, 6, 19, 19); px(c, pele, 17, 8, 15, 15); px(c, P.peleLuz, 18, 9, 11, 4); px(c, P.peleSombra, 18, 20, 12, 3);
-  px(c, pele, 13, 13, 3, 5); px(c, pele, 33, 13, 3, 5);
-  px(c, P.contorno, 15, 5, 19, 5); px(c, cabelo, 17, 3, 15, 6); px(c, P.cabeloLuz, 19, 4, 8, 2); px(c, cabelo, 14, 8, 4, 8);
-  if (!lateral) px(c, cabelo, 31, 8, 4, 5);
-}
-function pernas(c, quadro, cor = P.calca) {
-  const desloca = quadro ? 2 : 0;
-  outlineBody(c, 16, 34, 7, 10 + desloca, cor); outlineBody(c, 26, 34, 7, 10 - desloca, cor);
-  px(c, P.contorno, 14, 43 + desloca, 11, 3); px(c, P.sapato, 15, 43 + desloca, 9, 2);
-  px(c, P.contorno, 24, 43 - desloca, 11, 3); px(c, P.sapato, 25, 43 - desloca, 9, 2);
-}
-function desenharRodrigo(c, pose, frente, lateral, quadro) {
-  pernas(c, pose === 'andar' ? quadro : 0);
-  outlineBody(c, 10, 22, 28, 16, P.camiseta); px(c, '#17191d', 12, 25, 24, 10); px(c, P.camisaLuz, 12, 23, 4, 10); px(c, '#1b1e23', 31, 26, 5, 8);
-  cabeca(c, P.pele, P.cabelo, lateral);
-  if (frente) {
-    // Barba cheia, bigode fechado e óculos retangulares claros.
-    px(c, P.barba, 17, 17, 15, 7); px(c, '#76513a', 18, 18, 12, 2); px(c, P.pele, 21, 21, 6, 2);
-    px(c, '#e8f1ed', 17, 12, 7, 4); px(c, '#e8f1ed', 26, 12, 7, 4); px(c, '#9fb6c0', 18, 13, 5, 2); px(c, '#9fb6c0', 27, 13, 5, 2);
-    px(c, '#d9e9e8', 15, 11, 10, 2); px(c, '#d9e9e8', 25, 11, 10, 2); px(c, '#d9e9e8', 15, 11, 2, 6); px(c, '#d9e9e8', 33, 11, 2, 6); px(c, '#d9e9e8', 24, 13, 3, 2);
-    if (pose === 'retrato_grito') { px(c, '#321d1c', 21, 20, 8, 5); px(c, '#fff0dc', 22, 20, 6, 1); }
-    else if (pose === 'retrato_duvida') { px(c, P.contorno, 17, 10, 7, 2); px(c, P.contorno, 27, 10, 6, 2); px(c, P.peleSombra, 20, 22, 6, 1); px(c, '#f5d26a', 36, 5, 5, 7); }
-    else if (pose === 'retrato_cafe' || pose === 'tomar_cafe') { px(c, '#4b3026', 19, 12, 4, 2); px(c, '#4b3026', 28, 12, 4, 2); px(c, '#ded1b9', 35, 18, 9, 10); px(c, '#f1e9d8', 36, 19, 6, 6); px(c, '#dcae89', 33, 23, 3, 5); px(c, '#f1eee3', 35, 13, 2, 4); px(c, '#f1eee3', 39, 11, 2, 4); }
-    else { px(c, '#312522', 19, 13, 3, 2); px(c, '#312522', 28, 13, 3, 2); px(c, P.peleSombra, 22, 22, 5, 1); }
-  } else {
-    // Vista traseira do cabelo curto e barba apenas na silhueta lateral.
-    px(c, P.cabelo, 17, 7, 16, 12); px(c, P.cabeloLuz, 19, 8, 8, 3);
-    if (lateral) { px(c, P.barba, 29, 15, 5, 6); px(c, '#dce7e9', 28, 12, 5, 3); }
+function prepararFolhaSprites(imagem) {
+  const canvas = novoCanvas(imagem.width, imagem.height), ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(imagem, 0, 0);
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height), data = pixels.data;
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] === 0) continue;
+    const r = data[i], g = data[i + 1], b = data[i + 2], magenta = r > 170 && g < 100 && b > 170;
+    if (magenta || (r - g > 80 && b - g > 80)) data[i + 3] = 0;
   }
-  if (pose === 'tomar_cafe' || pose === 'retrato_cafe') {
-    px(c, P.pele, 35, 28, 5, 5); px(c, P.contorno, 37, 26, 8, 8); px(c, '#eee5cf', 38, 27, 6, 5); px(c, '#b9d2d2', 39, 28, 4, 1); px(c, '#ddd5c2', 44, 29, 2, 3);
-    px(c, '#e8f1f2', 39, 20, 2, 4); px(c, '#e8f1f2', 42, 17, 2, 5);
+  ctx.putImageData(pixels, 0, 0); return canvas;
+}
+
+function detectarSprites(folha) {
+  const ctx = folha.getContext('2d', { willReadFrequently: true }), data = ctx.getImageData(0, 0, folha.width, folha.height).data;
+  const linhasPixels = new Uint32Array(folha.height);
+  for (let y = 0; y < folha.height; y++) for (let x = 0; x < folha.width; x++) if (data[(y * folha.width + x) * 4 + 3] > 12) linhasPixels[y]++;
+  const intervalos = projectionRuns(linhasPixels, 1, 13, Math.max(8, Math.floor(folha.height * .015)));
+  // Junta intervalos próximos criados por pequenas quebras na silhueta superior.
+  const faixas = mesclarIntervalos(intervalos.filter(r => r.fim - r.inicio >= 12), 8)
+    .filter(r => r.fim - r.inicio >= 40).sort((a, b) => a.inicio - b.inicio).slice(0, 5);
+  return faixas.map(faixa => {
+    const colunas = new Uint32Array(folha.width);
+    for (let y = faixa.inicio; y < faixa.fim; y++) for (let x = 0; x < folha.width; x++) if (data[(y * folha.width + x) * 4 + 3] > 12) colunas[x]++;
+    const sprites = projectionRuns(colunas, 1, 13, 0).filter(r => r.fim - r.inicio >= 12);
+    return sprites.map(r => {
+      let minY = faixa.fim, maxY = faixa.inicio;
+      for (let y = faixa.inicio; y < faixa.fim; y++) for (let x = r.inicio; x < r.fim; x++) if (data[(y * folha.width + x) * 4 + 3] > 12) { minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+      const w = r.fim - r.inicio, h = maxY - minY + 1;
+      return w < 12 || h < 12 ? null : extrairSprite(folha, r.inicio, minY, w, h);
+    }).filter(Boolean);
+  });
+}
+function extrairSprite(folha, x, y, w, h) {
+  const canvas = novoCanvas(w, h), ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false; ctx.drawImage(folha, x, y, w, h, 0, 0, w, h);
+  return { canvas, largura: w, altura: h, minX: x };
+}
+
+function mesclarIntervalos(intervalos, lacuna) {
+  const saida = [];
+  for (const atual of intervalos) { const anterior = saida[saida.length - 1]; if (anterior && atual.inicio - anterior.fim <= lacuna) anterior.fim = atual.fim; else saida.push({ ...atual }); }
+  return saida;
+}
+
+function detectarRetratos(imagem) {
+  const ctx = novoCanvas(imagem.width, imagem.height).getContext('2d', { willReadFrequently: true }); ctx.drawImage(imagem, 0, 0);
+  const data = ctx.getImageData(0, 0, imagem.width, imagem.height).data, px = new Uint32Array(imagem.width), py = new Uint32Array(imagem.height);
+  const azul = (r, g, b) => r > 105 && g > 120 && b > 135 && b > r + 12 && Math.abs(g - r) < 75;
+  for (let y = 0; y < imagem.height; y++) for (let x = 0; x < imagem.width * .38; x++) {
+    const i = (y * imagem.width + x) * 4; if (azul(data[i], data[i + 1], data[i + 2])) { px[x]++; py[y]++; }
   }
-  if (pose === 'coçar_bumbum') { px(c, P.pele, 35, 27, 4, 4); px(c, P.pele, 38, 30, 3, 4); px(c, P.contorno, 37, 32, 5, 2); }
-  if (pose === 'retrato_duvida' || pose === 'coçar_cabeca') { px(c, P.pele, 35, 18, 4, 3); px(c, P.peleSombra, 38, 16, 3, 4); }
+  const xs = projectionRuns(px, 22, 250, 10).filter(r => r.fim - r.inicio <= 390), ys = projectionRuns(py, 38, 250, 12).filter(r => r.fim - r.inicio <= 390);
+  return ys.slice(0, 4).map(y => xs.slice(0, 6).map(x => ({ x: x.inicio, y: y.inicio, lado: Math.min(x.fim - x.inicio, y.fim - y.inicio) })));
 }
-function desenharEsposa(c, look, pose, frente, lateral, quadro) {
-  const enfermeira = look === 'enfermeira'; pernas(c, pose === 'andar' ? quadro : 0, '#333b46');
-  outlineBody(c, 12, 22, 24, 16, enfermeira ? P.branco : '#9d606c');
-  if (enfermeira) { px(c, '#dbe8e7', 14, 24, 20, 11); px(c, P.medicoAzul, 23, 23, 3, 14); px(c, '#d7e3e3', 12, 27, 4, 8); }
-  else { px(c, '#6d4446', 14, 23, 20, 12); px(c, '#f0e4ca', 18, 26, 12, 11); px(c, '#fff4db', 19, 27, 10, 7); px(c, '#d8cbaa', 21, 29, 6, 1); }
-  // Mesmo rosto nas duas cenas, cabelo preso em coque baixo.
-  px(c, P.contorno, 16, 5, 18, 20); px(c, P.pele, 18, 9, 14, 13); px(c, P.peleLuz, 19, 10, 10, 5);
-  px(c, P.cabelo, 16, 4, 18, 7); px(c, P.cabeloLuz, 19, 5, 8, 2); px(c, P.cabelo, 15, 8, 4, 13); px(c, P.cabelo, 31, 9, 4, 10); px(c, P.cabelo, 28, 20, 8, 7); px(c, P.rosa, 31, 24, 4, 3);
-  if (enfermeira) { px(c, P.contorno, 14, 4, 21, 5); px(c, '#f4f4ed', 16, 3, 17, 4); px(c, '#fff', 18, 2, 12, 2); px(c, '#d44750', 23, 3, 4, 3); }
-  if (frente) {
-    px(c, '#39291f', 20, 14, 2, 2); px(c, '#39291f', 28, 14, 2, 2); px(c, '#a54f59', 23, 19, 5, 1);
-    if (pose === 'retrato_rindo') { px(c, '#a84e60', 22, 18, 6, 3); px(c, '#fff0e5', 23, 18, 4, 1); px(c, P.pele, 33, 20, 4, 5); }
-    else if (pose === 'retrato_ajeitando') { px(c, P.pele, 34, 8, 4, 4); px(c, P.cabelo, 31, 6, 5, 3); }
-  } else if (lateral) { px(c, P.peleSombra, 30, 15, 4, 3); px(c, '#39291f', 29, 14, 2, 2); }
-  if (pose === 'retrato_rindo') { px(c, P.pele, 35, 20, 5, 9); px(c, '#f5d1ad', 35, 21, 3, 6); }
+function projectionRuns(projecao, limite, min, gap) {
+  const raw = []; let inicio = -1, fim = -1;
+  for (let i = 0; i < projecao.length; i++) {
+    if (projecao[i] >= limite) { if (inicio < 0) inicio = i; fim = i; }
+    else if (inicio >= 0 && i - fim > gap) { if (fim - inicio + 1 >= min) raw.push({ inicio, fim: fim + 1 }); inicio = -1; }
+  }
+  if (inicio >= 0 && fim - inicio + 1 >= min) raw.push({ inicio, fim: fim + 1 });
+  return raw;
 }
-function desenharMedico(c, pose, frente, lateral, quadro) {
-  pernas(c, pose === 'andar' ? quadro : 0);
-  outlineBody(c, 10, 21, 28, 18, P.branco); px(c, '#dfe8e8', 12, 24, 5, 12); px(c, '#dfe8e8', 31, 24, 5, 12); px(c, P.medicoAzul, 22, 23, 4, 15);
-  px(c, P.contorno, 15, 6, 19, 19); px(c, P.pele, 17, 9, 15, 14); px(c, P.cabelo, 15, 5, 19, 8); px(c, P.cabeloLuz, 18, 5, 8, 3);
-  // Peruca torta em tufos quadrados castanhos.
-  px(c, P.contorno, 13, 3, 24, 7); px(c, '#68452f', 14, 2, 21, 6); px(c, '#8a6040', 17, 1, 8, 3); px(c, '#765039', 27, 4, 9, 3); px(c, '#54392b', 12, 6, 5, 4);
-  if (frente) {
-    // Óculos retangulares e estetoscópio no jaleco.
-    px(c, '#f3f3e9', 17, 12, 7, 5); px(c, '#f3f3e9', 26, 12, 7, 5); px(c, '#b5d2db', 18, 13, 5, 3); px(c, '#b5d2db', 27, 13, 5, 3);
-    px(c, '#26303a', 15, 11, 10, 2); px(c, '#26303a', 25, 11, 10, 2); px(c, '#26303a', 15, 11, 2, 7); px(c, '#26303a', 33, 11, 2, 7); px(c, '#26303a', 24, 13, 2, 2);
-    px(c, P.barba, 21, 20, 8, 2); px(c, P.pele, 22, 20, 5, 2);
-    px(c, P.estetoscopio, 18, 24, 2, 9); px(c, P.estetoscopio, 18, 31, 10, 2); px(c, P.estetoscopio, 27, 25, 2, 8); px(c, '#a7c1c7', 25, 32, 5, 4);
-    if (pose === 'retrato_rindo') { px(c, '#743f3a', 21, 20, 9, 4); px(c, '#f9eee0', 23, 20, 5, 1); px(c, P.pele, 34, 3, 4, 5); }
-    if (pose === 'retrato_ajeitando') { px(c, P.pele, 35, 4, 5, 4); px(c, '#68452f', 31, 3, 5, 4); }
-  } else if (lateral) { px(c, P.peleSombra, 29, 15, 5, 4); px(c, '#cadbdf', 29, 12, 5, 4); }
-}
-function desenharCinegrafista(c, pose, frente, lateral, quadro) {
-  pernas(c, pose === 'andar' ? quadro : 0);
-  outlineBody(c, 12, 22, 24, 17, '#747a80'); px(c, '#8a9095', 14, 24, 20, 12); px(c, '#555c62', 15, 35, 18, 3);
-  px(c, P.contorno, 15, 6, 19, 19); px(c, P.pele, 17, 10, 15, 13); px(c, P.peleLuz, 19, 11, 9, 4);
-  // Fones acolchoados e boné virado para trás.
-  px(c, P.contorno, 13, 4, 23, 7); px(c, '#3d4959', 15, 4, 18, 5); px(c, '#657181', 18, 3, 10, 2); px(c, '#252d38', 12, 6, 5, 5); px(c, '#252d38', 32, 6, 5, 5); px(c, '#909aa4', 13, 7, 3, 3); px(c, '#909aa4', 33, 7, 3, 3);
-  if (frente) { px(c, '#372c27', 20, 15, 2, 2); px(c, '#372c27', 28, 15, 2, 2); px(c, '#734e43', 23, 20, 5, 1); }
-  else if (lateral) { px(c, '#372c27', 30, 15, 2, 2); }
-  // Câmera grande no ombro, lente apontada para a esquerda (em direção ao Rodrigo).
-  px(c, P.contorno, 1, 20, 19, 14); px(c, '#353d48', 3, 21, 15, 10); px(c, '#626b75', 5, 19, 9, 4); px(c, '#161c25', 1, 23, 4, 8); px(c, '#76b9cc', 2, 25, 3, 4); px(c, '#b7c2c8', 13, 18, 5, 3);
-  px(c, P.pele, 18, 28, 5, 5);
-}
-function desenharOctaviano(c, pose, frente, lateral, quadro) {
-  pernas(c, pose === 'andar' ? quadro : 0, '#47434a'); outlineBody(c, 12, 22, 24, 17, P.creme); px(c, '#f5e8c9', 14, 24, 20, 12);
-  px(c, P.contorno, 15, 6, 19, 19); px(c, '#f0c3a5', 17, 9, 15, 14); px(c, '#d8a786', 18, 19, 14, 4);
-  // Cabelo castanho-claro em mechas caídas sobre a testa; barba por fazer.
-  px(c, P.contorno, 13, 4, 23, 8); px(c, '#8b6845', 15, 4, 20, 6); px(c, '#b99569', 18, 3, 9, 3); px(c, '#9c774f', 14, 9, 6, 5); px(c, '#a17d53', 23, 8, 8, 6); px(c, '#886644', 25, 11, 5, 4);
-  if (frente) { px(c, '#382b27', 19, 15, 4, 2); px(c, '#382b27', 27, 15, 4, 2); px(c, '#392923', 17, 12, 8, 2); px(c, '#392923', 26, 12, 8, 2); px(c, '#76534a', 21, 21, 9, 2); px(c, '#241d1b', 22, 20, 6, 2); }
-  else if (lateral) px(c, '#695343', 30, 15, 4, 4);
-}
-function desenharNarrador(c) {
-  px(c, P.contorno, 13, 5, 22, 40); px(c, '#c4ced7', 16, 8, 16, 16); px(c, '#e8edf0', 18, 10, 11, 10);
-  px(c, '#788795', 16, 24, 16, 17); px(c, '#d1d7e0', 12, 28, 24, 14); px(c, '#8e9ba8', 15, 31, 18, 10);
-  px(c, '#313d49', 21, 13, 3, 3); px(c, '#313d49', 26, 13, 3, 3);
-}
+function carregarImagem(caminho) { return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = () => reject(new Error(`Não foi possível carregar ${caminho}`)); img.src = caminho; }); }
+function novoCanvas(w, h) { if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, h); const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
