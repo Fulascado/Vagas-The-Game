@@ -1,5 +1,6 @@
 {
   "id": 1,
+  "capitulo": 1,
   "titulo": "O Diagnóstico",
   "dialogoPaleta": {
     "rodrigo": {
@@ -9,6 +10,12 @@
       "destaque": "#9ce6ff"
     },
     "esposa": {
+      "nome": "#ff8da8",
+      "borda": "#f06e91",
+      "texto": "#fff0f4",
+      "destaque": "#ffb2c3"
+    },
+    "enfermeira": {
       "nome": "#ff8da8",
       "borda": "#f06e91",
       "texto": "#fff0f4",
@@ -37,25 +44,30 @@
     "rodrigo": {
       "name": "Rodrigo (Gordão)",
       "role": "PROTAGONISTA • PERCEPÇÃO -10",
+      "spriteId": "rodrigo",
       "faceId": "rodrigo",
       "look": "casual",
       "palette": "rodrigo"
     },
     "esposa": {
       "name": "Esposa",
+      "spriteId": "esposa",
       "faceId": "esposa",
+      "look": "casual",
       "palette": "esposa"
     },
     "enfermeira": {
       "name": "Enfermeira",
       "role": "SUA ESPOSA?",
+      "spriteId": "esposa",
       "faceId": "esposa",
       "look": "enfermeira",
-      "palette": "esposa"
+      "palette": "enfermeira"
     },
     "medico": {
       "name": "Dr. Octaviano",
       "role": "MÉDICO (ATOR)",
+      "spriteId": "medico",
       "faceId": "medico",
       "look": "medico",
       "palette": "medico"
@@ -63,18 +75,21 @@
     "cinegrafista": {
       "name": "Cinegrafista",
       "role": "CÂMERA + BOOM",
+      "spriteId": "cinegrafista",
       "faceId": "cinegrafista",
       "look": "cinegrafista",
       "palette": "cinegrafista"
     },
     "octaviano": {
       "name": "Octaviano",
+      "spriteId": "octaviano",
       "faceId": "octaviano",
       "look": "octaviano",
       "palette": "medico"
     },
     "narrador": {
       "name": "Narrador",
+      "spriteId": "narrador",
       "faceId": "narrador",
       "palette": "narrador"
     }
@@ -88,107 +103,123 @@
         "width": 1,
         "height": 1,
         "bounds": {
-          "x": 0.05,
+          "x": 0.04,
           "y": 0.14,
-          "w": 0.91,
+          "w": 0.92,
           "h": 0.76
         },
-        "colliders": [
+        "walkableRegions": [
           {
-            "x": 0.1,
-            "y": 0.43,
-            "w": 0.17,
-            "h": 0.21
-          },
-          {
-            "x": 0.2,
-            "y": 0.21,
-            "w": 0.12,
-            "h": 0.09
+            "x": 0.08,
+            "y": 0.31,
+            "w": 0.46,
+            "h": 0.51
           },
           {
             "x": 0.54,
-            "y": 0.14,
+            "y": 0.48,
             "w": 0.07,
-            "h": 0.34
-          },
-          {
-            "x": 0.54,
-            "y": 0.64,
-            "w": 0.07,
-            "h": 0.2
+            "h": 0.16
           },
           {
             "x": 0.61,
-            "y": 0.15,
+            "y": 0.31,
             "w": 0.34,
-            "h": 0.18
+            "h": 0.51
+          },
+          {
+            "x": 0.43,
+            "y": 0.78,
+            "w": 0.08,
+            "h": 0.10
+          }
+        ],
+        "colliders": [
+          {
+            "x": 0.10,
+            "y": 0.44,
+            "w": 0.17,
+            "h": 0.20
+          },
+          {
+            "x": 0.20,
+            "y": 0.21,
+            "w": 0.12,
+            "h": 0.11
+          },
+          {
+            "x": 0.33,
+            "y": 0.21,
+            "w": 0.05,
+            "h": 0.11
+          },
+          {
+            "x": 0.04,
+            "y": 0.41,
+            "w": 0.04,
+            "h": 0.23
+          },
+          {
+            "x": 0.04,
+            "y": 0.69,
+            "w": 0.15,
+            "h": 0.13
           },
           {
             "x": 0.72,
             "y": 0.44,
             "w": 0.24,
-            "h": 0.16
+            "h": 0.15
           },
           {
-            "x": 0.07,
-            "y": 0.14,
-            "w": 0.03,
-            "h": 0.76
+            "x": 0.90,
+            "y": 0.29,
+            "w": 0.06,
+            "h": 0.15
           },
           {
-            "x": 0.95,
-            "y": 0.14,
-            "w": 0.03,
-            "h": 0.76
-          },
-          {
-            "x": 0.1,
-            "y": 0.82,
-            "w": 0.33,
-            "h": 0.04
-          },
-          {
-            "x": 0.51,
-            "y": 0.86,
-            "w": 0.44,
-            "h": 0.04
+            "x": 0.90,
+            "y": 0.71,
+            "w": 0.06,
+            "h": 0.12
           }
         ],
         "door": {
           "x": 0.43,
-          "y": 0.75,
+          "y": 0.81,
           "w": 0.08,
-          "h": 0.15,
+          "h": 0.08,
           "label": "CLÍNICA →",
           "proximaCena": "clinica"
         },
         "playerStart": {
-          "x": 0.3,
-          "y": 0.52
+          "x": 0.31,
+          "y": 0.54
         },
         "npcs": [
           {
             "id": "esposa",
-            "x": 0.65,
-            "y": 0.66,
+            "x": 0.66,
+            "y": 0.64,
             "dialogoId": "esposa",
             "look": "casual",
             "interactable": true,
+            "label": "Falar com Esposa",
             "dialogueName": "Esposa",
             "dialogueSpeaker": "esposa",
             "expressao": "esposa_rindo",
             "emote": "😂",
-            "dialogue": "Amor, lembra que sua consulta médica está marcada para hoje?"
+            "dialogue": "Vai logo pra clínica, amor! Não esquece o documento... e não repara se tiver alguém filmando na rua."
           }
         ],
         "props": [
           {
             "id": "cama",
             "name": "Cama",
-            "x": 0.19,
+            "x": 0.27,
             "y": 0.55,
             "interactable": true,
+            "label": "Examinar Cama",
             "dialogueSpeaker": "rodrigo",
             "dialogueName": "Rodrigo (Gordão)",
             "expressao": "neutro",
@@ -196,76 +227,69 @@
             "dialogue": "Poh, mermão... acordei agora e já tem compromisso. Essa cama estava me chamando de volta."
           },
           {
-            "id": "cafeteira",
-            "name": "Cafeteira",
-            "x": 0.77,
-            "y": 0.49,
+            "id": "playboy",
+            "name": "Revista aberta no chão",
+            "x": 0.24,
+            "y": 0.41,
             "interactable": true,
+            "label": "Olhar Revista",
             "dialogueSpeaker": "rodrigo",
             "dialogueName": "Rodrigo (Gordão)",
-            "expressao": "cafe",
-            "emote": "!",
-            "dialogue": "Poh, mermão... café forte desse jeito devia contar como consulta."
+            "expressao": "arrepio",
+            "emote": "💧",
+            "dialogue": "Uma edição histórica de 'artigos jornalísticos e entrevistas' aberta bem ao lado da cama... Melhor guardar antes que a patroa veja!"
+          },
+          {
+            "id": "foto_rex",
+            "name": "Porta-retrato",
+            "x": 0.28,
+            "y": 0.31,
+            "interactable": true,
+            "label": "Ver Porta-Retrato",
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "confuso",
+            "emote": "?",
+            "dialogue": "Olha aí o Rex, nosso cachorro fiel... peraí, a gente nem tem cachorro. É a foto genérica que já veio na moldura! Mas que ele saiu bem na foto, saiu!",
+            "pista": true
           },
           {
             "id": "tv",
             "name": "TV",
-            "x": 0.11,
-            "y": 0.66,
+            "x": 0.08,
+            "y": 0.53,
             "interactable": true,
+            "label": "Olhar TV",
             "dialogueSpeaker": "rodrigo",
             "dialogueName": "Rodrigo (Gordão)",
             "expressao": "neutro",
             "dialogue": "Poh, mermão... nem liguei a TV e já estou cansado de notícia."
           },
           {
-            "id": "foto_rex",
-            "name": "Porta-retrato",
-            "x": 0.26,
-            "y": 0.29,
+            "id": "cafeteira",
+            "name": "Caneca de Café",
+            "x": 0.75,
+            "y": 0.47,
             "interactable": true,
+            "label": "Tomar Café",
             "dialogueSpeaker": "rodrigo",
             "dialogueName": "Rodrigo (Gordão)",
-            "expressao": "confuso",
-            "emote": "?",
-            "dialogue": "Olha aí o Rex, nosso cachorro fiel... peraí, a gente nem tem cachorro. Mas que ele saiu bem na foto, saiu!",
-            "pista": true
-          },
-          {
-            "id": "playboy",
-            "name": "Debaixo da cama",
-            "x": 0.22,
-            "y": 0.65,
-            "interactable": true,
-            "dialogueSpeaker": "rodrigo",
-            "dialogueName": "Rodrigo (Gordão)",
-            "expressao": "arrepio",
-            "emote": "💧",
-            "dialogue": "Uma edição histórica de 'artigos jornalísticos e entrevistas' dos anos 2000 guardada aqui para leitura cultural. Melhor deixar escondida antes que a patroa veja..."
+            "expressao": "cafe",
+            "emote": "!",
+            "dialogue": "Poh, mermão... o café ainda tá saindo fumaça! Café forte desse jeito devia contar como consulta."
           },
           {
             "id": "narguile",
-            "name": "Narguilé na bancada",
-            "x": 0.88,
-            "y": 0.53,
+            "name": "Maleta de Narguilé",
+            "x": 0.61,
+            "y": 0.35,
             "interactable": true,
+            "label": "Ver Maleta Verde",
             "dialogueSpeaker": "rodrigo",
             "dialogueName": "Rodrigo (Gordão)",
             "expressao": "convencido",
             "emote": "!",
-            "dialogue": "Poh, mermão, o narguilé já tá montado no jeito! Se o médico me liberar hoje, à noite tem sessão de duas horas!"
-          },
-          {
-            "id": "porta_casa",
-            "name": "Porta da frente",
-            "x": 0.47,
-            "y": 0.84,
-            "interactable": true,
-            "dialogueSpeaker": "rodrigo",
-            "dialogueName": "Rodrigo (Gordão)",
-            "expressao": "arrepio",
-            "emote": "💧",
-            "dialogue": "Poh, mermão... consulta médica. O que poderia dar errado?"
+            "dialogue": "Poh, mermão, o narguilé, as essências e o carvão já estão no jeito nessa maleta! Se o médico me liberar hoje, à noite tem sessão de duas horas!"
           }
         ],
         "cutscene": [
@@ -276,7 +300,7 @@
           {
             "acao": "fade_texto",
             "texto": "CASA DO RODRIGO • MANHÃ",
-            "duracao": 1000
+            "duracao": 900
           },
           {
             "acao": "fala",
@@ -284,12 +308,6 @@
             "nome": "Narrador",
             "expressao": "neutro",
             "texto": "ANOS SE PASSARAM... O GRUPO SE ESPALHOU. E RODRIGO ACORDOU SEM DESCONFIAR DE ABSOLUTAMENTE NADA."
-          },
-          {
-            "acao": "animacao",
-            "personagem": "rodrigo",
-            "nome": "levantar",
-            "duracao": 650
           },
           {
             "acao": "mover_personagem",
@@ -300,14 +318,14 @@
           {
             "acao": "mover_personagem",
             "personagem": "rodrigo",
-            "x": 0.68,
-            "y": 0.52
+            "x": 0.69,
+            "y": 0.50
           },
           {
             "acao": "animacao",
             "personagem": "rodrigo",
             "nome": "tomar_cafe",
-            "duracao": 900
+            "duracao": 850
           },
           {
             "acao": "som",
@@ -330,20 +348,20 @@
             "acao": "animacao",
             "personagem": "rodrigo",
             "nome": "coçar_bumbum",
-            "duracao": 1100
+            "duracao": 950
           },
           {
             "acao": "mover_npc",
             "personagem": "esposa",
-            "x": 0.65,
-            "y": 0.66
+            "x": 0.66,
+            "y": 0.64
           },
           {
             "acao": "fala",
             "personagem": "esposa",
             "nome": "Esposa",
-            "expressao": "esposa_rindo",
-            "emote": "😂",
+            "expressao": "esposa_entediada",
+            "emote": "...",
             "texto": "Amor, lembra que sua consulta médica está marcada para hoje?"
           },
           {
@@ -357,34 +375,8 @@
           {
             "acao": "mover_personagem",
             "personagem": "rodrigo",
-            "x": 0.68,
-            "y": 0.56
-          }
-        ],
-        "walkableRegions": [
-          {
-            "x": 0.1,
-            "y": 0.33,
-            "w": 0.44,
-            "h": 0.48
-          },
-          {
-            "x": 0.61,
-            "y": 0.33,
-            "w": 0.34,
-            "h": 0.49
-          },
-          {
-            "x": 0.54,
-            "y": 0.48,
-            "w": 0.07,
-            "h": 0.16
-          },
-          {
-            "x": 0.43,
-            "y": 0.75,
-            "w": 0.08,
-            "h": 0.15
+            "x": 0.69,
+            "y": 0.55
           }
         ]
       }
@@ -398,10 +390,30 @@
         "height": 1,
         "bounds": {
           "x": 0.04,
-          "y": 0.2,
-          "w": 0.93,
-          "h": 0.71
+          "y": 0.25,
+          "w": 0.92,
+          "h": 0.66
         },
+        "walkableRegions": [
+          {
+            "x": 0.05,
+            "y": 0.28,
+            "w": 0.45,
+            "h": 0.60
+          },
+          {
+            "x": 0.49,
+            "y": 0.41,
+            "w": 0.07,
+            "h": 0.08
+          },
+          {
+            "x": 0.55,
+            "y": 0.28,
+            "w": 0.40,
+            "h": 0.60
+          }
+        ],
         "colliders": [
           {
             "x": 0.04,
@@ -410,71 +422,89 @@
             "h": 0.22
           },
           {
-            "x": 0.05,
+            "x": 0.04,
             "y": 0.55,
-            "w": 0.15,
-            "h": 0.31
-          },
-          {
-            "x": 0.5,
-            "y": 0.2,
             "w": 0.05,
-            "h": 0.2
+            "h": 0.24
           },
           {
-            "x": 0.5,
+            "x": 0.13,
+            "y": 0.65,
+            "w": 0.05,
+            "h": 0.11
+          },
+          {
+            "x": 0.10,
+            "y": 0.82,
+            "w": 0.14,
+            "h": 0.07
+          },
+          {
+            "x": 0.24,
+            "y": 0.73,
+            "w": 0.05,
+            "h": 0.15
+          },
+          {
+            "x": 0.45,
+            "y": 0.53,
+            "w": 0.05,
+            "h": 0.19
+          },
+          {
+            "x": 0.50,
+            "y": 0.14,
+            "w": 0.05,
+            "h": 0.26
+          },
+          {
+            "x": 0.50,
             "y": 0.49,
             "w": 0.05,
             "h": 0.42
           },
           {
-            "x": 0.78,
-            "y": 0.23,
+            "x": 0.55,
+            "y": 0.15,
             "w": 0.16,
-            "h": 0.23
+            "h": 0.22
           },
           {
-            "x": 0.7,
-            "y": 0.58,
+            "x": 0.71,
+            "y": 0.18,
+            "w": 0.24,
+            "h": 0.26
+          },
+          {
+            "x": 0.55,
+            "y": 0.59,
+            "w": 0.05,
+            "h": 0.30
+          },
+          {
+            "x": 0.70,
+            "y": 0.57,
             "w": 0.14,
-            "h": 0.15
+            "h": 0.16
           },
           {
-            "x": 0.04,
-            "y": 0.2,
-            "w": 0.93,
-            "h": 0.04
+            "x": 0.86,
+            "y": 0.78,
+            "w": 0.03,
+            "h": 0.10
           },
           {
-            "x": 0.04,
-            "y": 0.89,
-            "w": 0.36,
-            "h": 0.03
-          },
-          {
-            "x": 0.5,
-            "y": 0.89,
-            "w": 0.45,
-            "h": 0.03
-          },
-          {
-            "x": 0.04,
-            "y": 0.2,
-            "w": 0.025,
-            "h": 0.71
-          },
-          {
-            "x": 0.95,
-            "y": 0.2,
-            "w": 0.025,
-            "h": 0.71
+            "x": 0.89,
+            "y": 0.50,
+            "w": 0.07,
+            "h": 0.38
           }
         ],
         "door": {
-          "x": 0.4,
-          "y": 0.76,
-          "w": 0.1,
-          "h": 0.14,
+          "x": 0.40,
+          "y": 0.80,
+          "w": 0.10,
+          "h": 0.10,
           "label": "SAÍDA"
         },
         "playerStart": {
@@ -484,27 +514,29 @@
         "npcs": [
           {
             "id": "medico",
-            "x": 0.76,
+            "x": 0.75,
             "y": 0.52,
             "dialogoId": "medico",
             "dialogueSpeaker": "rodrigo",
             "dialogueName": "Rodrigo (Gordão)",
             "look": "medico",
             "interactable": true,
-            "expressao": "medico_panico",
+            "label": "Falar com Médico",
+            "expressao": "arrepio",
             "emote": "💧",
             "dialogue": "Esse médico, por algum motivo a cara dele me deixa irritado, só de ele falar tenho arrepios, e essa risada 'heheehe' acho que já ouvi antes...",
             "pista": true
           },
           {
             "id": "enfermeira",
-            "x": 0.73,
-            "y": 0.41,
-            "dialogoId": "esposa",
+            "x": 0.72,
+            "y": 0.45,
+            "dialogoId": "enfermeira",
             "dialogueSpeaker": "rodrigo",
             "dialogueName": "Rodrigo (Gordão)",
             "look": "enfermeira",
             "interactable": true,
+            "label": "Falar com Enfermeira",
             "expressao": "confuso",
             "emote": "?",
             "dialogue": "Que estranho, essa moça me parece familiar... Haaa, já vi ela no plantão do Jornal kkkk",
@@ -513,13 +545,14 @@
           {
             "id": "cinegrafista",
             "x": 0.58,
-            "y": 0.48,
+            "y": 0.47,
             "dialogoId": "cinegrafista",
             "dialogueSpeaker": "rodrigo",
             "dialogueName": "Rodrigo (Gordão)",
             "look": "cinegrafista",
             "follower": true,
             "interactable": true,
+            "label": "Falar com Câmera",
             "expressao": "convencido",
             "emote": "!",
             "dialogue": "Poh, mermão, esse cara com a câmera é um trabalhador nato, já faz horas que ele está com essa câmera.",
@@ -530,9 +563,10 @@
           {
             "id": "roteiro_recepcao",
             "name": "Papel na recepção",
-            "x": 0.24,
-            "y": 0.5,
+            "x": 0.21,
+            "y": 0.49,
             "interactable": true,
+            "label": "Ler Papel",
             "dialogueSpeaker": "rodrigo",
             "dialogueName": "Rodrigo (Gordão)",
             "expressao": "convencido",
@@ -541,66 +575,71 @@
             "pista": true
           },
           {
-            "id": "bebedouro_revistas",
-            "name": "Bebedouro e revistas",
-            "x": 0.17,
-            "y": 0.78,
-            "interactable": true,
-            "dialogueSpeaker": "rodrigo",
-            "dialogueName": "Rodrigo (Gordão)",
-            "expressao": "neutro",
-            "emote": "...",
-            "dialogue": "Copinho em formato de cone que não para em pé e revista de 2011. Agora sim dá pra ver que essa clínica é séria."
-          },
-          {
-            "id": "claquete",
-            "name": "Claquete caída",
-            "x": 0.64,
-            "y": 0.55,
-            "interactable": true,
-            "dialogueSpeaker": "rodrigo",
-            "dialogueName": "Rodrigo (Gordão)",
-            "expressao": "confuso",
-            "emote": "?",
-            "dialogue": "Uma claquete de cinema! Deve ser algum equipamento médico com nome engraçado.",
-            "pista": true
-          },
-          {
             "id": "cartaz",
-            "name": "Cartaz suspeito FESTA!",
-            "x": 0.31,
-            "y": 0.39,
+            "name": "Cartaz na parede",
+            "x": 0.23,
+            "y": 0.28,
             "interactable": true,
+            "label": "Ver Cartaz",
             "dialogueSpeaker": "rodrigo",
             "dialogueName": "Rodrigo (Gordão)",
             "expressao": "convencido",
             "emote": "!",
-            "dialogue": "“FESTA!” em letras gigantes. Deve ser uma campanha de conscientização sobre remédios.",
+            "dialogue": "Um cartaz médico todo colorido escrito “FESTA!” escondido atrás do aviso de saúde. Deve ser uma campanha de conscientização sobre vitaminas.",
+            "pista": true
+          },
+          {
+            "id": "bebedouro_revistas",
+            "name": "Bebedouro e revistas",
+            "x": 0.29,
+            "y": 0.78,
+            "interactable": true,
+            "label": "Examinar Bebedouro",
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "neutro",
+            "emote": "...",
+            "dialogue": "Copinho em formato de cone que não para em pé e revista de 2011 na mesinha. Agora sim dá pra ver que essa clínica é séria."
+          },
+          {
+            "id": "claquete",
+            "name": "Carrinho médico",
+            "x": 0.67,
+            "y": 0.37,
+            "interactable": true,
+            "label": "Examinar Carrinho",
+            "dialogueSpeaker": "rodrigo",
+            "dialogueName": "Rodrigo (Gordão)",
+            "expressao": "confuso",
+            "emote": "?",
+            "dialogue": "Tem uma claquete de cinema misturada com os termômetros no carrinho! Deve ser algum equipamento médico com nome engraçado.",
             "pista": true
           },
           {
             "id": "maca",
             "name": "Maca de exame",
-            "x": 0.86,
-            "y": 0.36,
+            "x": 0.82,
+            "y": 0.43,
             "interactable": true,
+            "label": "Examinar Maca",
             "dialogueSpeaker": "rodrigo",
             "dialogueName": "Rodrigo (Gordão)",
             "expressao": "arrepio",
             "emote": "💧",
-            "dialogue": "Poh, mermão... essa maca tem umas marcas de sapato. Deve ser um procedimento novo."
+            "dialogue": "Poh, mermão... essa maca tem umas marcas de tênis no lençol. Deve ser um procedimento novo de fisioterapia."
           },
           {
             "id": "balanca",
             "name": "Balança",
-            "x": 0.91,
-            "y": 0.77,
+            "x": 0.86,
+            "y": 0.81,
             "interactable": true,
+            "label": "Olhar Balança",
             "dialogueSpeaker": "rodrigo",
             "dialogueName": "Rodrigo (Gordão)",
             "expressao": "confuso",
             "emote": "?",
-            "dialogue": "A balança está desligada. Melhor assim, o diagnóstico já foi pesado o bastante."
+            "dialogue": "A balança está desligada da tomada. Melhor assim, o diagnóstico já foi pesado o bastante."
           }
         ],
         "cutscene": [
@@ -614,7 +653,7 @@
             "acao": "mover_personagem",
             "personagem": "rodrigo",
             "x": 0.65,
-            "y": 0.5
+            "y": 0.50
           },
           {
             "acao": "musica",
@@ -678,6 +717,12 @@
             "texto": "Poh, mermão... tem uma equipe de filmagem aqui?"
           },
           {
+            "acao": "animacao",
+            "personagem": "medico",
+            "nome": "ajustar_peruca",
+            "duracao": 550
+          },
+          {
             "acao": "fala",
             "personagem": "medico",
             "nome": "Dr. Octaviano",
@@ -704,32 +749,6 @@
           {
             "acao": "rec_piscando",
             "valor": false
-          }
-        ],
-        "walkableRegions": [
-          {
-            "x": 0.05,
-            "y": 0.35,
-            "w": 0.44,
-            "h": 0.53
-          },
-          {
-            "x": 0.56,
-            "y": 0.35,
-            "w": 0.39,
-            "h": 0.53
-          },
-          {
-            "x": 0.5,
-            "y": 0.4,
-            "w": 0.06,
-            "h": 0.09
-          },
-          {
-            "x": 0.4,
-            "y": 0.76,
-            "w": 0.1,
-            "h": 0.14
           }
         ]
       }

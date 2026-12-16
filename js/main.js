@@ -13,8 +13,12 @@ const sprites = new CatalogoSprites();
 const fundos = {};
 const audioButton = document.querySelector('#audio-toggle');
 let dadosCapitulo;
+let jogoAtual = null;
 
-function atualizarBotaoAudio() { audioButton.textContent = audio.mutado ? '♪ Áudio: mudo (M)' : '♪ Áudio: ligado (M)'; audioButton.setAttribute('aria-pressed', String(!audio.mutado)); }
+function atualizarBotaoAudio() {
+  audioButton.textContent = audio.mutado ? '♪ Áudio: mudo (M)' : '♪ Áudio: ligado (M)';
+  audioButton.setAttribute('aria-pressed', String(!audio.mutado));
+}
 function ativarAudio() { audio.iniciar(); }
 document.addEventListener('pointerdown', ativarAudio, { once: true });
 document.addEventListener('keydown', ativarAudio, { once: true });
@@ -35,20 +39,36 @@ async function carregarCapitulo() {
   ]);
   iniciarJogo();
 }
+
 function iniciarJogo() {
+  jogoAtual?.destruir();
   root.innerHTML = '';
-  new Jogo(canvas, ui, dadosCapitulo, save, audio, sprites, fundos, resumo => ui.mostrarConclusao(mostrarMenu, resumo));
+  jogoAtual = new Jogo(canvas, ui, dadosCapitulo, save, audio, sprites, fundos, resumo => {
+    jogoAtual = null;
+    ui.mostrarConclusao(mostrarMenu, resumo);
+  });
 }
+
 function mostrarMenu() {
+  jogoAtual?.destruir();
+  jogoAtual = null;
   ui.mostrarMenu(carregarCapitulo, () => ui.mostrarCapitulos(save.capitulosConcluidos, mostrarMenu, carregarCapitulo));
 }
+
 atualizarBotaoAudio();
 const modoDebug = new URLSearchParams(location.search).get('debug');
-if (modoDebug === 'sprites') { audioButton.hidden = true; carregarCapitulo(); }
-else mostrarMenu();
+if (modoDebug === 'sprites') {
+  audioButton.hidden = true;
+  carregarCapitulo();
+} else {
+  mostrarMenu();
+}
 
 function carregarImagem(caminho) {
   return new Promise((resolve, reject) => {
-    const img = new Image(); img.onload = () => resolve(img); img.onerror = () => reject(new Error(`Não foi possível carregar ${caminho}`)); img.src = caminho;
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(`Não foi possível carregar ${caminho}`));
+    img.src = caminho;
   });
 }
