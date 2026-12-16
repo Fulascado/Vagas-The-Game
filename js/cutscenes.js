@@ -3,10 +3,12 @@ export class ExecutorCutscene {
   constructor(jogo) { this.jogo = jogo; this.pulada = false; this.resolverEspera = null; }
   pular() { this.pulada = true; this.resolverEspera?.(); this.resolverEspera = null; this.jogo.aguardarAvanco?.(); }
   async executar(acoes = []) {
+    let proximaCena = null;
     this.pulada = false; this.jogo.cutsceneAtiva = true; this.jogo.emCutscene = true; this.jogo.dialogoAtivo = false; this.jogo.bloqueado = true; this.jogo.bloqueadoEntrada = true;
     try {
       for (const acao of acoes) {
-        if (this.pulada) break;
+        // Pular só corta a encenação: posições, flags e troca de cena continuam valendo.
+        if (this.pulada) { proximaCena = this.aplicarDireto(acao) || proximaCena; continue; }
         switch (acao.acao) {
           case 'barras_cinema': this.jogo.barrasCinema = acao.valor; break;
           case 'rec_piscando': this.jogo.recAtivo = acao.valor; break;
@@ -17,9 +19,13 @@ export class ExecutorCutscene {
           case 'mover_npc': await this.mover(acao.personagem, acao.x, acao.y); break;
           case 'mover_personagem': await this.mover('rodrigo', acao.x, acao.y); break;
           case 'animacao': await this.animar(acao); break;
-          case 'set_flag': if (acao.chave === 'cafeinado') { this.jogo.cafeinado = !!acao.valor; this.jogo.atualizarHUD(); } break;
-          case 'som': if (acao.nome === 'gole_cafe') this.jogo.audio?.goleCafe(); break;
-          case 'musica': this.jogo.audio?.setCena(acao.cena); break;
+          case 'painel_amigos': await this.mostrarPainelAmigos(); break;
+          case 'som':
+            if (acao.nome === 'gole_cafe') this.jogo.audio?.goleCafe();
+            if (acao.nome === 'campainha') this.jogo.audio?.campainha();
+            if (acao.nome === 'nargas') this.jogo.audio?.nargas();
+            break;
+          default: proximaCena = this.aplicarDireto(acao) || proximaCena;
         }
       }
     } finally {
@@ -27,8 +33,27 @@ export class ExecutorCutscene {
       this.jogo.aguardarAvanco = null; this.jogo.dialogoAtivo = false; this.jogo.cutsceneAtiva = false;
       this.jogo.emCutscene = false; this.jogo.cutsceneAtiva = false; this.jogo.dialogoAtivo = false; this.jogo.bloqueado = false; this.jogo.bloqueadoEntrada = false; this.jogo.teclas.clear();
       for (const p of [this.jogo.jogador, ...this.jogo.npcs]) { p.destino = null; p.aoChegar = null; p.animacao = 'parado'; p.seguraCaneca = false; }
-      this.jogo.historia = [{ t: performance.now(), x: this.jogo.jogador.x, y: this.jogo.jogador.y }];
+      this.jogo.reiniciarTrilha();
     }
+    if (proximaCena) this.jogo.trocarCena(proximaCena);
+  }
+  // Efeito final de uma ação, sem animação. Devolve a próxima cena, se houver.
+  aplicarDireto(acao) {
+    const p = acao.acao === 'mover_personagem' ? this.jogo.jogador : this.jogo.encontrarPersonagem(acao.personagem);
+    switch (acao.acao) {
+      case 'mover_personagem':
+      case 'mover_npc': if (p) { p.x = acao.x; p.y = acao.y; p.destino = null; } break;
+      case 'spawn_npc': if (p) p.visible = acao.visivel !== false; break;
+      case 'set_follower': if (p) p.follower = !!acao.valor; break;
+      case 'set_flag':
+        this.jogo.flags[acao.chave] = !!acao.valor;
+        if (acao.chave === 'cafeinado') { this.jogo.cafeinado = !!acao.valor; this.jogo.atualizarHUD(); }
+        break;
+      case 'musica': this.jogo.audio?.setCena(acao.cena); break;
+      case 'tela_transicao': this.jogo.mostrarTransicao(acao.titulo, acao.texto); break;
+      case 'trocar_cena': return acao.cena;
+    }
+    return null;
   }
   async falar(acao) {
     const personagem = this.jogo.encontrarPersonagem(acao.personagem);
@@ -76,5 +101,11 @@ export class ExecutorCutscene {
     await this.aguardar(acao.duracao || 500);
     pessoa.animacao = 'parado'; pessoa.seguraCaneca = false; pessoa.emote = '';
   }
+  async mostrarPainelAmigos() {
+    this.jogo.dialogoAtivo = true; this.jogo.bloqueado = true; this.jogo.bloqueadoEntrada = true;
+    await new Promise(resolve => {
+      const fechar = () => { this.jogo.ui.limpar(); this.jogo.aguardarAvanco = null; this.jogo.dialogoAtivo = false; this.jogo.bloqueado = this.jogo.cutsceneAtiva; this.jogo.bloqueadoEntrada = this.jogo.cutsceneAtiva; resolve(); };
+      this.jogo.ui.mostrarPainelAmigos(fechar); this.jogo.aguardarAvanco = fechar;
+    });
+  }
 }
-const esperar = ms => new Promise(resolve => setTimeout(resolve, ms));

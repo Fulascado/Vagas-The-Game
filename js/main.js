@@ -1,8 +1,8 @@
-import { carregarSave } from './storage.js?v=3';
-import { InterfaceJogo } from './ui.js?v=3';
-import { Jogo } from './game.js?v=3';
-import { AudioJogo } from './audio.js?v=3';
-import { CatalogoSprites } from './sprites.js?v=3';
+import { carregarSave } from './storage.js?v=11';
+import { InterfaceJogo } from './ui.js?v=11';
+import { Jogo } from './game.js?v=11';
+import { AudioJogo } from './audio.js?v=11';
+import { CatalogoSprites } from './sprites.js?v=11';
 
 const canvas = document.querySelector('#game');
 const root = document.querySelector('#ui');
@@ -12,8 +12,11 @@ const audio = new AudioJogo();
 const sprites = new CatalogoSprites();
 const fundos = {};
 const audioButton = document.querySelector('#audio-toggle');
-let dadosCapitulo;
+const dadosCapitulos = new Map();
+// Capítulos que já existem no jogo. Ao criar data/cap3.json, acrescente-o aqui.
+const CAPITULOS = { 1: 'O Diagnóstico', 2: 'Em Busca dos Velhos Amigos' };
 let jogoAtual = null;
+let carregando = false;
 
 function atualizarBotaoAudio() {
   audioButton.textContent = audio.mutado ? '♪ Áudio: mudo (M)' : '♪ Áudio: ligado (M)';
@@ -27,32 +30,63 @@ window.addEventListener('keydown', async event => {
   if (event.key.toLowerCase() === 'm') { await audio.iniciar(); audio.alternarMute(); atualizarBotaoAudio(); }
 });
 
-async function carregarCapitulo() {
-  if (!dadosCapitulo) {
-    const resposta = await fetch('./data/cap1.json?v=3');
-    if (!resposta.ok) throw new Error('Não foi possível carregar data/cap1.json');
-    dadosCapitulo = await resposta.json();
+async function carregarCapitulo(numero = 1) {
+  if (carregando) return;
+  carregando = true;
+  ui.mostrarCarregando(`Capítulo ${numero} — ${CAPITULOS[numero] || ''}`);
+  try {
+    await prepararCapitulo(numero);
+  } catch (erro) {
+    console.error(erro);
+    ui.mostrarErro(erro.message, mostrarMenu);
+  } finally {
+    carregando = false;
   }
-  await Promise.all([
-    sprites.carregar('./assets/personagens.png?v=3', './assets/expressoes.png?v=3'),
-    ...Object.entries(dadosCapitulo.cenas).map(async ([id, cena]) => { fundos[id] = await carregarImagem(`${cena.fundo}?v=3`); })
-  ]);
-  iniciarJogo();
 }
 
-function iniciarJogo() {
+async function prepararCapitulo(numero) {
+  let dadosCapitulo = dadosCapitulos.get(numero);
+  if (!dadosCapitulo) {
+    const resposta = await fetch(`./data/cap${numero}.json?v=11`);
+    if (!resposta.ok) throw new Error(`Não foi possível carregar data/cap${numero}.json`);
+    dadosCapitulo = await resposta.json();
+    dadosCapitulos.set(numero, dadosCapitulo);
+  }
+  await Promise.all([
+    sprites.carregar('./assets/personagens.png?v=11', './assets/expressoes.png?v=11'),
+    ...(numero === 2 ? [
+      sprites.carregarOctaviano('./assets/octaviano.png?v=11'),
+      sprites.carregarAmbulantes('./assets/ambulantes.png?v=11'),
+      sprites.carregarNpcsRua('./assets/npc_rua.png?v=11'),
+      sprites.carregarFumaca('./assets/fumaca.png?v=11')
+    ] : []),
+    ...Object.entries(dadosCapitulo.cenas).map(async ([id, cena]) => {
+      fundos[id] = await carregarImagem(`${cena.fundo}?v=11`);
+      if (cena.palcoBatalha) fundos[`palcoBatalha:${id}`] = await carregarImagem(`${cena.palcoBatalha}?v=11`);
+    })
+  ]);
+  document.title = `Braulios — Capítulo ${numero}: ${dadosCapitulo.titulo}`;
+  iniciarJogo(dadosCapitulo);
+}
+
+function iniciarJogo(dadosCapitulo) {
   jogoAtual?.destruir();
   root.innerHTML = '';
   jogoAtual = new Jogo(canvas, ui, dadosCapitulo, save, audio, sprites, fundos, resumo => {
     jogoAtual = null;
-    ui.mostrarConclusao(mostrarMenu, resumo);
+    if (resumo.tipo === 'preview') ui.mostrarPreviewOz(mostrarMenu, resumo);
+    else {
+      const proximo = resumo.capitulo + 1;
+      ui.mostrarConclusao(mostrarMenu, { ...resumo, titulo: CAPITULOS[resumo.capitulo] }, CAPITULOS[proximo] ? { numero: proximo, titulo: CAPITULOS[proximo], jogar: () => carregarCapitulo(proximo) } : null);
+    }
   });
 }
 
 function mostrarMenu() {
   jogoAtual?.destruir();
   jogoAtual = null;
-  ui.mostrarMenu(carregarCapitulo, () => ui.mostrarCapitulos(save.capitulosConcluidos, mostrarMenu, carregarCapitulo));
+  const continuar = () => carregarCapitulo(save.capitulosConcluidos.includes(1) ? 2 : 1);
+  ui.mostrarMenu(continuar, () => ui.mostrarCapitulos(save.capitulosConcluidos, mostrarMenu, () => carregarCapitulo(1), () => carregarCapitulo(2)));
 }
 
 atualizarBotaoAudio();
