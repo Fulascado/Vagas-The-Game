@@ -14,7 +14,8 @@
     "enfermeira": { "name": "Enfermeira", "role": "SUA ESPOSA?", "faceId": "esposa", "look": "enfermeira", "palette": "esposa" },
     "medico": { "name": "Dr. Octaviano", "role": "MÉDICO (ATOR)", "faceId": "medico", "look": "medico", "palette": "medico" },
     "cinegrafista": { "name": "Cinegrafista", "role": "CÂMERA + BOOM", "faceId": "cinegrafista", "look": "cinegrafista", "palette": "cinegrafista" },
-    "octaviano": { "name": "Octaviano", "faceId": "octaviano", "look": "octaviano", "palette": "medico" }
+    "octaviano": { "name": "Octaviano", "faceId": "octaviano", "look": "octaviano", "palette": "medico" },
+    "narrador": { "name": "Narrador", "faceId": "narrador", "palette": "narrador" }
   },
   "cenas": {
     "casa": {
@@ -40,6 +41,7 @@
           { "acao": "mover_personagem", "personagem": "rodrigo", "x": 13, "y": 4 },
           { "acao": "animacao", "personagem": "rodrigo", "nome": "tomar_cafe", "duracao": 900 },
           { "acao": "som", "nome": "gole_cafe" },
+          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "texto": "Poh, mermão... café primeiro, consulta depois." },
           { "acao": "animacao", "personagem": "rodrigo", "nome": "coçar_bumbum", "duracao": 1100 },
           { "acao": "mover_npc", "personagem": "esposa", "x": 12, "y": 6 },
           { "acao": "fala", "personagem": "esposa", "nome": "Esposa", "texto": "Amor, lembra que sua consulta médica está marcada para hoje?" },

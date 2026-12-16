@@ -13,7 +13,7 @@ export class AudioJogo {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!AudioContext) return;
       this.ctx = new AudioContext(); this.master = this.ctx.createGain(); this.master.gain.value = this.mutado ? 0 : 0.22; this.master.connect(this.ctx.destination);
-      this.musicGain = this.ctx.createGain(); this.musicGain.gain.value = 0.2; this.musicGain.connect(this.master);
+      this.musicGain = this.ctx.createGain(); this.musicGain.gain.value = 0.3; this.musicGain.connect(this.master);
       this.tocarLoop();
     }
     if (this.ctx.state === 'suspended') await this.ctx.resume();

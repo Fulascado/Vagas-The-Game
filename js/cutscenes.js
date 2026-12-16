@@ -25,11 +25,16 @@ export class ExecutorCutscene {
     const chavePaleta = personagem?.palette || (acao.personagem === 'rodrigo' ? 'rodrigo' : acao.personagem);
     await new Promise(resolve => {
       const avancar = () => { this.jogo.ui.limpar(); resolve(); };
-      this.jogo.ui.mostrarDialogo(acao.nome || personagem?.name || 'Narrador', acao.texto, avancar, this.jogo.dados.dialogoPaleta[chavePaleta]);
+      const retrato = this.jogo.ui.mostrarDialogo(acao.nome || personagem?.name || 'Narrador', acao.texto, avancar, this.jogo.dados.dialogoPaleta[chavePaleta]);
+      const ator = personagem || this.jogo.dados.personagens[acao.personagem];
+      const expressao = this.jogo.sprites.expressao(ator, acao.texto, personagem?.animacao);
+      if (personagem) personagem.expressaoAtual = `retrato_${expressao}`;
+      this.jogo.sprites.retrato(retrato, ator, expressao, ator?.look);
       this.jogo.audio?.voz(chavePaleta);
       this.jogo.aguardarAvanco = avancar;
     });
     this.jogo.aguardarAvanco = null;
+    if (personagem) personagem.expressaoAtual = '';
   }
   async fade(texto, duracao) { this.jogo.textoCinema = texto; await esperar(duracao); this.jogo.textoCinema = ''; }
   async tremer(duracao) { this.jogo.tremerAte = performance.now() + duracao; await esperar(duracao); }
