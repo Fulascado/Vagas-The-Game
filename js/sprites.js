@@ -6,20 +6,28 @@ const EXPRESSOES = {
   camera_gravando: [0, 3], camera_tedio: [1, 3], camera_rindo: [2, 3], camera_focado: [3, 3]
 };
 
+// direcoes: [parado, passo]. Os quadros laterais devem olhar para a DIREITA na folha;
+//   a esquerda é obtida por espelhamento (espelharEsquerda).
+// olhamEsquerda: quadros desenhados para a esquerda na folha, corrigidos ao desenhar.
+// alternarPes: espelha o passo de frente/costas para trocar o pé. Só serve para quem é
+//   simétrico; em quem segura câmera ou tem rabo de cavalo, o objeto pularia de lado.
 const PERFIS = {
   rodrigo: {
     linha: 0,
-    direcoes: { baixo: [0, 1], cima: [2, 3], direita: [4, 5], esquerda: [4, 5] },
+    // Na folha, 4 e 7 olham para a direita; 5 e 6 olham para a esquerda.
+    direcoes: { baixo: [0, 1], cima: [2, 3], direita: [4, 7], esquerda: [4, 7] },
     espelharEsquerda: true,
+    alternarPes: true,
     especiais: { tomar_cafe: 8, coçar_bumbum: 9, coçar_cabeca: 9 }
   },
   octaviano: {
     linha: 4,
     direcoes: { baixo: [0, 1], cima: [2, 2], direita: [3, 4], esquerda: [3, 4] },
-    espelharEsquerda: true
+    espelharEsquerda: true,
+    alternarPes: true
   },
   esposa: {
-    casual: { linha: 1, direcoes: { baixo: [0, 1], cima: [0, 1], direita: [2, 3], esquerda: [2, 3] }, espelharEsquerda: true },
+    casual: { linha: 1, direcoes: { baixo: [0, 1], cima: [0, 1], direita: [2, 3], esquerda: [2, 3] }, espelharEsquerda: true, olhamEsquerda: [3] },
     enfermeira: { linha: 1, direcoes: { baixo: [4, 5], cima: [4, 5], direita: [6, 7], esquerda: [6, 7] }, espelharEsquerda: true }
   },
   medico: {
@@ -42,19 +50,59 @@ export class CatalogoSprites {
     this.promessa = null;
     this.porLinha = [];
     this.retratos = [];
+    this.ambulantes = null;
+    this.npcRua = null;
+    this.folhaFumaca = null;
   }
 
   carregar(caminhoAndar = './assets/personagens.png', caminhoExpressoes = './assets/expressoes.png') {
-    if (this.folhaAndar && this.folhaExpressoes) return Promise.resolve(this);
-    if (this.promessa) return this.promessa;
-    this.promessa = Promise.all([carregarImagem(caminhoAndar), carregarImagem(caminhoExpressoes)]).then(([andar, expressoes]) => {
-      this.folhaAndar = prepararFolhaSprites(andar);
-      this.folhaExpressoes = expressoes;
-      this.porLinha = detectarSprites(this.folhaAndar);
-      this.retratos = detectarRetratos(expressoes);
-      return this;
-    });
+    if (!this.promessa) {
+      this.promessa = Promise.all([carregarImagem(caminhoAndar), carregarImagem(caminhoExpressoes)]).then(([andar, expressoes]) => {
+        this.folhaAndar = prepararFolhaSprites(andar);
+        this.folhaExpressoes = expressoes;
+        this.porLinha = detectarSprites(this.folhaAndar);
+        this.retratos = detectarRetratos(expressoes);
+        return this;
+      });
+    }
     return this.promessa;
+  }
+
+  async carregarOctaviano(caminho = './assets/octaviano.png') {
+    if (!this.promessa) await this.carregar();
+    await this.promessa;
+    if (this.octaviano) return this;
+    this.octaviano = cortarFolhaOctaviano(await carregarImagem(caminho));
+    return this;
+  }
+
+  async carregarAmbulantes(caminho = './assets/ambulantes.png') {
+    if (this.ambulantes) return this;
+    this.ambulantes = cortarFolhaExtra(await carregarImagem(caminho), 8, 3);
+    return this;
+  }
+
+  async carregarNpcsRua(caminho = './assets/npc_rua.png') {
+    if (this.npcRua) return this;
+    this.npcRua = cortarFolhaExtra(await carregarImagem(caminho), 6, 2);
+    return this;
+  }
+
+  async carregarFumaca(caminho = './assets/fumaca.png') {
+    if (!this.folhaFumaca) this.folhaFumaca = await carregarImagem(caminho);
+    return this;
+  }
+
+  desenharFumaca(ctx, x, y, tamanho, quadro) {
+    const folha = this.folhaFumaca;
+    if (!folha) return;
+    const larguraQuadro = folha.width / 8;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.globalAlpha = Math.max(0, 1 - quadro / 8);
+    ctx.drawImage(folha, Math.floor((quadro % 8) * larguraQuadro), 0, larguraQuadro, folha.height,
+      Math.round(x - tamanho / 2), Math.round(y - tamanho), tamanho, tamanho);
+    ctx.restore();
   }
 
   idDoPersonagem(p) {
@@ -97,8 +145,29 @@ export class CatalogoSprites {
   }
 
   retrato(canvas, personagem, expressao = 'neutro') {
-    if (!canvas || !this.folhaExpressoes) return;
+    if (!canvas) return;
     const id = this.idDoPersonagem(personagem);
+    const folhaExtra = this.folhaExtra(id);
+    if (folhaExtra?.retratos?.length) {
+      const retrato = folhaExtra.retratos[this.indiceRetratoExtra(id)] || folhaExtra.retratos[0];
+      canvas.hidden = !retrato;
+      if (retrato) {
+        const c = canvas.getContext('2d'); c.imageSmoothingEnabled = false; c.clearRect(0, 0, canvas.width, canvas.height);
+        c.drawImage(retrato.canvas, 0, 0, retrato.largura, retrato.altura, 0, 0, canvas.width, canvas.height);
+      }
+      return;
+    }
+    if (id === 'octaviano' && this.octaviano?.retratos?.length) {
+      const expressoesOct = ['octaviano_inocente', 'octaviano_rindo', 'octaviano_manipulador', 'octaviano_nervoso'];
+      const quadroOct = this.octaviano.retratos[Math.max(0, expressoesOct.indexOf(expressao))] || this.octaviano.retratos[0];
+      canvas.hidden = !quadroOct;
+      if (quadroOct) {
+        const c = canvas.getContext('2d'); c.imageSmoothingEnabled = false; c.clearRect(0, 0, canvas.width, canvas.height);
+        c.drawImage(quadroOct.canvas, 0, 0, quadroOct.largura, quadroOct.altura, 0, 0, canvas.width, canvas.height);
+      }
+      return;
+    }
+    if (!this.folhaExpressoes) return;
     const chave = EXPRESSOES[expressao] ? expressao : 'neutro';
     const linhaAtor = id === 'rodrigo' ? 0 : id === 'esposa' ? 1 : id === 'medico' ? 2 : id === 'cinegrafista' ? 3 : -1;
     const [coluna] = EXPRESSOES[chave];
@@ -127,6 +196,9 @@ export class CatalogoSprites {
   frame(personagem, pose = 'parado', direcao = 'baixo', quadro = 0) {
     const id = this.idDoPersonagem(personagem);
     if (id === 'narrador') return null;
+    const folhaExtra = this.folhaExtra(id);
+    if (folhaExtra?.sprites?.length) return frameExtra(folhaExtra.sprites, id, pose, direcao, quadro);
+    if (id === 'octaviano' && this.octaviano?.sprites?.length) return frameOctaviano(this.octaviano.sprites, pose, direcao, quadro);
     const perfil = id === 'esposa'
       ? PERFIS.esposa[this.ehEnfermeira(personagem) ? 'enfermeira' : 'casual']
       : PERFIS[id];
@@ -150,12 +222,12 @@ export class CatalogoSprites {
     if (andando) {
       const fase = Math.abs(quadro) % 4;
       if (vertical) {
-        // Alterna pé esquerdo, centro, pé direito e centro sem nunca virar de lado.
+        // Alterna passo, centro, passo (com o outro pé, se simétrico) e centro.
         if (fase === 0) {
           indice = walkIdx;
         } else if (fase === 2) {
           indice = walkIdx;
-          flip = true;
+          flip = !!perfil.alternarPes;
         } else {
           indice = idleIdx;
           bobY = -1.5;
@@ -171,27 +243,40 @@ export class CatalogoSprites {
       }
     }
 
+    if (perfil.olhamEsquerda?.includes(indice)) flip = !flip;
+
     return lista[indice] ? { ...lista[indice], flip, bobY } : null;
   }
 
-  desenhar(ctx, personagem, x, y, pose, direcao, quadro) {
+  folhaExtra(id) {
+    if (['panfleteiro', 'vendedor_oculos', 'tio_amendoim'].includes(id)) return this.ambulantes;
+    if (['bebado', 'morador_rua'].includes(id)) return this.npcRua;
+    return null;
+  }
+
+  indiceRetratoExtra(id) {
+    return ({ panfleteiro: 0, vendedor_oculos: 1, tio_amendoim: 2, bebado: 0, morador_rua: 1 })[id] ?? 0;
+  }
+
+  desenhar(ctx, personagem, x, y, pose, direcao, quadro, alturaVisual = 58) {
     const sprite = this.frame(personagem, pose, direcao, quadro);
     if (!sprite) return;
 
     // Usa a mesma escala em todos os quadros da linha para não esticar/encolher ao andar.
-    const escala = 58 / (sprite.alturaRef || sprite.altura);
+    const escala = alturaVisual / (sprite.alturaRef || sprite.altura);
     const largura = Math.round(sprite.largura * escala);
     const altura = Math.round(sprite.altura * escala);
     const posY = Math.round(y - altura + (sprite.bobY || 0));
+    const ancora = (sprite.ancoraX ?? sprite.largura / 2) * escala;
 
     ctx.imageSmoothingEnabled = false;
     ctx.save();
     if (sprite.flip) {
       ctx.translate(Math.round(x), 0);
       ctx.scale(-1, 1);
-      ctx.drawImage(sprite.canvas, Math.round(-largura / 2), posY, largura, altura);
+      ctx.drawImage(sprite.canvas, Math.round(-ancora), posY, largura, altura);
     } else {
-      ctx.drawImage(sprite.canvas, Math.round(x - largura / 2), posY, largura, altura);
+      ctx.drawImage(sprite.canvas, Math.round(x - ancora), posY, largura, altura);
     }
     ctx.restore();
   }
@@ -254,6 +339,140 @@ function prepararFolhaSprites(imagem) {
   }
   ctx.putImageData(pixels, 0, 0);
   return canvas;
+}
+
+// Octaviano tem uma folha própria: oito poses magenta em cima e quatro retratos embaixo.
+function cortarFolhaOctaviano(imagem) {
+  const folha = novoCanvas(imagem.width, imagem.height), ctx = folha.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(imagem, 0, 0);
+  const pixels = ctx.getImageData(0, 0, folha.width, folha.height), data = pixels.data, meio = Math.floor(folha.height / 2);
+  for (let y = 0; y < meio; y++) for (let x = 0; x < folha.width; x++) {
+    const i = (y * folha.width + x) * 4, r = data[i], g = data[i + 1], b = data[i + 2];
+    if ((r > 160 && g < 105 && b > 160) || (r - g > 75 && b - g > 75)) data[i + 3] = 0;
+  }
+  ctx.putImageData(pixels, 0, 0);
+  const opaco = (x, y) => data[(y * folha.width + x) * 4 + 3] > 16;
+  const px = new Uint32Array(folha.width);
+  for (let y = 0; y < meio; y++) for (let x = 0; x < folha.width; x++) if (opaco(x, y)) px[x]++;
+  const caixas = projectionRuns(px, 1, Math.max(16, folha.height * 0.045), 18).slice(0, 8).map(r => {
+    let top = meio, bottom = 0;
+    for (let y = 0; y < meio; y++) for (let x = r.inicio; x < r.fim; x++) if (opaco(x, y)) { top = Math.min(top, y); bottom = Math.max(bottom, y); }
+    return extrairSprite(folha, r.inicio, top, r.fim - r.inicio, bottom - top + 1);
+  });
+
+  // A metade inferior tem quatro cartões em uma faixa. Detecta as bordas claras
+  // para manter o recorte alinhado mesmo se a folha mudar de resolução.
+  const pxx = new Uint32Array(folha.width), pyy = new Uint32Array(folha.height - meio);
+  for (let y = meio; y < folha.height; y++) for (let x = 0; x < folha.width; x++) {
+    const i = (y * folha.width + x) * 4;
+    if (data[i] + data[i + 1] + data[i + 2] > 250) { pxx[x]++; pyy[y - meio]++; }
+  }
+  const tx = projectionRuns(pxx, Math.max(2, (folha.height - meio) * 0.025), folha.width * 0.08, 18).slice(0, 4);
+  const ty = projectionRuns(pyy, Math.max(2, folha.width * 0.012), (folha.height - meio) * 0.12, 8);
+  const yTop = meio + (ty[0]?.inicio ?? 0) + 5;
+  const yBottom = meio + (ty[ty.length - 1]?.fim ?? (folha.height - meio)) - 5;
+  const portraits = tx.map(r => {
+    const x = r.inicio + 5, w = Math.max(1, r.fim - r.inicio - 10), h = Math.max(1, Math.min(w, yBottom - yTop));
+    return extrairSprite(folha, x, yTop, w, h);
+  });
+  return { sprites: caixas, retratos: portraits };
+}
+
+function frameOctaviano(sprites, pose, direcao, quadro) {
+  const dir = ['baixo', 'cima', 'direita', 'esquerda'].includes(direcao) ? direcao : 'baixo';
+  const andando = pose === 'andar', fase = Math.abs(quadro) % 4;
+  let idx, flip = false;
+  if (dir === 'baixo') idx = andando && fase === 1 ? 1 : andando && fase === 3 ? 2 : 0;
+  else if (dir === 'cima') idx = andando && fase % 2 === 1 ? 4 : 3;
+  else {
+    idx = !andando ? 5 : fase === 1 ? 6 : fase === 3 ? 7 : 5;
+    // Índices 5, 6 e 7 olham para a direita; espelha o trio para a esquerda.
+    if (dir === 'esquerda') flip = true;
+  }
+  return sprites[idx] ? { ...sprites[idx], flip, bobY: andando && fase === 2 ? -1 : 0 } : null;
+}
+
+function frameExtra(sprites, id, pose, direcao, quadro) {
+  const perfis = {
+    panfleteiro: { baixo: [0, 1], cima: [0, 1], direita: [2, 2], esquerda: [2, 2] },
+    vendedor_oculos: { baixo: [3, 4], cima: [3, 4], direita: [5, 5], esquerda: [5, 5] },
+    tio_amendoim: { baixo: [6, 6], cima: [6, 6], direita: [7, 7], esquerda: [7, 7] },
+    bebado: { baixo: [0, 1], cima: [0, 1], direita: [2, 2], esquerda: [2, 2] },
+    morador_rua: { baixo: [3, 4], cima: [3, 4], direita: [5, 5], esquerda: [5, 5] }
+  }[id];
+  const dir = ['baixo', 'cima', 'direita', 'esquerda'].includes(direcao) ? direcao : 'baixo';
+  const [idle, walk] = perfis[dir];
+  const fase = Math.abs(quadro) % 4;
+  const idx = pose === 'andar' && (fase === 1 || fase === 3) ? walk : idle;
+  return sprites[idx] ? { ...sprites[idx], flip: dir === 'esquerda', bobY: pose === 'andar' && fase === 2 ? -1 : 0 } : null;
+}
+
+function cortarFolhaExtra(imagem, quadrosEsperados, retratosEsperados) {
+  const folha = novoCanvas(imagem.width, imagem.height), ctx = folha.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(imagem, 0, 0);
+  const pixels = ctx.getImageData(0, 0, folha.width, folha.height), data = pixels.data, meio = Math.floor(folha.height / 2);
+  for (let y = 0; y < meio; y++) for (let x = 0; x < folha.width; x++) {
+    const i = (y * folha.width + x) * 4, r = data[i], g = data[i + 1], b = data[i + 2];
+    if ((r > 160 && g < 105 && b > 160) || (r - g > 75 && b - g > 75)) data[i + 3] = 0;
+  }
+  ctx.putImageData(pixels, 0, 0);
+  const sprites = separarSilhuetas(folha, data, meio, quadrosEsperados);
+
+  const lowW = new Uint32Array(folha.width), lowH = new Uint32Array(folha.height - meio);
+  for (let y = meio; y < folha.height; y++) for (let x = 0; x < folha.width; x++) {
+    const i = (y * folha.width + x) * 4;
+    if (data[i] + data[i + 1] + data[i + 2] > 250) { lowW[x]++; lowH[y - meio]++; }
+  }
+  const boxes = projectionRuns(lowW, Math.max(2, (folha.height - meio) * 0.02), folha.width * 0.055, 16).slice(0, retratosEsperados);
+  const bands = projectionRuns(lowH, Math.max(2, folha.width * 0.012), (folha.height - meio) * 0.12, 8);
+  const top = meio + (bands[0]?.inicio ?? 0) + 5;
+  const bottom = meio + (bands[bands.length - 1]?.fim ?? (folha.height - meio)) - 5;
+  const retratos = boxes.map(r => {
+    const x = r.inicio + 5, w = Math.max(1, r.fim - r.inicio - 10), h = Math.max(1, Math.min(w, bottom - top));
+    return extrairSprite(folha, x, top, w, h);
+  });
+  return { sprites, retratos };
+}
+
+// Separa os bonecos por silhueta conectada, e não por colunas vazias: um braço levantado
+// pode invadir a coluna do vizinho sem encostar nele (panfleteiro e vendedor de óculos).
+function separarSilhuetas(folha, data, alturaUtil, esperados) {
+  const L = 4, gw = Math.ceil(folha.width / L), gh = Math.ceil(alturaUtil / L);
+  const cheio = new Uint8Array(gw * gh), dono = new Int32Array(gw * gh).fill(-1);
+  for (let y = 0; y < alturaUtil; y++) for (let x = 0; x < folha.width; x++) {
+    if (data[(y * folha.width + x) * 4 + 3] > 16) cheio[Math.floor(y / L) * gw + Math.floor(x / L)]++;
+  }
+  const grupos = [];
+  for (let inicio = 0; inicio < cheio.length; inicio++) {
+    if (cheio[inicio] < 4 || dono[inicio] >= 0) continue;
+    const id = grupos.length, pilha = [inicio], g = { id, area: 0, x0: gw, x1: 0, y0: gh, y1: 0 };
+    dono[inicio] = id;
+    while (pilha.length) {
+      const i = pilha.pop(), x = i % gw, y = (i - x) / gw;
+      g.area++; g.x0 = Math.min(g.x0, x); g.x1 = Math.max(g.x1, x); g.y0 = Math.min(g.y0, y); g.y1 = Math.max(g.y1, y);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const nx = x + dx, ny = y + dy, n = ny * gw + nx;
+        if (nx < 0 || ny < 0 || nx >= gw || ny >= gh || cheio[n] < 4 || dono[n] >= 0) continue;
+        dono[n] = id; pilha.push(n);
+      }
+    }
+    grupos.push(g);
+  }
+  return [...grupos].sort((a, b) => b.area - a.area).slice(0, esperados).sort((a, b) => a.x0 + a.x1 - b.x0 - b.x1).map(g => {
+    const x = g.x0 * L, y = g.y0 * L, w = Math.min(folha.width, (g.x1 + 1) * L) - x, h = Math.min(alturaUtil, (g.y1 + 1) * L) - y;
+    const sprite = extrairSprite(folha, x, y, w, h), c = sprite.canvas.getContext('2d');
+    const pixels = c.getImageData(0, 0, w, h);
+    let soma = 0, total = 0;
+    for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {
+      const i = (py * w + px) * 4;
+      if (dono[Math.floor((y + py) / L) * gw + Math.floor((x + px) / L)] !== g.id) pixels.data[i + 3] = 0;
+      else if (py > h * 0.88 && pixels.data[i + 3] > 16) { soma += px; total++; }
+    }
+    c.putImageData(pixels, 0, 0);
+    // Centraliza pelos pés: garrafa ou panfleto na mão não desloca o corpo.
+    if (total) sprite.ancoraX = soma / total;
+    return sprite;
+  });
 }
 
 function detectarSprites(folha) {

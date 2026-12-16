@@ -1,0 +1,224 @@
+{
+  "id": 2,
+  "capitulo": 2,
+  "titulo": "Em Busca dos Velhos Amigos",
+  "initialScene": "casa",
+  "dialogoPaleta": {
+    "rodrigo": { "nome": "#71d7ff", "borda": "#45bce9", "texto": "#e2f8ff", "destaque": "#9ce6ff" },
+    "esposa": { "nome": "#ff8da8", "borda": "#f06e91", "texto": "#fff0f4", "destaque": "#ffb2c3" },
+    "octaviano": { "nome": "#ffe0a0", "borda": "#d9a95e", "texto": "#fff6df", "destaque": "#fff0bd" },
+    "cinegrafista": { "nome": "#ffd05a", "borda": "#eab63e", "texto": "#fff8df", "destaque": "#ffe28a" },
+    "panfleteiro": { "nome": "#f3d071", "borda": "#d9ad4d", "texto": "#fff8df", "destaque": "#ffe28a" },
+    "vendedor_oculos": { "nome": "#f3d071", "borda": "#d9ad4d", "texto": "#fff8df", "destaque": "#ffe28a" },
+    "tio_amendoim": { "nome": "#f3d071", "borda": "#d9ad4d", "texto": "#fff8df", "destaque": "#ffe28a" },
+    "bebado": { "nome": "#d7b9a1", "borda": "#a77a60", "texto": "#fff1e8", "destaque": "#f2c5a7" },
+    "morador_rua": { "nome": "#a8dfc1", "borda": "#6bb18d", "texto": "#effff6", "destaque": "#b3f0cf" },
+    "narrador": { "nome": "#d1d7e0", "borda": "#9ca8b8", "texto": "#f5f7fa", "destaque": "#ffffff" }
+  },
+  "personagens": {
+    "rodrigo": { "name": "Rodrigo (Gordão)", "spriteId": "rodrigo", "faceId": "rodrigo", "look": "casual", "palette": "rodrigo" },
+    "esposa": { "name": "Esposa", "spriteId": "esposa", "faceId": "esposa", "look": "casual", "palette": "esposa" },
+    "octaviano": { "name": "Octaviano", "spriteId": "octaviano", "faceId": "octaviano", "look": "casual", "palette": "octaviano" },
+    "cinegrafista": { "name": "Cinegrafista", "spriteId": "cinegrafista", "faceId": "cinegrafista", "look": "cinegrafista", "palette": "cinegrafista" },
+    "narrador": { "name": "Narrador", "spriteId": "narrador", "faceId": "narrador", "palette": "narrador" },
+    "panfleteiro": { "name": "Panfleteiro", "spriteId": "panfleteiro", "faceId": "panfleteiro", "palette": "panfleteiro" },
+    "vendedor_oculos": { "name": "Vendedor de Óculos", "spriteId": "vendedor_oculos", "faceId": "vendedor_oculos", "palette": "vendedor_oculos" },
+    "tio_amendoim": { "name": "Tio do Amendoim", "spriteId": "tio_amendoim", "faceId": "tio_amendoim", "palette": "tio_amendoim" },
+    "bebado": { "name": "Bêbado do Boteco", "spriteId": "bebado", "faceId": "bebado", "palette": "bebado" },
+    "morador_rua": { "name": "Filósofo da Rua", "spriteId": "morador_rua", "faceId": "morador_rua", "palette": "morador_rua" }
+  },
+  "cenas": {
+    "casa": {
+      "titulo": "Cena 2A — Casa do Rodrigo",
+      "objetivo": "Use a maleta do narguilé e depois vá até a porta do banheiro.",
+      "musica": "casa",
+      "fundo": "./assets/casa.png",
+      "mapa": {
+        "bounds": { "x": 0.04, "y": 0.1611, "w": 0.92, "h": 0.8747 },
+        "walkableRegions": [
+          { "id": "sala", "x": 0.041, "y": 0.324, "w": 0.514, "h": 0.6313 },
+          { "id": "corredor", "x": 0.397, "y": 0.1554, "w": 0.158, "h": 0.1899 },
+          { "id": "passagem", "x": 0.55, "y": 0.5628, "w": 0.066, "h": 0.1818 },
+          { "id": "cozinha", "x": 0.6105, "y": 0.3562, "w": 0.3485, "h": 0.5991 },
+          { "id": "porta", "x": 0.433, "y": 0.8782, "w": 0.071, "h": 0.1218 }
+        ],
+        "frente": [
+          { "id": "narguile_fornilho", "x": 0.8443, "y": 0.4398, "w": 0.0161, "h": 0.0241, "base": 0.6 },
+          { "id": "narguile_prato", "x": 0.8401, "y": 0.463, "w": 0.0255, "h": 0.0185, "base": 0.6 },
+          { "id": "narguile_haste", "x": 0.8469, "y": 0.4815, "w": 0.0125, "h": 0.037, "base": 0.6 },
+          { "id": "narguile_mangueira", "x": 0.863, "y": 0.4833, "w": 0.0187, "h": 0.0352, "base": 0.6 }
+        ],
+        "colliders": [
+          { "id": "comoda", "x": 0.206, "y": 0.2486, "w": 0.1145, "h": 0.1335 },
+          { "id": "planta_comoda", "x": 0.336, "y": 0.2359, "w": 0.0355, "h": 0.1364 },
+          { "id": "rack_tv", "x": 0.044, "y": 0.4719, "w": 0.0375, "h": 0.2762 },
+          { "id": "cama", "x": 0.1005, "y": 0.5081, "w": 0.166, "h": 0.2204 },
+          { "id": "planta_sala", "x": 0.0425, "y": 0.8056, "w": 0.053, "h": 0.1496 },
+          { "id": "mesinha", "x": 0.1025, "y": 0.8839, "w": 0.086, "h": 0.0714 },
+          { "id": "pia_lateral", "x": 0.9035, "y": 0.2762, "w": 0.0565, "h": 0.1496 },
+          { "id": "balcao_direito", "x": 0.9075, "y": 0.4143, "w": 0.0525, "h": 0.1151 },
+          { "id": "bancada", "x": 0.7635, "y": 0.5145, "w": 0.1965, "h": 0.1427 },
+          { "id": "banco_esquerdo", "x": 0.722, "y": 0.5553, "w": 0.033, "h": 0.0903 },
+          { "id": "banco_central", "x": 0.79, "y": 0.6203, "w": 0.0335, "h": 0.0909 },
+          { "id": "banco_direito", "x": 0.853, "y": 0.6203, "w": 0.0335, "h": 0.0909 },
+          { "id": "planta_cozinha", "x": 0.906, "y": 0.8229, "w": 0.049, "h": 0.1324 },
+          { "id": "batente_esquerdo", "x": 0.433, "y": 0.8782, "w": 0.0045, "h": 0.1218 },
+          { "id": "batente_direito", "x": 0.4995, "y": 0.8782, "w": 0.0045, "h": 0.1218 }
+        ],
+        "door": { "x": 0.43, "y": 0.9323, "w": 0.08, "h": 0.0921, "label": "MAPA DA CIDADE →", "proximaCena": "overworld", "requerFlags": ["rotaDefinida"] },
+        "playerStart": { "x": 0.47, "y": 0.8632 },
+        "npcs": [
+          { "id": "esposa", "x": 0.66, "y": 0.7366, "look": "casual", "interactable": true, "label": "Falar com Esposa", "dialogueSpeaker": "esposa", "expressao": "esposa_entediada", "dialogue": "Você voltou da clínica abalado, amor. Já que só tem mais um rolê, por que não aproveita para reencontrar seus velhos amigos?" },
+          { "id": "octaviano", "x": 0.47, "y": 0.96, "visible": false, "interactable": false, "direcaoCardeal": "cima" }
+        ],
+        "props": [
+          { "id": "maleta_narguile", "name": "Narguilé da Ilha", "x": 0.85, "y": 0.5524, "interactable": true, "label": "Puxar um nargas", "dialogueSpeaker": "rodrigo", "dialogueName": "Rodrigo (Gordão)", "expressao": "convencido", "emote": "☁", "objetivoFlag": "nargasFeito", "dialogue": "Poh, mermão... maleta aberta, essência no jeito. Aí sim, agora dá pra pensar!" },
+          { "id": "porta_banheiro", "name": "Porta do Banheiro", "x": 0.46, "y": 0.2417, "interactable": true, "label": "Ir ao banheiro", "dialogueSpeaker": "rodrigo", "dialogueName": "Rodrigo (Gordão)", "requerFlags": ["nargasFeito"], "dialogueBloqueado": "Poh, mermão... primeiro vou puxar um nargas. Aí sim eu vou ao banheiro!", "expressaoBloqueada": "arrepio", "objetivoFlag": "banheiroFeito", "expressao": "neutro", "dialogue": "Poh, mermão... agora sim tô leve!" },
+          { "id": "porta_frente", "name": "Porta da Frente", "x": 0.47, "y": 0.9438, "interactable": false }
+        ],
+        "miniObjetivo": {
+          "requer": ["nargasFeito", "banheiroFeito"],
+          "aoCompletar": [
+            { "acao": "som", "nome": "campainha" },
+            { "acao": "fade_texto", "texto": "DING-DONG! VISITA INESPERADA", "duracao": 700 },
+            { "acao": "mover_personagem", "x": 0.47, "y": 0.8056 },
+            { "acao": "spawn_npc", "personagem": "octaviano", "visivel": true },
+            { "acao": "mover_npc", "personagem": "octaviano", "x": 0.47, "y": 0.8977 },
+            { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "expressao": "confuso", "emote": "?", "texto": "Poh, mermão... Octaviano? Quanto tempo!" },
+            { "acao": "fala", "personagem": "octaviano", "expressao": "octaviano_inocente", "texto": "Rodrigo! Ainda bem que você está bem. Aquele diagnóstico foi... uma confusão enorme." },
+            { "acao": "fala", "personagem": "rodrigo", "expressao": "convencido", "texto": "Eu sabia que tinha alguma coisa esquisita! Quer dizer... sabia mais ou menos." },
+            { "acao": "fala", "personagem": "octaviano", "expressao": "octaviano_manipulador", "texto": "Vamos aproveitar esse último rolê para juntar a turma toda. Lembra onde a galera costumava ir?" },
+            { "acao": "painel_amigos" },
+            { "acao": "fala", "personagem": "rodrigo", "expressao": "confuso", "texto": "Poh, mermão... Calçaralho Urbanoide, Five Kings, Oz Cervejaria Nota Mil e O Casarão. Esse último é o mais estranho de todos." },
+            { "acao": "mover_npc", "personagem": "octaviano", "x": 0.39, "y": 0.8287 },
+            { "acao": "set_follower", "personagem": "octaviano", "valor": true },
+            { "acao": "set_flag", "chave": "rotaDefinida", "valor": true }
+          ]
+        },
+        "cutscene": [
+          { "acao": "musica", "cena": "casa" },
+          { "acao": "fade_texto", "texto": "CASA DO RODRIGO • MAIS TARDE", "duracao": 700 },
+          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "expressao": "arrepio", "emote": "💧", "texto": "Poh, mermão... voltei da clínica meio abalado. O médico falou que só tenho tempo para mais um último rolê." },
+          { "acao": "fala", "personagem": "esposa", "expressao": "esposa_rindo", "emote": "😂", "texto": "Então aproveita para reencontrar seus velhos amigos! Vocês estão há anos sem se reunir." },
+          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "expressao": "convencido", "texto": "Poh, mermão, boa ideia, mas primeiro vou puxar um nargas e ir no banheiro!" }
+        ]
+      }
+    },
+    "overworld": {
+      "titulo": "Cena 2B — Em Busca dos Velhos Amigos",
+      "objetivo": "Escolha um destino liberado no mapa. Os locais com cadeado ficam para depois.",
+      "musica": "cidade",
+      "fundo": "./assets/mapa_cidade.png.jpeg",
+      "fitMap": true,
+      "mapa": {
+        "modo": "overworld",
+        "bounds": { "x": 0, "y": 0, "w": 1, "h": 1 },
+        "walkableRegions": [{ "x": 0, "y": 0, "w": 1, "h": 1 }],
+        "colliders": [],
+        "door": { "x": 2, "y": 2, "w": 0.01, "h": 0.01, "label": "", "requerFlags": ["__never__"] },
+        "playerStart": { "x": 0.14, "y": 0.77 },
+        "npcs": [
+          { "id": "octaviano", "x": 0.112, "y": 0.79, "follower": true, "followerOrder": 1, "interactable": false, "direcaoCardeal": "direita" },
+          { "id": "cinegrafista", "x": 0.095, "y": 0.82, "follower": true, "followerOrder": 2, "interactable": false, "direcaoCardeal": "direita" }
+        ],
+        "props": [
+          { "id": "casa", "name": "Casa do Rodrigo", "x": 0.14, "y": 0.77, "node": true, "radius": 33, "status": "concluido", "statusLabel": "concluído", "interactable": false },
+          { "id": "oz", "name": "Oz Cervejaria Nota Mil", "x": 0.35, "y": 0.76, "node": true, "radius": 37, "status": "liberado", "statusLabel": "liberado", "interactable": true, "dialogueSpeaker": "octaviano", "expressao": "octaviano_manipulador", "acaoCutscene": [
+            { "acao": "mover_personagem", "x": 0.30, "y": 0.73 },
+            { "acao": "mover_npc", "personagem": "octaviano", "x": 0.32, "y": 0.75 },
+            { "acao": "mover_npc", "personagem": "cinegrafista", "x": 0.27, "y": 0.72 },
+            { "acao": "fade_texto", "texto": "OZ CERVEJARIA NOTA MIL", "duracao": 650 },
+            { "acao": "trocar_cena", "cena": "avenida" }
+          ] },
+          { "id": "calcaralho", "name": "Calçaralho Urbanoide", "x": 0.37, "y": 0.35, "node": true, "radius": 35, "status": "travado", "statusLabel": "travado", "interactable": true, "dialogueSpeaker": "octaviano", "expressao": "octaviano_manipulador", "dialogueName": "Octaviano", "dialogue": "Lá estão fazendo uma obra enorme agora, mermão. Melhor ir primeiro na Oz Cervejaria Nota Mil." },
+          { "id": "fivekings", "name": "Five Kings", "x": 0.59, "y": 0.58, "node": true, "radius": 35, "status": "travado", "statusLabel": "travado", "interactable": true, "dialogueSpeaker": "octaviano", "expressao": "octaviano_manipulador", "dialogueName": "Octaviano", "dialogue": "Hoje tem evento fechado na Five Kings, mermão. Vamos pela Oz Cervejaria Nota Mil primeiro." },
+          { "id": "casarao", "name": "O Casarão", "x": 0.78, "y": 0.27, "node": true, "radius": 34, "status": "travado", "statusLabel": "travado", "interactable": true, "dialogueSpeaker": "octaviano", "expressao": "octaviano_manipulador", "dialogueName": "Octaviano", "dialogue": "O Casarão está sinistro demais por enquanto, Rodrigo. Vamos deixar esse lugar para depois e passar na Oz." },
+          { "id": "braulios", "name": "Braulios", "x": 0.89, "y": 0.62, "node": true, "radius": 34, "status": "travado", "statusLabel": "travado", "interactable": true, "dialogueSpeaker": "octaviano", "expressao": "octaviano_manipulador", "dialogueName": "Octaviano", "dialogue": "Braulios fica para o final, mermão. Ainda precisamos encontrar a galera. Oz Cervejaria Nota Mil é o próximo destino!" }
+        ],
+        "cutscene": [
+          { "acao": "musica", "cena": "cidade" },
+          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "expressao": "confuso", "emote": "?", "texto": "Poh, mermão... eu já vi esse cara da câmera em algum lugar antes..." },
+          { "acao": "fala", "personagem": "octaviano", "expressao": "octaviano_nervoso", "emote": "💧", "texto": "Deve ser impressão sua, mermão, bora logo achar a galera!" }
+        ]
+      }
+    },
+    "avenida": {
+      "titulo": "Cena 2C — Avenida Comercial",
+      "objetivo": "Atravesse a vizinhança da Oz Cervejaria. Evite abordagens ou entre em combate opcional.",
+      "musica": "cidade",
+      "fundo": "./assets/avenida_oz.png",
+      "palcoBatalha": "./assets/palco_batalha_oz.png",
+      "fitMap": true,
+      "mapa": {
+        "bounds": { "x": 0.02, "y": 0.35, "w": 0.96, "h": 0.62 },
+        "walkableRegions": [
+          { "id": "rua_e_calcadas", "x": 0.01, "y": 0.378, "w": 0.98, "h": 0.602 },
+          { "id": "porta_oz", "x": 0.648, "y": 0.32, "w": 0.074, "h": 0.08 }
+        ],
+        "frente": [
+          { "id": "poste_calcada", "x": 0.2307, "y": 0.2222, "w": 0.0104, "h": 0.2509, "base": 0.4731 },
+          { "id": "poste_1", "x": 0.0672, "y": 0.6407, "w": 0.0104, "h": 0.2713, "base": 0.912 },
+          { "id": "poste_2", "x": 0.3427, "y": 0.6407, "w": 0.0104, "h": 0.2713, "base": 0.912 },
+          { "id": "poste_3", "x": 0.6302, "y": 0.6407, "w": 0.0099, "h": 0.2713, "base": 0.912 },
+          { "id": "poste_4", "x": 0.9094, "y": 0.6407, "w": 0.0099, "h": 0.2713, "base": 0.912 },
+          { "id": "pipoca_toldo", "x": 0.2448, "y": 0.7898, "w": 0.0615, "h": 0.037, "base": 0.9333 },
+          { "id": "pipoca_carrinho", "x": 0.2484, "y": 0.8269, "w": 0.0578, "h": 0.1065, "base": 0.9333 },
+          { "id": "banca_tampo", "x": 0.376, "y": 0.8611, "w": 0.0667, "h": 0.0389, "base": 0.9333 },
+          { "id": "banca_caixas", "x": 0.3828, "y": 0.8491, "w": 0.0536, "h": 0.012, "base": 0.9333 },
+          { "id": "orelhao_topo", "x": 0.5865, "y": 0.7954, "w": 0.0229, "h": 0.0139, "base": 0.9176 },
+          { "id": "orelhao_cupula", "x": 0.5807, "y": 0.8093, "w": 0.0344, "h": 0.0407, "base": 0.9176 },
+          { "id": "orelhao_base", "x": 0.5875, "y": 0.85, "w": 0.0198, "h": 0.0222, "base": 0.9176 },
+          { "id": "orelhao_haste", "x": 0.599, "y": 0.8722, "w": 0.0068, "h": 0.0444, "base": 0.9176 },
+          { "id": "lixeira", "x": 0.651, "y": 0.8593, "w": 0.0229, "h": 0.0583, "base": 0.9176 }
+        ],
+        "colliders": [
+          { "id": "caixas_lanchonete", "x": 0.0198, "y": 0.3083, "w": 0.0646, "h": 0.0917 },
+          { "id": "mesa_lanchonete", "x": 0.1786, "y": 0.338, "w": 0.0297, "h": 0.063 },
+          { "id": "poste_calcada", "x": 0.2292, "y": 0.4519, "w": 0.0135, "h": 0.0222 },
+          { "id": "engradados_boteco", "x": 0.2615, "y": 0.287, "w": 0.0469, "h": 0.088 },
+          { "id": "barril_boteco", "x": 0.3047, "y": 0.3306, "w": 0.0234, "h": 0.0583 },
+          { "id": "porta_boteco", "x": 0.3344, "y": 0.2315, "w": 0.0948, "h": 0.1481 },
+          { "id": "lixeira_boteco", "x": 0.4365, "y": 0.338, "w": 0.0125, "h": 0.0417 },
+          { "id": "mesa_amarela", "x": 0.413, "y": 0.3843, "w": 0.0641, "h": 0.0954 },
+          { "id": "mesa_azul", "x": 0.4885, "y": 0.3843, "w": 0.0646, "h": 0.0954 },
+          { "id": "barris_oz", "x": 0.5458, "y": 0.2454, "w": 0.0906, "h": 0.1352 },
+          { "id": "mesa_madeira_banco", "x": 0.7188, "y": 0.3657, "w": 0.0427, "h": 0.0694 },
+          { "id": "mesa_madeira", "x": 0.7292, "y": 0.3333, "w": 0.0677, "h": 0.0787 },
+          { "id": "expositor_capinhas", "x": 0.8583, "y": 0.287, "w": 0.0245, "h": 0.1204 },
+          { "id": "mesa_lojinha", "x": 0.9677, "y": 0.338, "w": 0.0323, "h": 0.0667 },
+          { "id": "poste_1", "x": 0.0656, "y": 0.8917, "w": 0.0135, "h": 0.0213 },
+          { "id": "poste_2", "x": 0.3411, "y": 0.8917, "w": 0.0135, "h": 0.0213 },
+          { "id": "poste_3", "x": 0.6286, "y": 0.8917, "w": 0.013, "h": 0.0213 },
+          { "id": "poste_4", "x": 0.9078, "y": 0.8917, "w": 0.013, "h": 0.0213 },
+          { "id": "carrinho_pipoca", "x": 0.2453, "y": 0.875, "w": 0.0682, "h": 0.0583 },
+          { "id": "banca", "x": 0.376, "y": 0.8722, "w": 0.0667, "h": 0.0611 },
+          { "id": "orelhao", "x": 0.5953, "y": 0.8944, "w": 0.0141, "h": 0.0231 },
+          { "id": "lixeira", "x": 0.651, "y": 0.8852, "w": 0.0229, "h": 0.0333 }
+        ],
+        "door": { "x": 0.648, "y": 0.29, "w": 0.074, "h": 0.07, "label": "ENTRAR NA OZ →", "previewTitle": "Cena 2D — Interior da Oz Cervejaria", "previewText": "Rodrigo, Octaviano e o Cinegrafista chegam à porta. O interior da Oz será a próxima área explorável." },
+        "playerStart": { "x": 0.12, "y": 0.55 },
+        "npcs": [
+          { "id": "octaviano", "x": 0.085, "y": 0.58, "follower": true, "followerOrder": 1, "interactable": false, "direcaoCardeal": "direita" },
+          { "id": "cinegrafista", "x": 0.045, "y": 0.61, "follower": true, "followerOrder": 2, "interactable": false, "direcaoCardeal": "direita" },
+          { "id": "panfleteiro", "name": "Panfleteiro", "x": 0.26, "y": 0.46, "interactable": true, "pista": true, "adversario": true, "raioVisao": 56, "palette": "panfleteiro", "encontro": { "insistencia": 125, "dano": 26, "janela": 550, "ritmo": 1150, "desvio": 0.6, "fala": "Ô chefia, pega esse cartão sem compromisso! É só uma olhadinha!", "expressao": "neutro", "golpes": ["Ô chefia, pega esse cartão sem compromisso!", "É rapidinho, patrão!"], "derrota": "Beleza então, patrão, fica com Deus!", "opcoes": [{ "texto": "Entrar em Combate para Despistar", "acao": "combater" }, { "texto": "Tentar Desviar", "acao": "desviar" }] } },
+          { "id": "bebado", "name": "Bêbado do Boteco", "x": 0.45, "y": 0.478, "interactable": true, "pista": true, "adversario": true, "raioVisao": 48, "palette": "bebado", "animacao": "andar", "encontro": { "insistencia": 155, "dano": 33, "janela": 530, "ritmo": 1100, "aviso": [350, 1900], "tropeco": 0.2, "desvio": 0.55, "fala": "Ô campeão... hic... cê parece o cara que tava na novela com uma câmera atrás ontem!", "expressao": "neutro", "golpes": ["História Sem Fim de Ex", "Bafo de Cerveja Choca", "Abraço Molhado"], "derrota": "Tá bão, campeão... vou contar essa história pra outro!", "opcoes": [{ "texto": "Tentar Desviar", "acao": "desviar" }, { "texto": "Entrar em Combate de Comédia", "acao": "combater" }] } },
+          { "id": "vendedor_oculos", "name": "Vendedor de Óculos", "x": 0.52, "y": 0.62, "interactable": true, "pista": true, "adversario": true, "raioVisao": 62, "palette": "vendedor_oculos", "encontro": { "insistencia": 155, "dano": 17, "ataques": 2, "janela": 490, "ritmo": 950, "desvio": 0.4, "fala": "Ray-Ban original de Osasco, três por cinquenta!", "expressao": "neutro", "golpes": ["Original, original!", "Leva um pra viagem, chefe!"], "derrota": "Beleza então, patrão, fica com Deus!" } },
+          { "id": "tio_amendoim", "name": "Tio do Amendoim", "x": 0.63, "y": 0.47, "interactable": true, "pista": true, "adversario": true, "raioVisao": 52, "palette": "tio_amendoim", "encontro": { "insistencia": 150, "dano": 31, "janela": 510, "ritmo": 1050, "desvio": 0.5, "fala": "Amendoim torrado na hora, patrão! Quentinho!", "expressao": "neutro", "golpes": ["Amendoim fresquinho!", "Só provar não paga, patrão!"], "derrota": "Beleza então, patrão, fica com Deus!" } },
+          { "id": "morador_rua", "name": "Filósofo da Rua", "x": 0.71, "y": 0.895, "interactable": true, "adversario": true, "raioVisao": 0, "pista": true, "palette": "morador_rua", "dialogueSpeaker": "morador_rua", "dialogueName": "Filósofo da Rua", "dialogue": "A cidade fala com quem sabe escutar, parceiro.", "dica": "Vi um dos seus amigos entrando na Oz Cervejaria Nota Mil mais cedo. Segue pela calçada e procura a porta iluminada.", "encontro": { "insistencia": 140, "dano": 28, "janela": 490, "ritmo": 1000, "fala": "A rua é um livro aberto, parceiro. Quer conversar ou testar seus argumentos?", "opcoes": [{ "texto": "Ouvir com Humildade", "acao": "ouvir" }, { "texto": "Conversar numa boa", "acao": "conversar" }, { "texto": "Duelo rápido de argumentos", "acao": "debater" }] } }
+        ],
+        "props": [
+          { "id": "porta_lanchonete", "name": "Lanchonete", "x": 0.115, "y": 0.39, "interactable": true, "label": "Examinar entrada", "dialogueSpeaker": "octaviano", "dialogueName": "Octaviano", "expressao": "octaviano_manipulador", "dialogue": "Rodrigo, depois a gente come. A Oz está logo ali e a pista não vai esperar!" },
+          { "id": "porta_boteco", "name": "Boteco da Esquina", "x": 0.365, "y": 0.39, "interactable": true, "label": "Examinar entrada", "dialogueSpeaker": "octaviano", "dialogueName": "Octaviano", "expressao": "octaviano_manipulador", "dialogue": "O pessoal daqui já começou a contar a mesma história três vezes. Vamos direto pra Oz." },
+          { "id": "porta_lojinha", "name": "Lojinha", "x": 0.925, "y": 0.39, "interactable": true, "label": "Examinar entrada", "dialogueSpeaker": "octaviano", "dialogueName": "Octaviano", "expressao": "octaviano_manipulador", "pista": true, "dialogue": "Olha, uma loja vendendo câmera igualzinha à do cinegrafista. Que coincidência conveniente!" }
+        ],
+        "cutscene": [
+          { "acao": "musica", "cena": "cidade" },
+          { "acao": "fade_texto", "texto": "AVENIDA DA OZ", "duracao": 700 },
+          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "expressao": "convencido", "emote": "!", "texto": "Poh, mermão... olha a Oz ali! Já tô sentindo o cheiro da calabresa daqui." },
+          { "acao": "fala", "personagem": "octaviano", "expressao": "octaviano_manipulador", "texto": "Foco, Rodrigo! Essa calçada é cheia de gente querendo te vender coisa. Passa longe, senão eles grudam." },
+          { "acao": "fala", "personagem": "cinegrafista", "expressao": "camera_gravando", "emote": "...", "texto": "Isso, anda natural. Finge que eu nem tô aqui." }
+        ]
+      }
+    }
+  }
+}
