@@ -140,10 +140,10 @@
         ],
         "door": {
           "x": 0.43,
-          "y": 0.9323,
+          "y": 0.89,
           "w": 0.08,
-          "h": 0.0921,
-          "label": "CLÍNICA →",
+          "h": 0.134,
+          "label": "Ir para a clínica",
           "proximaCena": "clinica"
         },
         "playerStart": {
@@ -393,7 +393,7 @@
           "y": 0.80,
           "w": 0.10,
           "h": 0.10,
-          "label": "SAÍDA",
+          "label": "Sair da clínica",
           "concluir": true
         },
         "playerStart": {

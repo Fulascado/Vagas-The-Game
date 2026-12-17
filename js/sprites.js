@@ -93,6 +93,20 @@ export class CatalogoSprites {
     return this;
   }
 
+  async carregarOz(caminhos = {}) {
+    const [danilo, bar, clientes, gangue] = await Promise.all([
+      carregarImagem(caminhos.danilo || './assets/danilo.png'),
+      carregarImagem(caminhos.bar || './assets/npc_oz_bar.png'),
+      carregarImagem(caminhos.clientes || './assets/clientes_mesas.png'),
+      carregarImagem(caminhos.gangue || './assets/gangue_mobilete.png')
+    ]);
+    this.danilo = cortarFolhaExtra(danilo, 8, 4);
+    this.npcOz = cortarFolhaExtra(bar, 8, 4);
+    this.clientesMesas = cortarFolhaExtra(clientes, 4, 4);
+    this.gangueMobilete = cortarFolhaExtra(gangue, 6, 3);
+    return this;
+  }
+
   desenharFumaca(ctx, x, y, tamanho, quadro) {
     const folha = this.folhaFumaca;
     if (!folha) return;
@@ -147,6 +161,7 @@ export class CatalogoSprites {
   retrato(canvas, personagem, expressao = 'neutro') {
     if (!canvas) return;
     const id = this.idDoPersonagem(personagem);
+    this._expressaoAtual = expressao;
     const folhaExtra = this.folhaExtra(id);
     if (folhaExtra?.retratos?.length) {
       const retrato = folhaExtra.retratos[this.indiceRetratoExtra(id)] || folhaExtra.retratos[0];
@@ -251,11 +266,19 @@ export class CatalogoSprites {
   folhaExtra(id) {
     if (['panfleteiro', 'vendedor_oculos', 'tio_amendoim'].includes(id)) return this.ambulantes;
     if (['bebado', 'morador_rua'].includes(id)) return this.npcRua;
+    if (id === 'danilo') return this.danilo;
+    if (['recepcionista_oz', 'dono_oz', 'musico_oz', 'cliente_sinuca'].includes(id)) return this.npcOz;
+    if (['hipster', 'cansado_oz', 'celular_oz', 'tio_oz'].includes(id)) return this.clientesMesas;
+    if (['capanga_retrovisor', 'capanga_corta_giro', 'ze_cano'].includes(id)) return this.gangueMobilete;
     return null;
   }
 
   indiceRetratoExtra(id) {
-    return ({ panfleteiro: 0, vendedor_oculos: 1, tio_amendoim: 2, bebado: 0, morador_rua: 1 })[id] ?? 0;
+    return ({ panfleteiro: 0, vendedor_oculos: 1, tio_amendoim: 2, bebado: 0, morador_rua: 1,
+      danilo: ({ danilo_medroso: 0, danilo_meme: 1, danilo_sommelier: 2, danilo_aliviado: 3 }[this._expressaoAtual] ?? 0),
+      recepcionista_oz: 0, dono_oz: 1, musico_oz: 2, cliente_sinuca: 3,
+      hipster: 0, cansado_oz: 1, celular_oz: 2, tio_oz: 3,
+      capanga_retrovisor: 0, capanga_corta_giro: 1, ze_cano: 2 })[id] ?? 0;
   }
 
   desenhar(ctx, personagem, x, y, pose, direcao, quadro, alturaVisual = 58) {
@@ -393,18 +416,36 @@ function frameOctaviano(sprites, pose, direcao, quadro) {
 }
 
 function frameExtra(sprites, id, pose, direcao, quadro) {
-  const perfis = {
+  const perfisBase = {
     panfleteiro: { baixo: [0, 1], cima: [0, 1], direita: [2, 2], esquerda: [2, 2] },
     vendedor_oculos: { baixo: [3, 4], cima: [3, 4], direita: [5, 5], esquerda: [5, 5] },
     tio_amendoim: { baixo: [6, 6], cima: [6, 6], direita: [7, 7], esquerda: [7, 7] },
     bebado: { baixo: [0, 1], cima: [0, 1], direita: [2, 2], esquerda: [2, 2] },
     morador_rua: { baixo: [3, 4], cima: [3, 4], direita: [5, 5], esquerda: [5, 5] }
+  };
+  const perfilOz = {
+    danilo: { baixo: [0, 1], cima: [3, 4], direita: [5, 6], esquerda: [5, 6] },
+    recepcionista_oz: { baixo: [0, 1], cima: [0, 1], direita: [0, 1], esquerda: [0, 1] },
+    dono_oz: { baixo: [2, 3], cima: [2, 3], direita: [2, 3], esquerda: [2, 3] },
+    musico_oz: { baixo: [4, 5], cima: [4, 5], direita: [4, 5], esquerda: [4, 5] },
+    cliente_sinuca: { baixo: [6, 7], cima: [6, 7], direita: [6, 7], esquerda: [6, 7] },
+    // Gangue: [parado, atacando]
+    capanga_retrovisor: { baixo: [0, 1], cima: [0, 1], direita: [0, 1], esquerda: [0, 1] },
+    capanga_corta_giro: { baixo: [2, 3], cima: [2, 3], direita: [2, 3], esquerda: [2, 3] },
+    ze_cano: { baixo: [4, 5], cima: [4, 5], direita: [4, 5], esquerda: [4, 5] }
   }[id];
+  const estaticos = { hipster: 0, cansado_oz: 1, celular_oz: 2, tio_oz: 3 };
+  if (estaticos[id] !== undefined) return sprites[estaticos[id]] ? { ...sprites[estaticos[id]], flip: false, bobY: 0 } : null;
+  const perfil = perfilOz || perfisBase[id];
+  if (!perfil) return null;
   const dir = ['baixo', 'cima', 'direita', 'esquerda'].includes(direcao) ? direcao : 'baixo';
-  const [idle, walk] = perfis[dir];
+  const [idle, walk] = perfil[dir];
   const fase = Math.abs(quadro) % 4;
-  const idx = pose === 'andar' && (fase === 1 || fase === 3) ? walk : idle;
-  return sprites[idx] ? { ...sprites[idx], flip: dir === 'esquerda', bobY: pose === 'andar' && fase === 2 ? -1 : 0 } : null;
+  let idx = pose === 'atacar' || (pose === 'andar' && (fase === 1 || fase === 3)) ? walk : idle;
+  // Danilo tem um quadro para cada pé de frente (1 e 2) e de lado (6 e 7).
+  if (id === 'danilo' && pose === 'andar' && fase === 3) idx = { baixo: 2, cima: 4, direita: 7, esquerda: 7 }[dir];
+  // Mesma escala do quadro parado: levantar o escapamento não encolhe o corpo.
+  return sprites[idx] ? { ...sprites[idx], alturaRef: sprites[idle]?.altura, flip: dir === 'esquerda', bobY: pose === 'andar' && fase === 2 ? -1 : 0 } : null;
 }
 
 function cortarFolhaExtra(imagem, quadrosEsperados, retratosEsperados) {

@@ -1,6 +1,6 @@
-import { ExecutorCutscene } from './cutscenes.js?v=12';
-import { salvarSave } from './storage.js?v=12';
-import { CombateRua } from './battle.js?v=12';
+import { ExecutorCutscene } from './cutscenes.js?v=14';
+import { salvarSave } from './storage.js?v=14';
+import { CombateRua } from './battle.js?v=14';
 
 const DIRECOES = {
   arrowup: [0, -1], w: [0, -1],
@@ -43,11 +43,14 @@ export class Jogo {
     this.tremerAte = 0;
     this.aguardarAvanco = null;
     this.trilhaSeguidor = [];
-    this.flags = {};
+    // O progresso salvo é só do capítulo 2; o capítulo 1 sempre começa limpo.
+    this.ehCap2 = dados.capitulo === 2;
+    this.flags = this.ehCap2 ? { ...(save.cap2.flags || {}) } : {};
+    this.conversas = this.ehCap2 ? { ...(save.cap2.conversas || {}) } : {};
     this.miniObjetivoDisparado = false;
 
     this.pistasIgnoradas = new Set();
-    this.pontos = 0;
+    this.pontos = this.ehCap2 ? Number(save.cap2.pontos) || 0 : 0;
     this.nargasMinigame = null;
     this.fumacas = [];
     this.totalPistasIgnoradas = Object.values(dados.cenas)
@@ -82,7 +85,10 @@ export class Jogo {
 
     this.hud = document.querySelector('#game-hud');
     this.frame = this.frame.bind(this);
-    if (!this.debugSprites) this.trocarCena(dados.initialScene || 'casa');
+    if (!this.debugSprites) {
+      const retomar = this.ehCap2 && dados.cenas[save.cap2.cena] ? save.cap2.cena : null;
+      this.trocarCena(retomar || dados.initialScene || 'casa', retomar ? save.cap2.entrada : null);
+    }
     this.rafId = requestAnimationFrame(this.frame);
   }
 
@@ -114,12 +120,14 @@ export class Jogo {
     }
   }
 
-  trocarCena(id) {
+  trocarCena(id, pontoEntrada = null) {
     const cena = this.dados.cenas[id];
     if (!cena) return;
     this.cenaId = id;
     this.cena = cena;
     this.mapa = cena.mapa;
+    this.miniObjetivoDisparado = !!this.flags[`mini_${id}`];
+    this.entrada = pontoEntrada;
     this.canvas.style.cursor = this.mapa.modo === 'overworld' ? 'pointer' : 'default';
 
     const fundo = this.fundos[id];
@@ -131,30 +139,52 @@ export class Jogo {
       ...this.dados.personagens.rodrigo,
       id: 'rodrigo',
       ...this.mapa.playerStart,
-      prevX: this.mapa.playerStart.x,
-      prevY: this.mapa.playerStart.y,
+      ...(pontoEntrada || {}),
+      prevX: (pontoEntrada || this.mapa.playerStart).x,
+      prevY: (pontoEntrada || this.mapa.playerStart).y,
       andandoAgora: false,
       direcao: { x: 0, y: 1 },
       direcaoCardeal: 'baixo',
       animacao: 'parado'
     };
 
-    this.npcs = (this.mapa.npcs || []).map(n => ({
+    this.npcs = (this.mapa.npcs || []).filter(n => this.estaNaCena(n)).map(n => ({
       ...this.dados.personagens[n.id],
       ...n,
       prevX: n.x,
       prevY: n.y,
       andandoAgora: false,
-      direcaoCardeal: 'baixo',
+      direcaoCardeal: n.direcaoCardeal || 'baixo',
       palette: n.dialogoId || n.id,
-      animacao: 'parado'
+      animacaoBase: n.animacao || 'parado',
+      animacao: n.animacao || 'parado'
     }));
+    for (const n of this.npcs) this.restaurarEncontro(n);
 
-    this.props = (this.mapa.props || []).map(p => ({
+    // Danilo só anda com o grupo depois de resgatado, e só neste capítulo.
+    if (this.flags.daniloResgatado) {
+      this.npcs.push({ ...this.dados.personagens.danilo, id: 'danilo', x: this.jogador.x, y: this.jogador.y, follower: true,
+        followerOrder: 1.5, interactable: false, palette: 'danilo', direcaoCardeal: 'baixo', semLugar: true });
+    }
+
+    this.props = (this.mapa.props || []).filter(p => this.estaNaCena(p)).map(p => ({
       ...p,
       prop: true,
       palette: p.dialogoId || 'narrador'
     }));
+    this.portas = (this.mapa.doors || (this.mapa.door ? [this.mapa.door] : [])).map((d, i) => ({
+      id: `porta_${i}`, ...d, porta: true, interactable: true, zona: d, x: d.x + d.w / 2, y: d.y + d.h / 2
+    }));
+    if (this.flags.zelingtonLiberado && id === 'overworld') {
+      const noZelington = this.props.find(p => p.id === 'calcaralho'), noOz = this.props.find(p => p.id === 'oz');
+      if (noZelington) { noZelington.status = 'liberado'; noZelington.statusLabel = 'pista de Zelington'; noZelington.dialogue = 'O dono da Oz disse que o Zelington costuma aparecer por aqui. A obra já liberou a passagem! (Continua no Capítulo 3, em breve.)'; }
+      if (noOz) { noOz.status = 'concluido'; noOz.statusLabel = 'concluído'; }
+    }
+    // Cena já resolvida antes: repõe quem apareceu ou entrou no grupo, sem repetir a conversa.
+    if (this.miniObjetivoDisparado) {
+      for (const a of this.mapa.miniObjetivo?.aoCompletar || []) if (['spawn_npc', 'mover_npc', 'set_follower'].includes(a.acao)) this.cutscene.aplicarDireto(a);
+    }
+    this.posicionarSeguidores(!!pontoEntrada);
 
     this.reiniciarTrilha();
     this.teclas.clear();
@@ -163,22 +193,68 @@ export class Jogo {
     this.camera.x = cena.fitMap ? this.worldW / 2 : this.jogador.x * this.worldW;
     this.camera.y = cena.fitMap ? this.worldH / 2 : this.jogador.y * this.worldH;
     this.atualizarHUD();
-    if (this.mapa.cutscene?.length) this.cutscene.executar(this.mapa.cutscene);
+    this.clareandoDesde = performance.now();
+    if (this.ehCap2) { this.save.cap2.cena = id; this.save.cap2.entrada = pontoEntrada; this.salvarProgressoCap2(); }
+    const vista = `vista_${id}`;
+    if (this.mapa.cutscene?.length && !this.flags[vista]) this.cutscene.executar(this.mapa.cutscene, () => { this.flags[vista] = true; this.salvarProgressoCap2(); });
+    else if (this.flags.daniloResgatado && !this.save.cap2.concluido) this.cutscene.executar([{ acao: 'painel_amigos' }, { acao: 'conclusao_capitulo' }]);
   }
+
+  // `requerFlag`: só existe depois dela. `ateFlag`: some quando ela é marcada.
+  estaNaCena(p) { return (!p.requerFlag || !!this.flags[p.requerFlag] || p.id === 'danilo') && (!p.ateFlag || !this.flags[p.ateFlag]) && !(p.id === 'danilo' && this.flags.daniloResgatado); }
+
+  // Quem já foi despistado (ou já deu a dica) continua assim ao voltar para a cena.
+  restaurarEncontro(n) {
+    if (this.flags[`despistado_${n.id}`]) { n.derrotado = true; n.adversario = false; n.interactable = !!n.conversas; }
+    if (this.flags[`dica_${n.id}`]) { n.derrotado = true; n.adversario = false; n.dialogue = n.dica || n.dialogue; }
+  }
+
+  // Espalha o grupo em pontos livres ao redor do Rodrigo. Sem isso, quem não tem lugar marcado nasceria dentro da parede.
+  posicionarSeguidores(todos = false) {
+    const grupo = this.npcs.filter(n => n.follower && n.visible !== false).sort((a, b) => (a.followerOrder || 1) - (b.followerOrder || 1));
+    const ocupados = [this.jogador, ...grupo.filter(n => !todos && !n.semLugar)];
+    for (const n of grupo) {
+      if (!todos && !n.semLugar) continue;
+      let melhor = null;
+      for (let raio = 40; raio <= 130 && !melhor; raio += 15) {
+        for (let a = 0; a < 12 && !melhor; a++) {
+          const ang = a * Math.PI / 6 + Math.PI / 2, p = { x: this.jogador.x + Math.cos(ang) * raio / this.worldW, y: this.jogador.y + Math.sin(ang) * raio / this.worldH };
+          const livre = this.caminhoLivre(this.jogador, p) && ocupados.every(o => Math.hypot((o.x - p.x) * this.worldW, (o.y - p.y) * this.worldH) >= 34);
+          if (livre) melhor = p;
+        }
+      }
+      Object.assign(n, melhor || { x: this.jogador.x, y: this.jogador.y });
+      n.prevX = n.x; n.prevY = n.y; n.destino = null; n.semLugar = false;
+      ocupados.push(n);
+    }
+  }
+
+  // Muda o Rodrigo de lugar dentro da mesma cena (porta do banheiro).
+  teleportar({ x, y }) {
+    Object.assign(this.jogador, { x, y, prevX: x, prevY: y, destino: null });
+    this.clareandoDesde = performance.now();
+    if (!this.semGrupo()) this.posicionarSeguidores(true);
+    this.reiniciarTrilha();
+  }
+
+  // Cômodos apertados onde o grupo espera do lado de fora.
+  semGrupo() { return (this.mapa.areasSemGrupo || []).some(a => dentroDe(this.jogador, a)); }
 
   atualizarHUD() {
     if (!this.hud) return;
-    let objetivo = this.cena.objetivo || (this.mapa.modo === 'overworld' ? 'Escolha um lugar no mapa para procurar pistas.' : 'Explore o local e siga em frente.');
+    const etapa = (this.cena.objetivos || []).filter(o => (o.requer || []).every(flag => this.flags[flag])).pop();
+    let objetivo = etapa?.texto || this.cena.objetivo || (this.mapa.modo === 'overworld' ? 'Escolha um lugar no mapa para procurar pistas.' : 'Explore o local e siga em frente.');
     if (this.mapa.miniObjetivo && !this.miniObjetivoDisparado) {
-      objetivo = this.flags.nargasFeito ? 'Agora vá até a porta do banheiro.' : 'Mini-objetivo: use a maleta do narguilé e depois vá ao banheiro.';
+      objetivo = this.mapa.miniObjetivo.objetivo || (this.flags.nargasFeito ? 'Agora vá até a porta do banheiro.' : 'Mini-objetivo: use a maleta do narguilé e depois vá ao banheiro.');
     } else if (this.mapa.miniObjetivo && this.miniObjetivoDisparado) {
-      objetivo = 'Octaviano chegou. Saia pela porta da frente para procurar os amigos.';
+      objetivo = this.mapa.miniObjetivo.objetivoCompleto || 'Octaviano chegou. Saia pela porta da frente para procurar os amigos.';
     }
     this.hud.innerHTML = `
       <div class="hud-title">${escaparHtml(this.cena.titulo)}</div>
       <div class="hud-objective">${escaparHtml(objetivo)}</div>
       <div class="hud-status"><span>Percepção: -10</span><span>Pistas Ignoradas: ${this.pistasIgnoradas.size} / ${this.totalPistasIgnoradas}</span></div>
-      ${this.dados.capitulo === 2 ? `<div class="hud-points">Pontos: ${this.pontos}</div>` : ''}
+      ${this.ehCap2 ? `<div class="hud-points">Pontos: ${this.pontos}</div>` : ''}
+      ${this.ehCap2 && this.save.equipado ? `<div class="hud-gear"><img src="./assets/escapamento_cromado.png?v=14" alt=""><span>Equipado: Escapamento Cromado 2T<br>+15 ATQ • Randandan!</span></div>` : ''}
       ${this.cafeinado ? '<div class="hud-buff">☕ Cafeinado (Percepção continua -10)</div>' : ''}
       <div class="hud-controls">WASD / SETAS: andar &nbsp;•&nbsp; E / ESPAÇO: interagir</div>
     `;
@@ -192,10 +268,9 @@ export class Jogo {
 
   // Derrota na rua: o grupo volta ao começo da cena e o ambulante continua no ponto dele.
   recuarGrupo() {
-    for (const p of [this.jogador, ...this.npcs.filter(n => n.follower)]) {
-      const inicio = p === this.jogador ? this.mapa.playerStart : this.mapa.npcs.find(n => n.id === p.id);
-      p.x = inicio.x; p.y = inicio.y; p.destino = null;
-    }
+    const { x, y } = this.mapa.playerStart;
+    Object.assign(this.jogador, { x, y, destino: null });
+    this.posicionarSeguidores(true);
     this.reiniciarTrilha();
   }
 
@@ -217,7 +292,7 @@ export class Jogo {
             const fn = this.aguardarAvanco;
             this.aguardarAvanco = null;
             fn();
-          } else if (!this.cutsceneAtiva && !this.dialogoAtivo && !this.bloqueadoEntrada && !this.bloqueado) {
+          } else if (!this.ui.acionarPrincipal() && !this.cutsceneAtiva && !this.dialogoAtivo && !this.bloqueadoEntrada && !this.bloqueado) {
             this.interagir();
           }
         }
@@ -255,6 +330,8 @@ export class Jogo {
       fn();
       return;
     }
+    if (this.dialogoAtivo && this.ui.responderQuiz(tecla)) return;
+    if (this.dialogoAtivo && ['e', ' ', 'enter'].includes(tecla)) { e.preventDefault(); this.ui.acionarPrincipal(); return; }
     if (['e', ' '].includes(tecla)) {
       if (!this.cutsceneAtiva && !this.dialogoAtivo && !this.bloqueadoEntrada && !this.bloqueado) {
         this.interagir();
@@ -307,14 +384,6 @@ export class Jogo {
     this.atualizarMinigameNargas(dt);
     this.fumacas = this.fumacas.filter(f => agora - f.inicio < f.duracao);
     this.combate.atualizar();
-
-    const portas = this.mapa.doors || (this.mapa.door ? [this.mapa.door] : []);
-    const porta = portas.find(d => (d.requerFlags || []).every(flag => this.flags[flag]) && this.jogador.x >= d.x && this.jogador.x <= d.x + d.w && this.jogador.y >= d.y && this.jogador.y <= d.y + d.h);
-    if (porta && !this.cutsceneAtiva && !this.dialogoAtivo && !this.combate.ativo && !this.combate.emEspera) {
-      if (porta.proximaCena) this.trocarCena(porta.proximaCena);
-      else if (porta.previewTitle) this.mostrarTransicao(porta.previewTitle, porta.previewText || '');
-      else if (porta.concluir) this.concluir();
-    }
 
     this.atualizarCamera(dt);
   }
@@ -438,7 +507,7 @@ export class Jogo {
       if (n.follower || n === pessoa || n.visible === false) return false;
       const novo = Math.hypot((n.x - x) * this.worldW, (n.y - y) * this.worldH);
       const velho = Math.hypot((n.x - pessoa.x) * this.worldW, (n.y - pessoa.y) * this.worldH);
-      return novo < 26 && novo < velho - 0.01;
+      return novo < (n.corpo || 26) && novo < velho - 0.01;
     });
   }
 
@@ -492,69 +561,21 @@ export class Jogo {
 
   atualizarSeguidor(dt) {
     const seguidores = this.npcs.filter(n => n.follower && n.visible !== false).sort((a, b) => (a.followerOrder || 1) - (b.followerOrder || 1));
-    if (!seguidores.length || this.emCutscene || this.combate?.emEspera || this.combate?.ativo) return;
-    if (seguidores.length > 1) {
-      for (const [i, seguidor] of seguidores.entries()) {
-        const alvo = this.pontoAtrasNaTrilha((i + 1) * 58);
-        const dx = (alvo.x - seguidor.x) * this.worldW, dy = (alvo.y - seguidor.y) * this.worldH, dist = Math.hypot(dx, dy);
-        if (dist > 2) {
-          const passo = Math.min(205 * dt, dist), nx = seguidor.x + dx / dist * passo / this.worldW, ny = seguidor.y + dy / dist * passo / this.worldH;
-          const anterior = i ? seguidores[i - 1] : this.jogador;
-          const gapAtual = Math.hypot((seguidor.x - anterior.x) * this.worldW, (seguidor.y - anterior.y) * this.worldH);
-          const gapNovo = Math.hypot((nx - anterior.x) * this.worldW, (ny - anterior.y) * this.worldH);
-          if (gapNovo >= 52 || gapNovo >= gapAtual) {
-            seguidor.direcao = { x: dx, y: dy };
-            // Contorna a parede; só corta caminho se ficar muito para trás.
-            const antes = { x: seguidor.x, y: seguidor.y };
-            this.deslocar(seguidor, (nx - seguidor.x) * this.worldW, (ny - seguidor.y) * this.worldH);
-            if (seguidor.x === antes.x && seguidor.y === antes.y && dist > 40) { seguidor.x = nx; seguidor.y = ny; }
-          }
-        }
-      }
-      return;
-    }
-    const cine = seguidores[0];
-
-    const dxJog = (this.jogador.x - cine.x) * this.worldW;
-    const dyJog = (this.jogador.y - cine.y) * this.worldH;
-    const distJog = Math.hypot(dxJog, dyJog);
-
-    if (distJog < 52 && distJog > 0.1) {
-      const recuo = Math.min(140 * dt, 60 - distJog);
-      this.deslocar(cine, -(dxJog / distJog) * recuo, -(dyJog / distJog) * recuo);
-      cine.direcao = { x: dxJog, y: dyJog };
-      return;
-    }
-
-    if (distJog <= 66) {
-      if (distJog > 2) cine.direcao = { x: dxJog, y: dyJog };
-      return;
-    }
-
-    // Ponto mais recente da trilha que ele alcança em linha reta, sem atravessar móveis.
-    let alvo = null;
-    for (let i = this.trilhaSeguidor.length - 1; i >= 0; i--) {
-      const pt = this.trilhaSeguidor[i];
-      const d = Math.hypot((this.jogador.x - pt.x) * this.worldW, (this.jogador.y - pt.y) * this.worldH);
-      if (d < 64) continue;
-      alvo ??= pt;
-      if (this.caminhoLivre(cine, pt)) {
-        // Já está nele e o resto está atrás de uma quina: segue para o ponto seguinte da trilha.
-        const chegou = Math.hypot((pt.x - cine.x) * this.worldW, (pt.y - cine.y) * this.worldH) <= 3;
-        alvo = (chegou && this.trilhaSeguidor[i + 1]) || pt;
-        break;
-      }
-    }
-    alvo ??= this.trilhaSeguidor[0] || { x: this.jogador.x, y: this.jogador.y };
-
-    const dx = (alvo.x - cine.x) * this.worldW;
-    const dy = (alvo.y - cine.y) * this.worldH;
-    const distAlvo = Math.hypot(dx, dy);
-    if (distAlvo > 3) {
-      const vel = Math.min(175 * dt, distAlvo);
-      cine.direcao = { x: dx, y: dy };
-      cine.x += (dx / distAlvo) * vel / this.worldW;
-      cine.y += (dy / distAlvo) * vel / this.worldH;
+    if (!seguidores.length || this.emCutscene || this.combate?.emEspera || this.combate?.ativo || this.semGrupo()) return;
+    for (const [i, seguidor] of seguidores.entries()) {
+      const alvo = this.pontoAtrasNaTrilha((i + 1) * 58);
+      const dx = (alvo.x - seguidor.x) * this.worldW, dy = (alvo.y - seguidor.y) * this.worldH, dist = Math.hypot(dx, dy);
+      if (dist < 3) continue;
+      const passo = Math.min(190 * dt, dist), nx = seguidor.x + dx / dist * passo / this.worldW, ny = seguidor.y + dy / dist * passo / this.worldH;
+      const anterior = i ? seguidores[i - 1] : this.jogador;
+      const gapAtual = Math.hypot((seguidor.x - anterior.x) * this.worldW, (seguidor.y - anterior.y) * this.worldH);
+      const gapNovo = Math.hypot((nx - anterior.x) * this.worldW, (ny - anterior.y) * this.worldH);
+      if (gapNovo < 52 && gapNovo < gapAtual) continue;
+      seguidor.direcao = { x: dx, y: dy };
+      const antes = { x: seguidor.x, y: seguidor.y };
+      this.deslocar(seguidor, (nx - seguidor.x) * this.worldW, (ny - seguidor.y) * this.worldH);
+      // Se uma colisão de cenário bloqueia o caminho, os seguidores não ficam congelados.
+      if (seguidor.x === antes.x && seguidor.y === antes.y && dist > 58) { seguidor.x = nx; seguidor.y = ny; }
     }
   }
 
@@ -581,10 +602,11 @@ export class Jogo {
 
   interagirCom(pessoa) {
     if (!pessoa) return;
-    if (pessoa.adversario && this.combate) { this.combate.abordar(pessoa); return; }
-    if (pessoa.acaoCutscene) { this.cutscene.executar(pessoa.acaoCutscene); return; }
+    if (pessoa.porta) { this.usarPorta(pessoa); return; }
+    if (pessoa.adversario && this.combate?.aceitaAbordagem(pessoa)) { this.combate.abordar(pessoa); return; }
+    if (pessoa.conversas) { this.conversar(pessoa); return; }
+    if (pessoa.acaoCutscene) { this.registrarPista(pessoa); this.cutscene.executar(pessoa.acaoCutscene); return; }
     if (pessoa.id === 'maleta_narguile' && !this.flags.nargasFeito) { this.abrirMinigameNargas(); return; }
-    if (pessoa.id === 'porta_banheiro' && !(pessoa.requerFlags || []).some(flag => !this.flags[flag])) this.audio?.descarga();
     const speakerId = pessoa.dialogueSpeaker || pessoa.palette;
     const ator = this.encontrarPersonagem(speakerId) || this.dados.personagens[speakerId] || pessoa;
 
@@ -604,6 +626,7 @@ export class Jogo {
       ator.expressaoAtual = '';
       if (!faltaFlag && pessoa.objetivoFlag) {
         this.flags[pessoa.objetivoFlag] = true;
+        this.salvarProgressoCap2();
         if (pessoa.id === 'maleta_narguile') this.definirEmote(this.jogador, '☁', performance.now(), 1800);
         this.atualizarHUD();
         this.checarMiniObjetivo();
@@ -625,6 +648,67 @@ export class Jogo {
     this.bloqueadoEntrada = true;
     this.bloqueado = true;
     this.aguardarAvanco = fechar;
+  }
+
+  // Nada entra ou sai de uma cena sem apertar E.
+  usarPorta(porta) {
+    if (porta.fechadaComFlag && this.flags[porta.fechadaComFlag]) { this.mostrarToast(porta.avisoFechada || 'Está fechado.'); return; }
+    if ((porta.requerFlags || []).some(flag => !this.flags[flag])) {
+      if (porta.conversas && !this.conversaEncerrada(porta)) this.conversar(porta);
+      else this.mostrarToast(porta.avisoTrancada || 'Ainda não dá para ir por aqui.');
+      return;
+    }
+    if (porta.aoAbrir && !this.flags[`aberta_${porta.id}`]) {
+      this.cutscene.executar(porta.aoAbrir, () => { this.flags[`aberta_${porta.id}`] = true; this.salvarProgressoCap2(); this.atualizarHUD(); });
+      return;
+    }
+    this.audio?.porta?.();
+    if (porta.destino) this.teleportar(porta.destino);
+    else if (porta.proximaCena) this.trocarCena(porta.proximaCena, porta.spawn || null);
+    else if (porta.previewTitle) this.mostrarTransicao(porta.previewTitle, porta.previewText || '');
+    else if (porta.concluir) this.concluir();
+  }
+
+  // Cada personagem tem etapas (`requer`), com várias falas e uma de encerramento. Vale a etapa mais avançada liberada.
+  etapaConversa(p) {
+    const i = p.conversas.findLastIndex(e => (e.requer || []).every(flag => this.flags[flag]));
+    const chave = `${this.cenaId}:${p.id}#${i}`;
+    return i < 0 ? null : { etapa: p.conversas[i], chave, n: this.conversas[chave] || 0 };
+  }
+
+  // Depois do encerramento não há mais nada a dizer até a próxima etapa da história.
+  conversaEncerrada(p) {
+    const c = this.etapaConversa(p);
+    return !c || c.n > c.etapa.falas.length;
+  }
+
+  conversar(p) {
+    const c = this.etapaConversa(p);
+    if (!c || c.n > c.etapa.falas.length) return;
+    this.registrarPista(p);
+    this.cutscene.executar(c.etapa.falas[c.n] || c.etapa.encerrar, () => { this.conversas[c.chave] = c.n + 1; this.salvarProgressoCap2(); this.atualizarHUD(); });
+  }
+
+  salvarProgressoCap2() {
+    if (!this.ehCap2) return;
+    Object.assign(this.save.cap2, { flags: { ...this.flags }, conversas: { ...this.conversas }, pontos: this.pontos });
+    salvarSave(this.save);
+  }
+
+  salvarPontos() { this.salvarProgressoCap2(); }
+
+  async mostrarConclusaoCap2() {
+    this.save.capitulosConcluidos = [...new Set([...this.save.capitulosConcluidos, 2])];
+    this.save.cap2.concluido = true;
+    this.save.ultimaCena = 'cap2-concluido';
+    this.salvarProgressoCap2();
+    this.dialogoAtivo = this.bloqueado = this.bloqueadoEntrada = true;
+    await new Promise(resolve => this.ui.mostrarConclusaoCap2({ pontos:this.pontos, equipado:this.save.equipado }, destino => {
+      this.ui.limpar(); this.aguardarAvanco = null;
+      this.dialogoAtivo = this.bloqueado = this.bloqueadoEntrada = this.cutsceneAtiva;
+      if (destino === 'mapa') window.setTimeout(() => this.trocarCena('overworld'), 0);
+      resolve();
+    }));
   }
 
   abrirMinigameNargas() {
@@ -658,6 +742,7 @@ export class Jogo {
     else if ((p >= 0.25 && p < 0.43) || (p > 0.57 && p <= 0.75)) { pontos = 50; mensagem = 'Boa puxada! A fumaça veio bonita.'; tamanho = 68; }
     else { pontos = 10; mensagem = 'Cof, cof! Queimou o rosh, mermão!'; tamanho = 42; }
     this.pontos += pontos; jogo.pontos = this.pontos; jogo.mensagem = mensagem;
+    this.salvarPontos();
     this.fumacas.push({ x: this.jogador.x, y: this.jogador.y, inicio: performance.now(), duracao: 1350, tamanho });
     this.audio?.puxadaNargas();
     if (jogo.rodada >= 3) {
@@ -675,6 +760,7 @@ export class Jogo {
     this.fumacas.push({ x: this.jogador.x, y: this.jogador.y, inicio: performance.now(), duracao: 1600, tamanho: 86 });
     this.audio?.puxadaNargas();
     this.flags.nargasFeito = true;
+    this.salvarProgressoCap2();
     this.nargasMinigame = null;
     this.ui.limpar();
     this.dialogoAtivo = this.bloqueado = this.bloqueadoEntrada = false;
@@ -683,8 +769,12 @@ export class Jogo {
   }
 
   alvoProximo() {
+    // Em cima de uma porta, a porta tem prioridade.
+    const porta = this.portas.find(d => dentroDe(this.jogador, d.zona));
+    if (porta) return porta;
     return [...this.props, ...this.npcs]
-      .filter(p => p.interactable && p.visible !== false)
+      .filter(p => p.interactable && p.visible !== false && (!p.requerFlag || this.flags[p.requerFlag]))
+      .filter(p => !p.conversas || this.combate?.aceitaAbordagem(p) || !this.conversaEncerrada(p))
       .map(p => ({ p, d: Math.hypot((p.x - this.jogador.x) * this.worldW, (p.y - this.jogador.y) * this.worldH) }))
       .filter(o => o.d < (o.p.alcance || 78))
       .sort((a, b) => a.d - b.d)[0]?.p || null;
@@ -701,7 +791,7 @@ export class Jogo {
 
   mostrarToast(texto) {
     this.definirEmote(this.jogador, '!', performance.now(), 1200);
-    this.textoFlutuante = { texto: String(texto).slice(0, 56), inicio: performance.now() };
+    this.textoFlutuante = { texto: String(texto).slice(0, 80), inicio: performance.now() };
   }
 
   checarMiniObjetivo() {
@@ -709,7 +799,7 @@ export class Jogo {
     if (!meta || this.miniObjetivoDisparado || !meta.requer.every(flag => this.flags[flag])) return;
     this.miniObjetivoDisparado = true;
     this.atualizarHUD();
-    this.cutscene.executar(meta.aoCompletar || []);
+    this.cutscene.executar(meta.aoCompletar || [], () => { this.flags[`mini_${this.cenaId}`] = true; this.salvarProgressoCap2(); });
   }
 
   cliqueMapa(evento) {
@@ -808,6 +898,7 @@ export class Jogo {
     ].sort((a, b) => a.base - b.base);
     for (const camada of camadas) camada.pintar();
     this.desenharFumacas(agora);
+    this.desenharEscuro();
 
     if (this.debug) this.desenharDebugPes();
 
@@ -815,7 +906,10 @@ export class Jogo {
     this.desenharTextoFlutuante(agora);
     c.restore();
 
-    if (this.hud) this.hud.hidden = this.barrasCinema;
+    const clareando = 1 - (agora - (this.clareandoDesde ?? -Infinity)) / 380;
+    if (clareando > 0) { c.fillStyle = `rgba(6,8,14,${Math.min(1, clareando)})`; c.fillRect(0, 0, W, H); }
+
+    if (this.hud) { this.hud.hidden = this.barrasCinema; this.hud.classList.toggle('em-dialogo', this.dialogoAtivo || this.cutsceneAtiva); }
     if (this.barrasCinema || this.textoCinema) this.desenharCinema(agora);
   }
 
@@ -828,6 +922,27 @@ export class Jogo {
       const x = p.x * this.worldW, pe = p.y * this.worldH + PES.base;
       return x + 30 > x0 && x - 30 < x1 && pe > y0 && pe < o.base * this.worldH;
     });
+  }
+
+  comodoEscuro(p) {
+    return (this.mapa.escuro || []).find(r => !this.flags[r.ateFlag] && !this.flags[r.acesoFlag] && dentroDe(p, r));
+  }
+
+  // Cômodo sem luz: tudo preto visto de fora; lá dentro, só a luzinha da câmera em volta do Rodrigo.
+  desenharEscuro() {
+    const c = this.ctx;
+    for (const r of this.mapa.escuro || []) {
+      if (this.flags[r.ateFlag] || this.flags[r.acesoFlag]) continue;
+      const x = r.x * this.worldW, y = r.y * this.worldH, w = r.w * this.worldW, h = r.h * this.worldH;
+      c.fillStyle = '#04060c';
+      if (this.flags[r.luzFlag] && dentroDe(this.jogador, r)) {
+        const px = this.jogador.x * this.worldW, py = this.jogador.y * this.worldH - 8;
+        const luz = c.createRadialGradient(px, py, 12, px, py, 52 + Math.sin(performance.now() / 180) * 1.5);
+        luz.addColorStop(0, 'rgba(4,6,12,0.12)'); luz.addColorStop(0.55, 'rgba(4,6,12,0.6)'); luz.addColorStop(1, 'rgba(4,6,12,0.985)');
+        c.fillStyle = luz;
+      }
+      c.fillRect(x, y, w, h);
+    }
   }
 
   tracarPoligono(pontos) {
@@ -876,12 +991,13 @@ export class Jogo {
 
     const direcao = this.resolverDirecao(p);
     const posesEspeciais = ['tomar_cafe', 'coçar_bumbum', 'coçar_cabeca', 'ajustar_peruca'];
-    const andando = !!p.andandoAgora;
+    const andando = !!p.andandoAgora || p.animacao === 'animado';
     const pose = posesEspeciais.includes(p.animacao) ? p.animacao : (andando ? 'andar' : 'parado');
-    const quadro = andando ? Math.floor(agora / 135) % 4 : 0;
+    const quadro = andando ? Math.floor(agora / (p.animacao === 'animado' ? 260 : 135)) % 4 : 0;
 
-    this.sprites.desenhar(c, p, x, y + PES.base, pose, direcao, quadro);
-    this.rotulo(p.name, x, y - 46, '#fff');
+    const altura = p.altura || 58;
+    this.sprites.desenhar(c, p, x, y + PES.base, pose, direcao, quadro, altura);
+    if (!this.comodoEscuro(p)) this.rotulo(p.name, x, y + 12 - altura, '#fff');
     if (p.emote) this.desenharEmote(p.emote, x, y - 66);
   }
 
@@ -927,12 +1043,14 @@ export class Jogo {
   desenharPromptInteracao() {
     const alvo = this.alvoProximo();
     if (!alvo || this.dialogoAtivo || this.cutsceneAtiva) return;
-    const x = alvo.x * this.worldW;
-    const y = alvo.y * this.worldH - 62;
+    // Nas portas e nos objetos no chão, o aviso aparece em cima do Rodrigo.
+    const base = alvo.porta ? this.jogador : alvo;
+    const y = base.y * this.worldH - 4 - (base.altura || 58) - (alvo.porta ? 8 : 0);
     const c = this.ctx;
     const texto = `[E] ${alvo.label || (alvo.prop ? 'Examinar' : 'Falar')}`;
     c.font = 'bold 11px monospace';
-    const largura = c.measureText(texto).width + 14;
+    const largura = c.measureText(texto).width + 14, meiaTela = this.canvas.width / (this.zoomAtual || 1) / 2 - largura / 2 - 4;
+    const x = Math.max(this.camera.x - meiaTela, Math.min(this.camera.x + meiaTela, base.x * this.worldW));
     c.fillStyle = '#111827f2';
     c.fillRect(x - largura / 2, y - 12, largura, 20);
     c.strokeStyle = '#f6c75b';
@@ -968,7 +1086,7 @@ export class Jogo {
   desenharTextoFlutuante(agora) {
     if (!this.textoFlutuante) return;
     const decorrido = agora - this.textoFlutuante.inicio;
-    const duracao = 1700;
+    const duracao = 1500 + this.textoFlutuante.texto.length * 30;
     if (decorrido >= duracao) {
       this.textoFlutuante = null;
       return;
@@ -976,11 +1094,13 @@ export class Jogo {
     const c = this.ctx;
     const alpha = 1 - decorrido / duracao;
     const sobe = decorrido * 0.025;
-    const x = this.jogador.x * this.worldW;
-    const y = this.jogador.y * this.worldH - 54 - sobe;
     c.save();
-    c.globalAlpha = alpha;
+    c.globalAlpha = Math.min(1, alpha * 2);
     c.font = 'bold 13px monospace';
+    // Perto da borda, o texto encosta no limite da tela em vez de ser cortado.
+    const meia = c.measureText(this.textoFlutuante.texto).width / 2 + 6, vw = this.canvas.width / (this.zoomAtual || 1) / 2;
+    const x = Math.max(this.camera.x - vw + meia, Math.min(this.camera.x + vw - meia, this.jogador.x * this.worldW));
+    const y = this.jogador.y * this.worldH - 66 - Math.min(sobe, 26);
     c.textAlign = 'center';
     c.lineWidth = 3;
     c.strokeStyle = '#301f04';
@@ -1012,7 +1132,7 @@ export class Jogo {
     for (const p of [...this.props, ...this.npcs].filter(p => p.interactable)) {
       c.strokeStyle = '#3cff7a';
       c.beginPath();
-      c.arc(p.x * this.worldW, p.y * this.worldH, 78, 0, Math.PI * 2);
+      c.arc(p.x * this.worldW, p.y * this.worldH, p.alcance || 78, 0, Math.PI * 2);
       c.stroke();
     }
     c.strokeStyle = '#7c8cff';
@@ -1021,9 +1141,8 @@ export class Jogo {
     for (const n of this.npcs.filter(n => n.adversario && !n.derrotado && n.raioVisao)) {
       c.beginPath(); c.arc(n.x * this.worldW, n.y * this.worldH, n.raioVisao, 0, Math.PI * 2); c.stroke();
     }
-    const porta = this.mapa.door;
     c.strokeStyle = '#facc15';
-    c.strokeRect(porta.x * this.worldW, porta.y * this.worldH, porta.w * this.worldW, porta.h * this.worldH);
+    for (const { zona: z } of this.portas) c.strokeRect(z.x * this.worldW, z.y * this.worldH, z.w * this.worldW, z.h * this.worldH);
   }
 
   desenharDebugPes() {
@@ -1058,6 +1177,8 @@ export class Jogo {
     }
   }
 }
+
+function dentroDe(p, r) { return p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h; }
 
 function escaparHtml(texto) {
   return String(texto).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

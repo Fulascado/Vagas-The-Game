@@ -1,8 +1,8 @@
-import { carregarSave } from './storage.js?v=12';
-import { InterfaceJogo } from './ui.js?v=12';
-import { Jogo } from './game.js?v=12';
-import { AudioJogo } from './audio.js?v=12';
-import { CatalogoSprites } from './sprites.js?v=12';
+import { carregarSave, reiniciarCap2 } from './storage.js?v=14';
+import { InterfaceJogo } from './ui.js?v=14';
+import { Jogo } from './game.js?v=14';
+import { AudioJogo } from './audio.js?v=14';
+import { CatalogoSprites } from './sprites.js?v=14';
 
 const canvas = document.querySelector('#game');
 const root = document.querySelector('#ui');
@@ -36,12 +36,13 @@ window.addEventListener('keydown', event => {
   if (event.key.toLowerCase() === 'm') { audio.alternarMute(); atualizarBotaoAudio(); }
 });
 
-async function carregarCapitulo(numero = 1) {
+// `novo` recomeça o capítulo; sem ele, o capítulo 2 continua da cena em que o jogador parou.
+async function carregarCapitulo(numero = 1, novo = false) {
   if (carregando) return;
   carregando = true;
   ui.mostrarCarregando(`Capítulo ${numero} — ${CAPITULOS[numero] || ''}`);
   try {
-    await prepararCapitulo(numero);
+    await prepararCapitulo(numero, novo);
   } catch (erro) {
     console.error(erro);
     ui.mostrarErro(erro.message, mostrarMenu);
@@ -50,25 +51,30 @@ async function carregarCapitulo(numero = 1) {
   }
 }
 
-async function prepararCapitulo(numero) {
+async function prepararCapitulo(numero, novo) {
+  if (numero === 2 && (novo || !save.cap2.cena)) reiniciarCap2(save);
   let dadosCapitulo = dadosCapitulos.get(numero);
   if (!dadosCapitulo) {
-    const resposta = await fetch(`./data/cap${numero}.json?v=12`);
+    const resposta = await fetch(`./data/cap${numero}.json?v=14`);
     if (!resposta.ok) throw new Error(`Não foi possível carregar data/cap${numero}.json`);
     dadosCapitulo = await resposta.json();
     dadosCapitulos.set(numero, dadosCapitulo);
   }
   await Promise.all([
-    sprites.carregar('./assets/personagens.png?v=12', './assets/expressoes.png?v=12'),
+    sprites.carregar('./assets/personagens.png?v=14', './assets/expressoes.png?v=14'),
     ...(numero === 2 ? [
-      sprites.carregarOctaviano('./assets/octaviano.png?v=12'),
-      sprites.carregarAmbulantes('./assets/ambulantes.png?v=12'),
-      sprites.carregarNpcsRua('./assets/npc_rua.png?v=12'),
-      sprites.carregarFumaca('./assets/fumaca.png?v=12')
+      sprites.carregarOctaviano('./assets/octaviano.png?v=14'),
+      sprites.carregarAmbulantes('./assets/ambulantes.png?v=14'),
+      sprites.carregarNpcsRua('./assets/npc_rua.png?v=14'),
+      sprites.carregarFumaca('./assets/fumaca.png?v=14'),
+      sprites.carregarOz({ danilo: './assets/danilo.png?v=14', bar: './assets/npc_oz_bar.png?v=14', clientes: './assets/clientes_mesas.png?v=14', gangue: './assets/gangue_mobilete.png?v=14' })
     ] : []),
     ...Object.entries(dadosCapitulo.cenas).map(async ([id, cena]) => {
-      fundos[id] = await carregarImagem(`${cena.fundo}?v=12`);
-      if (cena.palcoBatalha) fundos[`palcoBatalha:${id}`] = await carregarImagem(`${cena.palcoBatalha}?v=12`);
+      fundos[id] = await carregarImagem(`${cena.fundo}?v=14`);
+      if (cena.palcoBatalha) {
+        try { fundos[`palcoBatalha:${id}`] = await carregarImagem(`${cena.palcoBatalha}?v=14`); }
+        catch { fundos[`palcoBatalha:${id}`] = fundos[id]; }
+      }
     })
   ]);
   document.title = `Braulios — Capítulo ${numero}: ${dadosCapitulo.titulo}`;
@@ -92,7 +98,9 @@ function mostrarMenu() {
   jogoAtual?.destruir();
   jogoAtual = null;
   const continuar = () => carregarCapitulo(save.capitulosConcluidos.includes(1) ? 2 : 1);
-  ui.mostrarMenu(continuar, () => ui.mostrarCapitulos(save.capitulosConcluidos, mostrarMenu, () => carregarCapitulo(1), () => carregarCapitulo(2)));
+  ui.mostrarMenu(continuar, () => ui.mostrarCapitulos(save.capitulosConcluidos, mostrarMenu, {
+    cap1: () => carregarCapitulo(1), cap2: () => carregarCapitulo(2, true), continuarCap2: save.cap2.cena ? () => carregarCapitulo(2) : null
+  }));
 }
 
 atualizarBotaoAudio();
