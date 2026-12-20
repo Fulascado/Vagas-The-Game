@@ -39,7 +39,7 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 
 **Trocou ou criou arte?** Rode `python3 ferramentas/gerar_leve.py`. Ele refaz `assets/leve`, as versões que o celular baixa (26 MB em vez de 166 MB).
 
-**Vai publicar?** Suba o número de `?v=26` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
+**Vai publicar?** Suba o número de `?v=27` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
 
 Roteiro, mapas, personagens, falas, cutscenes e paletas ficam nos arquivos de `data/`. Os sprites do mapa são recortados automaticamente de `assets/personagens.png`; os retratos vêm de `assets/expressoes.png`. O áudio chiptune e os efeitos são sintetizados pela Web Audio API. Para conferir o recorte transparente dos sprites, abra `http://localhost:8000/?debug=sprites`; `?debug=1` mostra colisões (vermelho, com o nome do objeto), piso (azul), porta (amarelo), pés dos personagens (rosa) e áreas de interação (verde). Com `?direto=1` o jogo pula a capa, a claquete e a espera do resumo; `?cenas=todas` libera a galeria de cutscenes inteira.
 

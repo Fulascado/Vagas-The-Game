@@ -1,5 +1,5 @@
 // Explica o que cada coisa da rua faz. Lê as ações da própria cena, então lugar novo já nasce explicado.
-import { MISSOES, INIMIGOS, FORCAS } from './dados.js?v=26';
+import { MISSOES, INIMIGOS, FORCAS } from './dados.js?v=27';
 
 export const GUIA = {
   missao: { nome: 'Missão', icone: '!', cor: '#ffce4a', texto: 'Faz a história ou uma missão andar. Comece por aqui.' },

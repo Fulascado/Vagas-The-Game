@@ -1,4 +1,4 @@
-import { carregarArte, reduzir } from './imagens.js?v=26';
+import { carregarArte, reduzir } from './imagens.js?v=27';
 
 // Detecta silhuetas e quadros de retrato diretamente das artes do projeto.
 const EXPRESSOES = {

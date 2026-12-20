@@ -1,7 +1,7 @@
 // Telas do RPG: batalha, menu do grupo, loja, casa (hub), resultado de luta e escolhas.
-import { MEMBROS, GOLPES, ITENS, HABILIDADES, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS } from './dados.js?v=26';
-import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=26';
-import { FREQUENCIAS } from './eventos.js?v=26';
+import { MEMBROS, GOLPES, ITENS, HABILIDADES, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS } from './dados.js?v=27';
+import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=27';
+import { FREQUENCIAS } from './eventos.js?v=27';
 
 export const ehToque = () => matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && innerWidth < 1100);
 export function esc(t) { return String(t).replace(/[&<>"']/g, l => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[l])); }
@@ -215,7 +215,7 @@ export class MenuGrupo {
 }
 // Com ARTES_OPCIONAIS.itens preenchido (grade 6x6, na ordem de ITENS), a folha substitui os emojis.
 let folhaItens = null;
-if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=26').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
+if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=27').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
 export function iconeItem(id) {
   const i = Object.keys(ITENS).indexOf(id); if (!folhaItens || i > 32) return ITENS[id].icone; // a folha tem 33 desenhos; os itens novos usam emoji
   const col = i % 6, lin = Math.floor(i / 6);

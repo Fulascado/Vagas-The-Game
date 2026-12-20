@@ -1,7 +1,7 @@
 // Minigames em tela cheia. Todos devolvem { nota: 0..1, venceu, ... } e funcionam com teclado, mouse e toque.
-import { ehToque, esc } from './telas.js?v=26';
-import { ARTES_OPCIONAIS } from './dados.js?v=26';
-import { carregarArte } from './imagens.js?v=26';
+import { ehToque, esc } from './telas.js?v=27';
+import { ARTES_OPCIONAIS } from './dados.js?v=27';
+import { carregarArte } from './imagens.js?v=27';
 
 const DIR = { arrowleft: 0, a: 0, arrowdown: 1, s: 1, arrowup: 2, w: 2, arrowright: 3, d: 3 };
 const CONFIRMA = ['e', ' ', 'enter'];

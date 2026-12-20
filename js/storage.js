@@ -1,6 +1,6 @@
 // Save global. Cada capítulo guarda o próprio progresso em `caps[n]`:
 // { flags, conversas, cena, entrada, concluido, rpg }. Recomeçar um capítulo não mexe nos outros.
-import { rpgInicial } from './rpg.js?v=26';
+import { rpgInicial } from './rpg.js?v=27';
 const SAVE_KEY = 'braulios-save-v1';
 const vazio = () => ({ capitulosConcluidos: [], caps: {}, opcoes: {}, ultimo: null, cenas: [], tomadas: 0 });
 
@@ -40,6 +40,28 @@ export function salvarSave(save) {
 }
 
 // Apaga tudo e começa do zero, mantendo só as opções de som e eventos.
+// Levar o progresso para outro aparelho: o save vira um texto que começa com MARCA, compactado quando o navegador sabe.
+const MARCA = 'BRAULIOS-SAVE-1:';
+const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s); };
+const passar = async (bytes, fluxo) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(fluxo)).arrayBuffer());
+export async function exportarSave(save) {
+  const bytes = new TextEncoder().encode(JSON.stringify(save));
+  if (typeof CompressionStream === 'function') return `${MARCA}gz:${b64(await passar(bytes, new CompressionStream('gzip')))}`;
+  return `${MARCA}js:${b64(bytes)}`;
+}
+// Devolve o save lido, ou lança um erro com uma frase para mostrar.
+export async function lerSaveExportado(texto) {
+  const t = String(texto || '').replace(/\s+/g, ''), i = t.indexOf(MARCA); if (i < 0) throw new Error('Esse arquivo não é um progresso do Braulios.');
+  const [tipo, dado] = [t.slice(i + MARCA.length, i + MARCA.length + 2), t.slice(i + MARCA.length + 3)];
+  let bytes; try { bytes = Uint8Array.from(atob(dado), c => c.charCodeAt(0)); } catch { throw new Error('O arquivo veio cortado ou estragado.'); }
+  if (tipo === 'gz') { if (typeof DecompressionStream !== 'function') throw new Error('Este navegador é antigo demais para abrir o arquivo. Atualize o navegador.'); bytes = await passar(bytes, new DecompressionStream('gzip')).catch(() => { throw new Error('O arquivo veio cortado ou estragado.'); }); }
+  const dados = JSON.parse(new TextDecoder().decode(bytes)); if (!dados || typeof dados.caps !== 'object') throw new Error('Esse arquivo não tem progresso dentro.'); return dados;
+}
+// Troca o progresso deste aparelho pelo do arquivo. As opções de som e eventos continuam as deste aparelho.
+export function importarSave(save, dados) {
+  const op = save.opcoes; localStorage.setItem(SAVE_KEY, JSON.stringify({ ...dados, opcoes: op })); Object.assign(save, carregarSave()); salvarSave(save);
+}
+
 export function apagarSave(save) { const op = save.opcoes; Object.assign(save, vazio(), { opcoes: op }); salvarSave(save); }
 
 const copiar = v => JSON.parse(JSON.stringify(v));

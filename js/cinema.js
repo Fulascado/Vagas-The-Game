@@ -1,6 +1,6 @@
 // Cinema: cenas de tela cheia com câmera, atores, filtros e legenda. Roteiros em data/cinema.json.
 // Funciona dentro do jogo (ação `cinema`) e fora dele (menu > Cenas), por isso não depende do Jogo.
-import { carregarFundo, carregarArte, LEVE } from './imagens.js?v=26';
+import { carregarFundo, carregarArte, LEVE } from './imagens.js?v=27';
 
 const NARRADOR = '#f6b84b';
 const suave = t => t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;

@@ -1,7 +1,7 @@
 // Combate por turnos em grupo. Cada membro ativo age uma vez por rodada; depois os adversários atacam e o jogador desvia.
 // Números de golpes, itens e adversários ficam em dados.js.
-import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO } from './dados.js?v=26';
-import { avisoForca } from './guia.js?v=26';
+import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO } from './dados.js?v=27';
+import { avisoForca } from './guia.js?v=27';
 
 const REGRAS = {
   faixas: { ouro: 0.048, boa: 0.15 },

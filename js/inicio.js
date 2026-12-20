@@ -1,6 +1,6 @@
 // Entrar e sair do jogo: tela de título viva, carregamento com resumo, claquete e pausa.
-import { carregarFundo, VERSAO, LEVE } from './imagens.js?v=26';
-import { ehToque, MEMBROS } from './telas.js?v=26';
+import { carregarFundo, VERSAO, LEVE } from './imagens.js?v=27';
+import { ehToque, MEMBROS } from './telas.js?v=27';
 
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const semCena = t => String(t || '').replace(/^Cena \S+ — /, '');
@@ -81,9 +81,12 @@ export class TelaInicial {
       f.querySelectorAll('[data-cena]').forEach(b => { b.onclick = () => i.verCena(b.dataset.cena); });
     } else {
       const o = i.opcoes; const linha = (d, ic, n, t) => `<button type="button" data-op="${d}"><span>${ic}</span><span><b>${n}</b><small>${t}</small></span></button>`;
-      f.innerHTML = `${topo('Opções')}<div class="ini-opcoes">${linha('som', o.mudo() ? '🔇' : '🔊', `Som: ${o.mudo() ? 'desligado' : 'ligado'}`, 'Música e efeitos')}${podeTelaCheia() ? linha('cheia', '⛶', document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia', ehToque() ? 'Melhor com o celular deitado' : 'F11 também funciona') : ''}${linha('eventos', '🎲', `Eventos na rua: ${o.eventos()}`, 'Com que frequência alguém aborda vocês')}${linha('apagar', '🗑️', 'Apagar todo o progresso', 'Volta para o primeiro dia. Não tem como desfazer')}</div>
+      f.innerHTML = `${topo('Opções')}<div class="ini-opcoes">${linha('som', o.mudo() ? '🔇' : '🔊', `Som: ${o.mudo() ? 'desligado' : 'ligado'}`, 'Música e efeitos')}${podeTelaCheia() ? linha('cheia', '⛶', document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia', ehToque() ? 'Melhor com o celular deitado' : 'F11 também funciona') : ''}${linha('eventos', '🎲', `Eventos na rua: ${o.eventos()}`, 'Com que frequência alguém aborda vocês')}${linha('levar', '📤', 'Levar o progresso para outro aparelho', 'Baixa um arquivo. Mande para você mesmo e abra no outro aparelho')}${linha('trazer', '📥', 'Carregar progresso de outro aparelho', 'Escolha o arquivo que você baixou no outro aparelho')}${linha('apagar', '🗑️', 'Apagar todo o progresso', 'Volta para o primeiro dia. Não tem como desfazer')}</div>
         <div class="ini-ajuda"><b>Como jogar</b><p>${ehToque() ? 'Arraste o direcional para andar. O botão dourado interage. O botão ☰ abre o grupo, a mochila e as missões. O botão com duas barras pausa e sai.' : 'WASD ou setas: andar • E ou Espaço: interagir • I: grupo e mochila • Esc: pausar ou pular • M: som'}</p><p>O jogo salva sozinho neste aparelho. Ao sair, você volta exatamente de onde parou.</p></div>`;
       const b = d => f.querySelector(`[data-op="${d}"]`); b('som').onclick = () => { o.alternarSom(); this.folha('opcoes'); }; if (b('cheia')) b('cheia').onclick = async () => { await telaCheia(); setTimeout(() => this.aberta && this.folha('opcoes'), 120); }; b('eventos').onclick = () => { o.trocarEventos(); this.folha('opcoes'); };
+      const aviso = (d, txt) => { const x = b(d)?.querySelector('small'); if (x) x.textContent = txt; };
+      b('levar').onclick = async () => { if (!i.temProgresso) { aviso('levar', 'Ainda não há progresso para levar.'); return; } try { await o.levar(); aviso('levar', 'Pronto! Procure o arquivo em Downloads e mande para você mesmo (WhatsApp, e-mail, Drive).'); } catch (e) { aviso('levar', `Não deu: ${e.message}`); } };
+      b('trazer').onclick = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.txt,text/plain'; inp.onchange = async () => { const arq = inp.files?.[0]; if (!arq) return; try { if (await o.trazer(await arq.text())) aviso('trazer', 'Progresso carregado!'); } catch (e) { aviso('trazer', e.message); } }; inp.click(); };
       let n = 0; b('apagar').onclick = () => { const x = b('apagar').querySelector('b'); if (!i.temProgresso) { x.textContent = 'Não há nada para apagar'; return; } n++; if (n === 1) { x.textContent = 'Tem certeza? Toque de novo'; setTimeout(() => { n = 0; if (this.aberta && f.contains(x)) x.textContent = 'Apagar todo o progresso'; }, 4000); } else o.apagar(); };
     }
     f.scrollTop = 0; f.querySelector('[data-volta]').onclick = () => this.folha(null); f.querySelector('[data-volta]').focus({ preventScroll: true });
