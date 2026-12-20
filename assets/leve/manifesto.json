@@ -1,0 +1,262 @@
+{
+ "ambulantes.png": {
+  "arquivo": "ambulantes.webp",
+  "bytes": 1735280
+ },
+ "arena.png": {
+  "arquivo": "arena.webp",
+  "bytes": 2503271
+ },
+ "augusta.png": {
+  "arquivo": "augusta.webp",
+  "bytes": 5069948
+ },
+ "avenida_arena.png": {
+  "arquivo": "avenida_arena.webp",
+  "bytes": 1497388
+ },
+ "avenida_oz.png": {
+  "arquivo": "avenida_oz.webp",
+  "bytes": 2915612
+ },
+ "banheiro_trono.png": {
+  "arquivo": "banheiro_trono.webp",
+  "bytes": 4754546
+ },
+ "bar_country.png": {
+  "arquivo": "bar_country.webp",
+  "bytes": 2691948
+ },
+ "bichos.png": {
+  "arquivo": "bichos.webp",
+  "bytes": 1216447
+ },
+ "braulios_antes.png": {
+  "arquivo": "braulios_antes.webp",
+  "bytes": 4587656
+ },
+ "calcadao.png": {
+  "arquivo": "calcadao.webp",
+  "bytes": 6918881
+ },
+ "casa.png": {
+  "arquivo": "casa.webp",
+  "bytes": 2194343
+ },
+ "casarao_andar.png": {
+  "arquivo": "casarao_andar.webp",
+  "bytes": 2413160
+ },
+ "casarao_casa.png": {
+  "arquivo": "casarao_casa.webp",
+  "bytes": 2283871
+ },
+ "casarao_fachada.png": {
+  "arquivo": "casarao_fachada.webp",
+  "bytes": 2865499
+ },
+ "casarao_salao.png": {
+  "arquivo": "casarao_salao.webp",
+  "bytes": 2668124
+ },
+ "casarao_turma.png": {
+  "arquivo": "casarao_turma.webp",
+  "bytes": 2315909
+ },
+ "centro.png": {
+  "arquivo": "centro.webp",
+  "bytes": 3107906
+ },
+ "clientes_mesas.png": {
+  "arquivo": "clientes_mesas.webp",
+  "bytes": 1864597
+ },
+ "clinica.png": {
+  "arquivo": "clinica.webp",
+  "bytes": 2155045
+ },
+ "damas.png": {
+  "arquivo": "damas.webp",
+  "bytes": 1522926
+ },
+ "danilo.png": {
+  "arquivo": "danilo.webp",
+  "bytes": 1859325
+ },
+ "escapamento_cromado.png": {
+  "arquivo": "escapamento_cromado.webp",
+  "bytes": 1750064
+ },
+ "evandrildo.png": {
+  "arquivo": "evandrildo.webp",
+  "bytes": 1681007
+ },
+ "expressoes.png": {
+  "arquivo": "expressoes.webp",
+  "bytes": 2139803
+ },
+ "five_kings.png": {
+  "arquivo": "five_kings.webp",
+  "bytes": 2516920
+ },
+ "fumaca.png": {
+  "arquivo": "fumaca.webp",
+  "bytes": 5339138
+ },
+ "fundo_touro.png": {
+  "arquivo": "fundo_touro.webp",
+  "bytes": 2707331
+ },
+ "fundos_oz.png": {
+  "arquivo": "fundos_oz.webp",
+  "bytes": 3315654
+ },
+ "galeria.png": {
+  "arquivo": "galeria.webp",
+  "bytes": 2252291
+ },
+ "gangue_mobilete.png": {
+  "arquivo": "gangue_mobilete.webp",
+  "bytes": 1833507
+ },
+ "hotline.png": {
+  "arquivo": "hotline.webp",
+  "bytes": 2590739
+ },
+ "hotline_povo.png": {
+  "arquivo": "hotline_povo.webp",
+  "bytes": 2052583
+ },
+ "hotline_rua.png": {
+  "arquivo": "hotline_rua.webp",
+  "bytes": 1883689
+ },
+ "hotline_turma.png": {
+  "arquivo": "hotline_turma.webp",
+  "bytes": 1975740
+ },
+ "itens.png": {
+  "arquivo": "itens.webp",
+  "bytes": 3160237
+ },
+ "laje.png": {
+  "arquivo": "laje.webp",
+  "bytes": 1347884
+ },
+ "lusga.png": {
+  "arquivo": "lusga.webp",
+  "bytes": 2822897
+ },
+ "mapa_cidade.png.jpeg": {
+  "arquivo": "mapa_cidade.webp",
+  "bytes": 3759029
+ },
+ "mesa_sinuca.png": {
+  "arquivo": "mesa_sinuca.webp",
+  "bytes": 1798072
+ },
+ "muriludo.png": {
+  "arquivo": "muriludo.webp",
+  "bytes": 2094393
+ },
+ "npc_arena.png": {
+  "arquivo": "npc_arena.webp",
+  "bytes": 2296380
+ },
+ "npc_augusta.png": {
+  "arquivo": "npc_augusta.webp",
+  "bytes": 2411447
+ },
+ "npc_calcadao.png": {
+  "arquivo": "npc_calcadao.webp",
+  "bytes": 2212745
+ },
+ "npc_eventos.png": {
+  "arquivo": "npc_eventos.webp",
+  "bytes": 2339458
+ },
+ "npc_oz_bar.png": {
+  "arquivo": "npc_oz_bar.webp",
+  "bytes": 1915643
+ },
+ "npc_rua.png": {
+  "arquivo": "npc_rua.webp",
+  "bytes": 1586505
+ },
+ "octaviano.png": {
+  "arquivo": "octaviano.webp",
+  "bytes": 1617187
+ },
+ "oz_cervejaria.png": {
+  "arquivo": "oz_cervejaria.webp",
+  "bytes": 3021057
+ },
+ "palco_batalha_arena.png": {
+  "arquivo": "palco_batalha_arena.webp",
+  "bytes": 5041233
+ },
+ "palco_batalha_augusta.png": {
+  "arquivo": "palco_batalha_augusta.webp",
+  "bytes": 5534346
+ },
+ "palco_batalha_braulios.png": {
+  "arquivo": "palco_batalha_braulios.webp",
+  "bytes": 2301248
+ },
+ "palco_batalha_calcadao.png": {
+  "arquivo": "palco_batalha_calcadao.webp",
+  "bytes": 5778029
+ },
+ "palco_batalha_casarao.png": {
+  "arquivo": "palco_batalha_casarao.webp",
+  "bytes": 2432603
+ },
+ "palco_batalha_five_kings.png": {
+  "arquivo": "palco_batalha_five_kings.webp",
+  "bytes": 1626899
+ },
+ "palco_batalha_fundos_oz.png": {
+  "arquivo": "palco_batalha_fundos_oz.webp",
+  "bytes": 3183899
+ },
+ "palco_batalha_hotline.png": {
+  "arquivo": "palco_batalha_hotline.webp",
+  "bytes": 2230039
+ },
+ "palco_batalha_oz.png": {
+  "arquivo": "palco_batalha_oz.webp",
+  "bytes": 3112419
+ },
+ "palco_danca.png": {
+  "arquivo": "palco_danca.webp",
+  "bytes": 2537603
+ },
+ "personagens.png": {
+  "arquivo": "personagens.webp",
+  "bytes": 1851859
+ },
+ "pradola.png": {
+  "arquivo": "pradola.webp",
+  "bytes": 1963535
+ },
+ "premiacao.png": {
+  "arquivo": "premiacao.webp",
+  "bytes": 4331461
+ },
+ "reino.png": {
+  "arquivo": "reino.webp",
+  "bytes": 2182969
+ },
+ "shopping.png": {
+  "arquivo": "shopping.webp",
+  "bytes": 1520913
+ },
+ "tapete_vermelho.png": {
+  "arquivo": "tapete_vermelho.webp",
+  "bytes": 5251159
+ },
+ "zelington.png": {
+  "arquivo": "zelington.webp",
+  "bytes": 1213096
+ }
+}

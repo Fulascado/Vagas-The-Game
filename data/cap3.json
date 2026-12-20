@@ -1,0 +1,5176 @@
+{
+ "id": 3,
+ "titulo": "O Encontro Duplo do Lusga",
+ "initialScene": "casa",
+ "fimFlag": "reuniaoFeita",
+ "conclusao": {
+  "chamada": "Mais um amigo, dois corações a menos",
+  "titulo": "O ENCONTRO DUPLO!",
+  "amigos": "Danilo e Lusga • 2 de 5",
+  "pista": "Five Kings, depois da meia-noite"
+ },
+ "abertura": [
+  {
+   "acao": "cinema",
+   "id": "abre_3"
+  },
+  {
+   "acao": "fala",
+   "personagem": "esposa",
+   "texto": "Rodrigo, chegou um áudio de um tal de Lusga. São quatro minutos de violão e um grito.",
+   "expressao": "esposa_entediada"
+  },
+  {
+   "acao": "fala",
+   "personagem": "rodrigo",
+   "texto": "Poh, mermão... esse é ele mesmo.",
+   "expressao": "convencido"
+  },
+  {
+   "acao": "fala",
+   "personagem": "octaviano",
+   "texto": "Ele deve estar com mulher. O Lusga só some por dois motivos: gótica ou maluca.",
+   "expressao": "octaviano_manipulador"
+  },
+  {
+   "acao": "fala",
+   "personagem": "rodrigo",
+   "texto": "E quando é as duas coisas?",
+   "expressao": "confuso"
+  },
+  {
+   "acao": "fala",
+   "personagem": "octaviano",
+   "texto": "Aí ele compõe.",
+   "expressao": "octaviano_rindo"
+  },
+  {
+   "acao": "fala",
+   "personagem": "octaviano",
+   "texto": "Ele leva todas no mesmo lugar: o Calçaralho Urbanoide, aquele galpão lá embaixo da Augusta. Bora descer a rua.",
+   "expressao": "octaviano_manipulador"
+  },
+  {
+   "acao": "fala",
+   "personagem": "cinegrafista",
+   "texto": "Descansem antes. A Augusta não perdoa.",
+   "expressao": "camera_gravando"
+  },
+  {
+   "acao": "aviso",
+   "texto": "A Rua Augusta está aberta no mapa!"
+  }
+ ],
+ "personagens": {
+  "locutor": {
+   "name": "Locutor de Loja",
+   "spriteId": "locutor",
+   "faceId": "locutor",
+   "palette": "locutor"
+  },
+  "seguranca": {
+   "name": "Segurança de Loja",
+   "spriteId": "seguranca",
+   "faceId": "seguranca",
+   "palette": "seguranca"
+  },
+  "dona_cida": {
+   "name": "Dona Cida",
+   "spriteId": "dona_cida",
+   "faceId": "dona_cida",
+   "palette": "dona_cida"
+  },
+  "seu_nonato": {
+   "name": "Seu Nonato",
+   "spriteId": "seu_nonato",
+   "faceId": "seu_nonato",
+   "palette": "seu_nonato"
+  },
+  "berenice": {
+   "name": "Berê",
+   "spriteId": "berenice",
+   "faceId": "berenice",
+   "palette": "berenice"
+  },
+  "soraia": {
+   "name": "Sosô",
+   "spriteId": "soraia",
+   "faceId": "soraia",
+   "palette": "soraia"
+  },
+  "shirley": {
+   "name": "Shirley",
+   "spriteId": "shirley",
+   "faceId": "shirley",
+   "palette": "shirley"
+  },
+  "filosofo_augusta": {
+   "name": "Filósofo da Augusta",
+   "spriteId": "filosofo_augusta",
+   "faceId": "filosofo_augusta",
+   "palette": "filosofo_augusta"
+  },
+  "baleiro": {
+   "name": "Baleiro Suspeito",
+   "spriteId": "baleiro",
+   "faceId": "baleiro",
+   "palette": "baleiro"
+  },
+  "profeta": {
+   "name": "Profeta do Ponto",
+   "spriteId": "profeta",
+   "faceId": "profeta",
+   "palette": "profeta"
+  }
+ },
+ "dialogoPaleta": {
+  "locutor": {
+   "nome": "#ffe08a",
+   "borda": "#d9a032",
+   "texto": "#ffffff",
+   "destaque": "#ffe08a"
+  },
+  "seguranca": {
+   "nome": "#b9cbe6",
+   "borda": "#5f7391",
+   "texto": "#ffffff",
+   "destaque": "#b9cbe6"
+  },
+  "dona_cida": {
+   "nome": "#ffb6d8",
+   "borda": "#d4679b",
+   "texto": "#ffffff",
+   "destaque": "#ffb6d8"
+  },
+  "seu_nonato": {
+   "nome": "#b5e2fb",
+   "borda": "#5fa3c9",
+   "texto": "#ffffff",
+   "destaque": "#b5e2fb"
+  },
+  "berenice": {
+   "nome": "#dcbcff",
+   "borda": "#9a63d6",
+   "texto": "#ffffff",
+   "destaque": "#dcbcff"
+  },
+  "soraia": {
+   "nome": "#a8f2df",
+   "borda": "#3fb59a",
+   "texto": "#ffffff",
+   "destaque": "#a8f2df"
+  },
+  "shirley": {
+   "nome": "#ffb5b0",
+   "borda": "#d9484f",
+   "texto": "#ffffff",
+   "destaque": "#ffb5b0"
+  },
+  "filosofo_augusta": {
+   "nome": "#b9ecc4",
+   "borda": "#5f9e6e",
+   "texto": "#ffffff",
+   "destaque": "#b9ecc4"
+  },
+  "baleiro": {
+   "nome": "#c3c7ff",
+   "borda": "#6a70c9",
+   "texto": "#ffffff",
+   "destaque": "#c3c7ff"
+  },
+  "profeta": {
+   "nome": "#ffe3a0",
+   "borda": "#d9a94a",
+   "texto": "#ffffff",
+   "destaque": "#ffe3a0"
+  }
+ },
+ "cenas": {
+  "overworld": {
+   "objetivos": [
+    {
+     "texto": "O Lusga está no Calçaralho Urbanoide. A entrada é descendo a Rua Augusta."
+    },
+    {
+     "requer": [
+      "lusgaLivre"
+     ],
+     "texto": "Volte para a casa do Gordão e monte o grupo com o Lusga."
+    },
+    {
+     "requer": [
+      "reuniaoFeita"
+     ],
+     "texto": "Explore a cidade à vontade. O próximo amigo está perto da Five Kings."
+    }
+   ],
+   "mapa": {
+    "props": [
+     {
+      "id": "calcaralho",
+      "name": "Rua Augusta",
+      "label": "Descer a Augusta",
+      "status": "liberado",
+      "statusLabel": "pista do Lusga",
+      "icone": "🎸",
+      "dialogue": "",
+      "acaoCutscene": [
+       {
+        "acao": "fade_texto",
+        "texto": "DESCENDO A AUGUSTA...",
+        "duracao": 500
+       },
+       {
+        "acao": "trocar_cena",
+        "cena": "augusta"
+       }
+      ],
+      "situacoes": [
+       {
+        "requer": [
+         "lusgaLivre"
+        ],
+        "statusLabel": "Lusga resgatado ✓"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "casa": {
+   "objetivos": [
+    {
+     "texto": "Descanse se precisar e desça a Augusta atrás do Lusga."
+    },
+    {
+     "requer": [
+      "lusgaLivre"
+     ],
+     "texto": "A turma está toda na sala. Faça a reunião para decidir quem vai no rolê."
+    },
+    {
+     "requer": [
+      "reuniaoFeita"
+     ],
+     "texto": "Casa do Gordão: descanse na cama e troque o grupo na reunião da sala."
+    }
+   ],
+   "mapa": {
+    "props": [
+     {
+      "id": "reuniao_lusga",
+      "prioridade": 1,
+      "name": "Reunião geral",
+      "x": 0.33,
+      "y": 0.8,
+      "interactable": true,
+      "label": "Fazer a reunião geral",
+      "curioso": "📣",
+      "requerFlag": "lusgaLivre",
+      "ateFlag": "reuniaoFeita",
+      "alcance": 70,
+      "acaoCutscene": [
+       {
+        "acao": "som",
+        "nome": "violao"
+       },
+       {
+        "acao": "fala",
+        "personagem": "lusga",
+        "texto": "(dedilhando) Essa eu fiz no caminho. Chama “Berê, Sosô e Eu (Principalmente Eu)”.",
+        "expressao": "lusga_normal"
+       },
+       {
+        "acao": "fala",
+        "personagem": "esposa",
+        "texto": "Bonita. Quem é esse? E por que ele está chorando no meu sofá?",
+        "expressao": "esposa_entediada"
+       },
+       {
+        "acao": "fala",
+        "personagem": "lusga",
+        "texto": "A senhora tem alguma irmã que goste de velas?",
+        "expressao": "lusga_esperto"
+       },
+       {
+        "acao": "fala",
+        "personagem": "rodrigo",
+        "texto": "Poh, mermão, NÃO.",
+        "expressao": "bravo"
+       },
+       {
+        "acao": "fala",
+        "personagem": "octaviano",
+        "texto": "A gente é gente demais agora. Só cabem quatro no rolê. Regra do seguro. Digo... da amizade.",
+        "expressao": "octaviano_nervoso"
+       },
+       {
+        "acao": "fala",
+        "personagem": "narrador",
+        "texto": "Escolha quem vai e quem fica. O Gordão e o Cinegrafista não saem. Eles estão no contrato.",
+        "nome": "Narrador"
+       },
+       {
+        "acao": "hub"
+       },
+       {
+        "acao": "som",
+        "nome": "campainha"
+       },
+       {
+        "acao": "fala",
+        "personagem": "narrador",
+        "texto": "Alguma coisa cai da mochila do Cinegrafista, bem no pé do Gordão. É uma claquete.",
+        "nome": "Narrador"
+       },
+       {
+        "acao": "ficha",
+        "chave": "3",
+        "titulo": "A claquete",
+        "provas": [
+         "Está escrito: “BRAULIOS. CENA 23. TOMADA 4”.",
+         "O Lusga está com um microfoninho colado no peito.",
+         "E a Berê mandou mensagem perguntando do cachê."
+        ],
+        "opcoes": [
+         {
+          "texto": "É uma tábua de frios",
+          "fala": "Tábua de frios com DOBRADIÇA. Poh, mermão, que chique."
+         },
+         {
+          "texto": "Cachê é cachecol",
+          "fala": "Coitada, deve estar com frio. Também, só anda de preto."
+         },
+         {
+          "texto": "O Lusga está fazendo exame",
+          "fala": "Esse negócio no peito é do coração, né? Também, com duas namoradas..."
+         }
+        ]
+       },
+       {
+        "acao": "fala",
+        "personagem": "lusga",
+        "texto": "(sem mexer a boca) Ele colocou QUEIJO na claquete.",
+        "expressao": "lusga_rindo"
+       },
+       {
+        "acao": "cinema",
+        "id": "extra_lusga"
+       },
+       {
+        "acao": "fala",
+        "personagem": "lusga",
+        "texto": "Beleza. E a próxima parada? Tem mulher?",
+        "expressao": "lusga_esperto"
+       },
+       {
+        "acao": "fala",
+        "personagem": "cinegrafista",
+        "texto": "Chegou uma mensagem no grupo antigo: “FIVE KINGS. MEIA-NOITE. TRAGAM GELO.” Assinado: Muriludo.",
+        "expressao": "camera_focado"
+       },
+       {
+        "acao": "fala",
+        "personagem": "rodrigo",
+        "texto": "Poh, mermão... gelo para quê?",
+        "expressao": "arrepio"
+       },
+       {
+        "acao": "fala",
+        "personagem": "octaviano",
+        "texto": "Quando é o Muriludo, nunca é para bebida.",
+        "expressao": "octaviano_nervoso"
+       },
+       {
+        "acao": "set_flag",
+        "chave": "reuniaoFeita",
+        "valor": true
+       },
+       {
+        "acao": "premio",
+        "xp": 60,
+        "contos": 30
+       },
+       {
+        "acao": "painel_amigos"
+       },
+       {
+        "acao": "conclusao_capitulo"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "oz_interior": {
+   "objetivos": [
+    {
+     "texto": "A Oz continua aberta. O Lusga está lá embaixo da Augusta, no calçadão."
+    }
+   ]
+  },
+  "augusta": {
+   "titulo": "Rua Augusta (a descida)",
+   "musica": "augusta",
+   "fundo": "./assets/augusta.png",
+   "palcoBatalha": "./assets/palco_batalha_augusta.png",
+   "fitMap": true,
+   "zoomMinimo": 1.1,
+   "objetivos": [
+    {
+     "texto": "Desça a Augusta até o letreiro do CALÇADÃO. Pergunte pelo Lusga no caminho."
+    },
+    {
+     "requer": [
+      "pistaAugusta"
+     ],
+     "texto": "Ele passou com DUAS moças. Entre no galpão do calçadão, no fim da rua."
+    },
+    {
+     "requer": [
+      "lusgaLivre"
+     ],
+     "texto": "Lusga resgatado! Suba a Augusta de volta para casa."
+    }
+   ],
+   "mapa": {
+    "walkableRegions": [
+     {
+      "id": "rua_e_calcadas",
+      "x": 0.01,
+      "y": 0.378,
+      "w": 0.98,
+      "h": 0.602
+     }
+    ],
+    "colliders": [
+     {
+      "id": "mesa_tattoo",
+      "x": 0.0,
+      "y": 0.3333,
+      "w": 0.0333,
+      "h": 0.0509
+     },
+     {
+      "id": "mesa_madeira",
+      "x": 0.174,
+      "y": 0.2778,
+      "w": 0.076,
+      "h": 0.0852
+     },
+     {
+      "id": "mesa_madeira_2",
+      "x": 0.2188,
+      "y": 0.3259,
+      "w": 0.0651,
+      "h": 0.0741
+     },
+     {
+      "id": "banco_madeira",
+      "x": 0.25,
+      "y": 0.3565,
+      "w": 0.0448,
+      "h": 0.0556
+     },
+     {
+      "id": "barris",
+      "x": 0.375,
+      "y": 0.2454,
+      "w": 0.0885,
+      "h": 0.1139
+     },
+     {
+      "id": "mesa_amarela_esq",
+      "x": 0.3771,
+      "y": 0.3333,
+      "w": 0.063,
+      "h": 0.0852
+     },
+     {
+      "id": "mesa_azul",
+      "x": 0.451,
+      "y": 0.3704,
+      "w": 0.0615,
+      "h": 0.0852
+     },
+     {
+      "id": "mesa_amarela",
+      "x": 0.526,
+      "y": 0.3704,
+      "w": 0.0615,
+      "h": 0.0852
+     },
+     {
+      "id": "mesa_karaoke",
+      "x": 0.4875,
+      "y": 0.2685,
+      "w": 0.0615,
+      "h": 0.0833
+     },
+     {
+      "id": "lixeira_karaoke",
+      "x": 0.5531,
+      "y": 0.3194,
+      "w": 0.0135,
+      "h": 0.0398
+     },
+     {
+      "id": "porta_karaoke",
+      "x": 0.5703,
+      "y": 0.2315,
+      "w": 0.0974,
+      "h": 0.1278
+     },
+     {
+      "id": "barril_karaoke",
+      "x": 0.6729,
+      "y": 0.3148,
+      "w": 0.0234,
+      "h": 0.0528
+     },
+     {
+      "id": "engradados_karaoke",
+      "x": 0.6911,
+      "y": 0.2778,
+      "w": 0.0484,
+      "h": 0.0741
+     },
+     {
+      "id": "poste_calcada",
+      "x": 0.7583,
+      "y": 0.4296,
+      "w": 0.0135,
+      "h": 0.0241
+     },
+     {
+      "id": "expositor",
+      "x": 0.7917,
+      "y": 0.2778,
+      "w": 0.0312,
+      "h": 0.1065
+     },
+     {
+      "id": "engradados_calcadao",
+      "x": 0.9151,
+      "y": 0.2963,
+      "w": 0.0661,
+      "h": 0.0815
+     },
+     {
+      "id": "poste_1",
+      "x": 0.0917,
+      "y": 0.9019,
+      "w": 0.0135,
+      "h": 0.0241
+     },
+     {
+      "id": "poste_2",
+      "x": 0.3708,
+      "y": 0.9019,
+      "w": 0.0135,
+      "h": 0.0241
+     },
+     {
+      "id": "poste_3",
+      "x": 0.6469,
+      "y": 0.9019,
+      "w": 0.0125,
+      "h": 0.0241
+     },
+     {
+      "id": "poste_4",
+      "x": 0.9219,
+      "y": 0.9019,
+      "w": 0.0146,
+      "h": 0.0241
+     },
+     {
+      "id": "lixeira",
+      "x": 0.3359,
+      "y": 0.8907,
+      "w": 0.0266,
+      "h": 0.037
+     },
+     {
+      "id": "orelhao",
+      "x": 0.4042,
+      "y": 0.9037,
+      "w": 0.0167,
+      "h": 0.025
+     },
+     {
+      "id": "banca",
+      "x": 0.5406,
+      "y": 0.8843,
+      "w": 0.0896,
+      "h": 0.0546
+     },
+     {
+      "id": "dogao",
+      "x": 0.6833,
+      "y": 0.8935,
+      "w": 0.0781,
+      "h": 0.0602
+     }
+    ],
+    "frente": [
+     {
+      "id": "poste_calcada",
+      "pontos": [
+       [
+        0.7505,
+        0.1907
+       ],
+       [
+        0.7594,
+        0.1907
+       ],
+       [
+        0.7594,
+        0.1056
+       ],
+       [
+        0.7714,
+        0.1056
+       ],
+       [
+        0.7714,
+        0.2
+       ],
+       [
+        0.7776,
+        0.2037
+       ],
+       [
+        0.7776,
+        0.2389
+       ],
+       [
+        0.7708,
+        0.2426
+       ],
+       [
+        0.7708,
+        0.4509
+       ],
+       [
+        0.7594,
+        0.4509
+       ],
+       [
+        0.7594,
+        0.2315
+       ],
+       [
+        0.7505,
+        0.2278
+       ]
+      ],
+      "base": 0.4509
+     },
+     {
+      "id": "poste_1",
+      "pontos": [
+       [
+        0.0922,
+        0.5463
+       ],
+       [
+        0.1047,
+        0.5426
+       ],
+       [
+        0.1047,
+        0.5444
+       ],
+       [
+        0.1203,
+        0.5463
+       ],
+       [
+        0.1203,
+        0.5565
+       ],
+       [
+        0.1052,
+        0.5713
+       ],
+       [
+        0.1052,
+        0.6481
+       ],
+       [
+        0.1141,
+        0.6889
+       ],
+       [
+        0.1104,
+        0.6935
+       ],
+       [
+        0.1104,
+        0.7407
+       ],
+       [
+        0.1052,
+        0.7426
+       ],
+       [
+        0.1052,
+        0.925
+       ],
+       [
+        0.0917,
+        0.925
+       ],
+       [
+        0.0917,
+        0.75
+       ],
+       [
+        0.0802,
+        0.7463
+       ],
+       [
+        0.0802,
+        0.7111
+       ],
+       [
+        0.0917,
+        0.7074
+       ],
+       [
+        0.0917,
+        0.6787
+       ],
+       [
+        0.0672,
+        0.6741
+       ],
+       [
+        0.0667,
+        0.625
+       ],
+       [
+        0.076,
+        0.6148
+       ],
+       [
+        0.0917,
+        0.6185
+       ],
+       [
+        0.0917,
+        0.5833
+       ],
+       [
+        0.0766,
+        0.5954
+       ],
+       [
+        0.076,
+        0.5843
+       ],
+       [
+        0.0922,
+        0.5704
+       ]
+      ],
+      "base": 0.925
+     },
+     {
+      "id": "poste_1_luz",
+      "pontos": [
+       [
+        0.1047,
+        0.6481
+       ],
+       [
+        0.1047,
+        0.6241
+       ],
+       [
+        0.1156,
+        0.587
+       ],
+       [
+        0.1276,
+        0.5741
+       ],
+       [
+        0.1365,
+        0.5583
+       ],
+       [
+        0.1464,
+        0.5611
+       ],
+       [
+        0.1464,
+        0.5759
+       ],
+       [
+        0.1375,
+        0.5852
+       ],
+       [
+        0.1271,
+        0.5824
+       ],
+       [
+        0.1187,
+        0.5944
+       ],
+       [
+        0.1094,
+        0.6222
+       ]
+      ],
+      "base": 0.925
+     },
+     {
+      "id": "poste_2",
+      "pontos": [
+       [
+        0.3714,
+        0.6296
+       ],
+       [
+        0.376,
+        0.6269
+       ],
+       [
+        0.3818,
+        0.6296
+       ],
+       [
+        0.3818,
+        0.6704
+       ],
+       [
+        0.3911,
+        0.687
+       ],
+       [
+        0.3896,
+        0.6935
+       ],
+       [
+        0.3844,
+        0.6907
+       ],
+       [
+        0.3844,
+        0.7037
+       ],
+       [
+        0.3901,
+        0.7074
+       ],
+       [
+        0.3891,
+        0.7315
+       ],
+       [
+        0.3833,
+        0.7333
+       ],
+       [
+        0.3833,
+        0.9241
+       ],
+       [
+        0.3708,
+        0.9241
+       ],
+       [
+        0.3708,
+        0.7463
+       ],
+       [
+        0.3661,
+        0.7407
+       ],
+       [
+        0.3661,
+        0.7204
+       ],
+       [
+        0.3714,
+        0.7167
+       ],
+       [
+        0.3714,
+        0.6722
+       ],
+       [
+        0.362,
+        0.6519
+       ],
+       [
+        0.363,
+        0.6435
+       ],
+       [
+        0.3714,
+        0.6574
+       ]
+      ],
+      "base": 0.9241
+     },
+     {
+      "id": "poste_2_luz",
+      "pontos": [
+       [
+        0.3818,
+        0.6593
+       ],
+       [
+        0.3818,
+        0.6407
+       ],
+       [
+        0.3896,
+        0.6093
+       ],
+       [
+        0.3979,
+        0.5917
+       ],
+       [
+        0.4036,
+        0.5898
+       ],
+       [
+        0.4104,
+        0.5722
+       ],
+       [
+        0.4229,
+        0.5694
+       ],
+       [
+        0.4245,
+        0.5815
+       ],
+       [
+        0.4156,
+        0.5972
+       ],
+       [
+        0.4073,
+        0.5972
+       ],
+       [
+        0.4,
+        0.5972
+       ],
+       [
+        0.3927,
+        0.613
+       ],
+       [
+        0.3854,
+        0.6426
+       ]
+      ],
+      "base": 0.9241
+     },
+     {
+      "id": "poste_3",
+      "pontos": [
+       [
+        0.6474,
+        0.6296
+       ],
+       [
+        0.6521,
+        0.6269
+       ],
+       [
+        0.6573,
+        0.6296
+       ],
+       [
+        0.6573,
+        0.6667
+       ],
+       [
+        0.6667,
+        0.687
+       ],
+       [
+        0.6651,
+        0.6944
+       ],
+       [
+        0.6573,
+        0.687
+       ],
+       [
+        0.6573,
+        0.7074
+       ],
+       [
+        0.6677,
+        0.7056
+       ],
+       [
+        0.6672,
+        0.7407
+       ],
+       [
+        0.6583,
+        0.7426
+       ],
+       [
+        0.6583,
+        0.9241
+       ],
+       [
+        0.6469,
+        0.9241
+       ],
+       [
+        0.6469,
+        0.7509
+       ],
+       [
+        0.6359,
+        0.7463
+       ],
+       [
+        0.6354,
+        0.713
+       ],
+       [
+        0.6406,
+        0.7074
+       ],
+       [
+        0.6474,
+        0.7093
+       ],
+       [
+        0.6474,
+        0.6778
+       ],
+       [
+        0.6365,
+        0.65
+       ],
+       [
+        0.638,
+        0.6426
+       ],
+       [
+        0.6474,
+        0.6556
+       ]
+      ],
+      "base": 0.9241
+     },
+     {
+      "id": "poste_4",
+      "pontos": [
+       [
+        0.9245,
+        0.6296
+       ],
+       [
+        0.9292,
+        0.6269
+       ],
+       [
+        0.9339,
+        0.6296
+       ],
+       [
+        0.9339,
+        0.6704
+       ],
+       [
+        0.9427,
+        0.687
+       ],
+       [
+        0.9411,
+        0.6935
+       ],
+       [
+        0.9349,
+        0.6898
+       ],
+       [
+        0.9354,
+        0.925
+       ],
+       [
+        0.9224,
+        0.925
+       ],
+       [
+        0.9224,
+        0.7426
+       ],
+       [
+        0.9182,
+        0.7407
+       ],
+       [
+        0.9182,
+        0.7167
+       ],
+       [
+        0.9245,
+        0.7139
+       ],
+       [
+        0.9245,
+        0.6741
+       ],
+       [
+        0.9135,
+        0.65
+       ],
+       [
+        0.9151,
+        0.6426
+       ],
+       [
+        0.9245,
+        0.6537
+       ]
+      ],
+      "base": 0.925
+     },
+     {
+      "id": "poste_4_luz",
+      "pontos": [
+       [
+        0.8823,
+        0.5759
+       ],
+       [
+        0.8875,
+        0.5676
+       ],
+       [
+        0.8979,
+        0.5722
+       ],
+       [
+        0.9042,
+        0.588
+       ],
+       [
+        0.9125,
+        0.5972
+       ],
+       [
+        0.9187,
+        0.6185
+       ],
+       [
+        0.9245,
+        0.6481
+       ],
+       [
+        0.9208,
+        0.6481
+       ],
+       [
+        0.9146,
+        0.6222
+       ],
+       [
+        0.9094,
+        0.6065
+       ],
+       [
+        0.901,
+        0.5954
+       ],
+       [
+        0.8917,
+        0.5954
+       ],
+       [
+        0.8833,
+        0.587
+       ]
+      ],
+      "base": 0.925
+     },
+     {
+      "id": "lixeira",
+      "pontos": [
+       [
+        0.3359,
+        0.8667
+       ],
+       [
+        0.3396,
+        0.8574
+       ],
+       [
+        0.35,
+        0.8546
+       ],
+       [
+        0.3583,
+        0.8593
+       ],
+       [
+        0.3625,
+        0.8704
+       ],
+       [
+        0.3615,
+        0.8815
+       ],
+       [
+        0.3599,
+        0.9241
+       ],
+       [
+        0.349,
+        0.9278
+       ],
+       [
+        0.3391,
+        0.9231
+       ]
+      ],
+      "base": 0.925
+     },
+     {
+      "id": "orelhao",
+      "pontos": [
+       [
+        0.3984,
+        0.8194
+       ],
+       [
+        0.401,
+        0.8037
+       ],
+       [
+        0.4094,
+        0.7907
+       ],
+       [
+        0.4188,
+        0.787
+       ],
+       [
+        0.4292,
+        0.7926
+       ],
+       [
+        0.4365,
+        0.8074
+       ],
+       [
+        0.4385,
+        0.8204
+       ],
+       [
+        0.4344,
+        0.8444
+       ],
+       [
+        0.4271,
+        0.8667
+       ],
+       [
+        0.425,
+        0.8806
+       ],
+       [
+        0.4208,
+        0.8806
+       ],
+       [
+        0.4193,
+        0.8731
+       ],
+       [
+        0.4156,
+        0.8759
+       ],
+       [
+        0.4156,
+        0.912
+       ],
+       [
+        0.4208,
+        0.9185
+       ],
+       [
+        0.4198,
+        0.9259
+       ],
+       [
+        0.4052,
+        0.9259
+       ],
+       [
+        0.4042,
+        0.9185
+       ],
+       [
+        0.4099,
+        0.912
+       ],
+       [
+        0.4099,
+        0.8741
+       ],
+       [
+        0.4042,
+        0.863
+       ],
+       [
+        0.3995,
+        0.8407
+       ]
+      ],
+      "base": 0.9259
+     },
+     {
+      "id": "banca",
+      "pontos": [
+       [
+        0.5448,
+        0.8407
+       ],
+       [
+        0.5495,
+        0.8407
+       ],
+       [
+        0.5495,
+        0.8287
+       ],
+       [
+        0.5714,
+        0.8287
+       ],
+       [
+        0.5714,
+        0.8407
+       ],
+       [
+        0.5885,
+        0.8407
+       ],
+       [
+        0.5885,
+        0.8352
+       ],
+       [
+        0.5979,
+        0.8352
+       ],
+       [
+        0.5979,
+        0.8407
+       ],
+       [
+        0.601,
+        0.8407
+       ],
+       [
+        0.6021,
+        0.8194
+       ],
+       [
+        0.6198,
+        0.8194
+       ],
+       [
+        0.6214,
+        0.8407
+       ],
+       [
+        0.6255,
+        0.8407
+       ],
+       [
+        0.6307,
+        0.8935
+       ],
+       [
+        0.6245,
+        0.8954
+       ],
+       [
+        0.6266,
+        0.938
+       ],
+       [
+        0.6198,
+        0.9389
+       ],
+       [
+        0.6135,
+        0.9028
+       ],
+       [
+        0.6073,
+        0.9389
+       ],
+       [
+        0.6042,
+        0.9389
+       ],
+       [
+        0.6026,
+        0.9352
+       ],
+       [
+        0.5651,
+        0.9352
+       ],
+       [
+        0.5625,
+        0.9389
+       ],
+       [
+        0.5542,
+        0.9028
+       ],
+       [
+        0.5495,
+        0.9389
+       ],
+       [
+        0.5432,
+        0.938
+       ],
+       [
+        0.5484,
+        0.8963
+       ],
+       [
+        0.5396,
+        0.8935
+       ]
+      ],
+      "base": 0.937
+     },
+     {
+      "id": "dogao",
+      "pontos": [
+       [
+        0.6833,
+        0.7667
+       ],
+       [
+        0.6865,
+        0.7639
+       ],
+       [
+        0.7536,
+        0.7639
+       ],
+       [
+        0.7594,
+        0.7704
+       ],
+       [
+        0.7661,
+        0.8037
+       ],
+       [
+        0.7651,
+        0.812
+       ],
+       [
+        0.7604,
+        0.812
+       ],
+       [
+        0.7604,
+        0.8537
+       ],
+       [
+        0.7656,
+        0.8528
+       ],
+       [
+        0.7724,
+        0.8759
+       ],
+       [
+        0.7719,
+        0.8815
+       ],
+       [
+        0.7609,
+        0.8889
+       ],
+       [
+        0.7609,
+        0.9259
+       ],
+       [
+        0.7573,
+        0.9287
+       ],
+       [
+        0.7578,
+        0.9417
+       ],
+       [
+        0.7536,
+        0.9454
+       ],
+       [
+        0.749,
+        0.9407
+       ],
+       [
+        0.7484,
+        0.9278
+       ],
+       [
+        0.725,
+        0.9278
+       ],
+       [
+        0.7219,
+        0.9444
+       ],
+       [
+        0.7104,
+        0.9556
+       ],
+       [
+        0.699,
+        0.9463
+       ],
+       [
+        0.6948,
+        0.9278
+       ],
+       [
+        0.6859,
+        0.9167
+       ],
+       [
+        0.6839,
+        0.887
+       ],
+       [
+        0.6792,
+        0.8852
+       ],
+       [
+        0.6734,
+        0.8574
+       ],
+       [
+        0.674,
+        0.8528
+       ],
+       [
+        0.6792,
+        0.8491
+       ],
+       [
+        0.6859,
+        0.8537
+       ],
+       [
+        0.6859,
+        0.7889
+       ],
+       [
+        0.6833,
+        0.7824
+       ]
+      ],
+      "base": 0.95
+     }
+    ],
+    "playerStart": {
+     "x": 0.06,
+     "y": 0.6
+    },
+    "npcs": [
+     {
+      "id": "shirley",
+      "x": 0.4,
+      "y": 0.455,
+      "interactable": true,
+      "label": "Falar com a Shirley",
+      "pista": true,
+      "curioso": true,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "shirley",
+           "texto": "Opa! Esse grupo aí está perdido ou está perdendo?"
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Poh, mermão... digo, moça. A gente procura um rapaz de violão.",
+           "expressao": "confuso"
+          },
+          {
+           "acao": "fala",
+           "personagem": "shirley",
+           "texto": "De violão, cara de cachorro molhado, óculos redondo, jaqueta vermelha? Passou às oito com uma grandona de cabelo roxo. Toda de preto, linda."
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "É ele! Obrigado!",
+           "expressao": "convencido"
+          },
+          {
+           "acao": "fala",
+           "personagem": "shirley",
+           "texto": "Calma. Às oito e DEZ ele passou de novo. Com uma magrela de cabelo verde. Toda de preto também."
+          },
+          {
+           "acao": "fala",
+           "personagem": "cinegrafista",
+           "texto": "(zoom lento na cara do Gordão)",
+           "expressao": "camera_focado"
+          },
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "texto": "Ele marcou com as duas no mesmo dia. No mesmo lugar. Meu Deus, é pior que medicina.",
+           "expressao": "octaviano_nervoso"
+          },
+          {
+           "acao": "fala",
+           "personagem": "shirley",
+           "texto": "E às oito e meia passaram as DUAS, de braço dado, sem ele. Rindo. Eu trabalho nesta rua há vinte anos, meu bem: aquela risada não era de alegria."
+          },
+          {
+           "acao": "set_flag",
+           "chave": "pistaAugusta",
+           "valor": true
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "shirley",
+           "xp": 35
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "shirley",
+           "texto": "Eu avisei esse menino. Falei: “Lusga, foge da que fala com corvo”. Ele perguntou qual das três."
+          },
+          {
+           "acao": "fala",
+           "personagem": "shirley",
+           "texto": "Agora, se vocês puderem... um café ia bem. Esta esquina faz um vento que eu vou te contar."
+          },
+          {
+           "acao": "set_flag",
+           "chave": "shirleyFrio",
+           "valor": true
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "shirley",
+          "texto": "Desce até o letreiro verde. E olho vivo com as de coturno!"
+         }
+        ]
+       },
+       {
+        "requer": [
+         "shirleyCafe"
+        ],
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "shirley",
+           "texto": "Café quente, gente educada e uma fofoca boa. Melhor noite do mês."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "shirley",
+          "texto": "Qualquer problema nesta rua, fala que é amigo da Shirley."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "filosofo_augusta",
+      "x": 0.235,
+      "y": 0.905,
+      "interactable": true,
+      "label": "Falar com o filósofo",
+      "pista": true,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "filosofo_augusta",
+           "texto": "Toda rua desce, parceiro. Quem sobe é a gente."
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Poh, mermão... profundo.",
+           "expressao": "convencido"
+          },
+          {
+           "acao": "fala",
+           "personagem": "filosofo_augusta",
+           "texto": "Não é profundo, é ladeira."
+          }
+         ],
+         [
+          {
+           "acao": "escolha",
+           "personagem": "filosofo_augusta",
+           "texto": "Me responde: se um homem ama duas mulheres ao mesmo tempo, quantos corações ele tem?",
+           "opcoes": [
+            {
+             "texto": "Dois.",
+             "acoes": [
+              {
+               "acao": "fala",
+               "personagem": "filosofo_augusta",
+               "texto": "Errado. Ele tem um coração e dois problemas."
+              },
+              {
+               "acao": "premio_unico",
+               "chave": "filo_a",
+               "xp": 18
+              }
+             ]
+            },
+            {
+             "texto": "Nenhum, elas levaram.",
+             "acoes": [
+              {
+               "acao": "fala",
+               "personagem": "filosofo_augusta",
+               "texto": "...você é o Gordão da clínica? Me falaram de você. Pega esse café, a casa paga. A casa sou eu."
+              },
+              {
+               "acao": "premio_unico",
+               "chave": "filo_a",
+               "xp": 25,
+               "item": "cafe"
+              }
+             ]
+            },
+            {
+             "texto": "Depende do cardiologista.",
+             "acoes": [
+              {
+               "acao": "fala",
+               "personagem": "octaviano",
+               "texto": "Não olha para mim.",
+               "expressao": "octaviano_nervoso"
+              },
+              {
+               "acao": "fala",
+               "personagem": "filosofo_augusta",
+               "texto": "Resposta de quem já sofreu exame."
+              },
+              {
+               "acao": "premio_unico",
+               "chave": "filo_a",
+               "xp": 20,
+               "contos": 8
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "filosofo_augusta",
+          "texto": "Vai em paz. E se for em guerra, leva um lanche."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "baleiro",
+      "x": 0.66,
+      "y": 0.6,
+      "interactable": true,
+      "adversario": true,
+      "raioVisao": 56,
+      "pista": true,
+      "encontro": {
+       "fala": "Psiu. Ei. Quer um docinho? (Ele abre o casaco. São balas. Só balas. Muitas balas.)",
+       "desvio": 0.45,
+       "opcoes": [
+        {
+         "texto": "Encarar",
+         "acao": "combater"
+        },
+        {
+         "texto": "“Não como doce de estranho”",
+         "acao": "desviar"
+        }
+       ]
+      },
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "baleiro",
+           "texto": "Tá bom, tá bom! É bala de HORTELÃ! Sempre foi! Vocês é que olham feio para mim!"
+          },
+          {
+           "acao": "fala",
+           "personagem": "cinegrafista",
+           "texto": "A gente tem quarenta minutos de você cochichando “do bom” para uma senhora.",
+           "expressao": "camera_focado"
+          },
+          {
+           "acao": "fala",
+           "personagem": "baleiro",
+           "texto": "ELA TEM MAU HÁLITO! Eu estava sendo discreto!"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "baleiro",
+          "texto": "Se mudar de ideia, o tabuleiro está aberto."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "profeta",
+      "x": 0.5,
+      "y": 0.71,
+      "interactable": true,
+      "adversario": true,
+      "raioVisao": 52,
+      "encontro": {
+       "fala": "VOCÊ! EU SONHEI COM VOCÊ! VOCÊ ESTAVA DESCENDO ESTA RUA! EXATAMENTE COMO AGORA!",
+       "desvio": 0.5
+      },
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "profeta",
+           "texto": "Eu vi o seu amigo no futuro. Ele estava trancado. No passado também. No presente eu não olhei."
+          },
+          {
+           "acao": "fala",
+           "personagem": "profeta",
+           "texto": "DUAS RAINHAS DE PRETO! UM SÓ VIOLÃO! E a música... A MÚSICA ERA A MESMA!"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "profeta",
+          "texto": "O 107 NUNCA VEM! NUNCA!"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "id": "inferninho",
+      "name": "Inferninho",
+      "x": 0.315,
+      "y": 0.39,
+      "interactable": true,
+      "label": "Olhar o Inferninho",
+      "curioso": true,
+      "acaoCutscene": [
+       {
+        "acao": "escolha",
+        "personagem": "octaviano",
+        "texto": "“INFERNINHO — ROCK, SUOR E ESTACIONAMENTO”. O porteiro está dormindo em pé.",
+        "opcoes": [
+         {
+          "texto": "“Somos a banda.”",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "O porteiro acorda: “A banda já entrou. Faz nove anos.”",
+            "nome": "Narrador"
+           },
+           {
+            "acao": "premio_unico",
+            "chave": "inferninho",
+            "xp": 18
+           }
+          ]
+         },
+         {
+          "texto": "Espiar pela fresta",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "Lá dentro, um homem de meia-idade canta para onze pessoas. Dez são da banda.",
+            "nome": "Narrador"
+           },
+           {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "texto": "Lotado.",
+            "expressao": "convencido"
+           },
+           {
+            "acao": "premio_unico",
+            "chave": "inferninho2",
+            "xp": 18
+           }
+          ]
+         },
+         {
+          "texto": "Continuar descendo",
+          "acoes": []
+         }
+        ],
+        "nome": "Inferninho"
+       }
+      ]
+     },
+     {
+      "id": "tattoo",
+      "name": "Estúdio de Tatuagem",
+      "x": 0.1,
+      "y": 0.4,
+      "interactable": true,
+      "label": "Olhar a vitrine",
+      "pista": true,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Tem um mural com as tatuagens mais pedidas. Tem três “LUSGA” riscados. E um “LUSGA NUNCA MAIS”.",
+           "expressao": "confuso"
+          },
+          {
+           "acao": "fala",
+           "personagem": "cinegrafista",
+           "texto": "E uma que é só um violão pegando fogo.",
+           "expressao": "camera_focado"
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "tattoo",
+           "xp": 15
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Eu tatuaria uma coxinha. Discreta. Nas costas inteiras.",
+          "expressao": "convencido"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "karaoke",
+      "name": "Karaokê 24h",
+      "x": 0.62,
+      "y": 0.4,
+      "interactable": true,
+      "label": "Espiar o karaokê",
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "narrador",
+           "texto": "Placa: “O LUSGA ESTÁ PROIBIDO DE CANTAR A MESMA MÚSICA MAIS DE SEIS VEZES”.",
+           "nome": "Narrador"
+          },
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "texto": "Que regra específica.",
+           "expressao": "octaviano_manipulador"
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "karaoke",
+           "xp": 12
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "narrador",
+          "texto": "Alguém lá dentro erra o refrão com muita confiança.",
+          "nome": "Narrador"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tabuleiro",
+      "name": "Tabuleiro do Baleiro",
+      "x": 0.7,
+      "y": 0.66,
+      "interactable": true,
+      "label": "Comprar balas",
+      "curioso": "🍬",
+      "alcance": 46,
+      "requerFlag": "despistado_baleiro",
+      "loja": "baleiro"
+     },
+     {
+      "id": "dogao",
+      "name": "Carrinho da Madrugada",
+      "x": 0.72,
+      "y": 0.955,
+      "interactable": true,
+      "label": "Ver o carrinho",
+      "curioso": "🌭",
+      "alcance": 58,
+      "loja": "dogao"
+     },
+     {
+      "id": "cafe_shirley",
+      "name": "Shirley",
+      "x": 0.4,
+      "y": 0.455,
+      "prioridade": 1,
+      "interactable": true,
+      "label": "Dar um café para a Shirley",
+      "curioso": "☕",
+      "requerFlag": "shirleyFrio",
+      "ateFlag": "shirleyCafe",
+      "alcance": 60,
+      "acaoCutscene": [
+       {
+        "acao": "se",
+        "flag": "item:cafe",
+        "entao": [
+         {
+          "acao": "tirar_item",
+          "item": "cafe",
+          "qtd": 1
+         },
+         {
+          "acao": "fala",
+          "personagem": "shirley",
+          "texto": "Sem açúcar, do jeito que eu gosto. Como você sabia?"
+         },
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Poh, moça... é que o açúcar acabou.",
+          "expressao": "convencido"
+         },
+         {
+          "acao": "fala",
+          "personagem": "shirley",
+          "texto": "(ri alto) Toma, meu bem. Um cliente esqueceu e nunca voltou para buscar. E o recado está dado: ninguém mexe com vocês nesta rua."
+         },
+         {
+          "acao": "set_flag",
+          "chave": "shirleyCafe",
+          "valor": true
+         },
+         {
+          "acao": "premio_unico",
+          "chave": "shirley_cafe",
+          "xp": 45,
+          "contos": 15,
+          "item": "sobretudo"
+         }
+        ],
+        "senao": [
+         {
+          "acao": "fala",
+          "personagem": "shirley",
+          "texto": "Cadê o café, meu bem? Sem pressa. O vento é que tem pressa."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "orelhao_aug",
+      "name": "Orelhão",
+      "x": 0.413,
+      "y": 0.94,
+      "interactable": true,
+      "label": "Olhar o orelhão",
+      "alcance": 56,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "narrador",
+           "texto": "Colado no orelhão: “PROCURA-SE. Violeiro. Atende por Lusga. Recompensa: a gente não vai machucar MUITO. Ass.: B. & S.”",
+           "nome": "Narrador"
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Que bom, tem mais gente procurando ele!",
+           "expressao": "convencido"
+          },
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "texto": "Rodrigo.",
+           "expressao": "octaviano_nervoso"
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "cartaz_lusga",
+           "xp": 18
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Guardei um cartaz. A foto dele ficou boa.",
+          "expressao": "convencido"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "cutscene": [
+     {
+      "acao": "musica",
+      "cena": "augusta"
+     },
+     {
+      "acao": "panorama",
+      "texto": "RUA AUGUSTA • 23:40",
+      "camera": [
+       [
+        0.66,
+        0.36,
+        1.35
+       ],
+       [
+        0.34,
+        0.44,
+        1.35
+       ]
+      ]
+     },
+     {
+      "acao": "fala",
+      "personagem": "rodrigo",
+      "texto": "Poh, mermão... a Augusta! Aqui eu já perdi uma chave, um tênis e um fim de semana.",
+      "expressao": "convencido"
+     },
+     {
+      "acao": "fala",
+      "personagem": "octaviano",
+      "texto": "O calçadão fica lá embaixo, no letreiro verde. É só descer. E não aceitar doce de ninguém.",
+      "expressao": "octaviano_manipulador"
+     },
+     {
+      "acao": "fala",
+      "personagem": "cinegrafista",
+      "texto": "Luz ruim, gente estranha, chão molhado. Está LINDO.",
+      "expressao": "camera_rindo"
+     }
+    ],
+    "doors": [
+     {
+      "id": "porta_calcadao",
+      "x": 0.845,
+      "y": 0.36,
+      "w": 0.085,
+      "h": 0.085,
+      "label": "Entrar no calçadão",
+      "proximaCena": "calcadao"
+     },
+     {
+      "id": "sobe_mapa",
+      "x": 0,
+      "y": 0.4,
+      "w": 0.04,
+      "h": 0.56,
+      "label": "Subir a Augusta (mapa)",
+      "proximaCena": "overworld",
+      "spawn": {
+       "x": 0.365,
+       "y": 0.4
+      }
+     }
+    ]
+   }
+  },
+  "calcadao": {
+   "titulo": "Calçaralho Urbanoide (o galpão)",
+   "musica": "calcadao",
+   "fundo": "./assets/calcadao.png",
+   "palcoBatalha": "./assets/palco_batalha_calcadao.png",
+   "fitMap": true,
+   "zoomMinimo": 1.1,
+   "objetivos": [
+    {
+     "texto": "O Lusga sempre faz o mesmo roteiro: churros, cabine de fotos e música na fonte. Siga os rastros."
+    },
+    {
+     "requer": [
+      "roteiroCompleto"
+     ],
+     "texto": "O roteiro termina na CRIPTA, a porta de ferro com dois cadeados. Bata lá."
+    },
+    {
+     "requer": [
+      "criptaAberta"
+     ],
+     "texto": "Berê e Sosô não vão soltar o Lusga na conversa. ZOEIRA derruba a Berê, LÁBIA derruba a Sosô."
+    },
+    {
+     "requer": [
+      "lusgaLivre"
+     ],
+     "texto": "Lusga é da turma! Volte para a casa do Gordão para montar o grupo."
+    }
+   ],
+   "mapa": {
+    "walkableRegions": [
+     {
+      "id": "galpao",
+      "x": 0.01,
+      "y": 0.378,
+      "w": 0.98,
+      "h": 0.602
+     }
+    ],
+    "colliders": [
+     {
+      "id": "mesa_lojinha",
+      "x": 0.0,
+      "y": 0.338,
+      "w": 0.0302,
+      "h": 0.0676
+     },
+     {
+      "id": "arara_roupas",
+      "x": 0.1156,
+      "y": 0.287,
+      "w": 0.0271,
+      "h": 0.1204
+     },
+     {
+      "id": "mesa_madeira",
+      "x": 0.1542,
+      "y": 0.287,
+      "w": 0.076,
+      "h": 0.0852
+     },
+     {
+      "id": "mesa_madeira_2",
+      "x": 0.201,
+      "y": 0.3426,
+      "w": 0.0656,
+      "h": 0.0741
+     },
+     {
+      "id": "banco_madeira",
+      "x": 0.2344,
+      "y": 0.3796,
+      "w": 0.0458,
+      "h": 0.0574
+     },
+     {
+      "id": "barris",
+      "x": 0.3677,
+      "y": 0.25,
+      "w": 0.0927,
+      "h": 0.1333
+     },
+     {
+      "id": "mesa_sebo",
+      "x": 0.4906,
+      "y": 0.2917,
+      "w": 0.0625,
+      "h": 0.0852
+     },
+     {
+      "id": "lixeira_sebo",
+      "x": 0.5583,
+      "y": 0.3426,
+      "w": 0.0135,
+      "h": 0.0389
+     },
+     {
+      "id": "porta_sebo",
+      "x": 0.5729,
+      "y": 0.2315,
+      "w": 0.1,
+      "h": 0.15
+     },
+     {
+      "id": "barril_sebo",
+      "x": 0.6792,
+      "y": 0.3333,
+      "w": 0.024,
+      "h": 0.0574
+     },
+     {
+      "id": "engradados_sebo",
+      "x": 0.699,
+      "y": 0.2917,
+      "w": 0.0469,
+      "h": 0.0861
+     },
+     {
+      "id": "mesa_1",
+      "x": 0.4531,
+      "y": 0.3935,
+      "w": 0.0625,
+      "h": 0.0852
+     },
+     {
+      "id": "mesa_2",
+      "x": 0.5302,
+      "y": 0.3935,
+      "w": 0.0646,
+      "h": 0.0852
+     },
+     {
+      "id": "poste",
+      "x": 0.7646,
+      "y": 0.45,
+      "w": 0.0125,
+      "h": 0.0231
+     },
+     {
+      "id": "mesa_capinhas",
+      "x": 0.7948,
+      "y": 0.338,
+      "w": 0.0302,
+      "h": 0.0657
+     },
+     {
+      "id": "engradados",
+      "x": 0.9177,
+      "y": 0.3148,
+      "w": 0.0635,
+      "h": 0.087
+     },
+     {
+      "id": "coluna_1",
+      "x": 0.0823,
+      "y": 0.6815,
+      "w": 0.0406,
+      "h": 0.0278
+     },
+     {
+      "id": "coluna_2",
+      "x": 0.8802,
+      "y": 0.6815,
+      "w": 0.0396,
+      "h": 0.0278
+     },
+     {
+      "id": "cabine",
+      "x": 0.2323,
+      "y": 0.587,
+      "w": 0.0818,
+      "h": 0.0667
+     },
+     {
+      "id": "banca_fruta",
+      "pontos": [
+       [
+        0.6813,
+        0.5704
+       ],
+       [
+        0.6927,
+        0.5611
+       ],
+       [
+        0.7583,
+        0.5926
+       ],
+       [
+        0.7786,
+        0.6019
+       ],
+       [
+        0.7781,
+        0.6296
+       ],
+       [
+        0.7542,
+        0.65
+       ],
+       [
+        0.7375,
+        0.6389
+       ],
+       [
+        0.7271,
+        0.6333
+       ],
+       [
+        0.6823,
+        0.5926
+       ]
+      ]
+     },
+     {
+      "id": "fonte",
+      "pontos": [
+       [
+        0.438,
+        0.6481
+       ],
+       [
+        0.4458,
+        0.6204
+       ],
+       [
+        0.4714,
+        0.6019
+       ],
+       [
+        0.5365,
+        0.6019
+       ],
+       [
+        0.5615,
+        0.6204
+       ],
+       [
+        0.5698,
+        0.6481
+       ],
+       [
+        0.5687,
+        0.6759
+       ],
+       [
+        0.5521,
+        0.7056
+       ],
+       [
+        0.526,
+        0.7222
+       ],
+       [
+        0.5036,
+        0.7259
+       ],
+       [
+        0.4766,
+        0.7204
+       ],
+       [
+        0.451,
+        0.7
+       ],
+       [
+        0.4385,
+        0.6741
+       ]
+      ]
+     },
+     {
+      "id": "churros",
+      "x": 0.1479,
+      "y": 0.8657,
+      "w": 0.0698,
+      "h": 0.0491
+     },
+     {
+      "id": "banco_1",
+      "pontos": [
+       [
+        0.3396,
+        0.838
+       ],
+       [
+        0.3865,
+        0.813
+       ],
+       [
+        0.3943,
+        0.8185
+       ],
+       [
+        0.3917,
+        0.838
+       ],
+       [
+        0.3552,
+        0.8685
+       ],
+       [
+        0.3396,
+        0.8565
+       ]
+      ]
+     },
+     {
+      "id": "banco_2",
+      "pontos": [
+       [
+        0.6625,
+        0.838
+       ],
+       [
+        0.6156,
+        0.813
+       ],
+       [
+        0.6094,
+        0.8185
+       ],
+       [
+        0.6115,
+        0.838
+       ],
+       [
+        0.6484,
+        0.8685
+       ],
+       [
+        0.6635,
+        0.8565
+       ]
+      ]
+     },
+     {
+      "id": "xadrez",
+      "x": 0.7646,
+      "y": 0.8741,
+      "w": 0.0802,
+      "h": 0.0426
+     },
+     {
+      "id": "lixeira",
+      "x": 0.9302,
+      "y": 0.887,
+      "w": 0.025,
+      "h": 0.0278
+     }
+    ],
+    "frente": [
+     {
+      "id": "poste",
+      "pontos": [
+       [
+        0.7651,
+        0.1407
+       ],
+       [
+        0.775,
+        0.1407
+       ],
+       [
+        0.775,
+        0.2278
+       ],
+       [
+        0.7823,
+        0.2315
+       ],
+       [
+        0.7823,
+        0.2648
+       ],
+       [
+        0.776,
+        0.2685
+       ],
+       [
+        0.776,
+        0.4722
+       ],
+       [
+        0.7651,
+        0.4722
+       ]
+      ],
+      "base": 0.4722
+     },
+     {
+      "id": "coluna_1",
+      "pontos": [
+       [
+        0.0901,
+        0.1037
+       ],
+       [
+        0.1141,
+        0.1037
+       ],
+       [
+        0.1141,
+        0.6602
+       ],
+       [
+        0.1229,
+        0.6602
+       ],
+       [
+        0.1219,
+        0.6824
+       ],
+       [
+        0.1172,
+        0.7074
+       ],
+       [
+        0.0818,
+        0.7074
+       ],
+       [
+        0.0818,
+        0.687
+       ],
+       [
+        0.0891,
+        0.6602
+       ],
+       [
+        0.0901,
+        0.6602
+       ]
+      ],
+      "base": 0.7074
+     },
+     {
+      "id": "coluna_2",
+      "pontos": [
+       [
+        0.8875,
+        0.1037
+       ],
+       [
+        0.9115,
+        0.1037
+       ],
+       [
+        0.9115,
+        0.6602
+       ],
+       [
+        0.9135,
+        0.6602
+       ],
+       [
+        0.9198,
+        0.687
+       ],
+       [
+        0.9198,
+        0.7074
+       ],
+       [
+        0.8854,
+        0.7074
+       ],
+       [
+        0.8802,
+        0.6824
+       ],
+       [
+        0.8797,
+        0.6602
+       ],
+       [
+        0.8875,
+        0.6602
+       ]
+      ],
+      "base": 0.7074
+     },
+     {
+      "id": "cabine",
+      "pontos": [
+       [
+        0.2318,
+        0.5111
+       ],
+       [
+        0.2339,
+        0.4769
+       ],
+       [
+        0.2365,
+        0.4731
+       ],
+       [
+        0.3115,
+        0.4731
+       ],
+       [
+        0.3135,
+        0.4769
+       ],
+       [
+        0.3151,
+        0.5111
+       ],
+       [
+        0.3135,
+        0.5204
+       ],
+       [
+        0.3135,
+        0.6481
+       ],
+       [
+        0.3115,
+        0.6537
+       ],
+       [
+        0.2333,
+        0.6537
+       ],
+       [
+        0.2323,
+        0.6481
+       ],
+       [
+        0.2333,
+        0.5204
+       ]
+      ],
+      "base": 0.6537
+     },
+     {
+      "id": "fonte",
+      "pontos": [
+       [
+        0.438,
+        0.6389
+       ],
+       [
+        0.4437,
+        0.6148
+       ],
+       [
+        0.4583,
+        0.5972
+       ],
+       [
+        0.475,
+        0.5898
+       ],
+       [
+        0.4745,
+        0.5796
+       ],
+       [
+        0.4781,
+        0.5667
+       ],
+       [
+        0.4927,
+        0.5574
+       ],
+       [
+        0.4974,
+        0.537
+       ],
+       [
+        0.5,
+        0.5213
+       ],
+       [
+        0.5052,
+        0.5213
+       ],
+       [
+        0.5115,
+        0.537
+       ],
+       [
+        0.5146,
+        0.5574
+       ],
+       [
+        0.526,
+        0.5648
+       ],
+       [
+        0.5318,
+        0.5796
+       ],
+       [
+        0.5312,
+        0.5898
+       ],
+       [
+        0.5469,
+        0.5963
+       ],
+       [
+        0.5625,
+        0.613
+       ],
+       [
+        0.5698,
+        0.6389
+       ],
+       [
+        0.5693,
+        0.6778
+       ],
+       [
+        0.5531,
+        0.7074
+       ],
+       [
+        0.5286,
+        0.7222
+       ],
+       [
+        0.5036,
+        0.7269
+       ],
+       [
+        0.4766,
+        0.7222
+       ],
+       [
+        0.4521,
+        0.7037
+       ],
+       [
+        0.4385,
+        0.6796
+       ]
+      ],
+      "base": 0.725
+     },
+     {
+      "id": "banca_fruta",
+      "pontos": [
+       [
+        0.6771,
+        0.4787
+       ],
+       [
+        0.6964,
+        0.4481
+       ],
+       [
+        0.7172,
+        0.4481
+       ],
+       [
+        0.7646,
+        0.4907
+       ],
+       [
+        0.7641,
+        0.5065
+       ],
+       [
+        0.7578,
+        0.5111
+       ],
+       [
+        0.7578,
+        0.5861
+       ],
+       [
+        0.7641,
+        0.5833
+       ],
+       [
+        0.7786,
+        0.5991
+       ],
+       [
+        0.7781,
+        0.6287
+       ],
+       [
+        0.7536,
+        0.6491
+       ],
+       [
+        0.738,
+        0.6352
+       ],
+       [
+        0.7297,
+        0.6324
+       ],
+       [
+        0.7266,
+        0.6324
+       ],
+       [
+        0.726,
+        0.6204
+       ],
+       [
+        0.6896,
+        0.5907
+       ],
+       [
+        0.6854,
+        0.5907
+       ],
+       [
+        0.6807,
+        0.5667
+       ],
+       [
+        0.6807,
+        0.5278
+       ],
+       [
+        0.6854,
+        0.5204
+       ],
+       [
+        0.6854,
+        0.5
+       ]
+      ],
+      "base": 0.6435
+     },
+     {
+      "id": "churros",
+      "pontos": [
+       [
+        0.1427,
+        0.7824
+       ],
+       [
+        0.1484,
+        0.7454
+       ],
+       [
+        0.1552,
+        0.738
+       ],
+       [
+        0.2156,
+        0.738
+       ],
+       [
+        0.2182,
+        0.75
+       ],
+       [
+        0.2172,
+        0.763
+       ],
+       [
+        0.2156,
+        0.7667
+       ],
+       [
+        0.2156,
+        0.8185
+       ],
+       [
+        0.224,
+        0.8176
+       ],
+       [
+        0.2271,
+        0.8241
+       ],
+       [
+        0.2214,
+        0.85
+       ],
+       [
+        0.2167,
+        0.8519
+       ],
+       [
+        0.2172,
+        0.8778
+       ],
+       [
+        0.2125,
+        0.887
+       ],
+       [
+        0.2073,
+        0.8889
+       ],
+       [
+        0.2042,
+        0.9056
+       ],
+       [
+        0.1927,
+        0.9157
+       ],
+       [
+        0.1823,
+        0.9074
+       ],
+       [
+        0.1792,
+        0.8889
+       ],
+       [
+        0.1573,
+        0.8898
+       ],
+       [
+        0.1583,
+        0.9037
+       ],
+       [
+        0.1542,
+        0.9083
+       ],
+       [
+        0.1505,
+        0.9037
+       ],
+       [
+        0.1521,
+        0.8889
+       ],
+       [
+        0.1484,
+        0.887
+       ],
+       [
+        0.1484,
+        0.8574
+       ],
+       [
+        0.137,
+        0.8454
+       ],
+       [
+        0.1375,
+        0.8389
+       ],
+       [
+        0.1458,
+        0.8222
+       ],
+       [
+        0.1484,
+        0.8222
+       ],
+       [
+        0.1484,
+        0.7852
+       ]
+      ],
+      "base": 0.913
+     },
+     {
+      "id": "banco_1",
+      "pontos": [
+       [
+        0.3354,
+        0.8083
+       ],
+       [
+        0.3385,
+        0.8019
+       ],
+       [
+        0.3708,
+        0.7759
+       ],
+       [
+        0.3792,
+        0.7759
+       ],
+       [
+        0.3823,
+        0.7981
+       ],
+       [
+        0.3828,
+        0.8028
+       ],
+       [
+        0.3943,
+        0.8111
+       ],
+       [
+        0.3943,
+        0.8167
+       ],
+       [
+        0.3901,
+        0.8241
+       ],
+       [
+        0.3917,
+        0.838
+       ],
+       [
+        0.388,
+        0.8389
+       ],
+       [
+        0.3854,
+        0.8269
+       ],
+       [
+        0.3552,
+        0.8519
+       ],
+       [
+        0.3563,
+        0.8676
+       ],
+       [
+        0.3521,
+        0.8685
+       ],
+       [
+        0.349,
+        0.85
+       ],
+       [
+        0.3443,
+        0.8454
+       ],
+       [
+        0.3432,
+        0.8565
+       ],
+       [
+        0.3396,
+        0.8556
+       ],
+       [
+        0.3401,
+        0.8444
+       ],
+       [
+        0.3411,
+        0.8315
+       ],
+       [
+        0.3365,
+        0.8296
+       ]
+      ],
+      "base": 0.8648
+     },
+     {
+      "id": "banco_2",
+      "pontos": [
+       [
+        0.6667,
+        0.8083
+       ],
+       [
+        0.6635,
+        0.8019
+       ],
+       [
+        0.6302,
+        0.775
+       ],
+       [
+        0.6234,
+        0.7759
+       ],
+       [
+        0.6203,
+        0.7981
+       ],
+       [
+        0.6208,
+        0.8028
+       ],
+       [
+        0.6094,
+        0.8111
+       ],
+       [
+        0.6094,
+        0.8167
+       ],
+       [
+        0.6135,
+        0.8241
+       ],
+       [
+        0.6115,
+        0.838
+       ],
+       [
+        0.6151,
+        0.8389
+       ],
+       [
+        0.6182,
+        0.8269
+       ],
+       [
+        0.6469,
+        0.8519
+       ],
+       [
+        0.6464,
+        0.8676
+       ],
+       [
+        0.6505,
+        0.8685
+       ],
+       [
+        0.6536,
+        0.85
+       ],
+       [
+        0.6583,
+        0.8454
+       ],
+       [
+        0.6589,
+        0.8565
+       ],
+       [
+        0.663,
+        0.8556
+       ],
+       [
+        0.6615,
+        0.8444
+       ],
+       [
+        0.6609,
+        0.8315
+       ],
+       [
+        0.6651,
+        0.8296
+       ]
+      ],
+      "base": 0.8648
+     },
+     {
+      "id": "xadrez",
+      "pontos": [
+       [
+        0.763,
+        0.8704
+       ],
+       [
+        0.7682,
+        0.825
+       ],
+       [
+        0.7724,
+        0.8241
+       ],
+       [
+        0.7724,
+        0.8167
+       ],
+       [
+        0.788,
+        0.8167
+       ],
+       [
+        0.788,
+        0.8241
+       ],
+       [
+        0.7911,
+        0.8185
+       ],
+       [
+        0.7995,
+        0.8167
+       ],
+       [
+        0.8021,
+        0.8241
+       ],
+       [
+        0.8156,
+        0.8241
+       ],
+       [
+        0.8161,
+        0.8093
+       ],
+       [
+        0.8365,
+        0.8093
+       ],
+       [
+        0.8375,
+        0.8241
+       ],
+       [
+        0.8411,
+        0.8259
+       ],
+       [
+        0.8469,
+        0.8685
+       ],
+       [
+        0.8448,
+        0.875
+       ],
+       [
+        0.8396,
+        0.8759
+       ],
+       [
+        0.8406,
+        0.9167
+       ],
+       [
+        0.8365,
+        0.9176
+       ],
+       [
+        0.8339,
+        0.887
+       ],
+       [
+        0.8271,
+        0.8759
+       ],
+       [
+        0.7833,
+        0.8759
+       ],
+       [
+        0.7729,
+        0.8907
+       ],
+       [
+        0.7719,
+        0.9176
+       ],
+       [
+        0.7682,
+        0.9176
+       ],
+       [
+        0.7693,
+        0.8759
+       ],
+       [
+        0.7641,
+        0.875
+       ]
+      ],
+      "base": 0.9148
+     },
+     {
+      "id": "lixeira",
+      "pontos": [
+       [
+        0.9297,
+        0.85
+       ],
+       [
+        0.9375,
+        0.8343
+       ],
+       [
+        0.9505,
+        0.8407
+       ],
+       [
+        0.9536,
+        0.8537
+       ],
+       [
+        0.9526,
+        0.9074
+       ],
+       [
+        0.9547,
+        0.913
+       ],
+       [
+        0.949,
+        0.9157
+       ],
+       [
+        0.9479,
+        0.9
+       ],
+       [
+        0.9406,
+        0.9037
+       ],
+       [
+        0.9391,
+        0.9102
+       ],
+       [
+        0.9354,
+        0.9102
+       ],
+       [
+        0.9354,
+        0.9
+       ],
+       [
+        0.9313,
+        0.8954
+       ]
+      ],
+      "base": 0.9111
+     }
+    ],
+    "playerStart": {
+     "x": 0.06,
+     "y": 0.8
+    },
+    "npcs": [
+     {
+      "id": "dona_cida",
+      "x": 0.265,
+      "y": 0.885,
+      "interactable": true,
+      "label": "Falar com a Dona Cida",
+      "curioso": true,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "A senhora viu um rapaz de violão?",
+           "expressao": "confuso"
+          },
+          {
+           "acao": "fala",
+           "personagem": "dona_cida",
+           "texto": "O Lusga? Toda semana! Um churros, duas colheres. Fala para a moça: “Dizem que quem divide o churros divide a vida”. Toda semana uma moça."
+          },
+          {
+           "acao": "fala",
+           "personagem": "dona_cida",
+           "texto": "Hoje pediu DOIS churros. Levou um para cada ponta do galpão. Correndo. Voltou pálido e comeu o guardanapo."
+          },
+          {
+           "acao": "set_flag",
+           "chave": "rota1",
+           "valor": true
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "rota1",
+           "xp": 30
+          },
+          {
+           "acao": "aviso",
+           "texto": "Roteiro do Lusga: 🥖 churros ✓"
+          },
+          {
+           "acao": "se",
+           "flag": [
+            "rota1",
+            "rota2",
+            "rota3",
+            "!roteiroCompleto"
+           ],
+           "entao": [
+            {
+             "acao": "fala",
+             "personagem": "rodrigo",
+             "texto": "Churros, foto, música na fonte... e o roteiro termina na lojinha de anel. Que é a CRIPTA.",
+             "expressao": "confuso"
+            },
+            {
+             "acao": "fala",
+             "personagem": "cinegrafista",
+             "texto": "Porta de ferro. Dois cadeados. E alguém tocando violão lá dentro, bem baixinho.",
+             "expressao": "camera_focado"
+            },
+            {
+             "acao": "som",
+             "nome": "violao"
+            },
+            {
+             "acao": "set_flag",
+             "chave": "roteiroCompleto",
+             "valor": true
+            }
+           ],
+           "senao": []
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "dona_cida",
+           "texto": "Isto aqui era um calçadão aberto, sabia? Enorme, subia até a rua de cima. Aí botaram um telhado e chamaram de galpão. O vento ficou do lado de dentro."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "dona_cida",
+          "texto": "Se achar ele, fala que me deve duas colheres. Da semana passada. E da outra."
+         }
+        ]
+       },
+       {
+        "requer": [
+         "lusgaLivre"
+        ],
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "dona_cida",
+           "texto": "Soltaram o menino! Toma um churros. UMA colher, pelo amor de Deus."
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "cida_fim",
+           "xp": 15,
+           "item": "coxinha"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "dona_cida",
+          "texto": "Vai, meu filho. E tira ele de perto das moças do balcão."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "seu_nonato",
+      "x": 0.745,
+      "y": 0.905,
+      "interactable": true,
+      "label": "Falar com o Seu Nonato",
+      "pista": true,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "seu_nonato",
+           "texto": "Xeque."
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Poh, mermão... a gente nem começou.",
+           "expressao": "confuso"
+          },
+          {
+           "acao": "fala",
+           "personagem": "seu_nonato",
+           "texto": "Você demorou. Seu amigo fez o erro clássico: atacou com duas damas e esqueceu do rei. O rei era ele."
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "nonato",
+           "xp": 15
+          }
+         ],
+         [
+          {
+           "acao": "escolha",
+           "personagem": "seu_nonato",
+           "texto": "Charada, então. O que é que quanto mais se tira, maior fica?",
+           "opcoes": [
+            {
+             "texto": "Um buraco.",
+             "acoes": [
+              {
+               "acao": "fala",
+               "personagem": "seu_nonato",
+               "texto": "Certo. Como a Augusta."
+              },
+              {
+               "acao": "premio_unico",
+               "chave": "charada1",
+               "xp": 20,
+               "item": "cafe"
+              }
+             ]
+            },
+            {
+             "texto": "A conta do bar.",
+             "acoes": [
+              {
+               "acao": "fala",
+               "personagem": "seu_nonato",
+               "texto": "...aceito. Tecnicamente, aceito."
+              },
+              {
+               "acao": "premio_unico",
+               "chave": "charada1",
+               "xp": 20,
+               "contos": 10
+              }
+             ]
+            },
+            {
+             "texto": "A peruca do médico.",
+             "acoes": [
+              {
+               "acao": "fala",
+               "personagem": "octaviano",
+               "texto": "QUE MÉDICO?",
+               "expressao": "octaviano_nervoso"
+              },
+              {
+               "acao": "fala",
+               "personagem": "seu_nonato",
+               "texto": "Interessante. Mate em três."
+              },
+              {
+               "acao": "premio_unico",
+               "chave": "charada1",
+               "xp": 25
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "acao": "escolha",
+           "personagem": "seu_nonato",
+           "texto": "Última. Um homem marca com duas mulheres na mesma hora, no mesmo lugar. O que ele é?",
+           "opcoes": [
+            {
+             "texto": "Distraído.",
+             "acoes": [
+              {
+               "acao": "fala",
+               "personagem": "seu_nonato",
+               "texto": "Generoso da sua parte. Leva isto, era do meu filho. Ele também era distraído. Hoje tem quatro filhos."
+              },
+              {
+               "acao": "premio_unico",
+               "chave": "charada2",
+               "xp": 30,
+               "item": "chaveiro_biz"
+              }
+             ]
+            },
+            {
+             "texto": "Violeiro.",
+             "acoes": [
+              {
+               "acao": "fala",
+               "personagem": "seu_nonato",
+               "texto": "Não é profissão, é diagnóstico."
+              },
+              {
+               "acao": "premio_unico",
+               "chave": "charada2",
+               "xp": 25
+              }
+             ]
+            },
+            {
+             "texto": "O Lusga.",
+             "acoes": [
+              {
+               "acao": "fala",
+               "personagem": "seu_nonato",
+               "texto": "Você estudou para a prova."
+              },
+              {
+               "acao": "premio_unico",
+               "chave": "charada2",
+               "xp": 25,
+               "contos": 10
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "seu_nonato",
+          "texto": "Vai, que é a vez das brancas. Eu jogo com as duas. Estou perdendo."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "locutor",
+      "x": 0.365,
+      "y": 0.66,
+      "interactable": true,
+      "adversario": true,
+      "raioVisao": 50,
+      "pista": true,
+      "encontro": {
+       "fala": "ATENÇÃO, GALPÃO! Acabou de entrar um GORDÃO! É SÓ HOJE!",
+       "desvio": 0.45
+      },
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "locutor",
+           "texto": "(sem microfone, voz normal) Desculpa a gritaria. Eu falo baixo em casa. Minha esposa acha que eu sou tímido."
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "locutor",
+           "texto": "O violeiro? Me pediu para anunciar: “Moça de preto, seu par espera na fonte”. Foram DUAS. Eu narrei tudo. Foi a minha melhor audiência."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "locutor",
+          "texto": "Agora com licença: ESSA OFERTA É INACREDITÁVEL! ...porque não é verdade."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "seguranca",
+      "x": 0.645,
+      "y": 0.47,
+      "interactable": true,
+      "adversario": true,
+      "raioVisao": 48,
+      "pista": true,
+      "encontro": {
+       "fala": "Posso ajudar? (Ele já está te seguindo há três metros. Você entrou no galpão há dois.)",
+       "desvio": 0.45
+      },
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "seguranca",
+           "texto": "Beleza, você não ia levar nada. Nem eu levo. O desconto de funcionário é de dois por cento."
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "seguranca",
+           "texto": "Se eu ouvi alguém gritando socorro em ré menor? Ouvi. Achei que era a música ambiente."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "seguranca",
+          "texto": "Circulando. Eu também vou circular. A gente circula junto, sem querer."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "coach",
+      "x": 0.37,
+      "y": 0.915,
+      "interactable": true,
+      "adversario": true,
+      "raioVisao": 44,
+      "encontro": {
+       "fala": "VOCÊ! Senta aqui no banco da prosperidade! A primeira mentoria é por minha conta!",
+       "desvio": 0.5
+      },
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "coach",
+           "texto": "O do violão sentou aqui hoje. Falei para ele: “Dobre a meta!”. Ele dobrou. Olha no que deu."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "coach",
+          "texto": "(sussurrando para o espelho) Tubarão não dorme. Tubarão não dorme."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "berenice",
+      "x": 0.35,
+      "y": 0.475,
+      "interactable": true,
+      "label": "Encarar a dupla",
+      "requerFlag": "criptaAberta",
+      "corpo": 22,
+      "curioso": "💔",
+      "ateFlag": "duplaDerrotada",
+      "acaoCutscene": [
+       {
+        "acao": "escolha",
+        "personagem": "berenice",
+        "texto": "Voltaram? Trouxeram flores ou trouxeram desculpa?",
+        "opcoes": [
+         {
+          "texto": "Trouxemos o Gordão!",
+          "acoes": [
+           {
+            "acao": "batalha",
+            "inimigos": [
+             "berenice",
+             "soraia"
+            ],
+            "boss": "todos",
+            "titulo": "O ENCONTRO DUPLO",
+            "musica": "boss",
+            "contador": "derrotasDupla",
+            "mensagem": "“A gente ia só deixar ele de castigo. Mas já que vocês vieram... a noite é de casal.”",
+            "flagsVitoria": [
+             "duplaDerrotada"
+            ],
+            "vitoria": [
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "Tá, chega! Minha meia-calça rasgou. Era a boa."
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "E eu quebrei uma unha. Da mão que eu gosto."
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "Poh, moças... posso perguntar? Por que vocês não largam ele e pronto?",
+              "expressao": "confuso"
+             },
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "Silêncio. As duas se olham. Um corvo tosse.",
+              "nome": "Narrador"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "Sabe que... eu nem lembro mais dele direito? Eu fiquei o mês inteiro esperando a hora de falar mal dele com você."
+             },
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "(tira a franja do olho) ...eu também. Você foi o meu melhor encontro deste ano, Berê."
+             },
+             {
+              "acao": "fala",
+              "personagem": "octaviano",
+              "texto": "Elas se conheceram no encontro DELE e viraram melhores amigas.",
+              "expressao": "octaviano_rindo"
+             },
+             {
+              "acao": "fala",
+              "personagem": "cinegrafista",
+              "texto": "Se isso não ganhar prêmio, eu largo o cinema.",
+              "expressao": "camera_rindo"
+             },
+             {
+              "acao": "som",
+              "nome": "chave"
+             },
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "Clac. Clac. Os dois cadeados caem. A porta da Cripta sobe rangendo.",
+              "nome": "Narrador"
+             },
+             {
+              "acao": "spawn_npc",
+              "personagem": "lusga",
+              "visivel": true
+             },
+             {
+              "acao": "som",
+              "nome": "violao"
+             },
+             {
+              "acao": "fala",
+              "personagem": "lusga",
+              "texto": "GORDÃO! Três horas! TRÊS! Elas me fizeram tocar a mesma música até eu entender a letra!",
+              "expressao": "lusga_nervoso"
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "E entendeu?",
+              "expressao": "confuso"
+             },
+             {
+              "acao": "fala",
+              "personagem": "lusga",
+              "texto": "É sobre mim, mermão. Sempre foi sobre mim. Eu sou o refrão.",
+              "expressao": "lusga_normal"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "Lusga. A gente conversou."
+             },
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "Você está solto. E solteiro. As duas coisas são definitivas."
+             },
+             {
+              "acao": "fala",
+              "personagem": "lusga",
+              "texto": "Justo. Muito justo. ...A prima de vocês ainda usa coturno?",
+              "expressao": "lusga_esperto"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "LUSGA."
+             },
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "LUSGA."
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "Poh, mermão... ANDA.",
+              "expressao": "bravo"
+             },
+             {
+              "acao": "tirar_item",
+              "item": "fotos_cabine"
+             },
+             {
+              "acao": "tirar_item",
+              "item": "palheta_lusga"
+             },
+             {
+              "acao": "premio",
+              "item": "coturno",
+              "xp": 50,
+              "contos": 40
+             },
+             {
+              "acao": "set_flag",
+              "chave": "lusgaLivre",
+              "valor": true
+             },
+             {
+              "acao": "entrar_grupo",
+              "personagem": "lusga"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "A loja está aberta, tá? Amigo dele paga normal. Ele paga o triplo."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "texto": "Só estamos olhando a vitrine",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "soraia",
+            "texto": "Olhar é de graça. Ainda."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "soraia",
+      "x": 0.425,
+      "y": 0.475,
+      "interactable": true,
+      "label": "Encarar a dupla",
+      "requerFlag": "criptaAberta",
+      "ateFlag": "duplaDerrotada",
+      "corpo": 22,
+      "acaoCutscene": [
+       {
+        "acao": "escolha",
+        "personagem": "soraia",
+        "texto": "(não tira os olhos do celular) Fala.",
+        "opcoes": [
+         {
+          "texto": "Solta o Lusga!",
+          "acoes": [
+           {
+            "acao": "batalha",
+            "inimigos": [
+             "berenice",
+             "soraia"
+            ],
+            "boss": "todos",
+            "titulo": "O ENCONTRO DUPLO",
+            "musica": "boss",
+            "contador": "derrotasDupla",
+            "mensagem": "“A gente ia só deixar ele de castigo. Mas já que vocês vieram... a noite é de casal.”",
+            "flagsVitoria": [
+             "duplaDerrotada"
+            ],
+            "vitoria": [
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "Tá, chega! Minha meia-calça rasgou. Era a boa."
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "E eu quebrei uma unha. Da mão que eu gosto."
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "Poh, moças... posso perguntar? Por que vocês não largam ele e pronto?",
+              "expressao": "confuso"
+             },
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "Silêncio. As duas se olham. Um corvo tosse.",
+              "nome": "Narrador"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "Sabe que... eu nem lembro mais dele direito? Eu fiquei o mês inteiro esperando a hora de falar mal dele com você."
+             },
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "(tira a franja do olho) ...eu também. Você foi o meu melhor encontro deste ano, Berê."
+             },
+             {
+              "acao": "fala",
+              "personagem": "octaviano",
+              "texto": "Elas se conheceram no encontro DELE e viraram melhores amigas.",
+              "expressao": "octaviano_rindo"
+             },
+             {
+              "acao": "fala",
+              "personagem": "cinegrafista",
+              "texto": "Se isso não ganhar prêmio, eu largo o cinema.",
+              "expressao": "camera_rindo"
+             },
+             {
+              "acao": "som",
+              "nome": "chave"
+             },
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "Clac. Clac. Os dois cadeados caem. A porta da Cripta sobe rangendo.",
+              "nome": "Narrador"
+             },
+             {
+              "acao": "spawn_npc",
+              "personagem": "lusga",
+              "visivel": true
+             },
+             {
+              "acao": "som",
+              "nome": "violao"
+             },
+             {
+              "acao": "fala",
+              "personagem": "lusga",
+              "texto": "GORDÃO! Três horas! TRÊS! Elas me fizeram tocar a mesma música até eu entender a letra!",
+              "expressao": "lusga_nervoso"
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "E entendeu?",
+              "expressao": "confuso"
+             },
+             {
+              "acao": "fala",
+              "personagem": "lusga",
+              "texto": "É sobre mim, mermão. Sempre foi sobre mim. Eu sou o refrão.",
+              "expressao": "lusga_normal"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "Lusga. A gente conversou."
+             },
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "Você está solto. E solteiro. As duas coisas são definitivas."
+             },
+             {
+              "acao": "fala",
+              "personagem": "lusga",
+              "texto": "Justo. Muito justo. ...A prima de vocês ainda usa coturno?",
+              "expressao": "lusga_esperto"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "LUSGA."
+             },
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "LUSGA."
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "Poh, mermão... ANDA.",
+              "expressao": "bravo"
+             },
+             {
+              "acao": "tirar_item",
+              "item": "fotos_cabine"
+             },
+             {
+              "acao": "tirar_item",
+              "item": "palheta_lusga"
+             },
+             {
+              "acao": "premio",
+              "item": "coturno",
+              "xp": 50,
+              "contos": 40
+             },
+             {
+              "acao": "set_flag",
+              "chave": "lusgaLivre",
+              "valor": true
+             },
+             {
+              "acao": "entrar_grupo",
+              "personagem": "lusga"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "A loja está aberta, tá? Amigo dele paga normal. Ele paga o triplo."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "texto": "Nada não",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "soraia",
+            "texto": "Foi o que ele disse também."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "lusga",
+      "x": 0.387,
+      "y": 0.5,
+      "visible": false,
+      "interactable": false,
+      "requerFlag": "criptaAberta",
+      "ateFlag": "lusgaLivre",
+      "direcaoCardeal": "baixo"
+     }
+    ],
+    "props": [
+     {
+      "id": "cabine",
+      "name": "Cabine de Fotos",
+      "x": 0.279,
+      "y": 0.69,
+      "interactable": true,
+      "label": "Examinar a cabine",
+      "curioso": true,
+      "alcance": 64,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Tem uma tira de fotos presa na saída.",
+           "expressao": "confuso"
+          },
+          {
+           "acao": "fala",
+           "personagem": "narrador",
+           "texto": "Foto 1: Lusga e uma grandona de cabelo roxo, sorrindo. Foto 2: Lusga e uma magrela de cabelo verde, sorrindo.",
+           "nome": "Narrador"
+          },
+          {
+           "acao": "fala",
+           "personagem": "narrador",
+           "texto": "Foto 3: Lusga no meio das DUAS. Só elas sorriem. Foto 4: a cortina balançando e um tênis no ar.",
+           "nome": "Narrador"
+          },
+          {
+           "acao": "fala",
+           "personagem": "cinegrafista",
+           "texto": "Enquadramento perfeito. Que narrativa!",
+           "expressao": "camera_rindo"
+          },
+          {
+           "acao": "premio",
+           "item": "fotos_cabine"
+          },
+          {
+           "acao": "set_flag",
+           "chave": "rota2",
+           "valor": true
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "rota2",
+           "xp": 30
+          },
+          {
+           "acao": "aviso",
+           "texto": "Roteiro do Lusga: 📸 cabine ✓"
+          },
+          {
+           "acao": "se",
+           "flag": [
+            "rota1",
+            "rota2",
+            "rota3",
+            "!roteiroCompleto"
+           ],
+           "entao": [
+            {
+             "acao": "fala",
+             "personagem": "rodrigo",
+             "texto": "Churros, foto, música na fonte... e o roteiro termina na lojinha de anel. Que é a CRIPTA.",
+             "expressao": "confuso"
+            },
+            {
+             "acao": "fala",
+             "personagem": "cinegrafista",
+             "texto": "Porta de ferro. Dois cadeados. E alguém tocando violão lá dentro, bem baixinho.",
+             "expressao": "camera_focado"
+            },
+            {
+             "acao": "som",
+             "nome": "violao"
+            },
+            {
+             "acao": "set_flag",
+             "chave": "roteiroCompleto",
+             "valor": true
+            }
+           ],
+           "senao": []
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Tirei uma minha. Saí de olho fechado nas quatro.",
+          "expressao": "convencido"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "fonte_calcadao",
+      "name": "Fonte Velha",
+      "x": 0.5,
+      "y": 0.77,
+      "interactable": true,
+      "label": "Examinar a fonte",
+      "curioso": true,
+      "alcance": 54,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "A fonte do calçadão antigo. Deixaram ela aqui quando fecharam o galpão em volta.",
+           "expressao": "confuso"
+          },
+          {
+           "acao": "fala",
+           "personagem": "narrador",
+           "texto": "Na borda: uma palheta mordida, uma rosa pisada por dois tamanhos de coturno e um papel com letra de música.",
+           "nome": "Narrador"
+          },
+          {
+           "acao": "fala",
+           "personagem": "narrador",
+           "texto": "No papel, o nome “BERÊ” está riscado e embaixo está escrito “SOSÔ”. Embaixo, “BERÊ” de novo. E depois só “socorro”.",
+           "nome": "Narrador"
+          },
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "texto": "Ele cantou a MESMA música para as duas. Só trocou o nome. Que gênio. Que idiota.",
+           "expressao": "octaviano_rindo"
+          },
+          {
+           "acao": "premio",
+           "item": "palheta_lusga"
+          },
+          {
+           "acao": "set_flag",
+           "chave": "rota3",
+           "valor": true
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "rota3",
+           "xp": 30
+          },
+          {
+           "acao": "aviso",
+           "texto": "Roteiro do Lusga: 🎸 fonte ✓"
+          },
+          {
+           "acao": "se",
+           "flag": [
+            "rota1",
+            "rota2",
+            "rota3",
+            "!roteiroCompleto"
+           ],
+           "entao": [
+            {
+             "acao": "fala",
+             "personagem": "rodrigo",
+             "texto": "Churros, foto, música na fonte... e o roteiro termina na lojinha de anel. Que é a CRIPTA.",
+             "expressao": "confuso"
+            },
+            {
+             "acao": "fala",
+             "personagem": "cinegrafista",
+             "texto": "Porta de ferro. Dois cadeados. E alguém tocando violão lá dentro, bem baixinho.",
+             "expressao": "camera_focado"
+            },
+            {
+             "acao": "som",
+             "nome": "violao"
+            },
+            {
+             "acao": "set_flag",
+             "chave": "roteiroCompleto",
+             "valor": true
+            }
+           ],
+           "senao": []
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Joguei uma moeda. Pedi que ele aprenda. A moeda voltou.",
+          "expressao": "confuso"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "cripta_porta",
+      "name": "Porta da Cripta",
+      "x": 0.318,
+      "y": 0.4,
+      "interactable": true,
+      "label": "Examinar a porta de ferro",
+      "curioso": true,
+      "alcance": 60,
+      "ateFlag": "roteiroCompleto",
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "narrador",
+           "texto": "“CRIPTA — acessórios, velas e assuntos inacabados”. Fechada com dois cadeados: um roxo, um verde.",
+           "nome": "Narrador"
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Deve ser promoção de cadeado.",
+           "expressao": "convencido"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "narrador",
+          "texto": "Um acorde de violão escapa por baixo da porta. Ou um gemido. Difícil dizer, com ele.",
+          "nome": "Narrador"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "cripta_bater",
+      "name": "Porta da Cripta",
+      "x": 0.318,
+      "y": 0.4,
+      "interactable": true,
+      "label": "Bater na Cripta",
+      "curioso": "💔",
+      "alcance": 60,
+      "requerFlag": "roteiroCompleto",
+      "ateFlag": "criptaAberta",
+      "acaoCutscene": [
+       {
+        "acao": "fala",
+        "personagem": "narrador",
+        "texto": "*TOC TOC TOC*",
+        "nome": "Narrador"
+       },
+       {
+        "acao": "fala",
+        "personagem": "lusga",
+        "texto": "(abafado) Está OCUPADO! Digo... SOCORRO! Digo... quem é?",
+        "expressao": "lusga_nervoso"
+       },
+       {
+        "acao": "fala",
+        "personagem": "rodrigo",
+        "texto": "Poh, mermão... Lusga? É o Gordão!",
+        "expressao": "confuso"
+       },
+       {
+        "acao": "fala",
+        "personagem": "lusga",
+        "texto": "(abafado) GORDÃO! Escuta: eu marquei às oito com a Berê e às oito com a Sosô. Uma era para ser quinta!",
+        "expressao": "lusga_nervoso"
+       },
+       {
+        "acao": "fala",
+        "personagem": "octaviano",
+        "texto": "Hoje é quinta.",
+        "expressao": "octaviano_manipulador"
+       },
+       {
+        "acao": "fala",
+        "personagem": "lusga",
+        "texto": "(abafado) Então era para ser sexta! Não importa! Elas se conheceram na fila do churros, Gordão. NA FILA DO CHURROS!",
+        "expressao": "lusga_nervoso"
+       },
+       {
+        "acao": "tremer_tela",
+        "duracao": 450
+       },
+       {
+        "acao": "set_flag",
+        "chave": "criptaAberta",
+        "valor": true
+       },
+       {
+        "acao": "sincronizar"
+       },
+       {
+        "acao": "musica",
+        "cena": "boss"
+       },
+       {
+        "acao": "fala",
+        "personagem": "berenice",
+        "texto": "Perderam alguma coisa, gracinhas?"
+       },
+       {
+        "acao": "fala",
+        "personagem": "soraia",
+        "texto": "(sem tirar os olhos do celular) Deve ser a torcida dele."
+       },
+       {
+        "acao": "fala",
+        "personagem": "rodrigo",
+        "texto": "Boa noite! A gente veio buscar o nosso amigo.",
+        "expressao": "convencido"
+       },
+       {
+        "acao": "fala",
+        "personagem": "berenice",
+        "texto": "O NOSSO amigo. Ele prometeu uma música exclusiva para mim."
+       },
+       {
+        "acao": "fala",
+        "personagem": "soraia",
+        "texto": "E uma música exclusiva para mim. A MESMA música. Com o MESMO “exclusiva” no meio."
+       },
+       {
+        "acao": "fala",
+        "personagem": "berenice",
+        "texto": "Então a gente prendeu ele aí dentro até ele compor duas."
+       },
+       {
+        "acao": "fala",
+        "personagem": "cinegrafista",
+        "texto": "Eu estou filmando isso em 4K.",
+        "expressao": "camera_focado"
+       },
+       {
+        "acao": "escolha",
+        "personagem": "rodrigo",
+        "texto": "Poh, mermão... e agora?",
+        "opcoes": [
+         {
+          "texto": "“Moças, ele não vale isso.”",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "soraia",
+            "texto": "A gente SABE. É uma questão de princípio."
+           },
+           {
+            "acao": "batalha",
+            "inimigos": [
+             "berenice",
+             "soraia"
+            ],
+            "boss": "todos",
+            "titulo": "O ENCONTRO DUPLO",
+            "musica": "boss",
+            "contador": "derrotasDupla",
+            "mensagem": "“A gente ia só deixar ele de castigo. Mas já que vocês vieram... a noite é de casal.”",
+            "flagsVitoria": [
+             "duplaDerrotada"
+            ],
+            "vitoria": [
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "Tá, chega! Minha meia-calça rasgou. Era a boa."
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "E eu quebrei uma unha. Da mão que eu gosto."
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "Poh, moças... posso perguntar? Por que vocês não largam ele e pronto?",
+              "expressao": "confuso"
+             },
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "Silêncio. As duas se olham. Um corvo tosse.",
+              "nome": "Narrador"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "Sabe que... eu nem lembro mais dele direito? Eu fiquei o mês inteiro esperando a hora de falar mal dele com você."
+             },
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "(tira a franja do olho) ...eu também. Você foi o meu melhor encontro deste ano, Berê."
+             },
+             {
+              "acao": "fala",
+              "personagem": "octaviano",
+              "texto": "Elas se conheceram no encontro DELE e viraram melhores amigas.",
+              "expressao": "octaviano_rindo"
+             },
+             {
+              "acao": "fala",
+              "personagem": "cinegrafista",
+              "texto": "Se isso não ganhar prêmio, eu largo o cinema.",
+              "expressao": "camera_rindo"
+             },
+             {
+              "acao": "som",
+              "nome": "chave"
+             },
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "Clac. Clac. Os dois cadeados caem. A porta da Cripta sobe rangendo.",
+              "nome": "Narrador"
+             },
+             {
+              "acao": "spawn_npc",
+              "personagem": "lusga",
+              "visivel": true
+             },
+             {
+              "acao": "som",
+              "nome": "violao"
+             },
+             {
+              "acao": "fala",
+              "personagem": "lusga",
+              "texto": "GORDÃO! Três horas! TRÊS! Elas me fizeram tocar a mesma música até eu entender a letra!",
+              "expressao": "lusga_nervoso"
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "E entendeu?",
+              "expressao": "confuso"
+             },
+             {
+              "acao": "fala",
+              "personagem": "lusga",
+              "texto": "É sobre mim, mermão. Sempre foi sobre mim. Eu sou o refrão.",
+              "expressao": "lusga_normal"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "Lusga. A gente conversou."
+             },
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "Você está solto. E solteiro. As duas coisas são definitivas."
+             },
+             {
+              "acao": "fala",
+              "personagem": "lusga",
+              "texto": "Justo. Muito justo. ...A prima de vocês ainda usa coturno?",
+              "expressao": "lusga_esperto"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "LUSGA."
+             },
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "LUSGA."
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "Poh, mermão... ANDA.",
+              "expressao": "bravo"
+             },
+             {
+              "acao": "tirar_item",
+              "item": "fotos_cabine"
+             },
+             {
+              "acao": "tirar_item",
+              "item": "palheta_lusga"
+             },
+             {
+              "acao": "premio",
+              "item": "coturno",
+              "xp": 50,
+              "contos": 40
+             },
+             {
+              "acao": "set_flag",
+              "chave": "lusgaLivre",
+              "valor": true
+             },
+             {
+              "acao": "entrar_grupo",
+              "personagem": "lusga"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "A loja está aberta, tá? Amigo dele paga normal. Ele paga o triplo."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "texto": "“Ele também prometeu uma música pra mim.”",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "As duas olham para o Gordão com um segundo de pena.",
+            "nome": "Narrador"
+           },
+           {
+            "acao": "fala",
+            "personagem": "berenice",
+            "texto": "...não. Nem vem. Sosô, segura o meu corvo."
+           },
+           {
+            "acao": "batalha",
+            "inimigos": [
+             "berenice",
+             "soraia"
+            ],
+            "boss": "todos",
+            "titulo": "O ENCONTRO DUPLO",
+            "musica": "boss",
+            "contador": "derrotasDupla",
+            "mensagem": "“A gente ia só deixar ele de castigo. Mas já que vocês vieram... a noite é de casal.”",
+            "flagsVitoria": [
+             "duplaDerrotada"
+            ],
+            "vitoria": [
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "Tá, chega! Minha meia-calça rasgou. Era a boa."
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "E eu quebrei uma unha. Da mão que eu gosto."
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "Poh, moças... posso perguntar? Por que vocês não largam ele e pronto?",
+              "expressao": "confuso"
+             },
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "Silêncio. As duas se olham. Um corvo tosse.",
+              "nome": "Narrador"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "Sabe que... eu nem lembro mais dele direito? Eu fiquei o mês inteiro esperando a hora de falar mal dele com você."
+             },
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "(tira a franja do olho) ...eu também. Você foi o meu melhor encontro deste ano, Berê."
+             },
+             {
+              "acao": "fala",
+              "personagem": "octaviano",
+              "texto": "Elas se conheceram no encontro DELE e viraram melhores amigas.",
+              "expressao": "octaviano_rindo"
+             },
+             {
+              "acao": "fala",
+              "personagem": "cinegrafista",
+              "texto": "Se isso não ganhar prêmio, eu largo o cinema.",
+              "expressao": "camera_rindo"
+             },
+             {
+              "acao": "som",
+              "nome": "chave"
+             },
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "Clac. Clac. Os dois cadeados caem. A porta da Cripta sobe rangendo.",
+              "nome": "Narrador"
+             },
+             {
+              "acao": "spawn_npc",
+              "personagem": "lusga",
+              "visivel": true
+             },
+             {
+              "acao": "som",
+              "nome": "violao"
+             },
+             {
+              "acao": "fala",
+              "personagem": "lusga",
+              "texto": "GORDÃO! Três horas! TRÊS! Elas me fizeram tocar a mesma música até eu entender a letra!",
+              "expressao": "lusga_nervoso"
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "E entendeu?",
+              "expressao": "confuso"
+             },
+             {
+              "acao": "fala",
+              "personagem": "lusga",
+              "texto": "É sobre mim, mermão. Sempre foi sobre mim. Eu sou o refrão.",
+              "expressao": "lusga_normal"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "Lusga. A gente conversou."
+             },
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "Você está solto. E solteiro. As duas coisas são definitivas."
+             },
+             {
+              "acao": "fala",
+              "personagem": "lusga",
+              "texto": "Justo. Muito justo. ...A prima de vocês ainda usa coturno?",
+              "expressao": "lusga_esperto"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "LUSGA."
+             },
+             {
+              "acao": "fala",
+              "personagem": "soraia",
+              "texto": "LUSGA."
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "Poh, mermão... ANDA.",
+              "expressao": "bravo"
+             },
+             {
+              "acao": "tirar_item",
+              "item": "fotos_cabine"
+             },
+             {
+              "acao": "tirar_item",
+              "item": "palheta_lusga"
+             },
+             {
+              "acao": "premio",
+              "item": "coturno",
+              "xp": 50,
+              "contos": 40
+             },
+             {
+              "acao": "set_flag",
+              "chave": "lusgaLivre",
+              "valor": true
+             },
+             {
+              "acao": "entrar_grupo",
+              "personagem": "lusga"
+             },
+             {
+              "acao": "fala",
+              "personagem": "berenice",
+              "texto": "A loja está aberta, tá? Amigo dele paga normal. Ele paga o triplo."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "texto": "Preparar melhor o grupo antes",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "berenice",
+            "texto": "Vai lá. Ele não vai a lugar nenhum."
+           },
+           {
+            "acao": "fala",
+            "personagem": "soraia",
+            "texto": "Literalmente."
+           }
+          ]
+         }
+        ],
+        "expressao": "arrepio"
+       }
+      ]
+     },
+     {
+      "id": "cripta_loja",
+      "name": "CRIPTA",
+      "x": 0.318,
+      "y": 0.4,
+      "interactable": true,
+      "label": "Comprar na Cripta",
+      "curioso": "🦇",
+      "alcance": 60,
+      "requerFlag": "lusgaLivre",
+      "loja": "cripta"
+     },
+     {
+      "id": "sebo",
+      "name": "Sebo do Vinil",
+      "x": 0.62,
+      "y": 0.4,
+      "interactable": true,
+      "label": "Entrar no sebo",
+      "curioso": "💿",
+      "alcance": 52,
+      "loja": "sebo"
+     },
+     {
+      "id": "banca_fruta",
+      "name": "Banca de Frutas de Cera",
+      "x": 0.715,
+      "y": 0.685,
+      "interactable": true,
+      "label": "Examinar a banca",
+      "alcance": 60,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "narrador",
+           "texto": "Placa: “3 POR 10. 1 POR 10 TAMBÉM. PRODUTO DECORATIVO”.",
+           "nome": "Narrador"
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Matemática de feira é outra ciência. Já mordi uma.",
+           "expressao": "convencido"
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "fruta",
+           "xp": 8
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Era de cera. Já engoli. Bom retrogosto de vela.",
+          "expressao": "arrepio"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "churros_loja",
+      "name": "Carrinho de Churros",
+      "x": 0.19,
+      "y": 0.945,
+      "interactable": true,
+      "label": "Comprar lanche",
+      "curioso": "🥖",
+      "alcance": 56,
+      "loja": "churros"
+     },
+     {
+      "id": "lixeira_c",
+      "name": "Lixeira",
+      "x": 0.94,
+      "y": 0.93,
+      "interactable": true,
+      "label": "Fuçar a lixeira",
+      "curioso": true,
+      "alcance": 46,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Só vou olhar. Não é porque eu estou fuçando que eu sou um guaxinim.",
+           "expressao": "convencido"
+          },
+          {
+           "acao": "fala",
+           "personagem": "narrador",
+           "texto": "Você acha um guaraná lacrado, onze rascunhos da mesma música e um guaxinim. O guaxinim entende.",
+           "nome": "Narrador"
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "lixeira",
+           "xp": 12,
+           "item": "guarana"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "narrador",
+          "texto": "O guaxinim está de atendimento encerrado.",
+          "nome": "Narrador"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "cutscene": [
+     {
+      "acao": "musica",
+      "cena": "calcadao"
+     },
+     {
+      "acao": "panorama",
+      "texto": "CALÇARALHO URBANOIDE • O GALPÃO",
+      "camera": [
+       [
+        0.3,
+        0.36,
+        1.35
+       ],
+       [
+        0.62,
+        0.56,
+        1.35
+       ]
+      ]
+     },
+     {
+      "acao": "fala",
+      "personagem": "rodrigo",
+      "texto": "Poh, mermão... botaram um TETO no calçadão? O piso ainda é o mesmo!",
+      "expressao": "confuso"
+     },
+     {
+      "acao": "fala",
+      "personagem": "octaviano",
+      "texto": "Era um calçadão gigante, que subia até a rua de cima. Aí alguém alugou o ar.",
+      "expressao": "octaviano_manipulador"
+     },
+     {
+      "acao": "fala",
+      "personagem": "octaviano",
+      "texto": "Escuta: o Lusga tem UM roteiro de encontro. Sempre igual. Churros com duas colheres, foto na cabine e música na fonte. É só refazer.",
+      "expressao": "octaviano_manipulador"
+     },
+     {
+      "acao": "fala",
+      "personagem": "cinegrafista",
+      "texto": "E depois da música?",
+      "expressao": "camera_tedio"
+     },
+     {
+      "acao": "fala",
+      "personagem": "octaviano",
+      "texto": "Depois ninguém sabe. Nunca deu certo até essa parte.",
+      "expressao": "octaviano_nervoso"
+     }
+    ],
+    "doors": [
+     {
+      "id": "volta_augusta",
+      "x": 0,
+      "y": 0.4,
+      "w": 0.045,
+      "h": 0.56,
+      "label": "Voltar para a Augusta",
+      "proximaCena": "augusta",
+      "spawn": {
+       "x": 0.885,
+       "y": 0.46
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,2035 @@
+{
+ "personagens": {
+  "tiao": {
+   "name": "Tião Tem-de-Tudo",
+   "spriteId": "tiao",
+   "faceId": "tiao",
+   "palette": "tiao"
+  },
+  "cobrador": {
+   "name": "Cobrador do Carnê",
+   "spriteId": "cobrador",
+   "faceId": "cobrador",
+   "palette": "cobrador"
+  },
+  "coach": {
+   "name": "Coach Quântico",
+   "spriteId": "coach",
+   "faceId": "coach",
+   "palette": "coach"
+  },
+  "rifa": {
+   "name": "Moço da Rifa",
+   "spriteId": "rifa",
+   "faceId": "rifa",
+   "palette": "rifa"
+  },
+  "gato": {
+   "name": "Gato do Barril",
+   "spriteId": "gato",
+   "faceId": "gato",
+   "palette": "gato"
+  },
+  "caramelo": {
+   "name": "Caramelo",
+   "spriteId": "caramelo",
+   "faceId": "caramelo",
+   "palette": "caramelo"
+  },
+  "pombo": {
+   "name": "Pombo Fiscal",
+   "spriteId": "pombo",
+   "faceId": "pombo",
+   "palette": "pombo"
+  },
+  "voz": {
+   "name": "Voz no Orelhão",
+   "spriteId": "voz",
+   "faceId": "voz",
+   "palette": "voz"
+  },
+  "senhora": {
+   "name": "Dona Jurema",
+   "spriteId": "senhora",
+   "faceId": "senhora",
+   "palette": "senhora"
+  },
+  "motoboy": {
+   "name": "Motoboy",
+   "spriteId": "motoboy",
+   "faceId": "motoboy",
+   "palette": "motoboy"
+  },
+  "lusga": {
+   "name": "Lusga",
+   "spriteId": "lusga",
+   "faceId": "lusga",
+   "palette": "lusga"
+  },
+  "vizinho": {
+   "name": "Vizinho",
+   "spriteId": "vizinho",
+   "faceId": "vizinho",
+   "palette": "vizinho"
+  }
+ },
+ "dialogoPaleta": {
+  "tiao": {
+   "nome": "#ffb0a6",
+   "borda": "#e0736b",
+   "texto": "#ffffff",
+   "destaque": "#ffb0a6"
+  },
+  "cobrador": {
+   "nome": "#b8c8ff",
+   "borda": "#6f86c9",
+   "texto": "#ffffff",
+   "destaque": "#b8c8ff"
+  },
+  "coach": {
+   "nome": "#9ff3ea",
+   "borda": "#3fc7bb",
+   "texto": "#ffffff",
+   "destaque": "#9ff3ea"
+  },
+  "rifa": {
+   "nome": "#ffc994",
+   "borda": "#e08a3e",
+   "texto": "#ffffff",
+   "destaque": "#ffc994"
+  },
+  "gato": {
+   "nome": "#f2dcb0",
+   "borda": "#b59a6a",
+   "texto": "#ffffff",
+   "destaque": "#f2dcb0"
+  },
+  "caramelo": {
+   "nome": "#ffd79a",
+   "borda": "#d29a4a",
+   "texto": "#ffffff",
+   "destaque": "#ffd79a"
+  },
+  "pombo": {
+   "nome": "#d5deee",
+   "borda": "#8d98ad",
+   "texto": "#ffffff",
+   "destaque": "#d5deee"
+  },
+  "voz": {
+   "nome": "#a8f5bf",
+   "borda": "#58c27a",
+   "texto": "#ffffff",
+   "destaque": "#a8f5bf"
+  },
+  "senhora": {
+   "nome": "#eac0f5",
+   "borda": "#c17ad1",
+   "texto": "#ffffff",
+   "destaque": "#eac0f5"
+  },
+  "motoboy": {
+   "nome": "#ffb3b3",
+   "borda": "#d25555",
+   "texto": "#ffffff",
+   "destaque": "#ffb3b3"
+  },
+  "lusga": {
+   "nome": "#ffd0a0",
+   "borda": "#c98a4a",
+   "texto": "#ffffff",
+   "destaque": "#ffd0a0"
+  },
+  "vizinho": {
+   "nome": "#d6e2ee",
+   "borda": "#8aa0b5",
+   "texto": "#ffffff",
+   "destaque": "#d6e2ee"
+  }
+ },
+ "eventos": [
+  {
+   "id": "cobrador",
+   "peso": 2,
+   "acoes": [
+    {
+     "acao": "escolha",
+     "personagem": "cobrador",
+     "texto": "Boa tarde! Rodrigo, né? É sobre aquela TV de 2009. Faltam só trinta e sete parcelas.",
+     "opcoes": [
+      {
+       "texto": "“Rodrigo? Nunca vi.”",
+       "acoes": [
+        {
+         "acao": "sortear",
+         "opcoes": [
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "cobrador",
+             "texto": "Ah, desculpe. O senhor parece muito. Até no RG que está no seu bolso."
+            },
+            {
+             "acao": "batalha",
+             "inimigos": [
+              "cobrador"
+             ],
+             "aleatorio": true,
+             "fugir": true,
+             "vitoria": [],
+             "fuga": []
+            }
+           ]
+          },
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "cobrador",
+             "texto": "Se vir ele, fala que o carnê está com saudade."
+            },
+            {
+             "acao": "fala",
+             "personagem": "rodrigo",
+             "texto": "Pode deixar. Cara feio, esse Rodrigo.",
+             "expressao": "convencido"
+            },
+            {
+             "acao": "premio",
+             "xp": 12
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "texto": "Pagar uma parcela",
+       "acoes": [
+        {
+         "acao": "premio",
+         "contos": -12
+        },
+        {
+         "acao": "fala",
+         "personagem": "cobrador",
+         "texto": "Obrigado! Agora faltam trinta e oito. Juros."
+        },
+        {
+         "acao": "premio",
+         "xp": 18
+        }
+       ],
+       "se": "contos:12",
+       "nota": "12 contos"
+      },
+      {
+       "texto": "Encarar",
+       "acoes": [
+        {
+         "acao": "batalha",
+         "inimigos": [
+          "cobrador"
+         ],
+         "aleatorio": true,
+         "fugir": true,
+         "vitoria": [],
+         "fuga": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coach",
+   "peso": 2,
+   "acoes": [
+    {
+     "acao": "escolha",
+     "personagem": "coach",
+     "texto": "PARA TUDO! Sinto uma energia de boleto atrasado nesse grupo. Você acorda às quatro da manhã?",
+     "opcoes": [
+      {
+       "texto": "“Às quatro eu tô indo dormir.”",
+       "acoes": [
+        {
+         "acao": "fala",
+         "personagem": "coach",
+         "texto": "Isso é ESCASSEZ! Deixa eu destravar você!"
+        },
+        {
+         "acao": "batalha",
+         "inimigos": [
+          "coach"
+         ],
+         "aleatorio": true,
+         "fugir": true,
+         "vitoria": [],
+         "fuga": []
+        }
+       ]
+      },
+      {
+       "texto": "Fazer o curso grátis",
+       "acoes": [
+        {
+         "acao": "fala",
+         "personagem": "narrador",
+         "texto": "O curso grátis dura quarenta minutos. O conteúdo é o endereço do curso pago.",
+         "nome": "Narrador"
+        },
+        {
+         "acao": "cansar",
+         "valor": 0.1
+        },
+        {
+         "acao": "premio",
+         "xp": 24
+        }
+       ]
+      },
+      {
+       "texto": "Pedir desconto na vida",
+       "acoes": [
+        {
+         "acao": "se",
+         "flag": "ativo:octaviano",
+         "entao": [
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "texto": "Doutor Octaviano, coach de coaches. O seu chacra fiscal está irregular.",
+           "expressao": "octaviano_manipulador"
+          },
+          {
+           "acao": "fala",
+           "personagem": "coach",
+           "texto": "...o senhor atende por convênio?"
+          },
+          {
+           "acao": "premio",
+           "xp": 18,
+           "contos": 14
+          }
+         ],
+         "senao": [
+          {
+           "acao": "fala",
+           "personagem": "coach",
+           "texto": "O universo não dá desconto, guerreiro!"
+          },
+          {
+           "acao": "batalha",
+           "inimigos": [
+            "coach"
+           ],
+           "aleatorio": true,
+           "fugir": true,
+           "vitoria": [],
+           "fuga": []
+          }
+         ]
+        }
+       ],
+       "nota": "com o Octaviano rende mais"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rifa",
+   "peso": 2,
+   "acoes": [
+    {
+     "acao": "escolha",
+     "personagem": "rifa",
+     "texto": "Ajuda a minha formatura? Rifa de um frango assado. Só cinco contos. Falta vender do 1 ao 100.",
+     "opcoes": [
+      {
+       "texto": "Comprar um número",
+       "acoes": [
+        {
+         "acao": "premio",
+         "contos": -5
+        },
+        {
+         "acao": "sortear",
+         "opcoes": [
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "narrador",
+             "texto": "VOCÊ GANHOU O FRANGO! Ele estava sendo segurado por outro homem, que não ficou feliz.",
+             "nome": "Narrador"
+            },
+            {
+             "acao": "premio",
+             "item": "pf"
+            }
+           ]
+          },
+          {
+           "peso": 3,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "rifa",
+             "texto": "Ih, saiu o número do meu primo. De novo. Que sorte tem esse menino!"
+            }
+           ]
+          },
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "rifa",
+             "texto": "Deu empate. Toma os cinco de volta e uma coxinha."
+            },
+            {
+             "acao": "premio",
+             "contos": 5,
+             "item": "coxinha"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "se": "contos:5",
+       "nota": "5 contos"
+      },
+      {
+       "texto": "Perguntar formatura de quê",
+       "acoes": [
+        {
+         "acao": "fala",
+         "personagem": "rifa",
+         "texto": "De... de formando. Olha, ou compra ou a gente resolve!"
+        },
+        {
+         "acao": "batalha",
+         "inimigos": [
+          "rifa"
+         ],
+         "aleatorio": true,
+         "fugir": true,
+         "vitoria": [],
+         "fuga": []
+        }
+       ]
+      },
+      {
+       "texto": "Fugir andando rápido",
+       "acoes": [
+        {
+         "acao": "sortear",
+         "opcoes": [
+          {
+           "peso": 2,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "rodrigo",
+             "texto": "Anda que nem banco: olha para frente e finge que não ouviu.",
+             "expressao": "convencido"
+            }
+           ]
+          },
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "batalha",
+             "inimigos": [
+              "rifa"
+             ],
+             "aleatorio": true,
+             "fugir": true,
+             "vitoria": [],
+             "fuga": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pombo",
+   "peso": 2,
+   "acoes": [
+    {
+     "acao": "fala",
+     "personagem": "pombo",
+     "texto": "Prrru. (tradução: documento, por favor.)"
+    },
+    {
+     "acao": "escolha",
+     "personagem": "pombo",
+     "texto": "(Um pombo de bonezinho bloqueia a calçada. Ele leva o cargo a sério.)",
+     "opcoes": [
+      {
+       "texto": "Mostrar o documento",
+       "acoes": [
+        {
+         "acao": "sortear",
+         "opcoes": [
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "narrador",
+             "texto": "O pombo carimba o documento. Você prefere não pensar com o quê.",
+             "nome": "Narrador"
+            },
+            {
+             "acao": "premio",
+             "xp": 14
+            }
+           ]
+          },
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "narrador",
+             "texto": "O documento está vencido. O pombo chama reforço: ele mesmo, mais bravo.",
+             "nome": "Narrador"
+            },
+            {
+             "acao": "batalha",
+             "inimigos": [
+              "pombo"
+             ],
+             "aleatorio": true,
+             "fugir": true,
+             "vitoria": [],
+             "fuga": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "texto": "Jogar pipoca para o outro lado",
+       "acoes": [
+        {
+         "acao": "fala",
+         "personagem": "narrador",
+         "texto": "Corrupção ativa de pombo. Funciona perfeitamente.",
+         "nome": "Narrador"
+        },
+        {
+         "acao": "premio",
+         "xp": 10
+        }
+       ]
+      },
+      {
+       "texto": "Encarar o pombo",
+       "acoes": [
+        {
+         "acao": "batalha",
+         "inimigos": [
+          "pombo"
+         ],
+         "aleatorio": true,
+         "fugir": true,
+         "vitoria": [],
+         "fuga": [],
+         "mensagem": "Cidade contra homem. Pombo contra Gordão."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "senhora",
+   "peso": 2,
+   "acoes": [
+    {
+     "acao": "escolha",
+     "personagem": "senhora",
+     "texto": "Meu filho, me ajuda a atravessar? Eu fico nervosa com carro.",
+     "opcoes": [
+      {
+       "texto": "Ajudar",
+       "acoes": [
+        {
+         "acao": "fala",
+         "personagem": "narrador",
+         "texto": "Vocês atravessam. Ela conta da neta, da novela e do joelho. São quatro faixas. Leva onze minutos.",
+         "nome": "Narrador"
+        },
+        {
+         "acao": "sortear",
+         "opcoes": [
+          {
+           "peso": 3,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "senhora",
+             "texto": "Deus te abençoe! Toma para o lanche."
+            },
+            {
+             "acao": "premio",
+             "xp": 14,
+             "contos": 10
+            }
+           ]
+          },
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "senhora",
+             "texto": "Obrigada! Agora me leva de volta, que eu morava do outro lado."
+            },
+            {
+             "acao": "cansar",
+             "valor": 0.06
+            },
+            {
+             "acao": "premio",
+             "xp": 26,
+             "item": "cafe"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "texto": "“Estou atrasado para o meu último rolê.”",
+       "acoes": [
+        {
+         "acao": "fala",
+         "personagem": "senhora",
+         "texto": "Último rolê, com essa saúde? Esse médico seu é ator, meu filho."
+        },
+        {
+         "acao": "fala",
+         "personagem": "octaviano",
+         "texto": "VAMOS EMBORA, RODRIGO.",
+         "expressao": "octaviano_nervoso"
+        },
+        {
+         "acao": "premio_unico",
+         "chave": "senhora_pista",
+         "xp": 25
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ovo",
+   "peso": 2,
+   "acoes": [
+    {
+     "acao": "fala",
+     "personagem": "narrador",
+     "texto": "“OLHA O OVO! TRINTA OVOS POR DEZ REAIS! É SÓ ATÉ ACABAR!”",
+     "nome": "Narrador"
+    },
+    {
+     "acao": "escolha",
+     "personagem": "narrador",
+     "texto": "O carro do ovo passa a quatro por hora, a cento e vinte decibéis.",
+     "opcoes": [
+      {
+       "texto": "Correr atrás",
+       "acoes": [
+        {
+         "acao": "sortear",
+         "opcoes": [
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "rodrigo",
+             "texto": "CONSEGUI! E só quebrei vinte e nove.",
+             "expressao": "convencido"
+            },
+            {
+             "acao": "premio",
+             "xp": 12,
+             "item": "cafe"
+            }
+           ]
+          },
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "rodrigo",
+             "texto": "Poh, mermão... perdi uma corrida para um ovo.",
+             "expressao": "arrepio"
+            },
+            {
+             "acao": "cansar",
+             "valor": 0.07
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "texto": "Pedir para abaixar o som",
+       "acoes": [
+        {
+         "acao": "fala",
+         "personagem": "narrador",
+         "texto": "Ele aumenta. Agora também vende pamonha.",
+         "nome": "Narrador"
+        },
+        {
+         "acao": "premio",
+         "xp": 6
+        }
+       ]
+      },
+      {
+       "texto": "Dançar no ritmo",
+       "acoes": [
+        {
+         "acao": "fala",
+         "personagem": "cinegrafista",
+         "texto": "Isso vai para o trailer.",
+         "expressao": "camera_rindo"
+        },
+        {
+         "acao": "premio",
+         "xp": 14
+        }
+       ]
+      }
+     ],
+     "nome": "Carro do Ovo"
+    }
+   ]
+  },
+  {
+   "id": "pix",
+   "peso": 1,
+   "acoes": [
+    {
+     "acao": "fala",
+     "personagem": "narrador",
+     "texto": "Plim! Gordão recebeu um Pix de 20 contos de “JUCILENE UNHAS E CÍLIOS”.",
+     "nome": "Narrador"
+    },
+    {
+     "acao": "escolha",
+     "personagem": "rodrigo",
+     "texto": "Poh, mermão... Pix errado. E agora?",
+     "opcoes": [
+      {
+       "texto": "Devolver",
+       "acoes": [
+        {
+         "acao": "premio",
+         "xp": 26
+        },
+        {
+         "acao": "fala",
+         "personagem": "narrador",
+         "texto": "Jucilene manda áudio de três minutos chorando e 5 contos pelo caráter.",
+         "nome": "Narrador"
+        },
+        {
+         "acao": "premio",
+         "contos": 5
+        }
+       ]
+      },
+      {
+       "texto": "Ficar com o dinheiro",
+       "acoes": [
+        {
+         "acao": "premio",
+         "contos": 20
+        },
+        {
+         "acao": "sortear",
+         "opcoes": [
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "narrador",
+             "texto": "Jucilene tem um primo. O primo trabalha com cobrança.",
+             "nome": "Narrador"
+            },
+            {
+             "acao": "batalha",
+             "inimigos": [
+              "cobrador"
+             ],
+             "aleatorio": true,
+             "fugir": true,
+             "vitoria": [],
+             "fuga": [],
+             "mensagem": "“Boa tarde, vim pela Jucilene.”"
+            }
+           ]
+          },
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "narrador",
+             "texto": "Você passa o dia olhando para trás.",
+             "nome": "Narrador"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "texto": "Marcar horário para fazer a unha",
+       "acoes": [
+        {
+         "acao": "fala",
+         "personagem": "rodrigo",
+         "texto": "Já que o dinheiro veio...",
+         "expressao": "convencido"
+        },
+        {
+         "acao": "premio",
+         "xp": 18
+        },
+        {
+         "acao": "fala",
+         "personagem": "narrador",
+         "texto": "Ficou em vinho. Combinou com o tênis.",
+         "nome": "Narrador"
+        }
+       ]
+      }
+     ],
+     "expressao": "confuso"
+    }
+   ]
+  },
+  {
+   "id": "motoboy",
+   "peso": 5,
+   "umaVez": true,
+   "ate": [
+    "pizzaPega"
+   ],
+   "acoes": [
+    {
+     "acao": "fala",
+     "personagem": "motoboy",
+     "texto": "Irmão, pelo amor: segura essa pizza. É para o Dono da Oz. Eu larguei essa vida, vou ser coach."
+    },
+    {
+     "acao": "fala",
+     "personagem": "rodrigo",
+     "texto": "Poh, mermão... e a moto?",
+     "expressao": "confuso"
+    },
+    {
+     "acao": "fala",
+     "personagem": "motoboy",
+     "texto": "Que moto? Eu vim a pé. POR ISSO eu larguei."
+    },
+    {
+     "acao": "premio",
+     "item": "pizza"
+    },
+    {
+     "acao": "set_flag",
+     "chave": "pizzaPega",
+     "valor": true
+    },
+    {
+     "acao": "aviso",
+     "texto": "Nova missão: Entrega Sem Entregador"
+    }
+   ]
+  },
+  {
+   "id": "chuva",
+   "peso": 1,
+   "acoes": [
+    {
+     "acao": "fala",
+     "personagem": "narrador",
+     "texto": "Chove forte. Só em cima do Gordão. Por quarenta segundos.",
+     "nome": "Narrador"
+    },
+    {
+     "acao": "fala",
+     "personagem": "cinegrafista",
+     "texto": "Alguém traz a toalha? Digo... que fenômeno natural curioso.",
+     "expressao": "camera_tedio"
+    },
+    {
+     "acao": "fala",
+     "personagem": "rodrigo",
+     "texto": "Nossa, e a mangueira ali no telhado deve ser do vizinho.",
+     "expressao": "convencido"
+    },
+    {
+     "acao": "premio_unico",
+     "chave": "chuva",
+     "xp": 18
+    }
+   ]
+  },
+  {
+   "id": "discussao",
+   "peso": 2,
+   "requer": [
+    "daniloResgatado"
+   ],
+   "acoes": [
+    {
+     "acao": "se",
+     "flag": [
+      "ativo:octaviano",
+      "ativo:danilo"
+     ],
+     "entao": [
+      {
+       "acao": "fala",
+       "personagem": "danilo",
+       "texto": "Octaviano, essa cerveja aí tem diacetil.",
+       "expressao": "danilo_sommelier"
+      },
+      {
+       "acao": "fala",
+       "personagem": "octaviano",
+       "texto": "Danilo, isso é água.",
+       "expressao": "octaviano_manipulador"
+      },
+      {
+       "acao": "fala",
+       "personagem": "danilo",
+       "texto": "Água com defeito, então.",
+       "expressao": "danilo_sommelier"
+      },
+      {
+       "acao": "escolha",
+       "personagem": "rodrigo",
+       "texto": "Os dois esperam você decidir. Que responsabilidade.",
+       "opcoes": [
+        {
+         "texto": "Danilo tem razão",
+         "acoes": [
+          {
+           "acao": "fala",
+           "personagem": "danilo",
+           "texto": "O povo reconhece o especialista!",
+           "expressao": "danilo_aliviado"
+          },
+          {
+           "acao": "premio",
+           "xp": 14
+          }
+         ]
+        },
+        {
+         "texto": "Octaviano tem razão",
+         "acoes": [
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "texto": "Obrigado. Anota a data, alguém anota.",
+           "expressao": "octaviano_manipulador"
+          },
+          {
+           "acao": "premio",
+           "xp": 14
+          }
+         ]
+        },
+        {
+         "texto": "Beber a água",
+         "acoes": [
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Poh, mermão... é água.",
+           "expressao": "convencido"
+          },
+          {
+           "acao": "curar",
+           "valor": 0.1
+          },
+          {
+           "acao": "premio",
+           "xp": 14
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "senao": [
+      {
+       "acao": "fala",
+       "personagem": "rodrigo",
+       "texto": "Silêncio estranho hoje. Deve estar faltando alguém para discutir.",
+       "expressao": "confuso"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "figurante",
+   "peso": 2,
+   "acoes": [
+    {
+     "acao": "fala",
+     "personagem": "narrador",
+     "texto": "Um homem idêntico ao da esquina anterior passa. Com a mesma sacola. Pela terceira vez.",
+     "nome": "Narrador"
+    },
+    {
+     "acao": "escolha",
+     "personagem": "vizinho",
+     "texto": "Opa. Belo dia para... passar aqui. Pela primeira vez.",
+     "opcoes": [
+      {
+       "texto": "“A gente se conhece?”",
+       "acoes": [
+        {
+         "acao": "fala",
+         "personagem": "vizinho",
+         "texto": "Corta! Digo... corta caminho por ali."
+        },
+        {
+         "acao": "premio",
+         "xp": 12
+        }
+       ]
+      },
+      {
+       "texto": "Cumprimentar normalmente",
+       "acoes": [
+        {
+         "acao": "fala",
+         "personagem": "rodrigo",
+         "texto": "Cidade boa é assim: você vê as mesmas pessoas o dia inteiro!",
+         "expressao": "convencido"
+        },
+        {
+         "acao": "premio_unico",
+         "chave": "figurante",
+         "xp": 22
+        }
+       ]
+      },
+      {
+       "texto": "Trocar de sacola com ele",
+       "acoes": [
+        {
+         "acao": "fala",
+         "personagem": "narrador",
+         "texto": "A sacola dele tem outra sacola. E um roteiro. E um café.",
+         "nome": "Narrador"
+        },
+        {
+         "acao": "premio",
+         "item": "cafe",
+         "xp": 10
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "camelo_rapa",
+   "peso": 1,
+   "acoes": [
+    {
+     "acao": "fala",
+     "personagem": "narrador",
+     "texto": "“OLHA O RAPA!” Vinte ambulantes somem em dois segundos. Sobra um guarda-sol girando.",
+     "nome": "Narrador"
+    },
+    {
+     "acao": "escolha",
+     "personagem": "narrador",
+     "texto": "Ficou uma caixa no chão.",
+     "opcoes": [
+      {
+       "texto": "Guardar para devolver",
+       "acoes": [
+        {
+         "acao": "premio",
+         "xp": 20
+        },
+        {
+         "acao": "fala",
+         "personagem": "tiao",
+         "texto": "(voz de trás do poste) Eu vi isso. Você tem crédito comigo."
+        },
+        {
+         "acao": "premio",
+         "contos": 12
+        }
+       ]
+      },
+      {
+       "texto": "Ver o que tem dentro",
+       "acoes": [
+        {
+         "acao": "sortear",
+         "opcoes": [
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "premio",
+             "item": "amendoim",
+             "qtd": 2
+            }
+           ]
+          },
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "premio",
+             "item": "litrao"
+            }
+           ]
+          },
+          {
+           "peso": 1,
+           "acoes": [
+            {
+             "acao": "fala",
+             "personagem": "narrador",
+             "texto": "Um fiscal. Dentro da caixa. Ele também estava fugindo.",
+             "nome": "Narrador"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "nome": "Caixa abandonada"
+    }
+   ]
+  },
+  {
+   "id": "caramelo_trilha",
+   "peso": 2,
+   "requer": [
+    "carameloAmigo"
+   ],
+   "acoes": [
+    {
+     "acao": "fala",
+     "personagem": "narrador",
+     "texto": "Vocês estão andando em fila há dez minutos. O Caramelo está em último. Ninguém sabe desde quando.",
+     "nome": "Narrador"
+    },
+    {
+     "acao": "curar",
+     "valor": 0.12
+    },
+    {
+     "acao": "fala",
+     "personagem": "rodrigo",
+     "texto": "Melhor integrante do grupo até agora.",
+     "expressao": "convencido"
+    }
+   ]
+  },
+  {
+   "id": "emboscada",
+   "peso": 1,
+   "requer": [
+    "gangueDerrotada"
+   ],
+   "acoes": [
+    {
+     "acao": "fala",
+     "personagem": "narrador",
+     "texto": "Três encontros num só: o Cobrador e o Moço da Rifa descobriram que vocês são o mesmo cliente.",
+     "nome": "Narrador"
+    },
+    {
+     "acao": "fala",
+     "personagem": "cobrador",
+     "texto": "Ele me deve trinta e sete parcelas."
+    },
+    {
+     "acao": "fala",
+     "personagem": "rifa",
+     "texto": "Ele me deve um frango!"
+    },
+    {
+     "acao": "batalha",
+     "inimigos": [
+      "cobrador",
+      "rifa"
+     ],
+     "aleatorio": true,
+     "fugir": true,
+     "vitoria": [
+      {
+       "acao": "premio",
+       "contos": 15
+      },
+      {
+       "acao": "fala",
+       "personagem": "rodrigo",
+       "texto": "Poh, mermão... quitei duas dívidas de uma vez.",
+       "expressao": "convencido"
+      }
+     ],
+     "fuga": [],
+     "mensagem": "Dois contra quatro. Três, se não contar o câmera."
+    }
+   ]
+  }
+ ],
+ "cenas": {
+  "overworld": {
+   "mapa": {
+    "npcs": [
+     {
+      "id": "tiao",
+      "x": 0.26,
+      "y": 0.31,
+      "interactable": true,
+      "label": "Ver as mercadorias",
+      "curioso": "🎒",
+      "chance": 0.6,
+      "alcance": 52,
+      "prioridade": -1,
+      "posicoes": [
+       {
+        "x": 0.24,
+        "y": 0.19
+       },
+       {
+        "x": 0.47,
+        "y": 0.89
+       },
+       {
+        "x": 0.94,
+        "y": 0.35
+       },
+       {
+        "x": 0.78,
+        "y": 0.8
+       },
+       {
+        "x": 0.06,
+        "y": 0.31
+       }
+      ],
+      "acaoCutscene": [
+       {
+        "acao": "se",
+        "flag": "!tiaoVisto",
+        "entao": [
+         {
+          "acao": "fala",
+          "personagem": "tiao",
+          "texto": "Psiu! Você aí, com cara de quem precisa de alguma coisa e ainda não sabe."
+         },
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Poh, mermão... eu preciso de quê?",
+          "expressao": "confuso"
+         },
+         {
+          "acao": "fala",
+          "personagem": "tiao",
+          "texto": "Viu? Eu falei. Tião Tem-de-Tudo, prazer. Cada dia num lugar. Motivos pessoais."
+         },
+         {
+          "acao": "set_flag",
+          "chave": "tiaoVisto",
+          "valor": true
+         },
+         {
+          "acao": "premio_unico",
+          "chave": "tiao",
+          "xp": 15
+         }
+        ],
+        "senao": [
+         {
+          "acao": "sortear",
+          "opcoes": [
+           {
+            "peso": 1,
+            "acoes": [
+             {
+              "acao": "fala",
+              "personagem": "tiao",
+              "texto": "Voltou! Ou fui eu que voltei?"
+             }
+            ]
+           },
+           {
+            "peso": 1,
+            "acoes": [
+             {
+              "acao": "fala",
+              "personagem": "tiao",
+              "texto": "Hoje está barato. Amanhã também, mas aí eu não vou estar."
+             }
+            ]
+           },
+           {
+            "peso": 1,
+            "acoes": [
+             {
+              "acao": "fala",
+              "personagem": "tiao",
+              "texto": "Não olha para trás. Tem um fiscal. Ou um poste. Compra rápido."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "acao": "loja",
+        "id": "tiao"
+       }
+      ]
+     },
+     {
+      "id": "caramelo",
+      "x": 0.4,
+      "y": 0.33,
+      "altura": 27,
+      "corpo": 18,
+      "interactable": true,
+      "label": "Falar com o cachorro",
+      "curioso": "🐕",
+      "semRotulo": true,
+      "acaoCutscene": [
+       {
+        "acao": "som",
+        "nome": "latido"
+       },
+       {
+        "acao": "set_flag",
+        "chave": "carameloVisto",
+        "valor": true
+       },
+       {
+        "acao": "se",
+        "flag": "carameloAmigo",
+        "entao": [
+         {
+          "acao": "sortear",
+          "opcoes": [
+           {
+            "peso": 2,
+            "acoes": [
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "O Caramelo trouxe um presente. É um chinelo. Não é seu.",
+              "nome": "Narrador"
+             },
+             {
+              "acao": "premio",
+              "contos": 5
+             }
+            ]
+           },
+           {
+            "peso": 2,
+            "acoes": [
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "O Caramelo encosta a cabeça no seu joelho. Tudo fica bem.",
+              "nome": "Narrador"
+             },
+             {
+              "acao": "curar",
+              "valor": 0.25
+             }
+            ]
+           },
+           {
+            "peso": 1,
+            "acoes": [
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "O Caramelo enterrou uma coxinha para você. Faz tempo.",
+              "nome": "Narrador"
+             },
+             {
+              "acao": "premio",
+              "item": "coxinha"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "senao": [
+         {
+          "acao": "se",
+          "flag": "ativo:danilo",
+          "entao": [
+           {
+            "acao": "fala",
+            "personagem": "danilo",
+            "texto": "CACHORRO! CACHORRO! Ninguém se mexe, ele sente o cheiro da Biz!",
+            "expressao": "danilo_medroso"
+           }
+          ],
+          "senao": []
+         },
+         {
+          "acao": "escolha",
+          "personagem": "caramelo",
+          "texto": "(Um cachorro caramelo senta na sua frente. Ele já decidiu. Falta você.)",
+          "opcoes": [
+           {
+            "texto": "Dar uma coxinha",
+            "acoes": [
+             {
+              "acao": "tirar_item",
+              "item": "coxinha",
+              "qtd": 1
+             },
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "A coxinha some em um quarto de segundo. Ele lambe a sua mão, o seu sapato e o contrato.",
+              "nome": "Narrador"
+             },
+             {
+              "acao": "set_flag",
+              "chave": "carameloAmigo",
+              "valor": true
+             },
+             {
+              "acao": "premio_unico",
+              "chave": "caramelo",
+              "xp": 40,
+              "item": "coleira"
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "Poh, mermão... agora eu tenho segurança particular.",
+              "expressao": "convencido"
+             }
+            ],
+            "se": "item:coxinha",
+            "nota": "usa 1 Coxinha de Ontem"
+           },
+           {
+            "texto": "Fazer carinho",
+            "acoes": [
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "Barriga para cima. Porém o olho continua na sua mochila.",
+              "nome": "Narrador"
+             }
+            ]
+           },
+           {
+            "texto": "“Não tenho nada, campeão.”",
+            "acoes": [
+             {
+              "acao": "fala",
+              "personagem": "narrador",
+              "texto": "Ele sabe que é mentira. Ele sempre sabe.",
+              "nome": "Narrador"
+             }
+            ]
+           }
+          ],
+          "nome": "Caramelo"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "id": "fonte",
+      "name": "Fonte dos Desejos",
+      "x": 0.335,
+      "y": 0.3,
+      "interactable": true,
+      "label": "Fonte dos Desejos",
+      "curioso": "⛲",
+      "alcance": 48,
+      "acaoCutscene": [
+       {
+        "acao": "se",
+        "flag": [
+         "orelhaoAtendido",
+         "!fonteSegredo",
+         "contos:1"
+        ],
+        "entao": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "A voz mandou jogar uma moeda...",
+          "expressao": "confuso"
+         },
+         {
+          "acao": "premio",
+          "contos": -1
+         },
+         {
+          "acao": "som",
+          "nome": "moeda"
+         },
+         {
+          "acao": "esperar",
+          "duracao": 500
+         },
+         {
+          "acao": "fala",
+          "personagem": "narrador",
+          "texto": "A fonte borbulha. Um peixe de borracha sobe com um bilhete na boca: “LIGUE DE VOLTA. CRI.”",
+          "nome": "Narrador"
+         },
+         {
+          "acao": "set_flag",
+          "chave": "fonteSegredo",
+          "valor": true
+         },
+         {
+          "acao": "premio_unico",
+          "chave": "fonte_seg",
+          "xp": 20
+         }
+        ],
+        "senao": [
+         {
+          "acao": "escolha",
+          "personagem": "narrador",
+          "texto": "Placa na fonte: “Faça um pedido. Não aceitamos devolução.”",
+          "opcoes": [
+           {
+            "texto": "Jogar 5 contos",
+            "acoes": [
+             {
+              "acao": "premio",
+              "contos": -5
+             },
+             {
+              "acao": "som",
+              "nome": "moeda"
+             },
+             {
+              "acao": "sortear",
+              "opcoes": [
+               {
+                "peso": 3,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "A água brilha. Você se sente estranhamente capaz.",
+                  "nome": "Narrador"
+                 },
+                 {
+                  "acao": "premio",
+                  "xp": 14
+                 }
+                ]
+               },
+               {
+                "peso": 2,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "A fonte cospe moedas de volta. Alguém pediu a SUA felicidade.",
+                  "nome": "Narrador"
+                 },
+                 {
+                  "acao": "premio",
+                  "contos": 16
+                 }
+                ]
+               },
+               {
+                "peso": 2,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "Uma brisa morna. O grupo inteiro respira fundo.",
+                  "nome": "Narrador"
+                 },
+                 {
+                  "acao": "curar",
+                  "valor": 0.4
+                 }
+                ]
+               },
+               {
+                "peso": 1,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "Uma mão sai da água, entrega um café e volta.",
+                  "nome": "Narrador"
+                 },
+                 {
+                  "acao": "premio",
+                  "item": "cafe"
+                 }
+                ]
+               },
+               {
+                "peso": 2,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "rodrigo",
+                  "texto": "Pedi para emagrecer.",
+                  "expressao": "convencido"
+                 },
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "A fonte riu. Com barulho de fonte.",
+                  "nome": "Narrador"
+                 }
+                ]
+               },
+               {
+                "peso": 1,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "Um girino te olha com pena.",
+                  "nome": "Narrador"
+                 }
+                ]
+               }
+              ]
+             }
+            ],
+            "se": "contos:5",
+            "nota": "resultado imprevisível"
+           },
+           {
+            "texto": "Pegar uma moeda do fundo",
+            "acoes": [
+             {
+              "acao": "sortear",
+              "opcoes": [
+               {
+                "peso": 2,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "Você pesca 4 contos e um peso na consciência.",
+                  "nome": "Narrador"
+                 },
+                 {
+                  "acao": "premio",
+                  "contos": 4
+                 }
+                ]
+               },
+               {
+                "peso": 2,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "pombo",
+                  "texto": "Prrrru. (tradução: eu vi.)"
+                 },
+                 {
+                  "acao": "batalha",
+                  "inimigos": [
+                   "pombo"
+                  ],
+                  "aleatorio": true,
+                  "fugir": true,
+                  "vitoria": [
+                   {
+                    "acao": "fala",
+                    "personagem": "narrador",
+                    "texto": "O pombo aceita a derrota e 2 contos de propina.",
+                    "nome": "Narrador"
+                   }
+                  ],
+                  "fuga": [],
+                  "mensagem": "O Pombo Fiscal protege o patrimônio público!"
+                 }
+                ]
+               },
+               {
+                "peso": 1,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "A manga molhou até o ombro. Nada pescado.",
+                  "nome": "Narrador"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "texto": "Só lavar o rosto",
+            "acoes": [
+             {
+              "acao": "curar",
+              "valor": 0.08
+             },
+             {
+              "acao": "fala",
+              "personagem": "rodrigo",
+              "texto": "Água gelada. Gosto de moeda.",
+              "expressao": "arrepio"
+             }
+            ]
+           }
+          ],
+          "nome": "Fonte dos Desejos"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "canal_pesca",
+      "name": "Canal",
+      "x": 0.315,
+      "y": 0.395,
+      "interactable": true,
+      "label": "Pescar no canal",
+      "curioso": "🎣",
+      "alcance": 36,
+      "acaoCutscene": [
+       {
+        "acao": "escolha",
+        "personagem": "narrador",
+        "texto": "O canal de Osasco. Dizem que tem peixe. Dizem muita coisa.",
+        "opcoes": [
+         {
+          "texto": "Pescar",
+          "acoes": [
+           {
+            "acao": "premio",
+            "contos": -3,
+            "quieto": true
+           },
+           {
+            "acao": "minigame",
+            "id": "pesca",
+            "venceu": [
+             {
+              "acao": "sortear",
+              "opcoes": [
+               {
+                "peso": 3,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "É... uma bota. Só a esquerda. Com um peixe dentro, morando.",
+                  "nome": "Narrador"
+                 },
+                 {
+                  "acao": "se",
+                  "flag": "!item:bota_canal",
+                  "entao": [
+                   {
+                    "acao": "premio",
+                    "item": "bota_canal"
+                   }
+                  ],
+                  "senao": [
+                   {
+                    "acao": "premio",
+                    "contos": 9
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "peso": 3,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "Uma lata de sardinha FECHADA. O canal agora é mercado.",
+                  "nome": "Narrador"
+                 },
+                 {
+                  "acao": "premio",
+                  "item": "sardinha"
+                 }
+                ]
+               },
+               {
+                "peso": 2,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "Uma carteira! Dentro: 18 contos e a foto de um homem triste.",
+                  "nome": "Narrador"
+                 },
+                 {
+                  "acao": "premio",
+                  "contos": 18
+                 }
+                ]
+               },
+               {
+                "peso": 1,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "Uma vara de pesca. Você pescou uma vara de pesca.",
+                  "nome": "Narrador"
+                 },
+                 {
+                  "acao": "premio_unico",
+                  "chave": "vara",
+                  "item": "sardinha_dourada",
+                  "xp": 20
+                 }
+                ]
+               },
+               {
+                "peso": 2,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "narrador",
+                  "texto": "Um guaraná lacrado, gelado pelo esgoto da vida.",
+                  "nome": "Narrador"
+                 },
+                 {
+                  "acao": "premio",
+                  "item": "guarana"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "acao": "premio",
+              "xp": 6
+             }
+            ],
+            "perdeu": [
+             {
+              "acao": "sortear",
+              "opcoes": [
+               {
+                "peso": 1,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "rodrigo",
+                  "texto": "Poh, mermão... ele riu de mim. O peixe riu.",
+                  "expressao": "bravo"
+                 }
+                ]
+               },
+               {
+                "peso": 1,
+                "acoes": [
+                 {
+                  "acao": "fala",
+                  "personagem": "cinegrafista",
+                  "texto": "Belo plano do nada acontecendo.",
+                  "expressao": "camera_tedio"
+                 }
+                ]
+               }
+              ]
+             }
+            ],
+            "depois": []
+           }
+          ],
+          "nota": "uma isca: 3 contos",
+          "se": "contos:3"
+         },
+         {
+          "texto": "Cuspir e fazer um pedido",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "Não é assim que funciona, mas o canal agradece a atenção.",
+            "nome": "Narrador"
+           }
+          ]
+         },
+         {
+          "texto": "Sair de perto",
+          "acoes": []
+         }
+        ],
+        "nome": "Canal"
+       }
+      ]
+     },
+     {
+      "id": "correio",
+      "name": "Caixa de Correio",
+      "x": 0.2227,
+      "y": 0.935,
+      "interactable": true,
+      "label": "Abrir o correio",
+      "curioso": true,
+      "alcance": 38,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Tem uma carta para mim. Sem remetente.",
+           "expressao": "confuso"
+          },
+          {
+           "acao": "fala",
+           "personagem": "narrador",
+           "texto": "“Se você está lendo isto, o Octaviano esqueceu de tirar a carta. Assinado: Produção.”",
+           "nome": "Narrador"
+          },
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "texto": "CORREIO! Que coisa antiga, né? (come a carta)",
+           "expressao": "octaviano_nervoso"
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "carta",
+           "xp": 20
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Só boleto. Vou fingir que não vi, como sempre.",
+          "expressao": "convencido"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "placa_obra",
+      "name": "Placa da Obra",
+      "x": 0.5,
+      "y": 0.245,
+      "interactable": true,
+      "label": "Ler a placa",
+      "curioso": true,
+      "alcance": 40,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "narrador",
+           "texto": "“DESCULPE O TRANSTORNO. ESTAMOS EM OBRAS PARA CONTINUAR EM OBRAS. Previsão de entrega: sim.”",
+           "nome": "Narrador"
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Finalmente uma obra honesta.",
+           "expressao": "convencido"
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "placa",
+           "xp": 10
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "narrador",
+          "texto": "Alguém escreveu embaixo: “LUSGA + (nome riscado) + (nome riscado) + (nome riscado)”.",
+          "nome": "Narrador"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

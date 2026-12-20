@@ -1,6 +1,8 @@
-# Braulios — Capítulos 1 e 2
+# Braulios — Capítulos 1 a 7
 
-Protótipo 2D top-down em Canvas, CSS e JavaScript puro, sem build nem frameworks. O capítulo 1 tem a Casa do Rodrigo e a Clínica; o capítulo 2 tem a casa, o mapa da cidade e a Avenida da Oz, com combates opcionais.
+RPG de comédia 2D em Canvas, CSS e JavaScript puro, sem build nem frameworks. Capítulo 1: casa e clínica. Capítulo 2: mapa da cidade, Avenida da Oz, bar e pátio dos fundos. Capítulo 3: a Rua Augusta e o calçadão dentro do galpão. Capítulo 4: Avenida da Arena, com Five Kings, estádio, bar country e shopping. Capítulo 5: o Casarão. Capítulo 6: Centro de São Paulo, Galeria do Barulho, Hotline e Laje da Bia. Capítulo 7: o churrasco na Braulios, a revelação e a premiação.
+
+**A história:** é tudo um filme do Octaviano. Todo mundo sabe, menos o Gordão. Em cada capítulo ele tem uma chance de descobrir (a “ficha”), e a ficha nunca cai.
 
 ## Como rodar
 
@@ -14,12 +16,36 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 
 ## Controles
 
-- Andar: WASD ou setas
-- Interagir / avançar falas: E ou Espaço
-- Mutar áudio: botão no canto superior direito ou tecla M
-- Em telas touch: use o direcional e o botão E na tela
+- **PC:** WASD ou setas andam; E ou Espaço interage; I abre o menu do grupo; Esc ou P pausa (e pula cutscene); M muda o áudio. Na luta: números escolhem o golpe, setas trocam o alvo, Q troca quem age.
+- **Celular:** direcional analógico à esquerda e botão dourado à direita, que muda de nome conforme o que está perto. O botão de duas barras pausa, e o Voltar do aparelho também. Na luta, a tela inteira serve de botão para desviar.
 
-Roteiro, mapas, personagens, falas, cutscenes e paletas ficam em `data/cap1.json` e `data/cap2.json`. Os sprites do mapa são recortados automaticamente de `assets/personagens.png`; os retratos vêm de `assets/expressoes.png`. O áudio chiptune e os efeitos são sintetizados pela Web Audio API. Para conferir o recorte transparente dos sprites, abra `http://localhost:8000/?debug=sprites`; `?debug=1` mostra colisões (vermelho, com o nome do objeto), piso (azul), porta (amarelo), pés dos personagens (rosa) e áreas de interação (verde). Para usar uma capa própria, coloque a imagem em `assets/capa.png`; enquanto ela não existir, aparece uma arte provisória.
+## Onde mexer
+
+| Quero mudar... | Arquivo |
+|---|---|
+| Golpes, itens, preços, habilidades, adversários, lojas, missões | `js/dados.js` |
+| Falas, escolhas e cenas de um capítulo | `data/cap1.json` a `data/cap7.json` |
+| Eventos aleatórios, vendedor, fonte, pesca, caramelo | `data/mundo.json` |
+| De quanto em quanto tempo vem um evento | `FREQUENCIAS` em `js/eventos.js` (`passos` andados e `pausa` em segundos) |
+| Aba Guia, símbolos da rua e nomes curtos do mapa | `js/guia.js` |
+| Regras da luta (crítico, esquiva, zoom, combo) | `REGRAS` em `js/battle.js` |
+| Cutscenes: falas, câmera, atores, cartazes dos chefes | `data/cinema.json` (formato na seção Cutscenes) |
+| Capa, menu, resumo do capítulo, claquete e pausa | `js/inicio.js` |
+| Resumos “Anteriormente em Braulios” e sinopses | `RESUMOS` e `SINOPSES` em `js/main.js` |
+| Minigames | `js/minigames.js` (caps. 1 a 4) e `js/minigames_noite.js` (caps. 5 e 6) |
+| Telas de luta, menu, loja e casa | `js/telas.js` |
+| Folhas de personagem (que quadro é de quem) | `FOLHAS` em `js/sprites.js` |
+| Prompts de arte | `PROMPTS_GEMINI.md` (caps. 1 a 3) e `PROMPTS_CAPITULOS_4_A_6.md`. Músicas: `PROMPTS_MUSICAS.md` |
+
+**Trocou ou criou arte?** Rode `python3 ferramentas/gerar_leve.py`. Ele refaz `assets/leve`, as versões que o celular baixa (26 MB em vez de 166 MB).
+
+**Vai publicar?** Suba o número de `?v=26` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
+
+Roteiro, mapas, personagens, falas, cutscenes e paletas ficam nos arquivos de `data/`. Os sprites do mapa são recortados automaticamente de `assets/personagens.png`; os retratos vêm de `assets/expressoes.png`. O áudio chiptune e os efeitos são sintetizados pela Web Audio API. Para conferir o recorte transparente dos sprites, abra `http://localhost:8000/?debug=sprites`; `?debug=1` mostra colisões (vermelho, com o nome do objeto), piso (azul), porta (amarelo), pés dos personagens (rosa) e áreas de interação (verde). Com `?direto=1` o jogo pula a capa, a claquete e a espera do resumo; `?cenas=todas` libera a galeria de cutscenes inteira.
+
+## Música
+
+As músicas gravadas ficam em `assets/musicas` e são ligadas em `js/musicas.js`: cena ou luta, arquivo, duração da volta e volume. Cena sem gravação toca a versão de videogame, de `js/audio.js`. A música abaixa sozinha durante as falas.
 
 ## Mapa de colisão
 
@@ -31,20 +57,108 @@ Para paredes na diagonal, troque `x/y/w/h` por `pontos`, uma lista de `[x, y]` e
 
 `frente` lista os objetos altos (postes, orelhão, narguilé) que cobrem quem passa por trás. Cada um tem o retângulo da arte e `base`, a altura em que ele toca o chão.
 
-Uma porta precisa de `proximaCena`, `previewTitle` ou `"concluir": true`; sem nenhum deles ela não faz nada.
+## Portas
+
+Ninguém troca de cena só por encostar: toda porta de `doors` mostra "[E] ..." e espera o botão. Campos:
+
+- `x`, `y`, `w`, `h`: área em que o aviso aparece; `label`: texto do aviso
+- `proximaCena` (com `spawn` opcional), `destino` (outro ponto da mesma cena), `previewTitle` ou `"concluir": true`; sem nenhum deles ela não faz nada
+- `requerFlags` e `avisoTrancada`: trancada até o jogador ter as flags
+
+## Depois de resolvido
+
+`feito: [flag, rótulo]` em um NPC ou objeto troca o aviso quando a flag já foi conquistada. Ex.: a parede da laje passa a dizer “Admirar as duas TVs”.
+
+## Conversas que acabam
+
+Em `npcs` e `props`, `conversas` é uma lista de etapas. Vale a última cujas flags em `requer` já foram conquistadas. Cada etapa tem `falas` (uma cena por vez que o jogador aperta E) e `encerrar`, a despedida. Depois dela o personagem não fala mais, até uma nova etapa ser liberada.
+
+## Quem aparece e quando
+
+`requerFlag` faz um NPC ou objeto existir só depois de uma flag; `ateFlag` faz sumir depois dela. `escuro` marca um cômodo sem luz: preto visto de fora (`luzFlag` liga a luzinha em volta do Rodrigo, `acesoFlag` acende tudo).
+
+Flags principais do capítulo 2: `ozQuestApresentada` (falou com o dono), `gangueDerrotada` e `chaveBanheiro` (venceu o boss), `banheiroAberto`, `daniloResgatado`.
+
+## Progresso salvo
+
+Cada capítulo guarda o próprio progresso em `caps[n]` (`flags`, `conversas`, `cena`, `rpg`). Recomeçar um capítulo devolve o grupo como ele terminou o anterior. Saves da versão com pontos são convertidos sozinhos: pontos viram XP e contos.
+
+Ao sair pela pausa, o jogo guarda a cena e a posição exata (`ultimo`), e o botão Continuar volta para lá. Luta, minigame e conversa no meio não ficam salvos: volta para antes deles. `cenas` guarda as cutscenes já vistas.
+
+## Grupo, XP e casa
+
+Até 4 ativos (`MAX_GRUPO`). Gordão e Cinegrafista são fixos (`fixo: true` em `MEMBROS`). Quem entra com o grupo cheio vai para o sofá, e a troca é na casa do Gordão, ação `hub`. A paciência não volta sozinha depois da luta: coma, compre lanche ou descanse em casa.
 
 ## Combate
 
-As regras gerais (dano, cura, faixas do golpe, Zoom) ficam em `REGRAS`, no topo de `js/battle.js`. Cada adversário tem os próprios números em `encontro`, no JSON do capítulo:
+Cada ativo age uma vez por rodada; depois vêm os ataques e a esquiva. Em `INIMIGOS`:
 
-- `insistencia`: vida do adversário
-- `dano` e `ataques`: dano de cada ataque e quantos ele emenda por turno
-- `janela`: tempo, em milissegundos, para esquivar depois do sinal verde
-- `ritmo`: duração da barra de golpe, em milissegundos (menor = mais difícil)
-- `aviso`: espera mínima e máxima antes do sinal
-- `desvio`: chance de escapar sem lutar, de 0 a 1
-- `raioVisao` (no NPC): distância em que ele aborda
+- `hp`, `dano`, `ataques` (golpes por rodada), `janela` (ms para desviar), `aviso` (espera mínima e máxima), `ritmo` (velocidade da barra)
+- `fraco` e `resiste`: tipos de golpe que doem mais (x1,4) ou menos (x0,6)
+- `finta` (chance de falso sinal), `area` (chance de acertar todos), `tropeco` (chance de perder a vez)
+- `furia`, `carimba` (chance de amaldiçoar: faz perder a vez), `burocracia` (escudo que só lábia, música ou crítico derrubam)
+- Na ação `batalha`, `boss` é o id do chefe ou `'todos'`, para duplas em que é preciso derrubar as duas
+- `xp`, `contos`, `drop: [item, chance]`
+- `forca` (1 comum, 2 forte, 3 mini-chefe, 4 chefe) e `nivel`: o que aparece na etiqueta da abordagem e no topo da luta
+- `rua: true`: adversário de rua, fica mais forte conforme o capítulo (`FORCA_CAPITULO`), e não conforme o nível do grupo. Subir de nível sempre deixa o jogo mais fácil
+
+Com 3 ou 4 no grupo, quem apareceria sozinho chama os ajudantes de `TURMAS`, e a vida é dividida entre eles. Chefe continua sozinho.
+
+Desde a versão 21, em `INIMIGOS`:
+
+- `encanto`: `{chance, imunes, ...}`, usado pela Madame Sú. Quem leva o golpe perde a próxima vez, menos os `imunes`. O golpe Conselho de Amigo limpa
+- `suga`: parte do dano que vira vida para o adversário (vampiros)
+- `loop`: o Conde repete os mesmos alvos toda rodada. Um crítico de Música ou Chiado risca o disco e atordoa
+
+Desde a versão 20:
+
+- **Intenção:** `planejar()` decide os ataques no começo da rodada e o balão mostra em quem. Atordoar ou derrubar cancela; `guarda` puxa todos os golpes de alvo único
+- **Deu Moral!:** crítico na fraqueza dá uma ação extra, uma vez por rodada. O Zoom Dramático não conta
+- **Pagou Mico:** golpe `fraco` em quem resiste dá um ataque a mais ao adversário, uma vez por rodada
+- **Enjoo:** quem tem `forca` 2 ou mais passa a resistir à fraqueza depois de `REGRAS.enjoaCom` acertos, por `REGRAS.enjoaPor` rodadas (a atual conta)
+- `focar()` faz o zoom da câmera e a pausa curta. Desliga sozinho para quem pede menos movimento no aparelho
+
+Perdeu: acorda em casa sem 25% dos contos, ou paga para tentar de novo na hora. Cada derrota deixa o chefe 10% mais cansado, até 3 vezes. A vitória é salva no instante em que o adversário cai, antes de qualquer tela.
+
+No NPC, `raioVisao` é a distância em que ele aborda, e `encontro` tem `fala`, `opcoes` e `desvio` (chance de escapar, de 0 a 1).
+
+## Ações de cena
+
+Além de `fala`, `mover_npc`, `set_flag`, `trocar_cena` e companhia:
+
+- `escolha`: `{personagem, texto, opcoes: [{texto, nota, se, acoes}]}`
+- `se`: `{flag, entao, senao}`. Condições: `flag`, `!flag`, `item:coxinha`, `contos:20`, `ativo:danilo`
+- `sortear`: `{opcoes: [{peso, acoes}]}`
+- `batalha`: `{inimigos, titulo, boss, vitoria, flagsVitoria, aleatorio, fugir, treino}`
+- `minigame`: `{id, venceu, perfeito, perdeu, depois}` com `trono`, `sinuca`, `danca`, `pesca`, `hamburguer`, `touro`, `cantada`, `cofre`, `duelo` (`arg`: `tubo` ou `conde`) ou `antena` (`arg`: 1 ou 2). Perder deixa a próxima tentativa mais fácil
+- `premio` e `premio_unico` (`xp`, `contos`, `item`, `qtd`), `tirar_item`, `curar`, `cansar`, `loja`, `hub`, `entrar_grupo`, `aviso`
+
+- `cinema`: `{id}` toca uma cutscene de `data/cinema.json`
+- `ficha`: `{chave, titulo, provas, opcoes: [{texto, fala}], maximo}`. O Gordão quase descobre o filme: cada prova sobe o medidor, e a conclusão dele zera tudo. Marca a flag `ficha_<chave>`
+- `panorama`: passeia a câmera pelo cenário na primeira visita
+
+## Cutscenes
+
+Cada cena de `data/cinema.json` tem `titulo`, `capitulo`, `icone`, `musica`, `filtro` (`vhs` ou `noite`) e uma lista de `planos`. Com `escondida: true` ela não entra na galeria. Em cada plano:
+
+- `fundo`: nome do arquivo em `assets/`; `de` e `ate`: `[x, y, zoom]` do começo e do fim da câmera; `camera`: duração em ms
+- `atores`: `{id, x, y, alt, dir, silhueta}`, com `x` e `y` em fração do cenário
+- `falas`: `{q, t, e}` = quem fala, texto e expressão. Sem `q`, é o narrador
+- `letreiro`, `luzes`, `sombra`, `som`, `hora` (relógio da fita)
+- `objetos`: imagens soltas em cima do cenário, como a estatueta; `flashes: true`: fotógrafos
+- `tipo: "retrato"` é o close no rosto (`quem`, `expressao`, `zoom`)
+- `tipo: "chat"` mostra o grupo de mensagens (`msgs`); `tipo: "mesa"` risca os `nomes` na mesa
+
+`cartazes` é a apresentação de cada chefe, mostrada só na primeira luta contra ele.
+
+## Arte nova no cenário
+
+- `escala` na cena: tamanho dos personagens naquele cenário
+- `remendos`: pedaço de imagem que aparece quando uma flag muda (as TVs ligadas da laje, a redoma sem o pão)
+- `seFora` em um NPC: ele só aparece parado na cena se não estiver andando com o grupo
+- `todosPresentes` na cena: tira o “(áudio no grupo)” de quem não está no grupo
+- `marca` em um objeto: onde fica o símbolo, quando não é em cima dele
 
 ## Novo capítulo
 
-Crie `data/cap3.json` e acrescente o capítulo em `CAPITULOS`, em `js/main.js`. O botão "Ir para o Capítulo 3" passa a aparecer sozinho no fim do capítulo 2, quando ele tiver uma porta com `"concluir": true`.
+Crie `data/cap8.json` e acrescente o 8 em `CAPITULOS`, em `js/main.js`, e em `FOLHAS_CAPITULO`, em `js/sprites.js`. Do 2 em diante, o capítulo herda a cidade: `cap2.json` é a base, `mundo.json` é o comum e cada capítulo seguinte só acrescenta ou troca (NPC ou objeto com o mesmo `id` é atualizado). Veja `cap3.json`: `abertura`, `fimFlag`, `conclusao` e `cenas`.

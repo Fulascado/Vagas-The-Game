@@ -1,0 +1,1909 @@
+{
+ "pessoas": {
+  "berenice": {
+   "name": "Berê",
+   "spriteId": "berenice",
+   "faceId": "berenice",
+   "palette": "berenice"
+  },
+  "cinegrafista": {
+   "name": "Cinegrafista",
+   "spriteId": "cinegrafista",
+   "faceId": "cinegrafista",
+   "look": "cinegrafista",
+   "palette": "cinegrafista"
+  },
+  "danilo": {
+   "name": "Danilo",
+   "spriteId": "danilo",
+   "faceId": "danilo",
+   "palette": "danilo",
+   "look": "casual"
+  },
+  "enfermeira": {
+   "name": "Enfermeira",
+   "role": "SUA ESPOSA?",
+   "spriteId": "esposa",
+   "faceId": "esposa",
+   "look": "enfermeira",
+   "palette": "enfermeira"
+  },
+  "esposa": {
+   "name": "Esposa",
+   "spriteId": "esposa",
+   "faceId": "esposa",
+   "look": "casual",
+   "palette": "esposa"
+  },
+  "lusga": {
+   "name": "Lusga",
+   "spriteId": "lusga",
+   "faceId": "lusga",
+   "palette": "lusga"
+  },
+  "medico": {
+   "name": "Dr. Octaviano",
+   "role": "MÉDICO (ATOR)",
+   "spriteId": "medico",
+   "faceId": "medico",
+   "look": "medico",
+   "palette": "medico"
+  },
+  "moca_bombom": {
+   "name": "Moça do Bombom",
+   "spriteId": "moca_bombom",
+   "faceId": "moca_bombom",
+   "palette": "moca_bombom"
+  },
+  "morgana_lista": {
+   "name": "Morgana da Lista",
+   "spriteId": "morgana_lista",
+   "faceId": "morgana_lista",
+   "palette": "morgana_lista"
+  },
+  "muriludo": {
+   "name": "Murilo",
+   "spriteId": "muriludo",
+   "faceId": "muriludo",
+   "palette": "muriludo"
+  },
+  "octaviano": {
+   "name": "Octaviano",
+   "spriteId": "octaviano",
+   "faceId": "octaviano",
+   "look": "casual",
+   "palette": "octaviano"
+  },
+  "pradola": {
+   "name": "Pradoca",
+   "spriteId": "pradola",
+   "faceId": "pradola",
+   "palette": "pradola"
+  },
+  "rei_five": {
+   "name": "Rei Cheddarico V",
+   "spriteId": "rei_five",
+   "faceId": "rei_five",
+   "palette": "rei_five"
+  },
+  "rodrigo": {
+   "name": "Rodrigo (Gordão)",
+   "spriteId": "rodrigo",
+   "faceId": "rodrigo",
+   "look": "casual",
+   "palette": "rodrigo"
+  },
+  "soraia": {
+   "name": "Sosô",
+   "spriteId": "soraia",
+   "faceId": "soraia",
+   "palette": "soraia"
+  },
+  "voz1": {
+   "name": "Alguém",
+   "palette": "voz"
+  },
+  "voz3": {
+   "name": "Alguém de barba",
+   "palette": "voz"
+  },
+  "vozes": {
+   "name": "Todo mundo",
+   "palette": "voz"
+  },
+  "zelington": {
+   "name": "Zelington",
+   "spriteId": "zelington",
+   "faceId": "zelington",
+   "palette": "zelington"
+  }
+ },
+ "paletas": {
+  "voz": {
+   "nome": "#ffe2a6",
+   "borda": "#c98a3a",
+   "texto": "#fff",
+   "destaque": "#ffe2a6"
+  },
+  "lusga": {
+   "nome": "#ffd0a0",
+   "borda": "#c98a4a",
+   "texto": "#ffffff",
+   "destaque": "#ffd0a0"
+  },
+  "rodrigo": {
+   "nome": "#71d7ff",
+   "borda": "#45bce9",
+   "texto": "#e2f8ff",
+   "destaque": "#9ce6ff"
+  },
+  "esposa": {
+   "nome": "#ff8da8",
+   "borda": "#f06e91",
+   "texto": "#fff0f4",
+   "destaque": "#ffb2c3"
+  },
+  "enfermeira": {
+   "nome": "#ff8da8",
+   "borda": "#f06e91",
+   "texto": "#fff0f4",
+   "destaque": "#ffb2c3"
+  },
+  "medico": {
+   "nome": "#caff4f",
+   "borda": "#a6d83c",
+   "texto": "#f5ffdb",
+   "destaque": "#dcff83"
+  },
+  "cinegrafista": {
+   "nome": "#ffd05a",
+   "borda": "#eab63e",
+   "texto": "#fff8df",
+   "destaque": "#ffe28a"
+  },
+  "octaviano": {
+   "nome": "#ffe0a0",
+   "borda": "#d9a95e",
+   "texto": "#fff6df",
+   "destaque": "#fff0bd"
+  },
+  "danilo": {
+   "nome": "#b8ffd0",
+   "borda": "#59cf89",
+   "texto": "#effff4",
+   "destaque": "#c8ffda"
+  },
+  "berenice": {
+   "nome": "#dcbcff",
+   "borda": "#9a63d6",
+   "texto": "#ffffff",
+   "destaque": "#dcbcff"
+  },
+  "soraia": {
+   "nome": "#a8f2df",
+   "borda": "#3fb59a",
+   "texto": "#ffffff",
+   "destaque": "#a8f2df"
+  },
+  "muriludo": {
+   "nome": "#ffdf8a",
+   "borda": "#e0a032",
+   "texto": "#ffffff",
+   "destaque": "#ffdf8a"
+  },
+  "rei_five": {
+   "nome": "#ffc07a",
+   "borda": "#d0453f",
+   "texto": "#ffffff",
+   "destaque": "#ffc07a"
+  },
+  "moca_bombom": {
+   "nome": "#a6eff3",
+   "borda": "#3aa6ad",
+   "texto": "#ffffff",
+   "destaque": "#a6eff3"
+  },
+  "pradola": {
+   "nome": "#dfe4ee",
+   "borda": "#8d939f",
+   "texto": "#ffffff",
+   "destaque": "#dfe4ee"
+  },
+  "zelington": {
+   "nome": "#d6d0f0",
+   "borda": "#6d6a80",
+   "texto": "#ffffff",
+   "destaque": "#d6d0f0"
+  },
+  "morgana_lista": {
+   "nome": "#fff2d2",
+   "borda": "#a89c84",
+   "texto": "#ffffff",
+   "destaque": "#fff2d2"
+  }
+ },
+ "cartazes": {
+  "fig_rei": {
+   "id": "greve",
+   "quem": [
+    "rei_five",
+    "madame_su",
+    "conde_loop"
+   ],
+   "nome": "FIGURANTES EM GREVE",
+   "sub": "Eles leram o contrato. Estava escrito “visibilidade”",
+   "cor": "#7a2f2a"
+  },
+  "chefe_mobilete": {
+   "id": "ze_cano",
+   "quem": "ze_cano",
+   "nome": "ZÉ DO CANO ESTRALADO",
+   "sub": "Presidente vitalício do Clube da Mobilete",
+   "cor": "#2f5d8a"
+  },
+  "berenice": {
+   "id": "dupla",
+   "quem": [
+    "berenice",
+    "soraia"
+   ],
+   "nome": "BERÊ E SOSÔ",
+   "sub": "Elas não mordem. Elas cantam junto",
+   "cor": "#6b2f7c"
+  },
+  "rei_five": {
+   "id": "rei_five",
+   "quem": "rei_five",
+   "nome": "REI CHEDDARICO V",
+   "sub": "Senhor da chapa, do trono e da margem de lucro",
+   "cor": "#b3402a"
+  },
+  "madame_su": {
+   "id": "madame_su",
+   "quem": "madame_su",
+   "nome": "MADAME SÚ",
+   "sub": "Súcubo, empresária e colecionadora",
+   "cor": "#9c1f45"
+  },
+  "conde_loop": {
+   "id": "conde_loop",
+   "quem": "conde_loop",
+   "nome": "CONDE LOOP",
+   "sub": "O DJ eterno. Uma música. Desde sempre",
+   "cor": "#3b2c86"
+  }
+ },
+ "cenas": {
+  "prologo": {
+   "titulo": "A ideia do filme",
+   "capitulo": 1,
+   "icone": "🔥",
+   "musica": "titulo",
+   "planos": [
+    {
+     "fundo": "braulios_antes",
+     "de": [
+      0.18,
+      0.16,
+      2.5
+     ],
+     "ate": [
+      0.3,
+      0.44,
+      1.55
+     ],
+     "camera": 9000,
+     "falas": [
+      {
+       "t": "Toda turma tem um amigo que nunca desconfia de nada."
+      },
+      {
+       "t": "Na Braulios, esse amigo era o Gordão."
+      }
+     ]
+    },
+    {
+     "fundo": "braulios_antes",
+     "de": [
+      0.27,
+      0.74,
+      1.75
+     ],
+     "ate": [
+      0.28,
+      0.76,
+      1.95
+     ],
+     "sombra": "rgba(8,8,30,.34)",
+     "luzes": [
+      {
+       "x": 0.112,
+       "y": 0.7,
+       "r": 0.17,
+       "f": 0.5,
+       "pisca": true
+      }
+     ],
+     "atores": [
+      {
+       "id": "rodrigo",
+       "x": 0.205,
+       "y": 0.9,
+       "alt": 104,
+       "silhueta": true,
+       "borda": "esquerda",
+       "semSombra": false,
+       "dir": "esquerda"
+      },
+      {
+       "id": "octaviano",
+       "x": 0.265,
+       "y": 0.7,
+       "alt": 104,
+       "silhueta": true,
+       "borda": "esquerda",
+       "semSombra": false,
+       "dir": "esquerda"
+      },
+      {
+       "id": "danilo",
+       "x": 0.325,
+       "y": 0.69,
+       "alt": 104,
+       "silhueta": true,
+       "borda": "esquerda",
+       "semSombra": false
+      },
+      {
+       "id": "lusga",
+       "x": 0.385,
+       "y": 0.7,
+       "alt": 104,
+       "silhueta": true,
+       "borda": "esquerda",
+       "semSombra": false
+      },
+      {
+       "id": "pradola",
+       "x": 0.44,
+       "y": 0.8,
+       "alt": 110,
+       "silhueta": true,
+       "borda": "esquerda",
+       "semSombra": false,
+       "dir": "esquerda"
+      },
+      {
+       "id": "zelington",
+       "x": 0.435,
+       "y": 0.95,
+       "alt": 104,
+       "silhueta": true,
+       "borda": "esquerda",
+       "semSombra": false,
+       "dir": "esquerda"
+      },
+      {
+       "id": "muriludo",
+       "x": 0.3,
+       "y": 0.965,
+       "alt": 104,
+       "silhueta": true,
+       "borda": "esquerda",
+       "semSombra": false,
+       "dir": "cima"
+      }
+     ],
+     "falas": [
+      {
+       "q": "voz3",
+       "t": "Poh, mermão... por que tem um microfone pendurado em cima da carne?",
+       "semRosto": true
+      },
+      {
+       "q": "voz1",
+       "t": "É... para a carne não se sentir sozinha.",
+       "semRosto": true
+      },
+      {
+       "q": "voz3",
+       "t": "Ah, beleza.",
+       "semRosto": true
+      },
+      {
+       "t": "O resto da mesa se olhou. E foi aí que alguém teve uma ideia."
+      }
+     ]
+    },
+    {
+     "tipo": "chat",
+     "grupo": "O FILME 🎬 (sem o Gordão)",
+     "gente": "6 participantes",
+     "ritmo": 1150,
+     "falas": [
+      {
+       "t": "Naquela mesma noite, um grupo novo foi criado.",
+       "espera": 9800
+      },
+      {
+       "t": "Seis pessoas entraram. Só uma ficou de fora."
+      }
+     ],
+     "msgs": [
+      {
+       "de": "Diretor",
+       "cor": "#ffe2a6",
+       "t": "vou fazer um FILME. o gordão é o principal"
+      },
+      {
+       "de": "Danilo",
+       "cor": "#9fd0ff",
+       "t": "boa! ele topou?"
+      },
+      {
+       "de": "Diretor",
+       "cor": "#ffe2a6",
+       "t": "ele não sabe"
+      },
+      {
+       "de": "Murilo",
+       "cor": "#ffd45e",
+       "t": "e se ele descobrir??"
+      },
+      {
+       "de": "Lusga",
+       "cor": "#ff9a8a",
+       "t": "kkkkkkkkkkkkkk"
+      },
+      {
+       "de": "Pradoca",
+       "cor": "#c9d2e0",
+       "t": "é o gordão"
+      },
+      {
+       "de": "Zelington",
+       "cor": "#a8ffe6",
+       "t": "então não vai descobrir"
+      }
+     ]
+    },
+    {
+     "fundo": "braulios_antes",
+     "de": [
+      0.53,
+      0.3,
+      1.35
+     ],
+     "ate": [
+      0.53,
+      0.26,
+      1.5
+     ],
+     "sombra": "rgba(6,6,24,.5)",
+     "camera": 4600,
+     "dur": 3800,
+     "letreiro": {
+      "acima": "TODO MUNDO SABE QUE É UM FILME. MENOS ELE.",
+      "t": "BRAULIOS",
+      "abaixo": "Um último rolê",
+      "tam": 66,
+      "y": 0.5,
+      "em": 500
+     }
+    }
+   ],
+   "id": "prologo"
+  },
+  "depois_1": {
+   "titulo": "Bastidores: a consulta",
+   "capitulo": 1,
+   "icone": "🎬",
+   "musica": "clinica",
+   "rec": true,
+   "hora": "18:52",
+   "planos": [
+    {
+     "fundo": "clinica",
+     "filtro": "noite",
+     "de": [
+      0.8,
+      0.72,
+      1.8
+     ],
+     "ate": [
+      0.8,
+      0.74,
+      1.95
+     ],
+     "atores": [
+      {
+       "id": "medico",
+       "x": 0.765,
+       "y": 0.86,
+       "alt": 84,
+       "dir": "direita"
+      },
+      {
+       "id": "enfermeira",
+       "x": 0.885,
+       "y": 0.86,
+       "alt": 80,
+       "dir": "esquerda",
+       "look": "enfermeira"
+      }
+     ],
+     "falas": [
+      {
+       "q": "cinegrafista",
+       "t": "Cortou? Ninguém me avisa quando corta.",
+       "e": "camera_tedio"
+      },
+      {
+       "q": "medico",
+       "t": "(tira a peruca) CORTOU! Ele acreditou?",
+       "e": "medico_peruca"
+      },
+      {
+       "q": "enfermeira",
+       "t": "Ele acreditou que o microfone era um estetoscópio. Ele AGRADECEU o estetoscópio.",
+       "e": "enfermeira_sorrindo"
+      },
+      {
+       "q": "cinegrafista",
+       "t": "Só para a claquete: nome do médico?",
+       "e": "camera_focado"
+      },
+      {
+       "q": "medico",
+       "t": "Octaviano. Diretor, roteirista e peruca.",
+       "e": "medico_rindo"
+      }
+     ]
+    },
+    {
+     "fundo": "clinica",
+     "filtro": "noite",
+     "de": [
+      0.84,
+      0.74,
+      2.2
+     ],
+     "ate": [
+      0.84,
+      0.75,
+      2.4
+     ],
+     "atores": [
+      {
+       "id": "medico",
+       "x": 0.765,
+       "y": 0.86,
+       "alt": 84,
+       "dir": "direita"
+      },
+      {
+       "id": "enfermeira",
+       "x": 0.885,
+       "y": 0.86,
+       "alt": 80,
+       "dir": "esquerda",
+       "look": "enfermeira"
+      }
+     ],
+     "falas": [
+      {
+       "q": "enfermeira",
+       "t": "Agora me dá licença, que eu tenho que chegar em casa ANTES dele.",
+       "e": "enfermeira_segurando"
+      },
+      {
+       "q": "cinegrafista",
+       "t": "Espera. A senhora mora com ele?",
+       "e": "camera_focado"
+      },
+      {
+       "q": "enfermeira",
+       "t": "Quinze anos de casada. Ele me olhou no olho e falou: “prazer, doutora”.",
+       "e": "esposa_entediada"
+      },
+      {
+       "q": "medico",
+       "t": "É o melhor ator do mundo. E ele nem sabe que está atuando. Heheehe.",
+       "e": "medico_rindo"
+      }
+     ]
+    }
+   ],
+   "id": "depois_1"
+  },
+  "extra_danilo": {
+   "titulo": "Bastidores: o banheiro",
+   "capitulo": 2,
+   "icone": "🎬",
+   "musica": "clinica",
+   "rec": true,
+   "planos": [
+    {
+     "fundo": "oz_cervejaria",
+     "hora": "16:10",
+     "de": [
+      0.5,
+      0.56,
+      1.7
+     ],
+     "ate": [
+      0.5,
+      0.58,
+      1.85
+     ],
+     "atores": [
+      {
+       "id": "octaviano",
+       "x": 0.45,
+       "y": 0.7,
+       "alt": 88,
+       "dir": "direita"
+      },
+      {
+       "id": "danilo",
+       "x": 0.55,
+       "y": 0.7,
+       "alt": 88,
+       "dir": "esquerda"
+      }
+     ],
+     "falas": [
+      {
+       "q": "octaviano",
+       "t": "Danilo, a sua cena é fácil: entra no banheiro, conta até dez e sai.",
+       "e": "octaviano_manipulador"
+      },
+      {
+       "q": "danilo",
+       "t": "E qual é a minha motivação?",
+       "e": "danilo_sommelier"
+      },
+      {
+       "q": "octaviano",
+       "t": "Xixi.",
+       "e": "octaviano_inocente"
+      }
+     ]
+    },
+    {
+     "fundo": "banheiro_trono",
+     "hora": "16:12",
+     "de": [
+      0.5,
+      0.52,
+      1.15
+     ],
+     "ate": [
+      0.5,
+      0.55,
+      1.35
+     ],
+     "som": "trinco",
+     "atores": [
+      {
+       "id": "danilo",
+       "x": 0.5,
+       "y": 0.79,
+       "alt": 180
+      }
+     ],
+     "falas": [
+      {
+       "q": "danilo",
+       "t": "...oito, nove, dez. (clec) Ué. (clec, clec) O trinco ficou na minha mão.",
+       "e": "danilo_medroso"
+      },
+      {
+       "q": "danilo",
+       "t": "Gente? ISSO ESTÁ NO ROTEIRO?",
+       "e": "danilo_meme"
+      },
+      {
+       "q": "cinegrafista",
+       "t": "(do lado de fora) Não está, não.",
+       "e": "camera_focado"
+      },
+      {
+       "q": "octaviano",
+       "t": "(pausa) ...Agora está.",
+       "e": "octaviano_rindo"
+      }
+     ]
+    }
+   ],
+   "id": "extra_danilo"
+  },
+  "extra_lusga": {
+   "titulo": "Bastidores: as góticas",
+   "capitulo": 3,
+   "icone": "🎬",
+   "musica": "clinica",
+   "rec": true,
+   "planos": [
+    {
+     "fundo": "augusta",
+     "hora": "21:40",
+     "de": [
+      0.46,
+      0.52,
+      1.75
+     ],
+     "ate": [
+      0.47,
+      0.54,
+      1.9
+     ],
+     "atores": [
+      {
+       "id": "octaviano",
+       "x": 0.42,
+       "y": 0.67,
+       "alt": 74,
+       "dir": "direita"
+      },
+      {
+       "id": "lusga",
+       "x": 0.5,
+       "y": 0.67,
+       "alt": 74,
+       "dir": "esquerda"
+      }
+     ],
+     "falas": [
+      {
+       "q": "octaviano",
+       "t": "Lusga, sua cena: um encontro duplo com duas góticas enormes. Elas brigam por você.",
+       "e": "octaviano_manipulador"
+      },
+      {
+       "q": "lusga",
+       "t": "E as atrizes são profissionais?",
+       "e": "lusga_esperto"
+      },
+      {
+       "q": "octaviano",
+       "t": "As melhores.",
+       "e": "octaviano_inocente"
+      }
+     ]
+    },
+    {
+     "fundo": "augusta",
+     "hora": "21:44",
+     "corte": "seco",
+     "de": [
+      0.5,
+      0.54,
+      2.1
+     ],
+     "ate": [
+      0.5,
+      0.55,
+      2.3
+     ],
+     "atores": [
+      {
+       "id": "berenice",
+       "x": 0.44,
+       "y": 0.69,
+       "alt": 84,
+       "dir": "direita"
+      },
+      {
+       "id": "lusga",
+       "x": 0.51,
+       "y": 0.67,
+       "alt": 74
+      },
+      {
+       "id": "soraia",
+       "x": 0.58,
+       "y": 0.69,
+       "alt": 80,
+       "dir": "esquerda"
+      }
+     ],
+     "falas": [
+      {
+       "q": "lusga",
+       "t": "Vocês atuam muito bem, sabiam?",
+       "e": "lusga_esperto"
+      },
+      {
+       "q": "berenice",
+       "t": "Que atriz?"
+      },
+      {
+       "q": "soraia",
+       "t": "Que filme?"
+      },
+      {
+       "q": "lusga",
+       "t": "(olha para a câmera) ...Octaviano?",
+       "e": "lusga_nervoso"
+      },
+      {
+       "q": "octaviano",
+       "t": "(de longe) CONTINUA, ESTÁ ÓTIMO!",
+       "e": "octaviano_rindo"
+      }
+     ]
+    }
+   ],
+   "id": "extra_lusga"
+  },
+  "extra_murilo": {
+   "titulo": "Bastidores: o hambúrguer",
+   "capitulo": 4,
+   "icone": "🎬",
+   "musica": "clinica",
+   "rec": true,
+   "planos": [
+    {
+     "fundo": "five_kings",
+     "hora": "23:15",
+     "de": [
+      0.48,
+      0.58,
+      1.9
+     ],
+     "ate": [
+      0.48,
+      0.59,
+      2.1
+     ],
+     "atores": [
+      {
+       "id": "octaviano",
+       "x": 0.43,
+       "y": 0.72,
+       "alt": 84,
+       "dir": "direita"
+      },
+      {
+       "id": "muriludo",
+       "x": 0.53,
+       "y": 0.72,
+       "alt": 84,
+       "dir": "esquerda"
+      }
+     ],
+     "falas": [
+      {
+       "q": "octaviano",
+       "t": "Murilo, você finge que não consegue parar de comer. O hambúrguer é cenográfico.",
+       "e": "octaviano_manipulador"
+      },
+      {
+       "q": "muriludo",
+       "t": "(de boca cheia) Cenográfico de quê?",
+       "e": "murilo_rindo"
+      },
+      {
+       "q": "cinegrafista",
+       "t": "De isopor.",
+       "e": "camera_tedio"
+      },
+      {
+       "q": "muriludo",
+       "t": "(mastiga. Pensa. Mastiga.) ...Passa a maionese?",
+       "e": "murilo_normal"
+      }
+     ]
+    },
+    {
+     "fundo": "five_kings",
+     "hora": "23:50",
+     "corte": "seco",
+     "de": [
+      0.6,
+      0.5,
+      1.9
+     ],
+     "ate": [
+      0.62,
+      0.48,
+      2.1
+     ],
+     "atores": [
+      {
+       "id": "rei_five",
+       "x": 0.64,
+       "y": 0.62,
+       "alt": 104,
+       "dir": "esquerda"
+      },
+      {
+       "id": "octaviano",
+       "x": 0.55,
+       "y": 0.64,
+       "alt": 84,
+       "dir": "direita"
+      }
+     ],
+     "falas": [
+      {
+       "q": "rei_five",
+       "t": "Doutor, a coroa aperta. E amanhã cedo eu tenho que entregar o seu imposto de renda."
+      },
+      {
+       "q": "octaviano",
+       "t": "Aguenta firme, Valdir. Você é o melhor contador que já governou uma lanchonete.",
+       "e": "octaviano_rindo"
+      }
+     ]
+    }
+   ],
+   "id": "extra_murilo"
+  },
+  "extra_pradoca": {
+   "titulo": "Bastidores: o sincero",
+   "capitulo": 5,
+   "icone": "🎬",
+   "musica": "clinica",
+   "rec": true,
+   "planos": [
+    {
+     "fundo": "casarao_salao",
+     "hora": "02:20",
+     "de": [
+      0.5,
+      0.62,
+      1.8
+     ],
+     "ate": [
+      0.5,
+      0.63,
+      2.0
+     ],
+     "atores": [
+      {
+       "id": "pradola",
+       "x": 0.45,
+       "y": 0.78,
+       "alt": 92,
+       "dir": "direita"
+      },
+      {
+       "id": "octaviano",
+       "x": 0.55,
+       "y": 0.78,
+       "alt": 86,
+       "dir": "esquerda"
+      }
+     ],
+     "falas": [
+      {
+       "q": "pradola",
+       "t": "(clic) Eu não gosto de segredo. Eu contei para ele.",
+       "e": "pradoca_normal"
+      },
+      {
+       "q": "octaviano",
+       "t": "VOCÊ CONTOU?!",
+       "e": "octaviano_nervoso"
+      },
+      {
+       "q": "pradola",
+       "t": "Três vezes. Com essas palavras: “Gordão, isto é um filme”.",
+       "e": "pradoca_normal"
+      },
+      {
+       "q": "octaviano",
+       "t": "E ele?!",
+       "e": "octaviano_nervoso"
+      },
+      {
+       "q": "pradola",
+       "t": "(clic) Perguntou se tinha pipoca.",
+       "e": "pradoca_rindo"
+      }
+     ]
+    }
+   ],
+   "id": "extra_pradoca"
+  },
+  "extra_zelington": {
+   "titulo": "Bastidores: o orçamento",
+   "capitulo": 6,
+   "icone": "🎬",
+   "musica": "clinica",
+   "rec": true,
+   "planos": [
+    {
+     "fundo": "laje",
+     "hora": "19:30",
+     "de": [
+      0.5,
+      0.56,
+      1.7
+     ],
+     "ate": [
+      0.5,
+      0.56,
+      1.9
+     ],
+     "atores": [
+      {
+       "id": "octaviano",
+       "x": 0.44,
+       "y": 0.66,
+       "alt": 100,
+       "dir": "direita"
+      },
+      {
+       "id": "zelington",
+       "x": 0.55,
+       "y": 0.66,
+       "alt": 100,
+       "dir": "esquerda"
+      }
+     ],
+     "falas": [
+      {
+       "q": "octaviano",
+       "t": "Acabou o orçamento. A cena final é você pendurando duas TVs.",
+       "e": "octaviano_nervoso"
+      },
+      {
+       "q": "zelington",
+       "t": "As TVs são de mentira?",
+       "e": "zel_normal"
+      },
+      {
+       "q": "octaviano",
+       "t": "São de verdade.",
+       "e": "octaviano_inocente"
+      },
+      {
+       "q": "zelington",
+       "t": "(tira os óculos que ele não usa) Então vai ser DIFÍCIL.",
+       "e": "zel_nervoso"
+      }
+     ]
+    },
+    {
+     "fundo": "laje",
+     "hora": "23:58",
+     "filtro": "noite",
+     "de": [
+      0.46,
+      0.54,
+      2.0
+     ],
+     "ate": [
+      0.46,
+      0.53,
+      2.25
+     ],
+     "som": "telefone",
+     "atores": [
+      {
+       "id": "octaviano",
+       "x": 0.46,
+       "y": 0.66,
+       "alt": 100
+      }
+     ],
+     "falas": [
+      {
+       "q": "octaviano",
+       "t": "Alô? É da Holy World? Isso, com “y”. Estou mandando um filme para vocês.",
+       "e": "octaviano_manipulador"
+      },
+      {
+       "q": "octaviano",
+       "t": "O ator principal? Um FENÔMENO. Ele não sai do personagem nunca. Nem em casa. Nem dormindo.",
+       "e": "octaviano_rindo"
+      },
+      {
+       "q": "octaviano",
+       "t": "Sábado, no churrasco, eu conto para ele. Aí eu quero ver.",
+       "e": "octaviano_manipulador"
+      }
+     ]
+    }
+   ],
+   "id": "extra_zelington"
+  },
+  "revela": {
+   "titulo": "A revelação",
+   "capitulo": 7,
+   "icone": "🎞️",
+   "filtro": "vhs",
+   "musica": "titulo",
+   "etiqueta": "PROVAS",
+   "planos": [
+    {
+     "fundo": "clinica",
+     "corte": "chiado",
+     "hora": "09:10",
+     "de": [
+      0.8,
+      0.72,
+      1.8
+     ],
+     "ate": [
+      0.8,
+      0.74,
+      2.0
+     ],
+     "atores": [
+      {
+       "id": "medico",
+       "x": 0.765,
+       "y": 0.86,
+       "alt": 84,
+       "dir": "direita"
+      },
+      {
+       "id": "enfermeira",
+       "x": 0.885,
+       "y": 0.86,
+       "alt": 80,
+       "dir": "esquerda",
+       "look": "enfermeira"
+      }
+     ],
+     "falas": [
+      {
+       "q": "octaviano",
+       "t": "Cara! O médico que fez o seu laudo ERA EU! DE PERUCA!",
+       "e": "octaviano_nervoso"
+      },
+      {
+       "q": "rodrigo",
+       "t": "O doutor? Homem sério. Salvou a minha vida.",
+       "e": "convencido"
+      },
+      {
+       "q": "octaviano",
+       "t": "Cara! A enfermeira era a SUA MULHER!",
+       "e": "octaviano_nervoso"
+      },
+      {
+       "q": "esposa",
+       "t": "Eu te dei café de manhã e medi a sua pressão à tarde, Rodrigo.",
+       "e": "esposa_entediada"
+      },
+      {
+       "q": "rodrigo",
+       "t": "Poh, mermão... as duas têm a mão gelada mesmo.",
+       "e": "confuso"
+      }
+     ]
+    },
+    {
+     "fundo": "avenida_oz",
+     "corte": "chiado",
+     "hora": "20:30",
+     "de": [
+      0.46,
+      0.6,
+      1.7
+     ],
+     "ate": [
+      0.5,
+      0.6,
+      1.85
+     ],
+     "atores": [
+      {
+       "id": "rodrigo",
+       "x": 0.5,
+       "y": 0.74,
+       "alt": 84,
+       "dir": "direita"
+      },
+      {
+       "id": "cinegrafista",
+       "x": 0.42,
+       "y": 0.75,
+       "alt": 84,
+       "dir": "direita"
+      },
+      {
+       "id": "octaviano",
+       "x": 0.57,
+       "y": 0.74,
+       "alt": 84,
+       "dir": "esquerda"
+      }
+     ],
+     "falas": [
+      {
+       "q": "octaviano",
+       "t": "Rodrigo! Tinha LITERALMENTE um cara seguindo a gente O TEMPO TODO com uma CÂMERA!",
+       "e": "octaviano_nervoso"
+      },
+      {
+       "q": "cinegrafista",
+       "t": "Oi.",
+       "e": "camera_gravando"
+      },
+      {
+       "q": "rodrigo",
+       "t": "O rapaz da cozinha? Eu achei que ele era seu primo.",
+       "e": "confuso"
+      }
+     ]
+    },
+    {
+     "fundo": "five_kings",
+     "corte": "chiado",
+     "hora": "00:20",
+     "de": [
+      0.6,
+      0.5,
+      1.9
+     ],
+     "ate": [
+      0.62,
+      0.48,
+      2.1
+     ],
+     "atores": [
+      {
+       "id": "rei_five",
+       "x": 0.64,
+       "y": 0.62,
+       "alt": 104
+      }
+     ],
+     "falas": [
+      {
+       "q": "octaviano",
+       "t": "O Rei Cheddarico é o meu CONTADOR! O nome dele é VALDIR!",
+       "e": "octaviano_nervoso"
+      },
+      {
+       "q": "rodrigo",
+       "t": "E ainda acha tempo para reinar. Batalhador.",
+       "e": "convencido"
+      }
+     ]
+    },
+    {
+     "fundo": "banheiro_trono",
+     "corte": "chiado",
+     "hora": "16:12",
+     "de": [
+      0.5,
+      0.52,
+      1.15
+     ],
+     "ate": [
+      0.5,
+      0.55,
+      1.35
+     ],
+     "atores": [
+      {
+       "id": "danilo",
+       "x": 0.5,
+       "y": 0.79,
+       "alt": 180
+      }
+     ],
+     "falas": [
+      {
+       "q": "danilo",
+       "t": "O banheiro era de verdade.",
+       "e": "danilo_medroso"
+      },
+      {
+       "q": "octaviano",
+       "t": "...É. O banheiro era de verdade.",
+       "e": "octaviano_inocente"
+      }
+     ]
+    }
+   ],
+   "id": "revela"
+  },
+  "premiacao": {
+   "titulo": "A premiação",
+   "capitulo": 7,
+   "icone": "🏆",
+   "musica": "titulo",
+   "planos": [
+    {
+     "fundo": "tapete_vermelho",
+     "som": "corneta",
+     "flashes": true,
+     "de": [
+      0.5,
+      0.44,
+      1.02
+     ],
+     "ate": [
+      0.5,
+      0.4,
+      1.16
+     ],
+     "camera": 5200,
+     "dur": 4300,
+     "letreiro": {
+      "acima": "ALGUNS MESES DEPOIS",
+      "t": "A PREMIAÇÃO",
+      "abaixo": "A noite mais chique do cinema mundial (com “y”)",
+      "y": 0.72,
+      "tam": 44
+     }
+    },
+    {
+     "fundo": "tapete_vermelho",
+     "flashes": true,
+     "de": [
+      0.5,
+      0.74,
+      1.75
+     ],
+     "ate": [
+      0.5,
+      0.68,
+      1.85
+     ],
+     "camera": 12000,
+     "atores": [
+      {
+       "id": "rodrigo",
+       "x": 0.5,
+       "y": 0.93,
+       "alt": 86,
+       "ate": [
+        0.5,
+        0.74
+       ],
+       "leva": 5200
+      },
+      {
+       "id": "octaviano",
+       "x": 0.455,
+       "y": 0.96,
+       "alt": 86,
+       "ate": [
+        0.455,
+        0.77
+       ],
+       "leva": 5400
+      },
+      {
+       "id": "esposa",
+       "x": 0.545,
+       "y": 0.96,
+       "alt": 82,
+       "ate": [
+        0.545,
+        0.77
+       ],
+       "leva": 5400
+      },
+      {
+       "id": "danilo",
+       "x": 0.47,
+       "y": 1.03,
+       "alt": 86,
+       "ate": [
+        0.465,
+        0.86
+       ],
+       "leva": 6200
+      },
+      {
+       "id": "lusga",
+       "x": 0.53,
+       "y": 1.03,
+       "alt": 86,
+       "ate": [
+        0.535,
+        0.86
+       ],
+       "leva": 6200
+      },
+      {
+       "id": "muriludo",
+       "x": 0.455,
+       "y": 1.1,
+       "alt": 86,
+       "ate": [
+        0.455,
+        0.95
+       ],
+       "leva": 7000
+      },
+      {
+       "id": "pradola",
+       "x": 0.5,
+       "y": 1.1,
+       "alt": 92,
+       "ate": [
+        0.5,
+        0.95
+       ],
+       "leva": 7000
+      },
+      {
+       "id": "zelington",
+       "x": 0.545,
+       "y": 1.1,
+       "alt": 86,
+       "ate": [
+        0.545,
+        0.95
+       ],
+       "leva": 7000
+      }
+     ],
+     "falas": [
+      {
+       "q": "moca_bombom",
+       "t": "RODRIGO! AQUI! Como é ser a maior estrela do cinema mundial?!"
+      },
+      {
+       "q": "rodrigo",
+       "t": "Poh, mermão... obrigado. O banheiro é para onde?",
+       "e": "confuso"
+      },
+      {
+       "q": "moca_bombom",
+       "t": "GÊNIO! Ele não sai do personagem!"
+      },
+      {
+       "q": "lusga",
+       "t": "(baixinho) Ele perguntou se isto aqui é um casamento.",
+       "e": "lusga_rindo"
+      },
+      {
+       "q": "octaviano",
+       "t": "Sorri e anda, Gordão. Tem coxinha lá dentro.",
+       "e": "octaviano_rindo"
+      },
+      {
+       "q": "rodrigo",
+       "t": "TEM COXINHA?!",
+       "e": "convencido"
+      }
+     ]
+    },
+    {
+     "fundo": "premiacao",
+     "de": [
+      0.5,
+      0.44,
+      1.02
+     ],
+     "ate": [
+      0.5,
+      0.46,
+      1.06
+     ],
+     "atores": [
+      {
+       "id": "morgana_lista",
+       "x": 0.5,
+       "y": 0.93,
+       "alt": 215
+      }
+     ],
+     "falas": [
+      {
+       "q": "morgana_lista",
+       "t": "E o prêmio de MELHOR ATUAÇÃO DE ALGUÉM QUE NÃO SABE QUE ESTÁ EM UM FILME vai para..."
+      },
+      {
+       "t": "(um envelope se abre)",
+       "som": "clic"
+      },
+      {
+       "q": "morgana_lista",
+       "t": "RODRIGO, O GORDÃO, por “BRAULIOS”!",
+       "som": "vitoriaBatalha"
+      }
+     ]
+    },
+    {
+     "fundo": "premiacao",
+     "flashes": true,
+     "corte": "seco",
+     "som": "corneta",
+     "de": [
+      0.5,
+      0.55,
+      1.15
+     ],
+     "ate": [
+      0.5,
+      0.58,
+      1.3
+     ],
+     "atores": [
+      {
+       "id": "rodrigo",
+       "x": 0.5,
+       "y": 0.94,
+       "alt": 225
+      },
+      {
+       "id": "octaviano",
+       "x": 0.34,
+       "y": 0.95,
+       "alt": 215,
+       "dir": "direita"
+      },
+      {
+       "id": "morgana_lista",
+       "x": 0.67,
+       "y": 0.94,
+       "alt": 205,
+       "dir": "esquerda"
+      }
+     ],
+     "objetos": [
+      {
+       "arte": "estatueta",
+       "x": 0.575,
+       "y": 0.9,
+       "alt": 112,
+       "surge": 500
+      }
+     ],
+     "falas": [
+      {
+       "q": "rodrigo",
+       "t": "Poh, mermão... obrigado, gente. Eu nem comprei cartela.",
+       "e": "confuso"
+      },
+      {
+       "q": "octaviano",
+       "t": "Ele acha que é um BINGO.",
+       "e": "octaviano_nervoso"
+      },
+      {
+       "q": "rodrigo",
+       "t": "Queria agradecer ao doutor, que salvou a minha vida. E à enfermeira, que tem a mão gelada igual à da minha mulher.",
+       "e": "convencido"
+      },
+      {
+       "q": "octaviano",
+       "t": "(de joelhos, sem voz) Sou eu... o doutor sou EU...",
+       "e": "octaviano_nervoso"
+      },
+      {
+       "q": "rodrigo",
+       "t": "E a este troféu bonito. Vai ficar ótimo segurando a porta do banheiro.",
+       "e": "convencido"
+      }
+     ]
+    },
+    {
+     "fundo": "premiacao",
+     "flashes": true,
+     "de": [
+      0.5,
+      0.6,
+      1.2
+     ],
+     "ate": [
+      0.5,
+      0.6,
+      1.3
+     ],
+     "atores": [
+      {
+       "id": "rodrigo",
+       "x": 0.5,
+       "y": 0.94,
+       "alt": 205
+      },
+      {
+       "id": "danilo",
+       "x": 0.3,
+       "y": 0.95,
+       "alt": 195,
+       "dir": "direita"
+      },
+      {
+       "id": "lusga",
+       "x": 0.385,
+       "y": 0.93,
+       "alt": 195
+      },
+      {
+       "id": "muriludo",
+       "x": 0.61,
+       "y": 0.93,
+       "alt": 195
+      },
+      {
+       "id": "pradola",
+       "x": 0.695,
+       "y": 0.95,
+       "alt": 205,
+       "dir": "esquerda"
+      },
+      {
+       "id": "zelington",
+       "x": 0.775,
+       "y": 0.96,
+       "alt": 195,
+       "dir": "esquerda"
+      },
+      {
+       "id": "octaviano",
+       "x": 0.225,
+       "y": 0.96,
+       "alt": 195,
+       "dir": "direita"
+      }
+     ],
+     "objetos": [
+      {
+       "arte": "estatueta",
+       "x": 0.56,
+       "y": 0.93,
+       "alt": 96
+      }
+     ],
+     "falas": [
+      {
+       "q": "vozes",
+       "t": "GOR-DÃO! GOR-DÃO! GOR-DÃO!",
+       "semRosto": true
+      },
+      {
+       "t": "A plateia aplaude de pé. Dezesseis minutos. A câmera chega bem perto dele."
+      }
+     ]
+    },
+    {
+     "tipo": "retrato",
+     "quem": "rodrigo",
+     "expressao": "confuso",
+     "fundo": "premiacao",
+     "zoom": [
+      0.72,
+      1.2
+     ],
+     "centro": 0.42,
+     "camera": 8500,
+     "corte": "seco",
+     "falas": [
+      {
+       "q": "rodrigo",
+       "t": "Poh, mermão...",
+       "e": "confuso",
+       "semRosto": true
+      },
+      {
+       "q": "rodrigo",
+       "t": "...que negócio de filme é esse que está todo mundo falando?",
+       "e": "confuso",
+       "semRosto": true
+      }
+     ]
+    },
+    {
+     "cor": "#05060a",
+     "corte": "seco",
+     "som": "claquete",
+     "dur": 4600,
+     "letreiro": {
+      "acima": "UM FILME DE OCTAVIANO",
+      "t": "FIM",
+      "abaixo": "A ficha nunca caiu.",
+      "tam": 84,
+      "y": 0.48,
+      "em": 200,
+      "faixa": false
+     }
+    },
+    {
+     "cor": "#05060a",
+     "dur": 7000,
+     "letreiro": {
+      "acima": "COM",
+      "t": "O GORDÃO",
+      "abaixo": "como ele mesmo, sem saber. Com Octaviano, Danilo, Lusga, Murilo, Pradoca, Zelington, a Esposa, o Cinegrafista e Valdir, o contador. Nenhum hambúrguer de isopor sobreviveu às filmagens.",
+      "tam": 40,
+      "y": 0.36,
+      "em": 200,
+      "faixa": false
+     }
+    }
+   ],
+   "id": "premiacao"
+  },
+  "abre_2": {
+   "id": "abre_2",
+   "titulo": "Em Busca Dos Velhos Amigos",
+   "capitulo": 2,
+   "escondida": true,
+   "planos": [
+    {
+     "fundo": "avenida_oz",
+     "de": [
+      0.3,
+      0.4,
+      1.5
+     ],
+     "ate": [
+      0.62,
+      0.42,
+      1.4
+     ],
+     "camera": 5200,
+     "dur": 4200,
+     "sombra": "rgba(6,8,24,.28)",
+     "letreiro": {
+      "acima": "CAPÍTULO 2",
+      "t": "EM BUSCA DOS VELHOS AMIGOS",
+      "y": 0.52,
+      "tam": 44,
+      "em": 450
+     }
+    }
+   ]
+  },
+  "abre_3": {
+   "id": "abre_3",
+   "titulo": "O Encontro Duplo Do Lusga",
+   "capitulo": 3,
+   "escondida": true,
+   "planos": [
+    {
+     "fundo": "augusta",
+     "de": [
+      0.62,
+      0.36,
+      1.6
+     ],
+     "ate": [
+      0.36,
+      0.4,
+      1.45
+     ],
+     "camera": 5200,
+     "dur": 4200,
+     "sombra": "rgba(6,8,24,.28)",
+     "letreiro": {
+      "acima": "CAPÍTULO 3",
+      "t": "O ENCONTRO DUPLO DO LUSGA",
+      "y": 0.52,
+      "tam": 44,
+      "em": 450
+     }
+    }
+   ]
+  },
+  "abre_4": {
+   "id": "abre_4",
+   "titulo": "O Feitiço Do Five Kings",
+   "capitulo": 4,
+   "escondida": true,
+   "planos": [
+    {
+     "fundo": "avenida_arena",
+     "de": [
+      0.22,
+      0.3,
+      1.7
+     ],
+     "ate": [
+      0.5,
+      0.26,
+      1.5
+     ],
+     "camera": 5200,
+     "dur": 4200,
+     "sombra": "rgba(6,8,24,.28)",
+     "letreiro": {
+      "acima": "CAPÍTULO 4",
+      "t": "O FEITIÇO DO FIVE KINGS",
+      "y": 0.52,
+      "tam": 44,
+      "em": 450
+     }
+    }
+   ]
+  },
+  "abre_5": {
+   "id": "abre_5",
+   "titulo": "O Coração Do Pradoca",
+   "capitulo": 5,
+   "escondida": true,
+   "planos": [
+    {
+     "fundo": "casarao_fachada",
+     "de": [
+      0.5,
+      0.7,
+      1.8
+     ],
+     "ate": [
+      0.5,
+      0.3,
+      1.45
+     ],
+     "camera": 5200,
+     "dur": 4200,
+     "sombra": "rgba(6,8,24,.28)",
+     "letreiro": {
+      "acima": "CAPÍTULO 5",
+      "t": "O CORAÇÃO DO PRADOCA",
+      "y": 0.52,
+      "tam": 44,
+      "em": 450
+     }
+    }
+   ]
+  },
+  "abre_6": {
+   "id": "abre_6",
+   "titulo": "Alô, Hotline?",
+   "capitulo": 6,
+   "escondida": true,
+   "planos": [
+    {
+     "fundo": "centro",
+     "de": [
+      0.24,
+      0.34,
+      1.6
+     ],
+     "ate": [
+      0.78,
+      0.3,
+      1.6
+     ],
+     "camera": 5200,
+     "dur": 4200,
+     "sombra": "rgba(6,8,24,.28)",
+     "letreiro": {
+      "acima": "CAPÍTULO 6",
+      "t": "ALÔ, HOTLINE?",
+      "y": 0.52,
+      "tam": 44,
+      "em": 450
+     }
+    }
+   ]
+  },
+  "abre_7": {
+   "id": "abre_7",
+   "titulo": "O Churrasco Na Braulios",
+   "capitulo": 7,
+   "escondida": true,
+   "planos": [
+    {
+     "fundo": "braulios_antes",
+     "de": [
+      0.2,
+      0.7,
+      1.6
+     ],
+     "ate": [
+      0.53,
+      0.34,
+      1.4
+     ],
+     "camera": 5200,
+     "dur": 4200,
+     "sombra": "rgba(6,8,24,.28)",
+     "letreiro": {
+      "acima": "CAPÍTULO 7",
+      "t": "O CHURRASCO NA BRAULIOS",
+      "y": 0.52,
+      "tam": 44,
+      "em": 450
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,283 +1,6833 @@
 {
-  "id": 2,
-  "capitulo": 2,
-  "titulo": "Em Busca dos Velhos Amigos",
-  "initialScene": "casa",
-  "dialogoPaleta": {
-    "rodrigo": { "nome": "#71d7ff", "borda": "#45bce9", "texto": "#e2f8ff", "destaque": "#9ce6ff" },
-    "esposa": { "nome": "#ff8da8", "borda": "#f06e91", "texto": "#fff0f4", "destaque": "#ffb2c3" },
-    "octaviano": { "nome": "#ffe0a0", "borda": "#d9a95e", "texto": "#fff6df", "destaque": "#fff0bd" },
-    "cinegrafista": { "nome": "#ffd05a", "borda": "#eab63e", "texto": "#fff8df", "destaque": "#ffe28a" },
-    "panfleteiro": { "nome": "#f3d071", "borda": "#d9ad4d", "texto": "#fff8df", "destaque": "#ffe28a" },
-    "vendedor_oculos": { "nome": "#f3d071", "borda": "#d9ad4d", "texto": "#fff8df", "destaque": "#ffe28a" },
-    "tio_amendoim": { "nome": "#f3d071", "borda": "#d9ad4d", "texto": "#fff8df", "destaque": "#ffe28a" },
-    "bebado": { "nome": "#d7b9a1", "borda": "#a77a60", "texto": "#fff1e8", "destaque": "#f2c5a7" },
-    "morador_rua": { "nome": "#a8dfc1", "borda": "#6bb18d", "texto": "#effff6", "destaque": "#b3f0cf" },
-    "narrador": { "nome": "#d1d7e0", "borda": "#9ca8b8", "texto": "#f5f7fa", "destaque": "#ffffff" }
+ "id": 2,
+ "capitulo": 2,
+ "titulo": "Em Busca dos Velhos Amigos",
+ "initialScene": "casa",
+ "dialogoPaleta": {
+  "rodrigo": {
+   "nome": "#71d7ff",
+   "borda": "#45bce9",
+   "texto": "#e2f8ff",
+   "destaque": "#9ce6ff"
   },
-  "personagens": {
-    "rodrigo": { "name": "Rodrigo (Gordão)", "spriteId": "rodrigo", "faceId": "rodrigo", "look": "casual", "palette": "rodrigo" },
-    "esposa": { "name": "Esposa", "spriteId": "esposa", "faceId": "esposa", "look": "casual", "palette": "esposa" },
-    "octaviano": { "name": "Octaviano", "spriteId": "octaviano", "faceId": "octaviano", "look": "casual", "palette": "octaviano" },
-    "cinegrafista": { "name": "Cinegrafista", "spriteId": "cinegrafista", "faceId": "cinegrafista", "look": "cinegrafista", "palette": "cinegrafista" },
-    "narrador": { "name": "Narrador", "spriteId": "narrador", "faceId": "narrador", "palette": "narrador" },
-    "panfleteiro": { "name": "Panfleteiro", "spriteId": "panfleteiro", "faceId": "panfleteiro", "palette": "panfleteiro" },
-    "vendedor_oculos": { "name": "Vendedor de Óculos", "spriteId": "vendedor_oculos", "faceId": "vendedor_oculos", "palette": "vendedor_oculos" },
-    "tio_amendoim": { "name": "Tio do Amendoim", "spriteId": "tio_amendoim", "faceId": "tio_amendoim", "palette": "tio_amendoim" },
-    "bebado": { "name": "Bêbado do Boteco", "spriteId": "bebado", "faceId": "bebado", "palette": "bebado" },
-    "morador_rua": { "name": "Filósofo da Rua", "spriteId": "morador_rua", "faceId": "morador_rua", "palette": "morador_rua" }
+  "esposa": {
+   "nome": "#ff8da8",
+   "borda": "#f06e91",
+   "texto": "#fff0f4",
+   "destaque": "#ffb2c3"
   },
-  "cenas": {
-    "casa": {
-      "titulo": "Cena 2A — Casa do Rodrigo",
-      "objetivo": "Use a maleta do narguilé e depois vá até a porta do banheiro.",
-      "musica": "casa",
-      "fundo": "./assets/casa.png",
-      "mapa": {
-        "bounds": { "x": 0.04, "y": 0.1611, "w": 0.92, "h": 0.8747 },
-        "walkableRegions": [
-          { "id": "sala", "x": 0.041, "y": 0.324, "w": 0.514, "h": 0.6313 },
-          { "id": "corredor", "x": 0.397, "y": 0.1554, "w": 0.158, "h": 0.1899 },
-          { "id": "passagem", "x": 0.55, "y": 0.5628, "w": 0.066, "h": 0.1818 },
-          { "id": "cozinha", "x": 0.6105, "y": 0.3562, "w": 0.3485, "h": 0.5991 },
-          { "id": "porta", "x": 0.433, "y": 0.8782, "w": 0.071, "h": 0.1218 }
-        ],
-        "frente": [
-          { "id": "narguile_fornilho", "x": 0.8443, "y": 0.4398, "w": 0.0161, "h": 0.0241, "base": 0.6 },
-          { "id": "narguile_prato", "x": 0.8401, "y": 0.463, "w": 0.0255, "h": 0.0185, "base": 0.6 },
-          { "id": "narguile_haste", "x": 0.8469, "y": 0.4815, "w": 0.0125, "h": 0.037, "base": 0.6 },
-          { "id": "narguile_mangueira", "x": 0.863, "y": 0.4833, "w": 0.0187, "h": 0.0352, "base": 0.6 }
-        ],
-        "colliders": [
-          { "id": "comoda", "x": 0.206, "y": 0.2486, "w": 0.1145, "h": 0.1335 },
-          { "id": "planta_comoda", "x": 0.336, "y": 0.2359, "w": 0.0355, "h": 0.1364 },
-          { "id": "rack_tv", "x": 0.044, "y": 0.4719, "w": 0.0375, "h": 0.2762 },
-          { "id": "cama", "x": 0.1005, "y": 0.5081, "w": 0.166, "h": 0.2204 },
-          { "id": "planta_sala", "x": 0.0425, "y": 0.8056, "w": 0.053, "h": 0.1496 },
-          { "id": "mesinha", "x": 0.1025, "y": 0.8839, "w": 0.086, "h": 0.0714 },
-          { "id": "pia_lateral", "x": 0.9035, "y": 0.2762, "w": 0.0565, "h": 0.1496 },
-          { "id": "balcao_direito", "x": 0.9075, "y": 0.4143, "w": 0.0525, "h": 0.1151 },
-          { "id": "bancada", "x": 0.7635, "y": 0.5145, "w": 0.1965, "h": 0.1427 },
-          { "id": "banco_esquerdo", "x": 0.722, "y": 0.5553, "w": 0.033, "h": 0.0903 },
-          { "id": "banco_central", "x": 0.79, "y": 0.6203, "w": 0.0335, "h": 0.0909 },
-          { "id": "banco_direito", "x": 0.853, "y": 0.6203, "w": 0.0335, "h": 0.0909 },
-          { "id": "planta_cozinha", "x": 0.906, "y": 0.8229, "w": 0.049, "h": 0.1324 },
-          { "id": "batente_esquerdo", "x": 0.433, "y": 0.8782, "w": 0.0045, "h": 0.1218 },
-          { "id": "batente_direito", "x": 0.4995, "y": 0.8782, "w": 0.0045, "h": 0.1218 }
-        ],
-        "door": { "x": 0.43, "y": 0.9323, "w": 0.08, "h": 0.0921, "label": "MAPA DA CIDADE →", "proximaCena": "overworld", "requerFlags": ["rotaDefinida"] },
-        "playerStart": { "x": 0.47, "y": 0.8632 },
-        "npcs": [
-          { "id": "esposa", "x": 0.66, "y": 0.7366, "look": "casual", "interactable": true, "label": "Falar com Esposa", "dialogueSpeaker": "esposa", "expressao": "esposa_entediada", "dialogue": "Você voltou da clínica abalado, amor. Já que só tem mais um rolê, por que não aproveita para reencontrar seus velhos amigos?" },
-          { "id": "octaviano", "x": 0.47, "y": 0.96, "visible": false, "interactable": false, "direcaoCardeal": "cima" }
-        ],
-        "props": [
-          { "id": "maleta_narguile", "name": "Narguilé da Ilha", "x": 0.85, "y": 0.5524, "interactable": true, "label": "Puxar um nargas", "dialogueSpeaker": "rodrigo", "dialogueName": "Rodrigo (Gordão)", "expressao": "convencido", "emote": "☁", "objetivoFlag": "nargasFeito", "dialogue": "Poh, mermão... maleta aberta, essência no jeito. Aí sim, agora dá pra pensar!" },
-          { "id": "porta_banheiro", "name": "Porta do Banheiro", "x": 0.46, "y": 0.2417, "interactable": true, "label": "Ir ao banheiro", "dialogueSpeaker": "rodrigo", "dialogueName": "Rodrigo (Gordão)", "requerFlags": ["nargasFeito"], "dialogueBloqueado": "Poh, mermão... primeiro vou puxar um nargas. Aí sim eu vou ao banheiro!", "expressaoBloqueada": "arrepio", "objetivoFlag": "banheiroFeito", "expressao": "neutro", "dialogue": "Poh, mermão... agora sim tô leve!" },
-          { "id": "porta_frente", "name": "Porta da Frente", "x": 0.47, "y": 0.9438, "interactable": false }
-        ],
-        "miniObjetivo": {
-          "requer": ["nargasFeito", "banheiroFeito"],
-          "aoCompletar": [
-            { "acao": "som", "nome": "campainha" },
-            { "acao": "fade_texto", "texto": "DING-DONG! VISITA INESPERADA", "duracao": 700 },
-            { "acao": "mover_personagem", "x": 0.47, "y": 0.8056 },
-            { "acao": "spawn_npc", "personagem": "octaviano", "visivel": true },
-            { "acao": "mover_npc", "personagem": "octaviano", "x": 0.47, "y": 0.8977 },
-            { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "expressao": "confuso", "emote": "?", "texto": "Poh, mermão... Octaviano? Quanto tempo!" },
-            { "acao": "fala", "personagem": "octaviano", "expressao": "octaviano_inocente", "texto": "Rodrigo! Ainda bem que você está bem. Aquele diagnóstico foi... uma confusão enorme." },
-            { "acao": "fala", "personagem": "rodrigo", "expressao": "convencido", "texto": "Eu sabia que tinha alguma coisa esquisita! Quer dizer... sabia mais ou menos." },
-            { "acao": "fala", "personagem": "octaviano", "expressao": "octaviano_manipulador", "texto": "Vamos aproveitar esse último rolê para juntar a turma toda. Lembra onde a galera costumava ir?" },
-            { "acao": "painel_amigos" },
-            { "acao": "fala", "personagem": "rodrigo", "expressao": "confuso", "texto": "Poh, mermão... Calçaralho Urbanoide, Five Kings, Oz Cervejaria Nota Mil e O Casarão. Esse último é o mais estranho de todos." },
-            { "acao": "mover_npc", "personagem": "octaviano", "x": 0.39, "y": 0.8287 },
-            { "acao": "set_follower", "personagem": "octaviano", "valor": true },
-            { "acao": "set_flag", "chave": "rotaDefinida", "valor": true }
-          ]
-        },
-        "cutscene": [
-          { "acao": "musica", "cena": "casa" },
-          { "acao": "fade_texto", "texto": "CASA DO RODRIGO • MAIS TARDE", "duracao": 700 },
-          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "expressao": "arrepio", "emote": "💧", "texto": "Poh, mermão... voltei da clínica meio abalado. O médico falou que só tenho tempo para mais um último rolê." },
-          { "acao": "fala", "personagem": "esposa", "expressao": "esposa_rindo", "emote": "😂", "texto": "Então aproveita para reencontrar seus velhos amigos! Vocês estão há anos sem se reunir." },
-          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "expressao": "convencido", "texto": "Poh, mermão, boa ideia, mas primeiro vou puxar um nargas e ir no banheiro!" }
-        ]
-      }
-    },
-    "overworld": {
-      "titulo": "Cena 2B — Em Busca dos Velhos Amigos",
-      "objetivo": "Escolha um destino liberado no mapa. Os locais com cadeado ficam para depois.",
-      "musica": "cidade",
-      "fundo": "./assets/mapa_cidade.png.jpeg",
-      "fitMap": true,
-      "mapa": {
-        "modo": "overworld",
-        "bounds": { "x": 0, "y": 0, "w": 1, "h": 1 },
-        "walkableRegions": [{ "x": 0.003, "y": 0.01, "w": 0.994, "h": 0.985 }],
-        "pes": { "meiaLargura": 7, "altura": 6 },
-        "frente": [
-          { "id": "fonte", "base": 0.3241, "pontos": [[0.3021, 0.2806], [0.3115, 0.263], [0.3198, 0.2565], [0.3187, 0.2481], [0.324, 0.2389], [0.3312, 0.2361], [0.3333, 0.2222], [0.3385, 0.2222], [0.3406, 0.2361], [0.3479, 0.2389], [0.351, 0.2481], [0.35, 0.2565], [0.3604, 0.263], [0.3698, 0.2806], [0.3672, 0.3056], [0.349, 0.3241], [0.3229, 0.3241], [0.3047, 0.3056]] },
-          { "id": "barraca_verde", "base": 0.2796, "pontos": [[0.251, 0.2269], [0.25, 0.2056], [0.2734, 0.188], [0.2854, 0.2037], [0.2839, 0.2611], [0.2604, 0.2796], [0.251, 0.2639]] },
-          { "id": "barraca_vermelha", "base": 0.2824, "pontos": [[0.376, 0.2148], [0.3812, 0.2093], [0.3802, 0.1926], [0.3917, 0.1778], [0.4167, 0.188], [0.426, 0.2037], [0.4234, 0.2269], [0.4208, 0.2519], [0.4089, 0.275], [0.3854, 0.2519], [0.376, 0.2426]] },
-          { "id": "copa_1", "base": 0.2926, "pontos": [[0.2073, 0.213], [0.2161, 0.1713], [0.2318, 0.1509], [0.25, 0.1806], [0.251, 0.2222], [0.237, 0.2361], [0.2323, 0.2778], [0.2281, 0.2778], [0.2271, 0.2361], [0.2135, 0.2315]] },
-          { "id": "copa_2", "base": 0.4704, "pontos": [[0.3906, 0.375], [0.3958, 0.338], [0.4141, 0.3222], [0.4349, 0.3426], [0.4365, 0.3935], [0.4193, 0.4102], [0.4182, 0.4537], [0.4115, 0.4537], [0.4104, 0.4093], [0.3958, 0.4028]] },
-          { "id": "poste_ponte", "x": 0.1891, "y": 0.1278, "w": 0.0042, "h": 0.15, "base": 0.2778 },
-          { "id": "poste_praca", "x": 0.326, "y": 0.0185, "w": 0.0042, "h": 0.1407, "base": 0.1593 },
-          { "id": "poste_leste", "x": 0.4625, "y": 0.1574, "w": 0.0042, "h": 0.1472, "base": 0.3046 },
-          { "id": "luz_1", "x": 0.363, "y": 0.1481, "w": 0.0042, "h": 0.0769, "base": 0.225 },
-          { "id": "luz_2", "x": 0.3583, "y": 0.3352, "w": 0.0042, "h": 0.1139, "base": 0.4491 },
-          { "id": "poste_norte", "x": 0.3818, "y": 0, "w": 0.0042, "h": 0.0954, "base": 0.0954 },
-          { "id": "poste_esquina", "x": 0.2516, "y": 0, "w": 0.0042, "h": 0.0944, "base": 0.0944 },
-          { "id": "poste_casa", "x": 0.2026, "y": 0.7407, "w": 0.0042, "h": 0.212, "base": 0.9528 },
-          { "id": "correio", "x": 0.2177, "y": 0.8657, "w": 0.0104, "h": 0.0537, "base": 0.9194 },
-          { "id": "poste_casarao", "x": 0.6036, "y": 0.1602, "w": 0.0042, "h": 0.1537, "base": 0.3139 },
-          { "id": "poste_five", "x": 0.7109, "y": 0.412, "w": 0.0042, "h": 0.1519, "base": 0.5639 },
-          { "id": "mourao", "x": 0.7151, "y": 0.6639, "w": 0.0042, "h": 0.0556, "base": 0.7194 },
-          { "id": "lixeira_praca", "x": 0.4432, "y": 0.2593, "w": 0.0104, "h": 0.0389, "base": 0.2981 }
-        ],
-        "colliders": [
-          { "id": "lote_noroeste", "pontos": [[0, 0], [0, 0.0463], [0.0495, 0.0954], [0.087, 0.1315], [0.1365, 0.1824], [0.1859, 0.1389], [0.199, 0.1296], [0.2406, 0.0944], [0.2469, 0.0278], [0.2427, 0]] },
-          { "id": "canal_noroeste", "pontos": [[0, 0.0694], [0.1187, 0.1926], [0.1229, 0.2019], [0.1229, 0.2185], [0.0375, 0.2907], [0.0323, 0.2778], [0, 0.2389]] },
-          { "id": "canal_e_quadra_da_oz", "pontos": [[0.0885, 0.3306], [0.1729, 0.2565], [0.2849, 0.3704], [0.3448, 0.4324], [0.401, 0.4907], [0.4307, 0.5231], [0.4714, 0.5667], [0.5, 0.5991], [0.5583, 0.6574], [0.5693, 0.6731], [0.5693, 0.7009], [0.4766, 0.7824], [0.474, 0.7685], [0.4406, 0.7222], [0.4406, 0.7778], [0.4349, 0.8037], [0.401, 0.838], [0.3646, 0.838], [0.3438, 0.8148], [0.3083, 0.8306], [0.2823, 0.8213], [0.263, 0.7944], [0.2276, 0.7639], [0.2354, 0.7407], [0.1953, 0.7056], [0.1651, 0.6713], [0.112, 0.6157], [0.0703, 0.5648], [0.0193, 0.5157], [0.0193, 0.3935]] },
-          { "id": "casa_do_rodrigo", "pontos": [[0, 0.6222], [0.0286, 0.6389], [0.0375, 0.6519], [0.0651, 0.6278], [0.1208, 0.687], [0.1458, 0.7269], [0.151, 0.7593], [0.1474, 0.8056], [0.1964, 0.8611], [0.1964, 0.9185], [0.1589, 0.9583], [0.1042, 1], [0, 1]] },
-          { "id": "quadra_norte", "pontos": [[0.3906, 0], [0.3906, 0.0296], [0.3969, 0.0963], [0.4349, 0.1296], [0.4792, 0.162], [0.4818, 0.1806], [0.5, 0.2009], [0.5286, 0.225], [0.5651, 0.2194], [0.5974, 0.1685], [0.6495, 0.1361], [0.6964, 0.088], [0.75, 0.0417], [0.7708, 0]] },
-          { "id": "quadra_nordeste", "pontos": [[0.862, 0], [0.862, 0.0898], [0.9193, 0.1361], [0.9688, 0.1778], [1, 0.2037], [1, 0]] },
-          { "id": "casarao", "pontos": [[0.613, 0.2454], [0.625, 0.2083], [0.651, 0.1593], [0.6771, 0.1759], [0.7057, 0.125], [0.737, 0.0574], [0.7839, 0.0574], [0.8839, 0.1463], [0.9281, 0.1731], [0.9505, 0.2176], [0.9635, 0.2481], [0.9635, 0.3102], [0.9062, 0.3676], [0.7917, 0.4741], [0.7875, 0.4741], [0.7224, 0.4093], [0.6859, 0.3722], [0.613, 0.3074]] },
-          { "id": "quadra_five_kings", "pontos": [[0.4193, 0.4167], [0.4401, 0.3778], [0.4521, 0.3426], [0.4698, 0.3259], [0.4766, 0.287], [0.4896, 0.2704], [0.5078, 0.287], [0.5156, 0.3167], [0.5286, 0.3056], [0.5844, 0.3454], [0.6104, 0.363], [0.6885, 0.4352], [0.6953, 0.5046], [0.7026, 0.5528], [0.7026, 0.5833], [0.6417, 0.637], [0.6406, 0.5926], [0.6276, 0.6083], [0.5859, 0.6083], [0.5792, 0.6157], [0.5802, 0.6537], [0.5052, 0.5815], [0.4854, 0.5481], [0.4583, 0.5417], [0.4401, 0.5296], [0.4193, 0.4787]] },
-          { "id": "predio_sul", "pontos": [[0.4297, 0.9815], [0.4698, 0.9352], [0.4714, 0.9213], [0.5401, 0.8657], [0.6052, 0.9333], [0.6068, 0.963], [0.6328, 0.9907], [0.6354, 1], [0.4271, 1]] },
-          { "id": "canal_sul", "pontos": [[0.5391, 0.8269], [0.6339, 0.7426], [0.6797, 0.7889], [0.7839, 0.8981], [0.8854, 1], [0.6797, 1], [0.6224, 0.9444], [0.5417, 0.8593]] },
-          { "id": "braulios_muro", "pontos": [[0.738, 0.65], [0.763, 0.6852], [0.776, 0.687], [0.8125, 0.7176], [0.8151, 0.7222], [0.8151, 0.7889], [0.7708, 0.7519], [0.738, 0.7204]] },
-          { "id": "braulios_fundo", "pontos": [[0.738, 0.65], [0.7615, 0.6278], [0.763, 0.5556], [0.7698, 0.5556], [0.7708, 0.6157], [0.8021, 0.5926], [0.85, 0.5556], [0.8984, 0.5019], [0.9089, 0.4815], [0.9141, 0.4306], [0.9688, 0.3741], [1, 0.4], [1, 0.7037], [0.987, 0.6898], [0.9583, 0.687], [0.9401, 0.7056], [0.9021, 0.6926], [0.8932, 0.6685], [0.8594, 0.6407], [0.8448, 0.6556], [0.8255, 0.6704], [0.8073, 0.6722], [0.8021, 0.6481], [0.7708, 0.687], [0.763, 0.6852]] },
-          { "id": "braulios_muro_direito", "pontos": [[0.849, 0.7611], [0.8594, 0.7731], [0.8724, 0.813], [0.8932, 0.8056], [0.9271, 0.8259], [0.9792, 0.7639], [1, 0.7731], [1, 0.9769], [0.9896, 0.9694], [0.9323, 0.9139], [0.849, 0.8315]] },
-          { "id": "braulios_mesa", "pontos": [[0.8229, 0.7019], [0.8542, 0.6685], [0.875, 0.687], [0.875, 0.7056], [0.8464, 0.737], [0.8229, 0.7083]] },
-          { "id": "braulios_mesa_branca", "pontos": [[0.8948, 0.7333], [0.9359, 0.7315], [0.9391, 0.7981], [0.8948, 0.7981]] },
-          { "id": "braulios_mesa_amarela", "pontos": [[0.9453, 0.6963], [0.9859, 0.6944], [0.9896, 0.7639], [0.9453, 0.7639]] },
-          { "id": "fonte", "pontos": [[0.3021, 0.2824], [0.3083, 0.2685], [0.3646, 0.2685], [0.3698, 0.2824], [0.3672, 0.3056], [0.349, 0.3241], [0.3229, 0.3241], [0.3047, 0.3056]] },
-          { "id": "barraca_verde", "pontos": [[0.2432, 0.2574], [0.2521, 0.25], [0.2828, 0.2426], [0.2839, 0.2611], [0.2604, 0.2796], [0.2448, 0.2759]] },
-          { "id": "barraca_vermelha", "pontos": [[0.376, 0.2315], [0.3854, 0.2269], [0.4167, 0.25], [0.4339, 0.2546], [0.4339, 0.2704], [0.4182, 0.2824], [0.4089, 0.275], [0.3854, 0.2546], [0.376, 0.2454]] },
-          { "id": "arvore_1", "pontos": [[0.2172, 0.2796], [0.2302, 0.2685], [0.2448, 0.2796], [0.2302, 0.2926]] },
-          { "id": "arvore_2", "pontos": [[0.4, 0.4509], [0.4141, 0.4398], [0.4297, 0.4537], [0.4141, 0.4704]] },
-          { "id": "banco_1", "pontos": [[0.2891, 0.1898], [0.3109, 0.1759], [0.3182, 0.1963], [0.2927, 0.2204]] },
-          { "id": "banco_2", "pontos": [[0.2526, 0.3102], [0.2839, 0.3444], [0.2839, 0.3583], [0.2734, 0.3574], [0.2526, 0.3306]] },
-          { "id": "banco_3", "pontos": [[0.2943, 0.3537], [0.3255, 0.387], [0.324, 0.3991], [0.3151, 0.3991], [0.2953, 0.375]] },
-          { "id": "poste_ponte", "x": 0.1875, "y": 0.2648, "w": 0.0073, "h": 0.013 },
-          { "id": "poste_praca", "x": 0.3245, "y": 0.1463, "w": 0.0073, "h": 0.013 },
-          { "id": "poste_leste", "x": 0.4609, "y": 0.2917, "w": 0.0073, "h": 0.013 },
-          { "id": "luz_1", "x": 0.3615, "y": 0.212, "w": 0.0073, "h": 0.013 },
-          { "id": "luz_2", "x": 0.3568, "y": 0.4361, "w": 0.0073, "h": 0.013 },
-          { "id": "poste_norte", "x": 0.3802, "y": 0.0824, "w": 0.0073, "h": 0.013 },
-          { "id": "poste_esquina", "x": 0.25, "y": 0.0815, "w": 0.0073, "h": 0.013 },
-          { "id": "poste_casa", "x": 0.201, "y": 0.9398, "w": 0.0073, "h": 0.013 },
-          { "id": "correio", "x": 0.2193, "y": 0.9065, "w": 0.0073, "h": 0.013 },
-          { "id": "poste_casarao", "x": 0.6021, "y": 0.3009, "w": 0.0073, "h": 0.013 },
-          { "id": "poste_five", "x": 0.7094, "y": 0.5509, "w": 0.0073, "h": 0.013 },
-          { "id": "mourao", "x": 0.7135, "y": 0.7065, "w": 0.0073, "h": 0.013 },
-          { "id": "lixeira_praca", "x": 0.4427, "y": 0.2852, "w": 0.0115, "h": 0.013 }
-        ],
-        "door": { "x": 2, "y": 2, "w": 0.01, "h": 0.01, "label": "", "requerFlags": ["__never__"] },
-        "playerStart": { "x": 0.17, "y": 0.765 },
-        "npcs": [
-          { "id": "octaviano", "x": 0.16, "y": 0.71, "follower": true, "followerOrder": 1, "interactable": false, "direcaoCardeal": "direita" },
-          { "id": "cinegrafista", "x": 0.135, "y": 0.655, "follower": true, "followerOrder": 2, "interactable": false, "direcaoCardeal": "direita" }
-        ],
-        "props": [
-          { "id": "casa", "name": "Casa do Rodrigo", "x": 0.14, "y": 0.77, "node": true, "alcance": 115, "radius": 33, "status": "concluido", "statusLabel": "concluído", "interactable": false },
-          { "id": "oz", "name": "Oz Cervejaria Nota Mil", "x": 0.35, "y": 0.76, "node": true, "alcance": 115, "radius": 37, "status": "liberado", "statusLabel": "liberado", "interactable": true, "dialogueSpeaker": "octaviano", "expressao": "octaviano_manipulador", "acaoCutscene": [
-            { "acao": "mover_personagem", "x": 0.335, "y": 0.85 },
-            { "acao": "mover_npc", "personagem": "octaviano", "x": 0.3, "y": 0.845 },
-            { "acao": "mover_npc", "personagem": "cinegrafista", "x": 0.265, "y": 0.815 },
-            { "acao": "fade_texto", "texto": "OZ CERVEJARIA NOTA MIL", "duracao": 650 },
-            { "acao": "trocar_cena", "cena": "avenida" }
-          ] },
-          { "id": "calcaralho", "name": "Calçaralho Urbanoide", "x": 0.37, "y": 0.35, "node": true, "alcance": 115, "radius": 35, "status": "travado", "statusLabel": "travado", "interactable": true, "dialogueSpeaker": "octaviano", "expressao": "octaviano_manipulador", "dialogueName": "Octaviano", "dialogue": "Lá estão fazendo uma obra enorme agora, mermão. Melhor ir primeiro na Oz Cervejaria Nota Mil." },
-          { "id": "fivekings", "name": "Five Kings", "x": 0.59, "y": 0.58, "node": true, "alcance": 115, "radius": 35, "status": "travado", "statusLabel": "travado", "interactable": true, "dialogueSpeaker": "octaviano", "expressao": "octaviano_manipulador", "dialogueName": "Octaviano", "dialogue": "Hoje tem evento fechado na Five Kings, mermão. Vamos pela Oz Cervejaria Nota Mil primeiro." },
-          { "id": "casarao", "name": "O Casarão", "x": 0.78, "y": 0.27, "node": true, "alcance": 115, "radius": 34, "status": "travado", "statusLabel": "travado", "interactable": true, "dialogueSpeaker": "octaviano", "expressao": "octaviano_manipulador", "dialogueName": "Octaviano", "dialogue": "O Casarão está sinistro demais por enquanto, Rodrigo. Vamos deixar esse lugar para depois e passar na Oz." },
-          { "id": "braulios", "name": "Braulios", "x": 0.89, "y": 0.62, "node": true, "alcance": 115, "radius": 34, "status": "travado", "statusLabel": "travado", "interactable": true, "dialogueSpeaker": "octaviano", "expressao": "octaviano_manipulador", "dialogueName": "Octaviano", "dialogue": "Braulios fica para o final, mermão. Ainda precisamos encontrar a galera. Oz Cervejaria Nota Mil é o próximo destino!" }
-        ],
-        "cutscene": [
-          { "acao": "musica", "cena": "cidade" },
-          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "expressao": "confuso", "emote": "?", "texto": "Poh, mermão... eu já vi esse cara da câmera em algum lugar antes..." },
-          { "acao": "fala", "personagem": "octaviano", "expressao": "octaviano_nervoso", "emote": "💧", "texto": "Deve ser impressão sua, mermão, bora logo achar a galera!" }
-        ]
-      }
-    },
-    "avenida": {
-      "titulo": "Cena 2C — Avenida Comercial",
-      "objetivo": "Atravesse a vizinhança da Oz Cervejaria. Evite abordagens ou entre em combate opcional.",
-      "musica": "cidade",
-      "fundo": "./assets/avenida_oz.png",
-      "palcoBatalha": "./assets/palco_batalha_oz.png",
-      "fitMap": true,
-      "mapa": {
-        "bounds": { "x": 0.02, "y": 0.35, "w": 0.96, "h": 0.62 },
-        "walkableRegions": [
-          { "id": "rua_e_calcadas", "x": 0.01, "y": 0.378, "w": 0.98, "h": 0.602 },
-          { "id": "porta_oz", "x": 0.648, "y": 0.32, "w": 0.074, "h": 0.08 }
-        ],
-        "frente": [
-          { "id": "poste_calcada", "x": 0.2307, "y": 0.2222, "w": 0.0104, "h": 0.2509, "base": 0.4731 },
-          { "id": "poste_1", "x": 0.0672, "y": 0.6407, "w": 0.0104, "h": 0.2713, "base": 0.912 },
-          { "id": "poste_2", "x": 0.3427, "y": 0.6407, "w": 0.0104, "h": 0.2713, "base": 0.912 },
-          { "id": "poste_3", "x": 0.6302, "y": 0.6407, "w": 0.0099, "h": 0.2713, "base": 0.912 },
-          { "id": "poste_4", "x": 0.9094, "y": 0.6407, "w": 0.0099, "h": 0.2713, "base": 0.912 },
-          { "id": "pipoca_toldo", "x": 0.2448, "y": 0.7898, "w": 0.0615, "h": 0.037, "base": 0.9333 },
-          { "id": "pipoca_carrinho", "x": 0.2484, "y": 0.8269, "w": 0.0578, "h": 0.1065, "base": 0.9333 },
-          { "id": "banca_tampo", "x": 0.376, "y": 0.8611, "w": 0.0667, "h": 0.0389, "base": 0.9333 },
-          { "id": "banca_caixas", "x": 0.3828, "y": 0.8491, "w": 0.0536, "h": 0.012, "base": 0.9333 },
-          { "id": "orelhao_topo", "x": 0.5865, "y": 0.7954, "w": 0.0229, "h": 0.0139, "base": 0.9176 },
-          { "id": "orelhao_cupula", "x": 0.5807, "y": 0.8093, "w": 0.0344, "h": 0.0407, "base": 0.9176 },
-          { "id": "orelhao_base", "x": 0.5875, "y": 0.85, "w": 0.0198, "h": 0.0222, "base": 0.9176 },
-          { "id": "orelhao_haste", "x": 0.599, "y": 0.8722, "w": 0.0068, "h": 0.0444, "base": 0.9176 },
-          { "id": "lixeira", "x": 0.651, "y": 0.8593, "w": 0.0229, "h": 0.0583, "base": 0.9176 }
-        ],
-        "colliders": [
-          { "id": "caixas_lanchonete", "x": 0.0198, "y": 0.3083, "w": 0.0646, "h": 0.0917 },
-          { "id": "mesa_lanchonete", "x": 0.1786, "y": 0.338, "w": 0.0297, "h": 0.063 },
-          { "id": "poste_calcada", "x": 0.2292, "y": 0.4519, "w": 0.0135, "h": 0.0222 },
-          { "id": "engradados_boteco", "x": 0.2615, "y": 0.287, "w": 0.0469, "h": 0.088 },
-          { "id": "barril_boteco", "x": 0.3047, "y": 0.3306, "w": 0.0234, "h": 0.0583 },
-          { "id": "porta_boteco", "x": 0.3344, "y": 0.2315, "w": 0.0948, "h": 0.1481 },
-          { "id": "lixeira_boteco", "x": 0.4365, "y": 0.338, "w": 0.0125, "h": 0.0417 },
-          { "id": "mesa_amarela", "x": 0.413, "y": 0.3843, "w": 0.0641, "h": 0.0954 },
-          { "id": "mesa_azul", "x": 0.4885, "y": 0.3843, "w": 0.0646, "h": 0.0954 },
-          { "id": "barris_oz", "x": 0.5458, "y": 0.2454, "w": 0.0906, "h": 0.1352 },
-          { "id": "mesa_madeira_banco", "x": 0.7188, "y": 0.3657, "w": 0.0427, "h": 0.0694 },
-          { "id": "mesa_madeira", "x": 0.7292, "y": 0.3333, "w": 0.0677, "h": 0.0787 },
-          { "id": "expositor_capinhas", "x": 0.8583, "y": 0.287, "w": 0.0245, "h": 0.1204 },
-          { "id": "mesa_lojinha", "x": 0.9677, "y": 0.338, "w": 0.0323, "h": 0.0667 },
-          { "id": "poste_1", "x": 0.0656, "y": 0.8917, "w": 0.0135, "h": 0.0213 },
-          { "id": "poste_2", "x": 0.3411, "y": 0.8917, "w": 0.0135, "h": 0.0213 },
-          { "id": "poste_3", "x": 0.6286, "y": 0.8917, "w": 0.013, "h": 0.0213 },
-          { "id": "poste_4", "x": 0.9078, "y": 0.8917, "w": 0.013, "h": 0.0213 },
-          { "id": "carrinho_pipoca", "x": 0.2453, "y": 0.875, "w": 0.0682, "h": 0.0583 },
-          { "id": "banca", "x": 0.376, "y": 0.8722, "w": 0.0667, "h": 0.0611 },
-          { "id": "orelhao", "x": 0.5953, "y": 0.8944, "w": 0.0141, "h": 0.0231 },
-          { "id": "lixeira", "x": 0.651, "y": 0.8852, "w": 0.0229, "h": 0.0333 }
-        ],
-        "door": { "x": 0.648, "y": 0.29, "w": 0.074, "h": 0.07, "label": "ENTRAR NA OZ →", "previewTitle": "Cena 2D — Interior da Oz Cervejaria", "previewText": "Rodrigo, Octaviano e o Cinegrafista chegam à porta. O interior da Oz será a próxima área explorável." },
-        "playerStart": { "x": 0.12, "y": 0.55 },
-        "npcs": [
-          { "id": "octaviano", "x": 0.085, "y": 0.58, "follower": true, "followerOrder": 1, "interactable": false, "direcaoCardeal": "direita" },
-          { "id": "cinegrafista", "x": 0.045, "y": 0.61, "follower": true, "followerOrder": 2, "interactable": false, "direcaoCardeal": "direita" },
-          { "id": "panfleteiro", "name": "Panfleteiro", "x": 0.26, "y": 0.46, "interactable": true, "pista": true, "adversario": true, "raioVisao": 56, "palette": "panfleteiro", "encontro": { "insistencia": 125, "dano": 26, "janela": 550, "ritmo": 1150, "desvio": 0.6, "fala": "Ô chefia, pega esse cartão sem compromisso! É só uma olhadinha!", "expressao": "neutro", "golpes": ["Ô chefia, pega esse cartão sem compromisso!", "É rapidinho, patrão!"], "derrota": "Beleza então, patrão, fica com Deus!", "opcoes": [{ "texto": "Entrar em Combate para Despistar", "acao": "combater" }, { "texto": "Tentar Desviar", "acao": "desviar" }] } },
-          { "id": "bebado", "name": "Bêbado do Boteco", "x": 0.45, "y": 0.478, "interactable": true, "pista": true, "adversario": true, "raioVisao": 48, "palette": "bebado", "animacao": "andar", "encontro": { "insistencia": 155, "dano": 33, "janela": 530, "ritmo": 1100, "aviso": [350, 1900], "tropeco": 0.2, "desvio": 0.55, "fala": "Ô campeão... hic... cê parece o cara que tava na novela com uma câmera atrás ontem!", "expressao": "neutro", "golpes": ["História Sem Fim de Ex", "Bafo de Cerveja Choca", "Abraço Molhado"], "derrota": "Tá bão, campeão... vou contar essa história pra outro!", "opcoes": [{ "texto": "Tentar Desviar", "acao": "desviar" }, { "texto": "Entrar em Combate de Comédia", "acao": "combater" }] } },
-          { "id": "vendedor_oculos", "name": "Vendedor de Óculos", "x": 0.52, "y": 0.62, "interactable": true, "pista": true, "adversario": true, "raioVisao": 62, "palette": "vendedor_oculos", "encontro": { "insistencia": 155, "dano": 17, "ataques": 2, "janela": 490, "ritmo": 950, "desvio": 0.4, "fala": "Ray-Ban original de Osasco, três por cinquenta!", "expressao": "neutro", "golpes": ["Original, original!", "Leva um pra viagem, chefe!"], "derrota": "Beleza então, patrão, fica com Deus!" } },
-          { "id": "tio_amendoim", "name": "Tio do Amendoim", "x": 0.63, "y": 0.47, "interactable": true, "pista": true, "adversario": true, "raioVisao": 52, "palette": "tio_amendoim", "encontro": { "insistencia": 150, "dano": 31, "janela": 510, "ritmo": 1050, "desvio": 0.5, "fala": "Amendoim torrado na hora, patrão! Quentinho!", "expressao": "neutro", "golpes": ["Amendoim fresquinho!", "Só provar não paga, patrão!"], "derrota": "Beleza então, patrão, fica com Deus!" } },
-          { "id": "morador_rua", "name": "Filósofo da Rua", "x": 0.71, "y": 0.895, "interactable": true, "adversario": true, "raioVisao": 0, "pista": true, "palette": "morador_rua", "dialogueSpeaker": "morador_rua", "dialogueName": "Filósofo da Rua", "dialogue": "A cidade fala com quem sabe escutar, parceiro.", "dica": "Vi um dos seus amigos entrando na Oz Cervejaria Nota Mil mais cedo. Segue pela calçada e procura a porta iluminada.", "encontro": { "insistencia": 140, "dano": 28, "janela": 490, "ritmo": 1000, "fala": "A rua é um livro aberto, parceiro. Quer conversar ou testar seus argumentos?", "opcoes": [{ "texto": "Ouvir com Humildade", "acao": "ouvir" }, { "texto": "Conversar numa boa", "acao": "conversar" }, { "texto": "Duelo rápido de argumentos", "acao": "debater" }] } }
-        ],
-        "props": [
-          { "id": "porta_lanchonete", "name": "Lanchonete", "x": 0.115, "y": 0.39, "interactable": true, "label": "Examinar entrada", "dialogueSpeaker": "octaviano", "dialogueName": "Octaviano", "expressao": "octaviano_manipulador", "dialogue": "Rodrigo, depois a gente come. A Oz está logo ali e a pista não vai esperar!" },
-          { "id": "porta_boteco", "name": "Boteco da Esquina", "x": 0.365, "y": 0.39, "interactable": true, "label": "Examinar entrada", "dialogueSpeaker": "octaviano", "dialogueName": "Octaviano", "expressao": "octaviano_manipulador", "dialogue": "O pessoal daqui já começou a contar a mesma história três vezes. Vamos direto pra Oz." },
-          { "id": "porta_lojinha", "name": "Lojinha", "x": 0.925, "y": 0.39, "interactable": true, "label": "Examinar entrada", "dialogueSpeaker": "octaviano", "dialogueName": "Octaviano", "expressao": "octaviano_manipulador", "pista": true, "dialogue": "Olha, uma loja vendendo câmera igualzinha à do cinegrafista. Que coincidência conveniente!" }
-        ],
-        "cutscene": [
-          { "acao": "musica", "cena": "cidade" },
-          { "acao": "fade_texto", "texto": "AVENIDA DA OZ", "duracao": 700 },
-          { "acao": "fala", "personagem": "rodrigo", "nome": "Rodrigo (Gordão)", "expressao": "convencido", "emote": "!", "texto": "Poh, mermão... olha a Oz ali! Já tô sentindo o cheiro da calabresa daqui." },
-          { "acao": "fala", "personagem": "octaviano", "expressao": "octaviano_manipulador", "texto": "Foco, Rodrigo! Essa calçada é cheia de gente querendo te vender coisa. Passa longe, senão eles grudam." },
-          { "acao": "fala", "personagem": "cinegrafista", "expressao": "camera_gravando", "emote": "...", "texto": "Isso, anda natural. Finge que eu nem tô aqui." }
-        ]
-      }
-    }
+  "octaviano": {
+   "nome": "#ffe0a0",
+   "borda": "#d9a95e",
+   "texto": "#fff6df",
+   "destaque": "#fff0bd"
+  },
+  "cinegrafista": {
+   "nome": "#ffd05a",
+   "borda": "#eab63e",
+   "texto": "#fff8df",
+   "destaque": "#ffe28a"
+  },
+  "panfleteiro": {
+   "nome": "#f3d071",
+   "borda": "#d9ad4d",
+   "texto": "#fff8df",
+   "destaque": "#ffe28a"
+  },
+  "vendedor_oculos": {
+   "nome": "#f3d071",
+   "borda": "#d9ad4d",
+   "texto": "#fff8df",
+   "destaque": "#ffe28a"
+  },
+  "tio_amendoim": {
+   "nome": "#f3d071",
+   "borda": "#d9ad4d",
+   "texto": "#fff8df",
+   "destaque": "#ffe28a"
+  },
+  "bebado": {
+   "nome": "#d7b9a1",
+   "borda": "#a77a60",
+   "texto": "#fff1e8",
+   "destaque": "#f2c5a7"
+  },
+  "morador_rua": {
+   "nome": "#a8dfc1",
+   "borda": "#6bb18d",
+   "texto": "#effff6",
+   "destaque": "#b3f0cf"
+  },
+  "narrador": {
+   "nome": "#d1d7e0",
+   "borda": "#9ca8b8",
+   "texto": "#f5f7fa",
+   "destaque": "#ffffff"
+  },
+  "recepcionista_oz": {
+   "nome": "#ffd38a",
+   "borda": "#ffd38a",
+   "texto": "#fff8ed",
+   "destaque": "#fff"
+  },
+  "dono_oz": {
+   "nome": "#c7f29b",
+   "borda": "#c7f29b",
+   "texto": "#fff8ed",
+   "destaque": "#fff"
+  },
+  "musico_oz": {
+   "nome": "#b9a7ff",
+   "borda": "#b9a7ff",
+   "texto": "#fff8ed",
+   "destaque": "#fff"
+  },
+  "cliente_sinuca": {
+   "nome": "#e3d3b1",
+   "borda": "#e3d3b1",
+   "texto": "#fff8ed",
+   "destaque": "#fff"
+  },
+  "hipster": {
+   "nome": "#bce3ff",
+   "borda": "#bce3ff",
+   "texto": "#fff8ed",
+   "destaque": "#fff"
+  },
+  "cansado_oz": {
+   "nome": "#b6c0cf",
+   "borda": "#b6c0cf",
+   "texto": "#fff8ed",
+   "destaque": "#fff"
+  },
+  "celular_oz": {
+   "nome": "#ff9bd2",
+   "borda": "#ff9bd2",
+   "texto": "#fff8ed",
+   "destaque": "#fff"
+  },
+  "tio_oz": {
+   "nome": "#f8cc76",
+   "borda": "#f8cc76",
+   "texto": "#fff8ed",
+   "destaque": "#fff"
+  },
+  "capanga_retrovisor": {
+   "nome": "#f08b7d",
+   "borda": "#f08b7d",
+   "texto": "#fff8ed",
+   "destaque": "#fff"
+  },
+  "capanga_corta_giro": {
+   "nome": "#e5a4ff",
+   "borda": "#e5a4ff",
+   "texto": "#fff8ed",
+   "destaque": "#fff"
+  },
+  "ze_cano": {
+   "nome": "#ed6b58",
+   "borda": "#ed6b58",
+   "texto": "#fff8ed",
+   "destaque": "#fff"
+  },
+  "danilo": {
+   "nome": "#b8ffd0",
+   "borda": "#59cf89",
+   "texto": "#effff4",
+   "destaque": "#c8ffda"
+  },
+  "chefe_mobilete": {
+   "nome": "#ff9d8a",
+   "borda": "#e5654e",
+   "texto": "#fff0e9",
+   "destaque": "#ffc2ad"
+  },
+  "gato_barril": {
+   "nome": "#d9d0ff",
+   "borda": "#9282ce",
+   "texto": "#f7f3ff",
+   "destaque": "#fff"
   }
+ },
+ "personagens": {
+  "rodrigo": {
+   "name": "Rodrigo (Gordão)",
+   "spriteId": "rodrigo",
+   "faceId": "rodrigo",
+   "look": "casual",
+   "palette": "rodrigo"
+  },
+  "esposa": {
+   "name": "Esposa",
+   "spriteId": "esposa",
+   "faceId": "esposa",
+   "look": "casual",
+   "palette": "esposa"
+  },
+  "octaviano": {
+   "name": "Octaviano",
+   "spriteId": "octaviano",
+   "faceId": "octaviano",
+   "look": "casual",
+   "palette": "octaviano"
+  },
+  "cinegrafista": {
+   "name": "Cinegrafista",
+   "spriteId": "cinegrafista",
+   "faceId": "cinegrafista",
+   "look": "cinegrafista",
+   "palette": "cinegrafista"
+  },
+  "narrador": {
+   "name": "Narrador",
+   "spriteId": "narrador",
+   "faceId": "narrador",
+   "palette": "narrador"
+  },
+  "panfleteiro": {
+   "name": "Panfleteiro",
+   "spriteId": "panfleteiro",
+   "faceId": "panfleteiro",
+   "palette": "panfleteiro"
+  },
+  "vendedor_oculos": {
+   "name": "Vendedor de Óculos",
+   "spriteId": "vendedor_oculos",
+   "faceId": "vendedor_oculos",
+   "palette": "vendedor_oculos"
+  },
+  "tio_amendoim": {
+   "name": "Tio do Amendoim",
+   "spriteId": "tio_amendoim",
+   "faceId": "tio_amendoim",
+   "palette": "tio_amendoim"
+  },
+  "bebado": {
+   "name": "Bêbado do Boteco",
+   "spriteId": "bebado",
+   "faceId": "bebado",
+   "palette": "bebado"
+  },
+  "morador_rua": {
+   "name": "Filósofo da Rua",
+   "spriteId": "morador_rua",
+   "faceId": "morador_rua",
+   "palette": "morador_rua"
+  },
+  "danilo": {
+   "name": "Danilo",
+   "spriteId": "danilo",
+   "faceId": "danilo",
+   "palette": "danilo",
+   "look": "casual"
+  },
+  "recepcionista_oz": {
+   "name": "Recepcionista da Oz",
+   "spriteId": "recepcionista_oz",
+   "faceId": "recepcionista_oz",
+   "palette": "recepcionista_oz",
+   "look": "casual"
+  },
+  "dono_oz": {
+   "name": "Dono da Oz",
+   "spriteId": "dono_oz",
+   "faceId": "dono_oz",
+   "palette": "dono_oz",
+   "look": "casual"
+  },
+  "musico_oz": {
+   "name": "Músico da Oz",
+   "spriteId": "musico_oz",
+   "faceId": "musico_oz",
+   "palette": "musico_oz",
+   "look": "casual"
+  },
+  "cliente_sinuca": {
+   "name": "Cliente da Sinuca",
+   "spriteId": "cliente_sinuca",
+   "faceId": "cliente_sinuca",
+   "palette": "cliente_sinuca",
+   "look": "casual"
+  },
+  "hipster": {
+   "name": "Hipster do Litrinho",
+   "spriteId": "hipster",
+   "faceId": "hipster",
+   "palette": "hipster",
+   "look": "casual"
+  },
+  "cansado_oz": {
+   "name": "Funcionário Exausto",
+   "spriteId": "cansado_oz",
+   "faceId": "cansado_oz",
+   "palette": "cansado_oz",
+   "look": "casual"
+  },
+  "celular_oz": {
+   "name": "Criadora de Reels",
+   "spriteId": "celular_oz",
+   "faceId": "celular_oz",
+   "palette": "celular_oz",
+   "look": "casual"
+  },
+  "tio_oz": {
+   "name": "Tio da Mesa",
+   "spriteId": "tio_oz",
+   "faceId": "tio_oz",
+   "palette": "tio_oz",
+   "look": "casual"
+  },
+  "capanga_retrovisor": {
+   "name": "Capanga do Retrovisor",
+   "spriteId": "capanga_retrovisor",
+   "faceId": "capanga_retrovisor",
+   "palette": "capanga_retrovisor",
+   "look": "casual"
+  },
+  "capanga_corta_giro": {
+   "name": "Capanga Corta-Giro",
+   "spriteId": "capanga_corta_giro",
+   "faceId": "capanga_corta_giro",
+   "palette": "capanga_corta_giro",
+   "look": "casual"
+  },
+  "ze_cano": {
+   "name": "Zé do Cano Estralado",
+   "spriteId": "ze_cano",
+   "faceId": "ze_cano",
+   "palette": "ze_cano",
+   "look": "casual"
+  },
+  "chefe_mobilete": {
+   "name": "Zé do Cano Estralado",
+   "spriteId": "ze_cano",
+   "faceId": "ze_cano",
+   "palette": "chefe_mobilete",
+   "look": "gangue"
+  }
+ },
+ "cenas": {
+  "casa": {
+   "titulo": "Casa do Gordão",
+   "objetivo": "Use a maleta do narguilé e depois vá até a porta do banheiro.",
+   "musica": "casa",
+   "fundo": "./assets/casa.png",
+   "mapa": {
+    "walkableRegions": [
+     {
+      "id": "sala",
+      "x": 0.041,
+      "y": 0.324,
+      "w": 0.514,
+      "h": 0.6313
+     },
+     {
+      "id": "corredor",
+      "x": 0.397,
+      "y": 0.1554,
+      "w": 0.158,
+      "h": 0.1899
+     },
+     {
+      "id": "passagem",
+      "x": 0.55,
+      "y": 0.5628,
+      "w": 0.066,
+      "h": 0.1818
+     },
+     {
+      "id": "cozinha",
+      "x": 0.6105,
+      "y": 0.3562,
+      "w": 0.3485,
+      "h": 0.5991
+     },
+     {
+      "id": "porta",
+      "x": 0.433,
+      "y": 0.8782,
+      "w": 0.071,
+      "h": 0.1218
+     }
+    ],
+    "frente": [
+     {
+      "id": "narguile_fornilho",
+      "x": 0.8443,
+      "y": 0.4398,
+      "w": 0.0161,
+      "h": 0.0241,
+      "base": 0.6
+     },
+     {
+      "id": "narguile_prato",
+      "x": 0.8401,
+      "y": 0.463,
+      "w": 0.0255,
+      "h": 0.0185,
+      "base": 0.6
+     },
+     {
+      "id": "narguile_haste",
+      "x": 0.8469,
+      "y": 0.4815,
+      "w": 0.0125,
+      "h": 0.037,
+      "base": 0.6
+     },
+     {
+      "id": "narguile_mangueira",
+      "x": 0.863,
+      "y": 0.4833,
+      "w": 0.0187,
+      "h": 0.0352,
+      "base": 0.6
+     }
+    ],
+    "colliders": [
+     {
+      "id": "comoda",
+      "x": 0.206,
+      "y": 0.2486,
+      "w": 0.1145,
+      "h": 0.1335
+     },
+     {
+      "id": "planta_comoda",
+      "x": 0.336,
+      "y": 0.2359,
+      "w": 0.0355,
+      "h": 0.1364
+     },
+     {
+      "id": "rack_tv",
+      "x": 0.044,
+      "y": 0.4719,
+      "w": 0.0375,
+      "h": 0.2762
+     },
+     {
+      "id": "cama",
+      "x": 0.1005,
+      "y": 0.5081,
+      "w": 0.166,
+      "h": 0.2204
+     },
+     {
+      "id": "planta_sala",
+      "x": 0.0425,
+      "y": 0.8056,
+      "w": 0.053,
+      "h": 0.1496
+     },
+     {
+      "id": "mesinha",
+      "x": 0.1025,
+      "y": 0.8839,
+      "w": 0.086,
+      "h": 0.0714
+     },
+     {
+      "id": "pia_lateral",
+      "x": 0.9035,
+      "y": 0.2762,
+      "w": 0.0565,
+      "h": 0.1496
+     },
+     {
+      "id": "balcao_direito",
+      "x": 0.9075,
+      "y": 0.4143,
+      "w": 0.0525,
+      "h": 0.1151
+     },
+     {
+      "id": "bancada",
+      "x": 0.7635,
+      "y": 0.5145,
+      "w": 0.1965,
+      "h": 0.1427
+     },
+     {
+      "id": "banco_esquerdo",
+      "x": 0.722,
+      "y": 0.5553,
+      "w": 0.033,
+      "h": 0.0903
+     },
+     {
+      "id": "banco_central",
+      "x": 0.79,
+      "y": 0.6203,
+      "w": 0.0335,
+      "h": 0.0909
+     },
+     {
+      "id": "banco_direito",
+      "x": 0.853,
+      "y": 0.6203,
+      "w": 0.0335,
+      "h": 0.0909
+     },
+     {
+      "id": "planta_cozinha",
+      "x": 0.906,
+      "y": 0.8229,
+      "w": 0.049,
+      "h": 0.1324
+     },
+     {
+      "id": "batente_esquerdo",
+      "x": 0.433,
+      "y": 0.8782,
+      "w": 0.0045,
+      "h": 0.1218
+     },
+     {
+      "id": "batente_direito",
+      "x": 0.4995,
+      "y": 0.8782,
+      "w": 0.0045,
+      "h": 0.1218
+     }
+    ],
+    "playerStart": {
+     "x": 0.47,
+     "y": 0.8632
+    },
+    "npcs": [
+     {
+      "id": "esposa",
+      "x": 0.66,
+      "y": 0.7366,
+      "look": "casual",
+      "interactable": true,
+      "label": "Falar com Esposa",
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "esposa",
+           "texto": "Você voltou da clínica abalado, amor. Já que só tem mais um rolê, por que não aproveita para reencontrar seus velhos amigos?",
+           "expressao": "esposa_entediada"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "esposa",
+          "texto": "Nargas, banheiro, amigos. É a sua cara essa ordem.",
+          "expressao": "esposa_rindo"
+         }
+        ]
+       },
+       {
+        "requer": [
+         "rotaDefinida"
+        ],
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "esposa",
+           "texto": "Tem um homem com uma câmera na minha cozinha, Rodrigo.",
+           "expressao": "esposa_entediada"
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Poh, mermão, que homem?",
+           "expressao": "confuso"
+          },
+          {
+           "acao": "fala",
+           "personagem": "cinegrafista",
+           "texto": "Excelente. Guarda essa cara.",
+           "expressao": "camera_rindo"
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "esposa",
+           "texto": "Se cansarem na rua, voltem. A cama é de todo mundo. Infelizmente.",
+           "expressao": "esposa_entediada"
+          },
+          {
+           "acao": "premio",
+           "item": "coxinha",
+           "qtd": 2
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "esposa",
+          "texto": "Vão, vão. E limpa o pé antes de voltar.",
+          "expressao": "esposa_rindo"
+         }
+        ]
+       },
+       {
+        "requer": [
+         "daniloResgatado"
+        ],
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "esposa",
+           "texto": "Que bom que achou o Danilo! Ele já avaliou a minha panela de pressão.",
+           "expressao": "esposa_rindo"
+          },
+          {
+           "acao": "fala",
+           "personagem": "danilo",
+           "texto": "Corpo médio, final longo, apita em si bemol.",
+           "expressao": "danilo_sommelier"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "esposa",
+          "texto": "Esta casa virou república.",
+          "expressao": "esposa_entediada"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "octaviano",
+      "x": 0.47,
+      "y": 0.96,
+      "visible": false,
+      "interactable": false,
+      "direcaoCardeal": "cima"
+     }
+    ],
+    "props": [
+     {
+      "id": "maleta_narguile",
+      "name": "Narguilé da Ilha",
+      "x": 0.85,
+      "y": 0.5524,
+      "interactable": true,
+      "label": "Puxar um nargas",
+      "dialogueSpeaker": "rodrigo",
+      "dialogueName": "Rodrigo (Gordão)",
+      "expressao": "convencido",
+      "emote": "☁",
+      "objetivoFlag": "nargasFeito",
+      "dialogue": "Poh, mermão... maleta aberta, essência no jeito. Aí sim, agora dá pra pensar!"
+     },
+     {
+      "id": "porta_banheiro",
+      "name": "Porta do Banheiro",
+      "x": 0.46,
+      "y": 0.2417,
+      "interactable": true,
+      "label": "Ir ao banheiro",
+      "dialogueSpeaker": "rodrigo",
+      "dialogueName": "Rodrigo (Gordão)",
+      "requerFlags": [
+       "nargasFeito"
+      ],
+      "dialogueBloqueado": "Poh, mermão... primeiro vou puxar um nargas. Aí sim eu vou ao banheiro!",
+      "expressaoBloqueada": "arrepio",
+      "acaoCutscene": [
+       {
+        "acao": "fala",
+        "personagem": "rodrigo",
+        "texto": "Poh, mermão... é agora. Ninguém bate nessa porta.",
+        "expressao": "arrepio"
+       },
+       {
+        "acao": "minigame",
+        "id": "trono",
+        "venceu": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Poh, mermão... agora sim tô leve!",
+          "expressao": "convencido"
+         },
+         {
+          "acao": "premio_unico",
+          "chave": "trono",
+          "xp": 25
+         }
+        ],
+        "perdeu": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Poh, mermão... acho que ouviram lá na Oz.",
+          "expressao": "arrepio"
+         },
+         {
+          "acao": "premio_unico",
+          "chave": "trono",
+          "xp": 10
+         },
+         {
+          "acao": "fala",
+          "personagem": "esposa",
+          "texto": "LIGA O EXAUSTOR!",
+          "expressao": "esposa_entediada"
+         }
+        ],
+        "depois": [
+         {
+          "acao": "set_flag",
+          "chave": "banheiroFeito",
+          "valor": true
+         },
+         {
+          "acao": "curar",
+          "valor": 0.15
+         }
+        ],
+        "perfeito": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Poh, mermão... saí outro homem. Três quilos a menos de homem.",
+          "expressao": "convencido"
+         },
+         {
+          "acao": "premio_unico",
+          "chave": "trono_perfeito",
+          "xp": 40,
+          "contos": 10,
+          "item": "fitinha"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "porta_frente",
+      "name": "Porta da Frente",
+      "x": 0.47,
+      "y": 0.9438,
+      "interactable": false
+     },
+     {
+      "id": "cama_descanso",
+      "name": "Cama",
+      "x": 0.27,
+      "y": 0.64,
+      "interactable": true,
+      "label": "Descansar",
+      "requerFlag": "rotaDefinida",
+      "acaoCutscene": [
+       {
+        "acao": "fade_texto",
+        "texto": "ZZZ... (o Cinegrafista filmou tudo)",
+        "duracao": 1100
+       },
+       {
+        "acao": "curar",
+        "valor": 1
+       },
+       {
+        "acao": "sortear",
+        "opcoes": [
+         {
+          "peso": 1,
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "texto": "Poh, mermão... sonhei que eu era o médico.",
+            "expressao": "arrepio"
+           }
+          ]
+         },
+         {
+          "peso": 1,
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "texto": "Dormi oito horas em três segundos. Tô novo!",
+            "expressao": "convencido"
+           }
+          ]
+         },
+         {
+          "peso": 1,
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "cinegrafista",
+            "texto": "Você fala dormindo. Tenho quarenta minutos de material.",
+            "expressao": "camera_rindo"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "acao": "aviso",
+        "texto": "Todo mundo descansado!"
+       }
+      ]
+     },
+     {
+      "id": "reuniao",
+      "name": "Reunião da turma",
+      "x": 0.33,
+      "y": 0.8,
+      "interactable": true,
+      "label": "Reunir a turma (trocar grupo)",
+      "curioso": "👥",
+      "requerFlag": "rotaDefinida",
+      "alcance": 64,
+      "acaoCutscene": [
+       {
+        "acao": "hub"
+       }
+      ]
+     }
+    ],
+    "miniObjetivo": {
+     "requer": [
+      "nargasFeito",
+      "banheiroFeito"
+     ],
+     "aoCompletar": [
+      {
+       "acao": "som",
+       "nome": "campainha"
+      },
+      {
+       "acao": "fade_texto",
+       "texto": "DING-DONG! VISITA INESPERADA",
+       "duracao": 700
+      },
+      {
+       "acao": "mover_personagem",
+       "x": 0.47,
+       "y": 0.8056
+      },
+      {
+       "acao": "spawn_npc",
+       "personagem": "octaviano",
+       "visivel": true
+      },
+      {
+       "acao": "mover_npc",
+       "personagem": "octaviano",
+       "x": 0.47,
+       "y": 0.8977
+      },
+      {
+       "acao": "fala",
+       "personagem": "rodrigo",
+       "nome": "Rodrigo (Gordão)",
+       "expressao": "confuso",
+       "emote": "?",
+       "texto": "Poh, mermão... Octaviano? Quanto tempo!"
+      },
+      {
+       "acao": "fala",
+       "personagem": "octaviano",
+       "expressao": "octaviano_inocente",
+       "texto": "Rodrigo! Ainda bem que você está bem. Aquele diagnóstico foi... uma confusão enorme."
+      },
+      {
+       "acao": "fala",
+       "personagem": "rodrigo",
+       "expressao": "convencido",
+       "texto": "Eu sabia que tinha alguma coisa esquisita! Quer dizer... sabia mais ou menos."
+      },
+      {
+       "acao": "fala",
+       "personagem": "octaviano",
+       "expressao": "octaviano_manipulador",
+       "texto": "Vamos aproveitar esse último rolê para juntar a turma toda. Lembra onde a galera costumava ir?"
+      },
+      {
+       "acao": "painel_amigos"
+      },
+      {
+       "acao": "fala",
+       "personagem": "rodrigo",
+       "expressao": "confuso",
+       "texto": "Poh, mermão... Calçaralho Urbanoide, Five Kings, Oz Cervejaria Nota Mil e O Casarão. Esse último é o mais estranho de todos."
+      },
+      {
+       "acao": "mover_npc",
+       "personagem": "octaviano",
+       "x": 0.39,
+       "y": 0.8287
+      },
+      {
+       "acao": "fala",
+       "personagem": "octaviano",
+       "texto": "Começa pela Oz. O Danilo não resiste a uma degustação. E leva o rapaz da câmera, que ele... já está na sua cozinha.",
+       "expressao": "octaviano_manipulador"
+      },
+      {
+       "acao": "set_flag",
+       "chave": "rotaDefinida",
+       "valor": true
+      },
+      {
+       "acao": "entrar_grupo",
+       "personagem": "octaviano"
+      },
+      {
+       "acao": "fala",
+       "personagem": "cinegrafista",
+       "texto": "Oi. Finge que eu não falei nada.",
+       "expressao": "camera_focado"
+      },
+      {
+       "acao": "aviso",
+       "texto": "Novo: menu do grupo, com equipamentos, habilidades e missões!"
+      }
+     ]
+    },
+    "cutscene": [
+     {
+      "acao": "cinema",
+      "id": "abre_2"
+     },
+     {
+      "acao": "musica",
+      "cena": "casa"
+     },
+     {
+      "acao": "fade_texto",
+      "texto": "CASA DO RODRIGO • MAIS TARDE",
+      "duracao": 700
+     },
+     {
+      "acao": "fala",
+      "personagem": "rodrigo",
+      "nome": "Rodrigo (Gordão)",
+      "expressao": "arrepio",
+      "emote": "💧",
+      "texto": "Poh, mermão... voltei da clínica meio abalado. O médico falou que só tenho tempo para mais um último rolê."
+     },
+     {
+      "acao": "fala",
+      "personagem": "esposa",
+      "expressao": "esposa_rindo",
+      "emote": "😂",
+      "texto": "Então aproveita para reencontrar seus velhos amigos! Vocês estão há anos sem se reunir."
+     },
+     {
+      "acao": "fala",
+      "personagem": "esposa",
+      "texto": "Toma 30 contos. É para o pão, mas eu sei que não vai ser para o pão.",
+      "expressao": "esposa_entediada"
+     },
+     {
+      "acao": "fala",
+      "personagem": "rodrigo",
+      "nome": "Rodrigo (Gordão)",
+      "expressao": "convencido",
+      "texto": "Poh, mermão, boa ideia, mas primeiro vou puxar um nargas e ir no banheiro!"
+     },
+     {
+      "acao": "premio",
+      "contos": 30
+     }
+    ],
+    "doors": [
+     {
+      "x": 0.43,
+      "y": 0.89,
+      "w": 0.08,
+      "h": 0.134,
+      "label": "Sair de casa",
+      "proximaCena": "overworld",
+      "requerFlags": [
+       "rotaDefinida"
+      ],
+      "id": "porta_casa",
+      "avisoTrancada": "Primeiro o nargas e o banheiro, mermão."
+     }
+    ]
+   },
+   "hub": true,
+   "lugaresReserva": [
+    [
+     0.2,
+     0.84
+    ],
+    [
+     0.29,
+     0.46
+    ],
+    [
+     0.67,
+     0.86
+    ],
+    [
+     0.36,
+     0.5
+    ],
+    [
+     0.44,
+     0.84
+    ],
+    [
+     0.22,
+     0.52
+    ]
+   ],
+   "objetivos": [
+    {
+     "texto": ""
+    },
+    {
+     "requer": [
+      "rotaDefinida"
+     ],
+     "texto": "Saia pela porta da frente. Aqui dá para descansar na cama e reunir a turma."
+    },
+    {
+     "requer": [
+      "daniloResgatado"
+     ],
+     "texto": "Casa do Gordão: descanse na cama e troque o grupo na reunião da sala."
+    }
+   ]
+  },
+  "overworld": {
+   "titulo": "Osasco: a cidade",
+   "objetivo": "Escolha um destino liberado no mapa. Os locais com cadeado ficam para depois.",
+   "musica": "cidade",
+   "fundo": "./assets/mapa_cidade.png.jpeg",
+   "fitMap": true,
+   "mapa": {
+    "modo": "overworld",
+    "walkableRegions": [
+     {
+      "x": 0.003,
+      "y": 0.01,
+      "w": 0.994,
+      "h": 0.985
+     }
+    ],
+    "pes": {
+     "meiaLargura": 7,
+     "altura": 6
+    },
+    "frente": [
+     {
+      "id": "fonte",
+      "base": 0.3241,
+      "pontos": [
+       [
+        0.3021,
+        0.2806
+       ],
+       [
+        0.3115,
+        0.263
+       ],
+       [
+        0.3198,
+        0.2565
+       ],
+       [
+        0.3187,
+        0.2481
+       ],
+       [
+        0.324,
+        0.2389
+       ],
+       [
+        0.3312,
+        0.2361
+       ],
+       [
+        0.3333,
+        0.2222
+       ],
+       [
+        0.3385,
+        0.2222
+       ],
+       [
+        0.3406,
+        0.2361
+       ],
+       [
+        0.3479,
+        0.2389
+       ],
+       [
+        0.351,
+        0.2481
+       ],
+       [
+        0.35,
+        0.2565
+       ],
+       [
+        0.3604,
+        0.263
+       ],
+       [
+        0.3698,
+        0.2806
+       ],
+       [
+        0.3672,
+        0.3056
+       ],
+       [
+        0.349,
+        0.3241
+       ],
+       [
+        0.3229,
+        0.3241
+       ],
+       [
+        0.3047,
+        0.3056
+       ]
+      ]
+     },
+     {
+      "id": "barraca_verde",
+      "base": 0.2796,
+      "pontos": [
+       [
+        0.251,
+        0.2269
+       ],
+       [
+        0.25,
+        0.2056
+       ],
+       [
+        0.2734,
+        0.188
+       ],
+       [
+        0.2854,
+        0.2037
+       ],
+       [
+        0.2839,
+        0.2611
+       ],
+       [
+        0.2604,
+        0.2796
+       ],
+       [
+        0.251,
+        0.2639
+       ]
+      ]
+     },
+     {
+      "id": "barraca_vermelha",
+      "base": 0.2824,
+      "pontos": [
+       [
+        0.376,
+        0.2148
+       ],
+       [
+        0.3812,
+        0.2093
+       ],
+       [
+        0.3802,
+        0.1926
+       ],
+       [
+        0.3917,
+        0.1778
+       ],
+       [
+        0.4167,
+        0.188
+       ],
+       [
+        0.426,
+        0.2037
+       ],
+       [
+        0.4234,
+        0.2269
+       ],
+       [
+        0.4208,
+        0.2519
+       ],
+       [
+        0.4089,
+        0.275
+       ],
+       [
+        0.3854,
+        0.2519
+       ],
+       [
+        0.376,
+        0.2426
+       ]
+      ]
+     },
+     {
+      "id": "copa_1",
+      "base": 0.2926,
+      "pontos": [
+       [
+        0.2073,
+        0.213
+       ],
+       [
+        0.2161,
+        0.1713
+       ],
+       [
+        0.2318,
+        0.1509
+       ],
+       [
+        0.25,
+        0.1806
+       ],
+       [
+        0.251,
+        0.2222
+       ],
+       [
+        0.237,
+        0.2361
+       ],
+       [
+        0.2323,
+        0.2778
+       ],
+       [
+        0.2281,
+        0.2778
+       ],
+       [
+        0.2271,
+        0.2361
+       ],
+       [
+        0.2135,
+        0.2315
+       ]
+      ]
+     },
+     {
+      "id": "copa_2",
+      "base": 0.4704,
+      "pontos": [
+       [
+        0.3906,
+        0.375
+       ],
+       [
+        0.3958,
+        0.338
+       ],
+       [
+        0.4141,
+        0.3222
+       ],
+       [
+        0.4349,
+        0.3426
+       ],
+       [
+        0.4365,
+        0.3935
+       ],
+       [
+        0.4193,
+        0.4102
+       ],
+       [
+        0.4182,
+        0.4537
+       ],
+       [
+        0.4115,
+        0.4537
+       ],
+       [
+        0.4104,
+        0.4093
+       ],
+       [
+        0.3958,
+        0.4028
+       ]
+      ]
+     },
+     {
+      "id": "poste_ponte",
+      "x": 0.1891,
+      "y": 0.1278,
+      "w": 0.0042,
+      "h": 0.15,
+      "base": 0.2778
+     },
+     {
+      "id": "poste_praca",
+      "x": 0.326,
+      "y": 0.0185,
+      "w": 0.0042,
+      "h": 0.1407,
+      "base": 0.1593
+     },
+     {
+      "id": "poste_leste",
+      "x": 0.4625,
+      "y": 0.1574,
+      "w": 0.0042,
+      "h": 0.1472,
+      "base": 0.3046
+     },
+     {
+      "id": "luz_1",
+      "x": 0.363,
+      "y": 0.1481,
+      "w": 0.0042,
+      "h": 0.0769,
+      "base": 0.225
+     },
+     {
+      "id": "luz_2",
+      "x": 0.3583,
+      "y": 0.3352,
+      "w": 0.0042,
+      "h": 0.1139,
+      "base": 0.4491
+     },
+     {
+      "id": "poste_norte",
+      "x": 0.3818,
+      "y": 0,
+      "w": 0.0042,
+      "h": 0.0954,
+      "base": 0.0954
+     },
+     {
+      "id": "poste_esquina",
+      "x": 0.2516,
+      "y": 0,
+      "w": 0.0042,
+      "h": 0.0944,
+      "base": 0.0944
+     },
+     {
+      "id": "poste_casa",
+      "x": 0.2026,
+      "y": 0.7407,
+      "w": 0.0042,
+      "h": 0.212,
+      "base": 0.9528
+     },
+     {
+      "id": "correio",
+      "x": 0.2177,
+      "y": 0.8657,
+      "w": 0.0104,
+      "h": 0.0537,
+      "base": 0.9194
+     },
+     {
+      "id": "poste_casarao",
+      "x": 0.6036,
+      "y": 0.1602,
+      "w": 0.0042,
+      "h": 0.1537,
+      "base": 0.3139
+     },
+     {
+      "id": "poste_five",
+      "x": 0.7109,
+      "y": 0.412,
+      "w": 0.0042,
+      "h": 0.1519,
+      "base": 0.5639
+     },
+     {
+      "id": "mourao",
+      "x": 0.7151,
+      "y": 0.6639,
+      "w": 0.0042,
+      "h": 0.0556,
+      "base": 0.7194
+     },
+     {
+      "id": "lixeira_praca",
+      "x": 0.4432,
+      "y": 0.2593,
+      "w": 0.0104,
+      "h": 0.0389,
+      "base": 0.2981
+     }
+    ],
+    "colliders": [
+     {
+      "id": "lote_noroeste",
+      "pontos": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0.0463
+       ],
+       [
+        0.0495,
+        0.0954
+       ],
+       [
+        0.087,
+        0.1315
+       ],
+       [
+        0.1365,
+        0.1824
+       ],
+       [
+        0.1859,
+        0.1389
+       ],
+       [
+        0.199,
+        0.1296
+       ],
+       [
+        0.2406,
+        0.0944
+       ],
+       [
+        0.2469,
+        0.0278
+       ],
+       [
+        0.2427,
+        0
+       ]
+      ]
+     },
+     {
+      "id": "canal_noroeste",
+      "pontos": [
+       [
+        0,
+        0.0694
+       ],
+       [
+        0.1187,
+        0.1926
+       ],
+       [
+        0.1229,
+        0.2019
+       ],
+       [
+        0.1229,
+        0.2185
+       ],
+       [
+        0.0375,
+        0.2907
+       ],
+       [
+        0.0323,
+        0.2778
+       ],
+       [
+        0,
+        0.2389
+       ]
+      ]
+     },
+     {
+      "id": "canal_e_quadra_da_oz",
+      "pontos": [
+       [
+        0.0885,
+        0.3306
+       ],
+       [
+        0.1729,
+        0.2565
+       ],
+       [
+        0.2849,
+        0.3704
+       ],
+       [
+        0.3448,
+        0.4324
+       ],
+       [
+        0.401,
+        0.4907
+       ],
+       [
+        0.4307,
+        0.5231
+       ],
+       [
+        0.4714,
+        0.5667
+       ],
+       [
+        0.5,
+        0.5991
+       ],
+       [
+        0.5583,
+        0.6574
+       ],
+       [
+        0.5693,
+        0.6731
+       ],
+       [
+        0.5693,
+        0.7009
+       ],
+       [
+        0.4766,
+        0.7824
+       ],
+       [
+        0.474,
+        0.7685
+       ],
+       [
+        0.4406,
+        0.7222
+       ],
+       [
+        0.4406,
+        0.7778
+       ],
+       [
+        0.4349,
+        0.8037
+       ],
+       [
+        0.401,
+        0.838
+       ],
+       [
+        0.3646,
+        0.838
+       ],
+       [
+        0.3438,
+        0.8148
+       ],
+       [
+        0.3083,
+        0.8306
+       ],
+       [
+        0.2823,
+        0.8213
+       ],
+       [
+        0.263,
+        0.7944
+       ],
+       [
+        0.2276,
+        0.7639
+       ],
+       [
+        0.2354,
+        0.7407
+       ],
+       [
+        0.1953,
+        0.7056
+       ],
+       [
+        0.1651,
+        0.6713
+       ],
+       [
+        0.112,
+        0.6157
+       ],
+       [
+        0.0703,
+        0.5648
+       ],
+       [
+        0.0193,
+        0.5157
+       ],
+       [
+        0.0193,
+        0.3935
+       ]
+      ]
+     },
+     {
+      "id": "casa_do_rodrigo",
+      "pontos": [
+       [
+        0,
+        0.6222
+       ],
+       [
+        0.0286,
+        0.6389
+       ],
+       [
+        0.0375,
+        0.6519
+       ],
+       [
+        0.0651,
+        0.6278
+       ],
+       [
+        0.1208,
+        0.687
+       ],
+       [
+        0.1458,
+        0.7269
+       ],
+       [
+        0.151,
+        0.7593
+       ],
+       [
+        0.1474,
+        0.8056
+       ],
+       [
+        0.1964,
+        0.8611
+       ],
+       [
+        0.1964,
+        0.9185
+       ],
+       [
+        0.1589,
+        0.9583
+       ],
+       [
+        0.1042,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "id": "quadra_norte",
+      "pontos": [
+       [
+        0.3906,
+        0
+       ],
+       [
+        0.3906,
+        0.0296
+       ],
+       [
+        0.3969,
+        0.0963
+       ],
+       [
+        0.4349,
+        0.1296
+       ],
+       [
+        0.4792,
+        0.162
+       ],
+       [
+        0.4818,
+        0.1806
+       ],
+       [
+        0.5,
+        0.2009
+       ],
+       [
+        0.5286,
+        0.225
+       ],
+       [
+        0.5651,
+        0.2194
+       ],
+       [
+        0.5974,
+        0.1685
+       ],
+       [
+        0.6495,
+        0.1361
+       ],
+       [
+        0.6964,
+        0.088
+       ],
+       [
+        0.75,
+        0.0417
+       ],
+       [
+        0.7708,
+        0
+       ]
+      ]
+     },
+     {
+      "id": "quadra_nordeste",
+      "pontos": [
+       [
+        0.862,
+        0
+       ],
+       [
+        0.862,
+        0.0898
+       ],
+       [
+        0.9193,
+        0.1361
+       ],
+       [
+        0.9688,
+        0.1778
+       ],
+       [
+        1,
+        0.2037
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     {
+      "id": "casarao",
+      "pontos": [
+       [
+        0.613,
+        0.2454
+       ],
+       [
+        0.625,
+        0.2083
+       ],
+       [
+        0.651,
+        0.1593
+       ],
+       [
+        0.6771,
+        0.1759
+       ],
+       [
+        0.7057,
+        0.125
+       ],
+       [
+        0.737,
+        0.0574
+       ],
+       [
+        0.7839,
+        0.0574
+       ],
+       [
+        0.8839,
+        0.1463
+       ],
+       [
+        0.9281,
+        0.1731
+       ],
+       [
+        0.9505,
+        0.2176
+       ],
+       [
+        0.9635,
+        0.2481
+       ],
+       [
+        0.9635,
+        0.3102
+       ],
+       [
+        0.9062,
+        0.3676
+       ],
+       [
+        0.7917,
+        0.4741
+       ],
+       [
+        0.7875,
+        0.4741
+       ],
+       [
+        0.7224,
+        0.4093
+       ],
+       [
+        0.6859,
+        0.3722
+       ],
+       [
+        0.613,
+        0.3074
+       ]
+      ]
+     },
+     {
+      "id": "quadra_five_kings",
+      "pontos": [
+       [
+        0.4193,
+        0.4167
+       ],
+       [
+        0.4401,
+        0.3778
+       ],
+       [
+        0.4521,
+        0.3426
+       ],
+       [
+        0.4698,
+        0.3259
+       ],
+       [
+        0.4766,
+        0.287
+       ],
+       [
+        0.4896,
+        0.2704
+       ],
+       [
+        0.5078,
+        0.287
+       ],
+       [
+        0.5156,
+        0.3167
+       ],
+       [
+        0.5286,
+        0.3056
+       ],
+       [
+        0.5844,
+        0.3454
+       ],
+       [
+        0.6104,
+        0.363
+       ],
+       [
+        0.6885,
+        0.4352
+       ],
+       [
+        0.6953,
+        0.5046
+       ],
+       [
+        0.7026,
+        0.5528
+       ],
+       [
+        0.7026,
+        0.5833
+       ],
+       [
+        0.6417,
+        0.637
+       ],
+       [
+        0.6406,
+        0.5926
+       ],
+       [
+        0.6276,
+        0.6083
+       ],
+       [
+        0.5859,
+        0.6083
+       ],
+       [
+        0.5792,
+        0.6157
+       ],
+       [
+        0.5802,
+        0.6537
+       ],
+       [
+        0.5052,
+        0.5815
+       ],
+       [
+        0.4854,
+        0.5481
+       ],
+       [
+        0.4583,
+        0.5417
+       ],
+       [
+        0.4401,
+        0.5296
+       ],
+       [
+        0.4193,
+        0.4787
+       ]
+      ]
+     },
+     {
+      "id": "predio_sul",
+      "pontos": [
+       [
+        0.4297,
+        0.9815
+       ],
+       [
+        0.4698,
+        0.9352
+       ],
+       [
+        0.4714,
+        0.9213
+       ],
+       [
+        0.5401,
+        0.8657
+       ],
+       [
+        0.6052,
+        0.9333
+       ],
+       [
+        0.6068,
+        0.963
+       ],
+       [
+        0.6328,
+        0.9907
+       ],
+       [
+        0.6354,
+        1
+       ],
+       [
+        0.4271,
+        1
+       ]
+      ]
+     },
+     {
+      "id": "canal_sul",
+      "pontos": [
+       [
+        0.5391,
+        0.8269
+       ],
+       [
+        0.6339,
+        0.7426
+       ],
+       [
+        0.6797,
+        0.7889
+       ],
+       [
+        0.7839,
+        0.8981
+       ],
+       [
+        0.8854,
+        1
+       ],
+       [
+        0.6797,
+        1
+       ],
+       [
+        0.6224,
+        0.9444
+       ],
+       [
+        0.5417,
+        0.8593
+       ]
+      ]
+     },
+     {
+      "id": "braulios_muro",
+      "pontos": [
+       [
+        0.738,
+        0.65
+       ],
+       [
+        0.763,
+        0.6852
+       ],
+       [
+        0.776,
+        0.687
+       ],
+       [
+        0.8125,
+        0.7176
+       ],
+       [
+        0.8151,
+        0.7222
+       ],
+       [
+        0.8151,
+        0.7889
+       ],
+       [
+        0.7708,
+        0.7519
+       ],
+       [
+        0.738,
+        0.7204
+       ]
+      ]
+     },
+     {
+      "id": "braulios_fundo",
+      "pontos": [
+       [
+        0.738,
+        0.65
+       ],
+       [
+        0.7615,
+        0.6278
+       ],
+       [
+        0.763,
+        0.5556
+       ],
+       [
+        0.7698,
+        0.5556
+       ],
+       [
+        0.7708,
+        0.6157
+       ],
+       [
+        0.8021,
+        0.5926
+       ],
+       [
+        0.85,
+        0.5556
+       ],
+       [
+        0.8984,
+        0.5019
+       ],
+       [
+        0.9089,
+        0.4815
+       ],
+       [
+        0.9141,
+        0.4306
+       ],
+       [
+        0.9688,
+        0.3741
+       ],
+       [
+        1,
+        0.4
+       ],
+       [
+        1,
+        0.7037
+       ],
+       [
+        0.987,
+        0.6898
+       ],
+       [
+        0.9583,
+        0.687
+       ],
+       [
+        0.9401,
+        0.7056
+       ],
+       [
+        0.9021,
+        0.6926
+       ],
+       [
+        0.8932,
+        0.6685
+       ],
+       [
+        0.8594,
+        0.6407
+       ],
+       [
+        0.8448,
+        0.6556
+       ],
+       [
+        0.8255,
+        0.6704
+       ],
+       [
+        0.8073,
+        0.6722
+       ],
+       [
+        0.8021,
+        0.6481
+       ],
+       [
+        0.7708,
+        0.687
+       ],
+       [
+        0.763,
+        0.6852
+       ]
+      ]
+     },
+     {
+      "id": "braulios_muro_direito",
+      "pontos": [
+       [
+        0.849,
+        0.7611
+       ],
+       [
+        0.8594,
+        0.7731
+       ],
+       [
+        0.8724,
+        0.813
+       ],
+       [
+        0.8932,
+        0.8056
+       ],
+       [
+        0.9271,
+        0.8259
+       ],
+       [
+        0.9792,
+        0.7639
+       ],
+       [
+        1,
+        0.7731
+       ],
+       [
+        1,
+        0.9769
+       ],
+       [
+        0.9896,
+        0.9694
+       ],
+       [
+        0.9323,
+        0.9139
+       ],
+       [
+        0.849,
+        0.8315
+       ]
+      ]
+     },
+     {
+      "id": "braulios_mesa",
+      "pontos": [
+       [
+        0.8229,
+        0.7019
+       ],
+       [
+        0.8542,
+        0.6685
+       ],
+       [
+        0.875,
+        0.687
+       ],
+       [
+        0.875,
+        0.7056
+       ],
+       [
+        0.8464,
+        0.737
+       ],
+       [
+        0.8229,
+        0.7083
+       ]
+      ]
+     },
+     {
+      "id": "braulios_mesa_branca",
+      "pontos": [
+       [
+        0.8948,
+        0.7333
+       ],
+       [
+        0.9359,
+        0.7315
+       ],
+       [
+        0.9391,
+        0.7981
+       ],
+       [
+        0.8948,
+        0.7981
+       ]
+      ]
+     },
+     {
+      "id": "braulios_mesa_amarela",
+      "pontos": [
+       [
+        0.9453,
+        0.6963
+       ],
+       [
+        0.9859,
+        0.6944
+       ],
+       [
+        0.9896,
+        0.7639
+       ],
+       [
+        0.9453,
+        0.7639
+       ]
+      ]
+     },
+     {
+      "id": "fonte",
+      "pontos": [
+       [
+        0.3021,
+        0.2824
+       ],
+       [
+        0.3083,
+        0.2685
+       ],
+       [
+        0.3646,
+        0.2685
+       ],
+       [
+        0.3698,
+        0.2824
+       ],
+       [
+        0.3672,
+        0.3056
+       ],
+       [
+        0.349,
+        0.3241
+       ],
+       [
+        0.3229,
+        0.3241
+       ],
+       [
+        0.3047,
+        0.3056
+       ]
+      ]
+     },
+     {
+      "id": "barraca_verde",
+      "pontos": [
+       [
+        0.2432,
+        0.2574
+       ],
+       [
+        0.2521,
+        0.25
+       ],
+       [
+        0.2828,
+        0.2426
+       ],
+       [
+        0.2839,
+        0.2611
+       ],
+       [
+        0.2604,
+        0.2796
+       ],
+       [
+        0.2448,
+        0.2759
+       ]
+      ]
+     },
+     {
+      "id": "barraca_vermelha",
+      "pontos": [
+       [
+        0.376,
+        0.2315
+       ],
+       [
+        0.3854,
+        0.2269
+       ],
+       [
+        0.4167,
+        0.25
+       ],
+       [
+        0.4339,
+        0.2546
+       ],
+       [
+        0.4339,
+        0.2704
+       ],
+       [
+        0.4182,
+        0.2824
+       ],
+       [
+        0.4089,
+        0.275
+       ],
+       [
+        0.3854,
+        0.2546
+       ],
+       [
+        0.376,
+        0.2454
+       ]
+      ]
+     },
+     {
+      "id": "arvore_1",
+      "pontos": [
+       [
+        0.2172,
+        0.2796
+       ],
+       [
+        0.2302,
+        0.2685
+       ],
+       [
+        0.2448,
+        0.2796
+       ],
+       [
+        0.2302,
+        0.2926
+       ]
+      ]
+     },
+     {
+      "id": "arvore_2",
+      "pontos": [
+       [
+        0.4,
+        0.4509
+       ],
+       [
+        0.4141,
+        0.4398
+       ],
+       [
+        0.4297,
+        0.4537
+       ],
+       [
+        0.4141,
+        0.4704
+       ]
+      ]
+     },
+     {
+      "id": "banco_1",
+      "pontos": [
+       [
+        0.2891,
+        0.1898
+       ],
+       [
+        0.3109,
+        0.1759
+       ],
+       [
+        0.3182,
+        0.1963
+       ],
+       [
+        0.2927,
+        0.2204
+       ]
+      ]
+     },
+     {
+      "id": "banco_2",
+      "pontos": [
+       [
+        0.2526,
+        0.3102
+       ],
+       [
+        0.2839,
+        0.3444
+       ],
+       [
+        0.2839,
+        0.3583
+       ],
+       [
+        0.2734,
+        0.3574
+       ],
+       [
+        0.2526,
+        0.3306
+       ]
+      ]
+     },
+     {
+      "id": "banco_3",
+      "pontos": [
+       [
+        0.2943,
+        0.3537
+       ],
+       [
+        0.3255,
+        0.387
+       ],
+       [
+        0.324,
+        0.3991
+       ],
+       [
+        0.3151,
+        0.3991
+       ],
+       [
+        0.2953,
+        0.375
+       ]
+      ]
+     },
+     {
+      "id": "poste_ponte",
+      "x": 0.1875,
+      "y": 0.2648,
+      "w": 0.0073,
+      "h": 0.013
+     },
+     {
+      "id": "poste_praca",
+      "x": 0.3245,
+      "y": 0.1463,
+      "w": 0.0073,
+      "h": 0.013
+     },
+     {
+      "id": "poste_leste",
+      "x": 0.4609,
+      "y": 0.2917,
+      "w": 0.0073,
+      "h": 0.013
+     },
+     {
+      "id": "luz_1",
+      "x": 0.3615,
+      "y": 0.212,
+      "w": 0.0073,
+      "h": 0.013
+     },
+     {
+      "id": "luz_2",
+      "x": 0.3568,
+      "y": 0.4361,
+      "w": 0.0073,
+      "h": 0.013
+     },
+     {
+      "id": "poste_norte",
+      "x": 0.3802,
+      "y": 0.0824,
+      "w": 0.0073,
+      "h": 0.013
+     },
+     {
+      "id": "poste_esquina",
+      "x": 0.25,
+      "y": 0.0815,
+      "w": 0.0073,
+      "h": 0.013
+     },
+     {
+      "id": "poste_casa",
+      "x": 0.201,
+      "y": 0.9398,
+      "w": 0.0073,
+      "h": 0.013
+     },
+     {
+      "id": "correio",
+      "x": 0.2193,
+      "y": 0.9065,
+      "w": 0.0073,
+      "h": 0.013
+     },
+     {
+      "id": "poste_casarao",
+      "x": 0.6021,
+      "y": 0.3009,
+      "w": 0.0073,
+      "h": 0.013
+     },
+     {
+      "id": "poste_five",
+      "x": 0.7094,
+      "y": 0.5509,
+      "w": 0.0073,
+      "h": 0.013
+     },
+     {
+      "id": "mourao",
+      "x": 0.7135,
+      "y": 0.7065,
+      "w": 0.0073,
+      "h": 0.013
+     },
+     {
+      "id": "lixeira_praca",
+      "x": 0.4427,
+      "y": 0.2852,
+      "w": 0.0115,
+      "h": 0.013
+     }
+    ],
+    "playerStart": {
+     "x": 0.17,
+     "y": 0.765
+    },
+    "npcs": [
+     {
+      "id": "octaviano",
+      "x": 0.16,
+      "y": 0.71,
+      "follower": true,
+      "followerOrder": 1,
+      "interactable": false,
+      "direcaoCardeal": "direita"
+     },
+     {
+      "id": "cinegrafista",
+      "x": 0.135,
+      "y": 0.655,
+      "follower": true,
+      "followerOrder": 2,
+      "interactable": false,
+      "direcaoCardeal": "direita"
+     }
+    ],
+    "props": [
+     {
+      "id": "casa",
+      "name": "Casa do Gordão",
+      "x": 0.14,
+      "y": 0.77,
+      "node": true,
+      "alcance": 115,
+      "radius": 33,
+      "status": "liberado",
+      "statusLabel": "descanso e troca",
+      "interactable": true,
+      "label": "Entrar em casa",
+      "icone": "🏠",
+      "acaoCutscene": [
+       {
+        "acao": "trocar_cena",
+        "cena": "casa"
+       }
+      ]
+     },
+     {
+      "id": "oz",
+      "name": "Oz Cervejaria Nota Mil",
+      "x": 0.35,
+      "y": 0.76,
+      "node": true,
+      "alcance": 115,
+      "radius": 37,
+      "status": "liberado",
+      "statusLabel": "liberado",
+      "interactable": true,
+      "dialogueSpeaker": "octaviano",
+      "expressao": "octaviano_manipulador",
+      "acaoCutscene": [
+       {
+        "acao": "mover_personagem",
+        "x": 0.335,
+        "y": 0.85
+       },
+       {
+        "acao": "mover_npc",
+        "personagem": "octaviano",
+        "x": 0.3,
+        "y": 0.845
+       },
+       {
+        "acao": "mover_npc",
+        "personagem": "cinegrafista",
+        "x": 0.265,
+        "y": 0.815
+       },
+       {
+        "acao": "fade_texto",
+        "texto": "OZ CERVEJARIA NOTA MIL",
+        "duracao": 650
+       },
+       {
+        "acao": "trocar_cena",
+        "cena": "avenida"
+       }
+      ],
+      "label": "Ir para a Oz",
+      "icone": "🍺",
+      "situacoes": [
+       {
+        "requer": [
+         "daniloResgatado"
+        ],
+        "status": "liberado",
+        "statusLabel": "Danilo resgatado ✓"
+       }
+      ]
+     },
+     {
+      "id": "calcaralho",
+      "name": "Calçaralho Urbanoide",
+      "x": 0.37,
+      "y": 0.35,
+      "node": true,
+      "alcance": 115,
+      "radius": 35,
+      "status": "travado",
+      "statusLabel": "travado",
+      "interactable": true,
+      "dialogueSpeaker": "octaviano",
+      "expressao": "octaviano_manipulador",
+      "dialogueName": "Octaviano",
+      "dialogue": "Lá estão fazendo uma obra enorme agora, mermão. Melhor ir primeiro na Oz Cervejaria Nota Mil.",
+      "label": "Examinar",
+      "situacoes": [
+       {
+        "requer": [
+         "daniloResgatado"
+        ],
+        "status": "liberado",
+        "statusLabel": "pista do Lusga",
+        "icone": "🛍️",
+        "label": "Seguir a pista do Lusga",
+        "acaoCutscene": [
+         {
+          "acao": "fala",
+          "personagem": "octaviano",
+          "texto": "O Lusga leva toda moça que conhece para o mesmo calçadão, lá embaixo da Augusta. Sempre o mesmo roteiro. Se ele está em algum lugar, é lá.",
+          "expressao": "octaviano_manipulador"
+         },
+         {
+          "acao": "conclusao_capitulo"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "fivekings",
+      "name": "Five Kings",
+      "x": 0.59,
+      "y": 0.58,
+      "node": true,
+      "alcance": 115,
+      "radius": 35,
+      "status": "travado",
+      "statusLabel": "travado",
+      "interactable": true,
+      "dialogueSpeaker": "octaviano",
+      "expressao": "octaviano_manipulador",
+      "dialogueName": "Octaviano",
+      "dialogue": "Hoje tem evento fechado na Five Kings, mermão. Vamos pela Oz Cervejaria Nota Mil primeiro.",
+      "label": "Examinar",
+      "curioso": true,
+      "acaoCutscene": [
+       {
+        "acao": "escolha",
+        "personagem": "octaviano",
+        "texto": "Evento fechado na Five Kings. O segurança é do tamanho da porta. Literalmente, ele É a porta.",
+        "opcoes": [
+         {
+          "texto": "“Eu sou da banda.”",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "O segurança pede para você cantar. Você canta.",
+            "nome": "Narrador"
+           },
+           {
+            "acao": "sortear",
+            "opcoes": [
+             {
+              "peso": 1,
+              "acoes": [
+               {
+                "acao": "fala",
+                "personagem": "narrador",
+                "texto": "Ele chora. Ainda assim, não entra ninguém.",
+                "nome": "Narrador"
+               },
+               {
+                "acao": "premio_unico",
+                "chave": "five_banda",
+                "xp": 20,
+                "contos": 12
+               }
+              ]
+             },
+             {
+              "peso": 1,
+              "acoes": [
+               {
+                "acao": "fala",
+                "personagem": "narrador",
+                "texto": "Ele chama outro segurança para ouvir também. Não como elogio.",
+                "nome": "Narrador"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "texto": "“Tô procurando o Muriludo.”",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "O segurança gela. “Aqui ninguém fala esse nome antes da meia-noite.”",
+            "nome": "Narrador"
+           },
+           {
+            "acao": "fala",
+            "personagem": "cinegrafista",
+            "texto": "(zoom lento no segurança suando)",
+            "expressao": "camera_focado"
+           },
+           {
+            "acao": "premio_unico",
+            "chave": "five_muriludo",
+            "xp": 20
+           },
+           {
+            "acao": "set_flag",
+            "chave": "pistaMuriludo",
+            "valor": true
+           }
+          ]
+         },
+         {
+          "texto": "Ir embora com dignidade",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "texto": "Poh, mermão, eu nem queria. O som tá abafado.",
+            "expressao": "convencido"
+           }
+          ]
+         }
+        ],
+        "expressao": "octaviano_manipulador"
+       }
+      ]
+     },
+     {
+      "id": "casarao",
+      "name": "O Casarão",
+      "x": 0.78,
+      "y": 0.27,
+      "node": true,
+      "alcance": 115,
+      "radius": 34,
+      "status": "travado",
+      "statusLabel": "travado",
+      "interactable": true,
+      "dialogueSpeaker": "octaviano",
+      "expressao": "octaviano_manipulador",
+      "dialogueName": "Octaviano",
+      "dialogue": "O Casarão está sinistro demais por enquanto, Rodrigo. Vamos deixar esse lugar para depois e passar na Oz.",
+      "label": "Espiar o portão",
+      "curioso": true,
+      "acaoCutscene": [
+       {
+        "acao": "fade_texto",
+        "texto": "O CASARÃO",
+        "duracao": 700
+       },
+       {
+        "acao": "escolha",
+        "personagem": "octaviano",
+        "texto": "Esse lugar está sinistro, Rodrigo. Tem uma luz acesa no segundo andar. A casa não tem segundo andar.",
+        "opcoes": [
+         {
+          "texto": "Tocar a campainha",
+          "acoes": [
+           {
+            "acao": "som",
+            "nome": "campainha"
+           },
+           {
+            "acao": "esperar",
+            "duracao": 600
+           },
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "Uma voz lá dentro: “JÁ COMPRAMOS!”",
+            "nome": "Narrador"
+           },
+           {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "texto": "Poh, mermão... assombração educada.",
+            "expressao": "convencido"
+           },
+           {
+            "acao": "premio_unico",
+            "chave": "casarao_sino",
+            "xp": 20
+           }
+          ]
+         },
+         {
+          "texto": "Gritar “TEM ALGUÉM AÍ?”",
+          "acoes": [
+           {
+            "acao": "tremer_tela",
+            "duracao": 450
+           },
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "“NÃO!”",
+            "nome": "Narrador"
+           },
+           {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "texto": "Beleza, não tem ninguém.",
+            "expressao": "convencido"
+           },
+           {
+            "acao": "premio_unico",
+            "chave": "casarao_grito",
+            "xp": 20
+           }
+          ]
+         },
+         {
+          "texto": "Filmar de longe",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "cinegrafista",
+            "texto": "Apareceu uma mão dando tchau no canto do quadro. Vou tirar na edição.",
+            "expressao": "camera_focado"
+           },
+           {
+            "acao": "premio_unico",
+            "chave": "casarao_filma",
+            "xp": 20
+           }
+          ]
+         }
+        ],
+        "expressao": "octaviano_nervoso"
+       }
+      ]
+     },
+     {
+      "id": "braulios",
+      "name": "Braulios",
+      "x": 0.89,
+      "y": 0.62,
+      "node": true,
+      "alcance": 115,
+      "radius": 34,
+      "status": "travado",
+      "statusLabel": "travado",
+      "interactable": true,
+      "dialogueSpeaker": "octaviano",
+      "expressao": "octaviano_manipulador",
+      "dialogueName": "Octaviano",
+      "dialogue": "Braulios fica para o final, mermão. Ainda precisamos encontrar a galera. Oz Cervejaria Nota Mil é o próximo destino!",
+      "label": "Olhar a Braulios",
+      "curioso": true,
+      "acaoCutscene": [
+       {
+        "acao": "fala",
+        "personagem": "rodrigo",
+        "texto": "A Braulios... onde tudo começou. E onde tudo acabou, umas quatro vezes.",
+        "expressao": "convencido"
+       },
+       {
+        "acao": "fala",
+        "personagem": "octaviano",
+        "texto": "Essa fica para o final, mermão. Falta gente. E falta pagar a conta de 2014.",
+        "expressao": "octaviano_nervoso"
+       },
+       {
+        "acao": "premio_unico",
+        "chave": "braulios_olha",
+        "xp": 10
+       }
+      ]
+     }
+    ],
+    "cutscene": [
+     {
+      "acao": "musica",
+      "cena": "cidade"
+     },
+     {
+      "acao": "fala",
+      "personagem": "rodrigo",
+      "nome": "Rodrigo (Gordão)",
+      "expressao": "confuso",
+      "emote": "?",
+      "texto": "Poh, mermão... eu já vi esse cara da câmera em algum lugar antes..."
+     },
+     {
+      "acao": "fala",
+      "personagem": "octaviano",
+      "expressao": "octaviano_nervoso",
+      "emote": "💧",
+      "texto": "Deve ser impressão sua, mermão, bora logo achar a galera!"
+     },
+     {
+      "acao": "fala",
+      "personagem": "octaviano",
+      "texto": "E repara na cidade, mermão. Onde tiver “?” tem história. Ou problema. Ou os dois.",
+      "expressao": "octaviano_manipulador"
+     }
+    ],
+    "doors": [],
+    "espacoGrupo": 40
+   },
+   "zoomMinimo": 1.25,
+   "objetivos": [
+    {
+     "texto": "Vá até a Oz Cervejaria Nota Mil. Os pontos com “?” escondem surpresas."
+    },
+    {
+     "requer": [
+      "daniloResgatado"
+     ],
+     "texto": "A próxima pista é o Lusga, no Calçaralho Urbanoide. O resto da cidade continua aberto."
+    }
+   ]
+  },
+  "avenida": {
+   "titulo": "Avenida da Oz",
+   "objetivo": "Atravesse até a Oz. Os ambulantes grudam: encare para ganhar XP e contos, ou passe longe.",
+   "musica": "cidade",
+   "fundo": "./assets/avenida_oz.png",
+   "palcoBatalha": "./assets/palco_batalha_oz.png",
+   "fitMap": true,
+   "mapa": {
+    "walkableRegions": [
+     {
+      "id": "rua_e_calcadas",
+      "x": 0.01,
+      "y": 0.378,
+      "w": 0.98,
+      "h": 0.602
+     },
+     {
+      "id": "porta_oz",
+      "x": 0.648,
+      "y": 0.32,
+      "w": 0.074,
+      "h": 0.08
+     }
+    ],
+    "frente": [
+     {
+      "id": "poste_calcada",
+      "x": 0.2307,
+      "y": 0.2222,
+      "w": 0.0104,
+      "h": 0.2509,
+      "base": 0.4731
+     },
+     {
+      "id": "poste_1",
+      "x": 0.0672,
+      "y": 0.6407,
+      "w": 0.0104,
+      "h": 0.2713,
+      "base": 0.912
+     },
+     {
+      "id": "poste_2",
+      "x": 0.3427,
+      "y": 0.6407,
+      "w": 0.0104,
+      "h": 0.2713,
+      "base": 0.912
+     },
+     {
+      "id": "poste_3",
+      "x": 0.6302,
+      "y": 0.6407,
+      "w": 0.0099,
+      "h": 0.2713,
+      "base": 0.912
+     },
+     {
+      "id": "poste_4",
+      "x": 0.9094,
+      "y": 0.6407,
+      "w": 0.0099,
+      "h": 0.2713,
+      "base": 0.912
+     },
+     {
+      "id": "pipoca_toldo",
+      "x": 0.2448,
+      "y": 0.7898,
+      "w": 0.0615,
+      "h": 0.037,
+      "base": 0.9333
+     },
+     {
+      "id": "pipoca_carrinho",
+      "x": 0.2484,
+      "y": 0.8269,
+      "w": 0.0578,
+      "h": 0.1065,
+      "base": 0.9333
+     },
+     {
+      "id": "banca_tampo",
+      "x": 0.376,
+      "y": 0.8611,
+      "w": 0.0667,
+      "h": 0.0389,
+      "base": 0.9333
+     },
+     {
+      "id": "banca_caixas",
+      "x": 0.3828,
+      "y": 0.8491,
+      "w": 0.0536,
+      "h": 0.012,
+      "base": 0.9333
+     },
+     {
+      "id": "orelhao_topo",
+      "x": 0.5865,
+      "y": 0.7954,
+      "w": 0.0229,
+      "h": 0.0139,
+      "base": 0.9176
+     },
+     {
+      "id": "orelhao_cupula",
+      "x": 0.5807,
+      "y": 0.8093,
+      "w": 0.0344,
+      "h": 0.0407,
+      "base": 0.9176
+     },
+     {
+      "id": "orelhao_base",
+      "x": 0.5875,
+      "y": 0.85,
+      "w": 0.0198,
+      "h": 0.0222,
+      "base": 0.9176
+     },
+     {
+      "id": "orelhao_haste",
+      "x": 0.599,
+      "y": 0.8722,
+      "w": 0.0068,
+      "h": 0.0444,
+      "base": 0.9176
+     },
+     {
+      "id": "lixeira",
+      "x": 0.651,
+      "y": 0.8593,
+      "w": 0.0229,
+      "h": 0.0583,
+      "base": 0.9176
+     }
+    ],
+    "colliders": [
+     {
+      "id": "caixas_lanchonete",
+      "x": 0.0198,
+      "y": 0.3083,
+      "w": 0.0646,
+      "h": 0.0917
+     },
+     {
+      "id": "mesa_lanchonete",
+      "x": 0.1786,
+      "y": 0.338,
+      "w": 0.0297,
+      "h": 0.063
+     },
+     {
+      "id": "poste_calcada",
+      "x": 0.2292,
+      "y": 0.4519,
+      "w": 0.0135,
+      "h": 0.0222
+     },
+     {
+      "id": "engradados_boteco",
+      "x": 0.2615,
+      "y": 0.287,
+      "w": 0.0469,
+      "h": 0.088
+     },
+     {
+      "id": "barril_boteco",
+      "x": 0.3047,
+      "y": 0.3306,
+      "w": 0.0234,
+      "h": 0.0583
+     },
+     {
+      "id": "porta_boteco",
+      "x": 0.3344,
+      "y": 0.2315,
+      "w": 0.0948,
+      "h": 0.1481
+     },
+     {
+      "id": "lixeira_boteco",
+      "x": 0.4365,
+      "y": 0.338,
+      "w": 0.0125,
+      "h": 0.0417
+     },
+     {
+      "id": "mesa_amarela",
+      "x": 0.413,
+      "y": 0.3843,
+      "w": 0.0641,
+      "h": 0.0954
+     },
+     {
+      "id": "mesa_azul",
+      "x": 0.4885,
+      "y": 0.3843,
+      "w": 0.0646,
+      "h": 0.0954
+     },
+     {
+      "id": "barris_oz",
+      "x": 0.5458,
+      "y": 0.2454,
+      "w": 0.0906,
+      "h": 0.1352
+     },
+     {
+      "id": "mesa_madeira_banco",
+      "x": 0.7188,
+      "y": 0.3657,
+      "w": 0.0427,
+      "h": 0.0694
+     },
+     {
+      "id": "mesa_madeira",
+      "x": 0.7292,
+      "y": 0.3333,
+      "w": 0.0677,
+      "h": 0.0787
+     },
+     {
+      "id": "expositor_capinhas",
+      "x": 0.8583,
+      "y": 0.287,
+      "w": 0.0245,
+      "h": 0.1204
+     },
+     {
+      "id": "mesa_lojinha",
+      "x": 0.9677,
+      "y": 0.338,
+      "w": 0.0323,
+      "h": 0.0667
+     },
+     {
+      "id": "poste_1",
+      "x": 0.0656,
+      "y": 0.8917,
+      "w": 0.0135,
+      "h": 0.0213
+     },
+     {
+      "id": "poste_2",
+      "x": 0.3411,
+      "y": 0.8917,
+      "w": 0.0135,
+      "h": 0.0213
+     },
+     {
+      "id": "poste_3",
+      "x": 0.6286,
+      "y": 0.8917,
+      "w": 0.013,
+      "h": 0.0213
+     },
+     {
+      "id": "poste_4",
+      "x": 0.9078,
+      "y": 0.8917,
+      "w": 0.013,
+      "h": 0.0213
+     },
+     {
+      "id": "carrinho_pipoca",
+      "x": 0.2453,
+      "y": 0.875,
+      "w": 0.0682,
+      "h": 0.0583
+     },
+     {
+      "id": "banca",
+      "x": 0.376,
+      "y": 0.8722,
+      "w": 0.0667,
+      "h": 0.0611
+     },
+     {
+      "id": "orelhao",
+      "x": 0.5953,
+      "y": 0.8944,
+      "w": 0.0141,
+      "h": 0.0231
+     },
+     {
+      "id": "lixeira",
+      "x": 0.651,
+      "y": 0.8852,
+      "w": 0.0229,
+      "h": 0.0333
+     }
+    ],
+    "playerStart": {
+     "x": 0.12,
+     "y": 0.55
+    },
+    "npcs": [
+     {
+      "id": "octaviano",
+      "x": 0.085,
+      "y": 0.58,
+      "follower": true,
+      "followerOrder": 1,
+      "interactable": false,
+      "direcaoCardeal": "direita"
+     },
+     {
+      "id": "cinegrafista",
+      "x": 0.045,
+      "y": 0.61,
+      "follower": true,
+      "followerOrder": 2,
+      "interactable": false,
+      "direcaoCardeal": "direita"
+     },
+     {
+      "id": "panfleteiro",
+      "name": "Panfleteiro",
+      "x": 0.26,
+      "y": 0.46,
+      "interactable": true,
+      "pista": true,
+      "adversario": true,
+      "raioVisao": 56,
+      "palette": "panfleteiro",
+      "encontro": {
+       "desvio": 0.6,
+       "fala": "Ô chefia, pega esse cartão sem compromisso! É só uma olhadinha!",
+       "opcoes": [
+        {
+         "texto": "Entrar em Combate para Despistar",
+         "acao": "combater"
+        },
+        {
+         "texto": "Tentar Desviar",
+         "acao": "desviar"
+        }
+       ]
+      }
+     },
+     {
+      "id": "bebado",
+      "name": "Bêbado do Boteco",
+      "x": 0.45,
+      "y": 0.478,
+      "interactable": true,
+      "pista": true,
+      "adversario": true,
+      "raioVisao": 48,
+      "palette": "bebado",
+      "animacao": "andar",
+      "encontro": {
+       "desvio": 0.55,
+       "fala": "Ô campeão... hic... cê parece o cara que tava na novela com uma câmera atrás ontem!",
+       "opcoes": [
+        {
+         "texto": "Tentar Desviar",
+         "acao": "desviar"
+        },
+        {
+         "texto": "Entrar em Combate de Comédia",
+         "acao": "combater"
+        }
+       ]
+      }
+     },
+     {
+      "id": "vendedor_oculos",
+      "name": "Vendedor de Óculos",
+      "x": 0.52,
+      "y": 0.62,
+      "interactable": true,
+      "pista": true,
+      "adversario": true,
+      "raioVisao": 62,
+      "palette": "vendedor_oculos",
+      "encontro": {
+       "desvio": 0.4,
+       "fala": "Ray-Ban original de Osasco, três por cinquenta!"
+      }
+     },
+     {
+      "id": "tio_amendoim",
+      "name": "Tio do Amendoim",
+      "x": 0.63,
+      "y": 0.47,
+      "interactable": true,
+      "pista": true,
+      "adversario": true,
+      "raioVisao": 52,
+      "palette": "tio_amendoim",
+      "encontro": {
+       "desvio": 0.5,
+       "fala": "Amendoim torrado na hora, patrão! Quentinho!"
+      }
+     },
+     {
+      "id": "morador_rua",
+      "name": "Filósofo da Rua",
+      "x": 0.71,
+      "y": 0.895,
+      "interactable": true,
+      "adversario": true,
+      "raioVisao": 0,
+      "pista": true,
+      "palette": "morador_rua",
+      "dialogueSpeaker": "morador_rua",
+      "dialogueName": "Filósofo da Rua",
+      "dialogue": "A cidade fala com quem sabe escutar, parceiro.",
+      "dica": "Vi um dos seus amigos entrando na Oz Cervejaria Nota Mil mais cedo. Segue pela calçada e procura a porta iluminada.",
+      "encontro": {
+       "fala": "A rua é um livro aberto, parceiro. Quer conversar ou testar seus argumentos?",
+       "opcoes": [
+        {
+         "texto": "Ouvir com Humildade",
+         "acao": "ouvir"
+        },
+        {
+         "texto": "Conversar numa boa",
+         "acao": "conversar"
+        },
+        {
+         "texto": "Duelo rápido de argumentos",
+         "acao": "debater"
+        }
+       ]
+      }
+     }
+    ],
+    "props": [
+     {
+      "id": "porta_lanchonete",
+      "name": "Lanchonete",
+      "x": 0.115,
+      "y": 0.39,
+      "interactable": true,
+      "label": "Ver o cardápio",
+      "curioso": "🍗",
+      "acaoCutscene": [
+       {
+        "acao": "escolha",
+        "personagem": "octaviano",
+        "texto": "A vitrine tem coxinha de hoje, de ontem e uma que já tem nome próprio.",
+        "opcoes": [
+         {
+          "texto": "Comer ali mesmo",
+          "acoes": [
+           {
+            "acao": "premio",
+            "contos": -10
+           },
+           {
+            "acao": "curar",
+            "valor": 0.35
+           },
+           {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "texto": "Poh, mermão... crocante por fora, misteriosa por dentro.",
+            "expressao": "convencido"
+           }
+          ],
+          "se": "contos:10",
+          "nota": "10 contos • recupera 35% do grupo"
+         },
+         {
+          "texto": "Levar duas coxinhas",
+          "acoes": [
+           {
+            "acao": "premio",
+            "contos": -22,
+            "item": "coxinha",
+            "qtd": 2
+           }
+          ],
+          "se": "contos:22",
+          "nota": "22 contos"
+         },
+         {
+          "texto": "Só olhar a vitrine",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "A coxinha com nome próprio olha de volta.",
+            "nome": "Narrador"
+           }
+          ]
+         }
+        ],
+        "nome": "Lanchonete"
+       }
+      ]
+     },
+     {
+      "id": "porta_boteco",
+      "name": "Boteco da Esquina",
+      "x": 0.365,
+      "y": 0.39,
+      "interactable": true,
+      "label": "Espiar o boteco",
+      "pista": true,
+      "acaoCutscene": [
+       {
+        "acao": "escolha",
+        "personagem": "octaviano",
+        "texto": "O pessoal daqui está contando a mesma história pela terceira vez. Quer ouvir a quarta?",
+        "opcoes": [
+         {
+          "texto": "Ouvir",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "É a história de um homem que entrou num bar e nunca mais saiu. O homem é o narrador.",
+            "nome": "Narrador"
+           },
+           {
+            "acao": "premio_unico",
+            "chave": "boteco",
+            "xp": 15
+           }
+          ]
+         },
+         {
+          "texto": "Contar uma melhor",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "texto": "Teve um dia que eu fiz um exame e o médico era igualzinho ao Octaviano...",
+            "expressao": "convencido"
+           },
+           {
+            "acao": "fala",
+            "personagem": "octaviano",
+            "texto": "Essa é péssima, Rodrigo. Vamos embora.",
+            "expressao": "octaviano_nervoso"
+           },
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "O boteco inteiro aplaude.",
+            "nome": "Narrador"
+           },
+           {
+            "acao": "premio_unico",
+            "chave": "boteco2",
+            "xp": 15,
+            "contos": 8
+           }
+          ]
+         },
+         {
+          "texto": "Seguir o rolê",
+          "acoes": []
+         }
+        ],
+        "nome": "Boteco da Esquina"
+       }
+      ]
+     },
+     {
+      "id": "porta_lojinha",
+      "name": "Lojinha",
+      "x": 0.925,
+      "y": 0.39,
+      "interactable": true,
+      "label": "Entrar na lojinha",
+      "pista": true,
+      "loja": "lojinha",
+      "curioso": "🛒"
+     },
+     {
+      "id": "orelhao",
+      "name": "Orelhão",
+      "x": 0.602,
+      "y": 0.94,
+      "interactable": true,
+      "label": "Atender o orelhão",
+      "curioso": "☎️",
+      "alcance": 58,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "som",
+           "nome": "telefone"
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Poh, mermão... orelhão tocando? Em que ano a gente está?",
+           "expressao": "confuso"
+          },
+          {
+           "acao": "fala",
+           "personagem": "voz",
+           "texto": "...cri... cri... Rodrigo. Não pergunte quem é."
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Grilo?!",
+           "expressao": "confuso"
+          },
+          {
+           "acao": "fala",
+           "personagem": "voz",
+           "texto": "Eu FALEI para não perguntar. Vai na fonte da praça e joga uma moeda. Depois volta. Venha sozinho. Com o câmera, claro."
+          },
+          {
+           "acao": "set_flag",
+           "chave": "orelhaoAtendido",
+           "valor": true
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "orelhao1",
+           "xp": 15
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "voz",
+          "texto": "A moeda, Rodrigo. A MOEDA. Cri."
+         }
+        ]
+       },
+       {
+        "requer": [
+         "fonteSegredo"
+        ],
+        "falas": [
+         [
+          {
+           "acao": "som",
+           "nome": "telefone"
+          },
+          {
+           "acao": "fala",
+           "personagem": "voz",
+           "texto": "Muito bem. Você segue instruções sem questionar. Igualzinho na clínica."
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Poh, mermão... como você sabe da clínica?",
+           "expressao": "arrepio"
+          },
+          {
+           "acao": "fala",
+           "personagem": "voz",
+           "texto": "O Grilo está bem. O Grilo está vendo. O Grilo gostou da sua camiseta. Procure o Casarão quando a turma estiver completa. Cri."
+          },
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "texto": "(sussurra para o orelhão) Combinado é combinado, hein.",
+           "expressao": "octaviano_nervoso"
+          },
+          {
+           "acao": "set_flag",
+           "chave": "orelhaoFim",
+           "valor": true
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "orelhao2",
+           "xp": 45,
+           "contos": 20,
+           "item": "relogio"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "narrador",
+          "texto": "Tu... tu... tu... (alguém imitando o som de linha ocupada)",
+          "nome": "Narrador"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "pipoca",
+      "name": "Carrinho de Pipoca",
+      "x": 0.28,
+      "y": 0.955,
+      "interactable": true,
+      "label": "Examinar pipoca",
+      "alcance": 56,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Ninguém cuidando da pipoca. Isso é confiança no ser humano.",
+           "expressao": "convencido"
+          },
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "texto": "Ou o dono está correndo de alguém. Aposto na segunda.",
+           "expressao": "octaviano_manipulador"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Peguei uma. Deixei uma moeda. Estamos quites, universo.",
+          "expressao": "convencido"
+         },
+         {
+          "acao": "premio_unico",
+          "chave": "pipoca",
+          "xp": 8,
+          "contos": -1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "banca_rua",
+      "name": "Banca de Eletrônicos",
+      "x": 0.41,
+      "y": 0.955,
+      "interactable": true,
+      "label": "Examinar banca",
+      "pista": true,
+      "alcance": 56,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Fone sem fio, sem caixa e sem fone.",
+           "expressao": "confuso"
+          },
+          {
+           "acao": "fala",
+           "personagem": "cinegrafista",
+           "texto": "Essa câmera aqui é a minha reserva. Sumiu terça. Quem...? Ah. Fui eu que vendi.",
+           "expressao": "camera_tedio"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Aceita cartão? Não tem ninguém aqui. Aceita, então.",
+          "expressao": "convencido"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "cutscene": [
+     {
+      "acao": "musica",
+      "cena": "cidade"
+     },
+     {
+      "acao": "panorama",
+      "texto": "AVENIDA DA OZ",
+      "camera": [
+       [
+        0.3,
+        0.36,
+        1.35
+       ],
+       [
+        0.66,
+        0.44,
+        1.35
+       ]
+      ]
+     },
+     {
+      "acao": "fala",
+      "personagem": "rodrigo",
+      "nome": "Rodrigo (Gordão)",
+      "expressao": "convencido",
+      "emote": "!",
+      "texto": "Poh, mermão... olha a Oz ali! Já tô sentindo o cheiro da calabresa daqui."
+     },
+     {
+      "acao": "fala",
+      "personagem": "octaviano",
+      "texto": "Foco, Rodrigo! Essa calçada é cheia de gente querendo te vender coisa. Encarar rende XP e uns contos, mas cansa. Passa longe se não quiser papo.",
+      "expressao": "octaviano_manipulador"
+     },
+     {
+      "acao": "fala",
+      "personagem": "cinegrafista",
+      "expressao": "camera_gravando",
+      "emote": "...",
+      "texto": "Isso, anda natural. Finge que eu nem tô aqui."
+     }
+    ],
+    "doors": [
+     {
+      "id": "porta_oz",
+      "x": 0.64,
+      "y": 0.29,
+      "w": 0.09,
+      "h": 0.1,
+      "label": "Entrar na Oz",
+      "proximaCena": "oz_interior"
+     },
+     {
+      "id": "volta_mapa",
+      "x": 0,
+      "y": 0.4,
+      "w": 0.045,
+      "h": 0.56,
+      "label": "Voltar ao mapa da cidade",
+      "proximaCena": "overworld",
+      "spawn": {
+       "x": 0.335,
+       "y": 0.85
+      }
+     }
+    ]
+   },
+   "zoomMinimo": 1.1
+  },
+  "oz_interior": {
+   "titulo": "Oz Cervejaria Nota Mil",
+   "musica": "bar_oz",
+   "fundo": "./assets/oz_cervejaria.png",
+   "palcoBatalha": "./assets/palco_batalha_oz.png",
+   "mapa": {
+    "walkableRegions": [
+     {
+      "id": "entrada",
+      "x": 0.0406,
+      "y": 0.7981,
+      "w": 0.3448,
+      "h": 0.1537
+     },
+     {
+      "id": "saida_rua",
+      "x": 0.1021,
+      "y": 0.9398,
+      "w": 0.0724,
+      "h": 0.0556
+     },
+     {
+      "id": "passagem_salao",
+      "x": 0.3833,
+      "y": 0.8,
+      "w": 0.0167,
+      "h": 0.0731
+     },
+     {
+      "id": "salao",
+      "x": 0.3979,
+      "y": 0.7981,
+      "w": 0.5615,
+      "h": 0.1537
+     },
+     {
+      "id": "salao_fundo",
+      "x": 0.6,
+      "y": 0.7111,
+      "w": 0.3594,
+      "h": 0.2407
+     },
+     {
+      "id": "escada",
+      "x": 0.6792,
+      "y": 0.563,
+      "w": 0.0958,
+      "h": 0.1519
+     },
+     {
+      "id": "arco_escada",
+      "x": 0.6974,
+      "y": 0.3935,
+      "w": 0.0594,
+      "h": 0.1731
+     },
+     {
+      "id": "patio_direito",
+      "x": 0.6792,
+      "y": 0.2148,
+      "w": 0.0938,
+      "h": 0.187
+     },
+     {
+      "id": "patio_coberto",
+      "x": 0.2401,
+      "y": 0.2046,
+      "w": 0.5328,
+      "h": 0.0889
+     },
+     {
+      "id": "corredor_pedra",
+      "x": 0.2401,
+      "y": 0.2046,
+      "w": 0.1151,
+      "h": 0.5972
+     },
+     {
+      "id": "portal_fundos",
+      "x": 0.2776,
+      "y": 0.1111,
+      "w": 0.0682,
+      "h": 0.0972
+     },
+     {
+      "id": "sinuca",
+      "x": 0.0406,
+      "y": 0.188,
+      "w": 0.1875,
+      "h": 0.3509
+     },
+     {
+      "id": "passagem_sinuca",
+      "x": 0.225,
+      "y": 0.2046,
+      "w": 0.0198,
+      "h": 0.1083
+     },
+     {
+      "id": "banheiro",
+      "x": 0.7849,
+      "y": 0.3648,
+      "w": 0.1745,
+      "h": 0.037
+     }
+    ],
+    "colliders": [
+     {
+      "id": "cabideiro",
+      "x": 0.049,
+      "y": 0.8056,
+      "w": 0.0229,
+      "h": 0.0194
+     },
+     {
+      "id": "pulpito",
+      "x": 0.1906,
+      "y": 0.7981,
+      "w": 0.0328,
+      "h": 0.0556
+     },
+     {
+      "id": "vasos_entrada",
+      "x": 0.0422,
+      "y": 0.8657,
+      "w": 0.0552,
+      "h": 0.0861
+     },
+     {
+      "id": "vaso_saida",
+      "x": 0.35,
+      "y": 0.8704,
+      "w": 0.0344,
+      "h": 0.0815
+     },
+     {
+      "id": "barris_corredor",
+      "x": 0.2401,
+      "y": 0.5343,
+      "w": 0.0323,
+      "h": 0.1148
+     },
+     {
+      "id": "vaso_corredor_1",
+      "x": 0.2401,
+      "y": 0.4176,
+      "w": 0.038,
+      "h": 0.1028
+     },
+     {
+      "id": "vaso_corredor_2",
+      "x": 0.3208,
+      "y": 0.375,
+      "w": 0.0344,
+      "h": 0.0926
+     },
+     {
+      "id": "caixote",
+      "x": 0.3323,
+      "y": 0.5769,
+      "w": 0.0229,
+      "h": 0.062
+     },
+     {
+      "id": "barril_inox",
+      "x": 0.3349,
+      "y": 0.6296,
+      "w": 0.0203,
+      "h": 0.0546
+     },
+     {
+      "id": "vaso_corredor_3",
+      "x": 0.2401,
+      "y": 0.6556,
+      "w": 0.0354,
+      "h": 0.0713
+     },
+     {
+      "id": "vaso_corredor_4",
+      "x": 0.3255,
+      "y": 0.6991,
+      "w": 0.0297,
+      "h": 0.0833
+     },
+     {
+      "id": "vaso_portal_esquerdo",
+      "x": 0.2385,
+      "y": 0.0917,
+      "w": 0.0323,
+      "h": 0.1167
+     },
+     {
+      "id": "vaso_portal_direito",
+      "x": 0.3563,
+      "y": 0.0611,
+      "w": 0.0224,
+      "h": 0.1472
+     },
+     {
+      "id": "barris_patio",
+      "x": 0.3984,
+      "y": 0.1389,
+      "w": 0.0599,
+      "h": 0.0991
+     },
+     {
+      "id": "mesa_patio_1",
+      "x": 0.4667,
+      "y": 0.1481,
+      "w": 0.0719,
+      "h": 0.1037
+     },
+     {
+      "id": "vaso_patio",
+      "x": 0.5495,
+      "y": 0.1454,
+      "w": 0.0224,
+      "h": 0.063
+     },
+     {
+      "id": "mesa_patio_2",
+      "x": 0.5776,
+      "y": 0.1481,
+      "w": 0.0724,
+      "h": 0.1037
+     },
+     {
+      "id": "lupulo",
+      "x": 0.6573,
+      "y": 0.0833,
+      "w": 0.0224,
+      "h": 0.125
+     },
+     {
+      "id": "mesa_patio_3",
+      "x": 0.6839,
+      "y": 0.1481,
+      "w": 0.0724,
+      "h": 0.1037
+     },
+     {
+      "id": "arbusto",
+      "x": 0.3906,
+      "y": 0.2796,
+      "w": 0.0583,
+      "h": 0.0139
+     },
+     {
+      "id": "lixeira_banheiro",
+      "x": 0.7562,
+      "y": 0.2981,
+      "w": 0.0172,
+      "h": 0.0676
+     },
+     {
+      "id": "vaso_patio_direito",
+      "x": 0.6786,
+      "y": 0.3509,
+      "w": 0.0182,
+      "h": 0.0509
+     },
+     {
+      "id": "balcao",
+      "x": 0.7755,
+      "y": 0.5556,
+      "w": 0.1839,
+      "h": 0.1481
+     },
+     {
+      "id": "banco_1",
+      "x": 0.7943,
+      "y": 0.6713,
+      "w": 0.0208,
+      "h": 0.0593
+     },
+     {
+      "id": "banco_2",
+      "x": 0.8354,
+      "y": 0.6713,
+      "w": 0.0214,
+      "h": 0.0593
+     },
+     {
+      "id": "banco_3",
+      "x": 0.8786,
+      "y": 0.6713,
+      "w": 0.0208,
+      "h": 0.0593
+     },
+     {
+      "id": "banco_4",
+      "x": 0.9224,
+      "y": 0.6713,
+      "w": 0.0208,
+      "h": 0.0593
+     },
+     {
+      "id": "palco",
+      "x": 0.3979,
+      "y": 0.6852,
+      "w": 0.188,
+      "h": 0.113
+     },
+     {
+      "id": "palco_quina",
+      "pontos": [
+       [
+        0.5859,
+        0.6852
+       ],
+       [
+        0.6,
+        0.6852
+       ],
+       [
+        0.6,
+        0.775
+       ],
+       [
+        0.5859,
+        0.7981
+       ]
+      ]
+     },
+     {
+      "id": "barril_salao",
+      "x": 0.6135,
+      "y": 0.6852,
+      "w": 0.0312,
+      "h": 0.0583
+     },
+     {
+      "id": "barril_inox_salao",
+      "x": 0.6479,
+      "y": 0.6898,
+      "w": 0.0193,
+      "h": 0.0481
+     },
+     {
+      "id": "barris_canto",
+      "x": 0.4021,
+      "y": 0.8889,
+      "w": 0.0307,
+      "h": 0.063
+     },
+     {
+      "id": "barril_canto",
+      "x": 0.4354,
+      "y": 0.913,
+      "w": 0.0255,
+      "h": 0.0389
+     },
+     {
+      "id": "mesa_salao_1",
+      "x": 0.5328,
+      "y": 0.8676,
+      "w": 0.0911,
+      "h": 0.0843
+     },
+     {
+      "id": "mesa_salao_2",
+      "x": 0.6438,
+      "y": 0.8398,
+      "w": 0.0911,
+      "h": 0.112
+     },
+     {
+      "id": "mesa_salao_3",
+      "x": 0.7521,
+      "y": 0.8398,
+      "w": 0.0922,
+      "h": 0.112
+     },
+     {
+      "id": "banqueta_1",
+      "x": 0.8719,
+      "y": 0.8056,
+      "w": 0.0193,
+      "h": 0.0389
+     },
+     {
+      "id": "banqueta_2",
+      "x": 0.8719,
+      "y": 0.912,
+      "w": 0.0193,
+      "h": 0.0398
+     },
+     {
+      "id": "mesas_canto",
+      "x": 0.8948,
+      "y": 0.7417,
+      "w": 0.0646,
+      "h": 0.2102
+     },
+     {
+      "id": "mesa_sinuca",
+      "x": 0.0802,
+      "y": 0.2037,
+      "w": 0.112,
+      "h": 0.1111
+     },
+     {
+      "id": "banqueta_sinuca",
+      "x": 0.2026,
+      "y": 0.1898,
+      "w": 0.0214,
+      "h": 0.0259
+     },
+     {
+      "id": "taco",
+      "x": 0.0406,
+      "y": 0.188,
+      "w": 0.013,
+      "h": 0.0296
+     },
+     {
+      "id": "vaso_sinuca",
+      "x": 0.0427,
+      "y": 0.3074,
+      "w": 0.0292,
+      "h": 0.0713
+     },
+     {
+      "id": "banco_parede",
+      "x": 0.0422,
+      "y": 0.3602,
+      "w": 0.0187,
+      "h": 0.1037
+     },
+     {
+      "id": "mesa_quintal_1",
+      "x": 0.0698,
+      "y": 0.3583,
+      "w": 0.0672,
+      "h": 0.1185
+     },
+     {
+      "id": "canteiro",
+      "x": 0.0417,
+      "y": 0.4759,
+      "w": 0.1073,
+      "h": 0.063
+     },
+     {
+      "id": "samambaia",
+      "x": 0.1948,
+      "y": 0.3519,
+      "w": 0.0323,
+      "h": 0.062
+     },
+     {
+      "id": "mesa_quintal_2",
+      "x": 0.1609,
+      "y": 0.4,
+      "w": 0.0656,
+      "h": 0.1204
+     },
+     {
+      "id": "privada",
+      "x": 0.9245,
+      "y": 0.3519,
+      "w": 0.0349,
+      "h": 0.05
+     }
+    ],
+    "playerStart": {
+     "x": 0.151,
+     "y": 0.8537
+    },
+    "npcs": [
+     {
+      "id": "octaviano",
+      "x": 0.1938,
+      "y": 0.8861,
+      "follower": true,
+      "followerOrder": 1,
+      "interactable": false
+     },
+     {
+      "id": "cinegrafista",
+      "x": 0.1125,
+      "y": 0.8907,
+      "follower": true,
+      "followerOrder": 2,
+      "interactable": false
+     },
+     {
+      "id": "danilo",
+      "x": 0.8969,
+      "y": 0.3685,
+      "interactable": true,
+      "label": "Tem alguém aí?",
+      "alcance": 42,
+      "requerFlag": "banheiroAberto",
+      "direcaoCardeal": "esquerda",
+      "followerOrder": 1.5,
+      "acaoCutscene": [
+       {
+        "acao": "fala",
+        "personagem": "danilo",
+        "expressao": "danilo_medroso",
+        "emote": "!",
+        "texto": "AAAAAAAAAH!"
+       },
+       {
+        "acao": "fala",
+        "personagem": "rodrigo",
+        "expressao": "arrepio",
+        "emote": "!",
+        "texto": "AAAAAAAAAH!"
+       },
+       {
+        "acao": "tremer_tela",
+        "duracao": 350
+       },
+       {
+        "acao": "som",
+        "nome": "descarga"
+       },
+       {
+        "acao": "set_flag",
+        "chave": "luzBanheiro",
+        "valor": true
+       },
+       {
+        "acao": "fala",
+        "personagem": "danilo",
+        "expressao": "danilo_aliviado",
+        "texto": "OOO!! GORDÃO!! SE VIU AQUILO?! Achei que ia ficar morando nesse banheiro, mermão! Só queria trocar minha Biz numa mobilete pros cachorros não me morderem mais..."
+       },
+       {
+        "acao": "fala",
+        "personagem": "rodrigo",
+        "expressao": "confuso",
+        "texto": "Poh, mermão... você ficou no escuro esse tempo todo?"
+       },
+       {
+        "acao": "fala",
+        "personagem": "danilo",
+        "expressao": "danilo_meme",
+        "texto": "No escuro não, tinha a luz do celular! Peraí, olha esse Reels que eu recebi no meio do sufoco, kkkk!"
+       },
+       {
+        "acao": "mostrar_reels",
+        "texto": "Danilo viu esse Reels quatorze vezes."
+       },
+       {
+        "acao": "fala",
+        "personagem": "rodrigo",
+        "expressao": "confuso",
+        "texto": "Poh, mermão... até preso no banheiro ele recebeu Reels? A tecnologia está avançada."
+       },
+       {
+        "acao": "set_flag",
+        "chave": "daniloResgatado",
+        "valor": true
+       },
+       {
+        "acao": "teleportar",
+        "x": 0.7615,
+        "y": 0.3667
+       },
+       {
+        "acao": "entrar_grupo",
+        "personagem": "danilo"
+       },
+       {
+        "acao": "premio",
+        "xp": 60,
+        "item": "guarana"
+       },
+       {
+        "acao": "fala",
+        "personagem": "danilo",
+        "expressao": "danilo_sommelier",
+        "texto": "Ar puro! Com notas de malte, pedra molhada e liberdade. IBU honesto. Agora sim, avaliação técnica!"
+       },
+       {
+        "acao": "fala",
+        "personagem": "danilo",
+        "texto": "(para o Cinegrafista) E aí, ficou boa a tomada?",
+        "expressao": "danilo_meme"
+       },
+       {
+        "acao": "fala",
+        "personagem": "rodrigo",
+        "texto": "Que tomada?",
+        "expressao": "confuso"
+       },
+       {
+        "acao": "ficha",
+        "chave": "2",
+        "titulo": "A tomada",
+        "provas": [
+         "O Danilo perguntou se a tomada ficou boa.",
+         "O Octaviano respondeu que a primeira ficou melhor.",
+         "E o Cinegrafista pediu para ele sair do banheiro DE NOVO. Com mais emoção."
+        ],
+        "opcoes": [
+         {
+          "texto": "É a tomada do banheiro",
+          "fala": "Estava sem luz lá dentro. Consertaram a TOMADA. Gente boa."
+         },
+         {
+          "texto": "O Danilo tomou alguma coisa",
+          "fala": "A tomada foi boa, a segunda foi melhor. Depois ele não lembra de nada."
+         },
+         {
+          "texto": "É ensaio para parto",
+          "fala": "Sair do banheiro com emoção... eu faço isso toda manhã, mermão."
+         }
+        ]
+       },
+       {
+        "acao": "fala",
+        "personagem": "octaviano",
+        "texto": "(respira de novo) Não é possível. NÃO É POSSÍVEL.",
+        "expressao": "octaviano_rindo"
+       },
+       {
+        "acao": "cinema",
+        "id": "extra_danilo"
+       },
+       {
+        "acao": "fala",
+        "personagem": "octaviano",
+        "expressao": "octaviano_nervoso",
+        "texto": "(revira os olhos) Está bom, Danilo. Vamos focar na missão: faltam quatro."
+       },
+       {
+        "acao": "painel_amigos"
+       },
+       {
+        "acao": "conclusao_capitulo"
+       }
+      ]
+     },
+     {
+      "id": "recepcionista_oz",
+      "name": "Recepcionista",
+      "x": 0.2073,
+      "y": 0.7815,
+      "interactable": true,
+      "label": "Falar com a recepção",
+      "dialogueSpeaker": "recepcionista_oz",
+      "dialogueName": "Recepcionista",
+      "pista": true,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "recepcionista_oz",
+           "texto": "Boa noite! Nome na lista, por favor."
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "expressao": "convencido",
+           "texto": "Poh, mermão... põe aí: Gordão e equipe."
+          },
+          {
+           "acao": "fala",
+           "personagem": "recepcionista_oz",
+           "texto": "VIP liberado! Amigo do dono e ainda veio com equipe de filmagem. A produção fica por conta da casa."
+          },
+          {
+           "acao": "set_flag",
+           "chave": "vipOz",
+           "valor": true
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "expressao": "octaviano_manipulador",
+           "texto": "E nessa lista aí, tem algum Danilo?"
+          },
+          {
+           "acao": "fala",
+           "personagem": "recepcionista_oz",
+           "texto": "Tem. Entrou às sete, pediu três cervejas e não saiu. Ninguém sai sem passar por mim."
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "recepcionista_oz",
+           "texto": "O dono está atrás do balcão, no fim do salão, à direita. Ele queria mesmo falar com vocês."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "recepcionista_oz",
+          "texto": "Agora me deem licença, que a fila imaginária está enorme. Bom rolê, VIPs!"
+         }
+        ]
+       },
+       {
+        "requer": [
+         "daniloResgatado"
+        ],
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "recepcionista_oz",
+           "texto": "Ah, então esse é o Danilo! Vou riscar o nome dele da lista de desaparecidos."
+          },
+          {
+           "acao": "fala",
+           "personagem": "danilo",
+           "expressao": "danilo_meme",
+           "texto": "Pode deixar na lista de VIP, por favor."
+          },
+          {
+           "acao": "fala",
+           "personagem": "recepcionista_oz",
+           "texto": "Na de devedores. São três cervejas."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "recepcionista_oz",
+          "texto": "Conta fechada, lista fechada. Voltem sempre!"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "dono_oz",
+      "name": "Dono da Oz",
+      "x": 0.8396,
+      "y": 0.5815,
+      "interactable": true,
+      "label": "Falar com o dono",
+      "dialogueSpeaker": "dono_oz",
+      "dialogueName": "Dono da Oz",
+      "pista": true,
+      "alcance": 100,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "dono_oz",
+           "texto": "Rodrigo! Octaviano! Bom ver vocês. O Danilo esteve aqui mais cedo dando uma palestra sobre cerveja artesanal."
+          },
+          {
+           "acao": "fala",
+           "personagem": "dono_oz",
+           "texto": "Ele saiu dizendo que ia trocar a Honda Biz por uma mobilete para fugir dos cachorros de Osasco. A gangue foi atrás dele e trancou o rapaz no banheiro."
+          },
+          {
+           "acao": "fala",
+           "personagem": "dono_oz",
+           "texto": "A chave está com o chefe do Clube da Mobilete. Eles estão no pátio dos fundos: é só subir o corredor de pedra, do lado da recepção."
+          },
+          {
+           "acao": "set_flag",
+           "chave": "ozQuestApresentada",
+           "valor": true
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "dono_oz",
+           "texto": "O banheiro fica subindo essa escada aqui do lado, passando o arco. Quando a música para, dá para ouvir ele gritando."
+          },
+          {
+           "acao": "fala",
+           "personagem": "dono_oz",
+           "texto": "E olha: na marra, o chefe deles é imbatível. Já na LÁBIA... ele caiu num golpe de consórcio semana passada."
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "expressao": "confuso",
+           "texto": "Poh, mermão... e por que você não arromba a porta?"
+          },
+          {
+           "acao": "fala",
+           "personagem": "dono_oz",
+           "texto": "Essa porta é de madeira de demolição, Rodrigo. Custou mais caro que a Biz do Danilo."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "dono_oz",
+          "texto": "Vai lá, que eu tenho chope para tirar. Só volta aqui com o Danilo!"
+         }
+        ]
+       },
+       {
+        "requer": [
+         "chaveBanheiro"
+        ],
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "dono_oz",
+           "texto": "Vocês bateram o Clube da Mobilete?! Então corre no banheiro! E leva uma luz, que a lâmpada de lá queimou faz um mês."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "dono_oz",
+          "texto": "Está esperando o quê? O homem está no escuro, Rodrigo!"
+         }
+        ]
+       },
+       {
+        "requer": [
+         "daniloResgatado"
+        ],
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "dono_oz",
+           "texto": "Olha ele aí! Danilo, você está me devendo uma palestra mais curta."
+          },
+          {
+           "acao": "fala",
+           "personagem": "danilo",
+           "expressao": "danilo_sommelier",
+           "texto": "Da próxima vez eu faço só quarenta minutos, prometo!"
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "dono_oz",
+           "texto": "O Lusga? Tocou violão aqui na terça. Saiu apaixonado por uma moça de preto. Na quarta voltou apaixonado por OUTRA moça de preto."
+          },
+          {
+           "acao": "fala",
+           "personagem": "dono_oz",
+           "texto": "Hoje ele ia levar uma delas no calçadão da Augusta, o Calçaralho Urbanoide. A obra de lá já liberou a passagem. Ele só não lembrava qual das duas."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "dono_oz",
+          "texto": "A próxima rodada é por conta da casa. A de hoje, não. Boa sorte, rapaziada!"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "hipster",
+      "name": "Hipster do Litrinho",
+      "x": 0.5786,
+      "y": 0.8444,
+      "estatico": true,
+      "interactable": true,
+      "dialogueSpeaker": "hipster",
+      "pista": true,
+      "adversario": true,
+      "encontro": {
+       "desvio": 0.6,
+       "fala": "IBU alto não é para qualquer paladar. Vai defender o litrinho ou prefere um debate?",
+       "opcoes": [
+        {
+         "texto": "Defender o Litrinho",
+         "acao": "combater"
+        },
+        {
+         "texto": "Tentar mudar de assunto",
+         "acao": "desviar"
+        }
+       ],
+       "recuo": "a recepção"
+      },
+      "altura": 50,
+      "corpo": 18,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "hipster",
+           "texto": "Respeito quem defende o litrinho. O Danilo me falou de lúpulo por quarenta minutos. Eu chorei no trinta e cinco."
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "hipster",
+           "texto": "Meu próximo chope vai ser servido numa bota. É tendência na Bélgica."
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "expressao": "confuso",
+           "texto": "Poh, mermão... com chulé?"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "hipster",
+          "texto": "Agora preciso meditar sobre esse colarinho. Paz, litrinho e amargor."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "cansado_oz",
+      "name": "Funcionário Exausto",
+      "x": 0.8812,
+      "y": 0.8204,
+      "estatico": true,
+      "interactable": true,
+      "dialogueSpeaker": "cansado_oz",
+      "pista": true,
+      "altura": 50,
+      "corpo": 18,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "cansado_oz",
+           "texto": "Você é do RH? O rapaz cabeludo, de camiseta vinho, passou correndo, morrendo de medo, e entrou no banheiro. Eu só queria bater o ponto."
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "expressao": "confuso",
+           "texto": "Poh, mermão... que horas você sai?"
+          },
+          {
+           "acao": "fala",
+           "personagem": "cansado_oz",
+           "texto": "Saí às seis. Da semana passada."
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "cansado_oz",
+           "texto": "Se vir o meu chefe, diz que eu estou em reunião. Com este copo aqui."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "cansado_oz",
+          "texto": "Agora vou fechar os olhos por cinco minutos. Não me chama nem se pegar fogo."
+         }
+        ]
+       },
+       {
+        "requer": [
+         "daniloResgatado"
+        ],
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "cansado_oz",
+           "texto": "Acharam o rapaz? Que bom. Alguém podia trancar EU num banheiro. Com travesseiro."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "cansado_oz",
+          "texto": "Zzz..."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "celular_oz",
+      "name": "Criadora de Reels",
+      "x": 0.1562,
+      "y": 0.3704,
+      "estatico": true,
+      "interactable": true,
+      "dialogueSpeaker": "celular_oz",
+      "pista": true,
+      "altura": 50,
+      "corpo": 18,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "celular_oz",
+           "texto": "Tenho um vídeo da Biz sendo negociada por uma mobilete! Mas engajamento não é de graça: faz a DANCINHA comigo que eu libero o Reels."
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "texto": "Poh, mermão... qual dancinha?",
+           "expressao": "confuso"
+          },
+          {
+           "acao": "set_flag",
+           "chave": "dancaVista",
+           "valor": true
+          },
+          {
+           "acao": "escolha",
+           "personagem": "celular_oz",
+           "texto": "A do momento! Quatro setas, uma batida e zero vergonha. Bora?",
+           "opcoes": [
+            {
+             "texto": "Bora! Segura o meu copo.",
+             "acoes": [
+              {
+               "acao": "minigame",
+               "id": "danca",
+               "venceu": [
+                {
+                 "acao": "fala",
+                 "personagem": "celular_oz",
+                 "texto": "Isso foi a dancinha ou você teve um troço? Deixa, já gravei. Rendeu!"
+                },
+                {
+                 "acao": "premio_unico",
+                 "chave": "danca_ok",
+                 "xp": 40,
+                 "contos": 20,
+                 "item": "hashtag"
+                },
+                {
+                 "acao": "set_flag",
+                 "chave": "dancaFeita",
+                 "valor": true
+                }
+               ],
+               "perdeu": [
+                {
+                 "acao": "fala",
+                 "personagem": "celular_oz",
+                 "texto": "Amei. Vou postar com música triste."
+                },
+                {
+                 "acao": "premio_unico",
+                 "chave": "danca_fail",
+                 "xp": 15
+                },
+                {
+                 "acao": "set_flag",
+                 "chave": "dancaFeita",
+                 "valor": true
+                }
+               ],
+               "depois": [],
+               "perfeito": [
+                {
+                 "acao": "fala",
+                 "personagem": "celular_oz",
+                 "texto": "VOCÊ É UM FENÔMENO! Três marcas de desodorante acabaram de me ligar!"
+                },
+                {
+                 "acao": "premio_unico",
+                 "chave": "danca_top",
+                 "xp": 60,
+                 "contos": 35,
+                 "item": "hashtag"
+                },
+                {
+                 "acao": "set_flag",
+                 "chave": "dancaFeita",
+                 "valor": true
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "texto": "Meu joelho pede para recusar.",
+             "acoes": [
+              {
+               "acao": "fala",
+               "personagem": "celular_oz",
+               "texto": "Então dança sentado, sei lá. Pensa aí e volta."
+              },
+              {
+               "acao": "set_flag",
+               "chave": "dancaRecusada",
+               "valor": true
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "celular_oz",
+           "texto": "Toma o Reels: o grandão de bigode guardou a chave no colete e foi para os fundos. De nada, internet."
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "reels_chave",
+           "xp": 15
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "cinegrafista",
+           "expressao": "camera_tedio",
+           "texto": "(abaixa a câmera, ofendido) Vertical? Quem é que filma na VERTICAL?"
+          },
+          {
+           "acao": "fala",
+           "personagem": "celular_oz",
+           "texto": "Quem quer ser visto, querido."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "celular_oz",
+          "texto": "Vou editar com música triste. Vocês vão estourar! Agora sai do meu enquadramento, por favor."
+         }
+        ]
+       },
+       {
+        "requer": [
+         "daniloResgatado"
+        ],
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "celular_oz",
+           "texto": "GENTE, o cabeludo saiu do banheiro! Isso é conteúdo!"
+          },
+          {
+           "acao": "fala",
+           "personagem": "danilo",
+           "expressao": "danilo_meme",
+           "texto": "Me marca que eu reposto!"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "celular_oz",
+          "texto": "Parte dois só amanhã. O algoritmo manda, eu obedeço."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tio_oz",
+      "name": "Tio da Mesa",
+      "x": 0.6891,
+      "y": 0.813,
+      "estatico": true,
+      "interactable": true,
+      "dialogueSpeaker": "tio_oz",
+      "altura": 50,
+      "corpo": 18,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "tio_oz",
+           "texto": "Aí, Gordão! Essa foi no talento! Toma aqui uns contos para o placar da resenha."
+          },
+          {
+           "acao": "set_flag",
+           "chave": "tioBonus",
+           "valor": true
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "papo_tio_oz",
+           "xp": 15,
+           "contos": 10
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "tio_oz",
+           "texto": "Eu conheci a Braulios quando aquilo tudo era mato. Mentira, era uma garagem. Mas tinha mato."
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "tio_oz",
+           "texto": "Sabe qual é o segredo da vida, Gordão?"
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "expressao": "confuso",
+           "emote": "?",
+           "texto": "Poh, mermão... qual?"
+          },
+          {
+           "acao": "fala",
+           "personagem": "tio_oz",
+           "texto": "Eu também não sei. Achei que você soubesse."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "tio_oz",
+          "texto": "Vai com Deus, campeão! E sai da frente da TV."
+         },
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "expressao": "confuso",
+          "texto": "Que TV?"
+         }
+        ]
+       },
+       {
+        "requer": [
+         "daniloResgatado"
+        ],
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "tio_oz",
+           "texto": "Olha o cabeludo! Danilo, senta aqui e me explica esse negócio de IBU."
+          },
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "expressao": "octaviano_nervoso",
+           "texto": "NÃO. Não senta. A gente está com pressa."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "tio_oz",
+          "texto": "Saúde, rapaziada! Um brinde ao que eu já esqueci."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "musico_oz",
+      "name": "Músico do Palco",
+      "x": 0.4844,
+      "y": 0.7176,
+      "animacao": "animado",
+      "interactable": true,
+      "dialogueSpeaker": "musico_oz",
+      "alcance": 90,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "musico_oz",
+           "texto": "Essa vai para o Rodrigo, que encara qualquer diagnóstico com um copo na mão!"
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "musico_oz",
+           "texto": "Aceito pedidos! Só sei três músicas, e duas são a mesma."
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "expressao": "octaviano_manipulador",
+           "texto": "Toca aquela!"
+          },
+          {
+           "acao": "fala",
+           "personagem": "musico_oz",
+           "texto": "Qual?"
+          },
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "expressao": "octaviano_manipulador",
+           "texto": "A outra."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "musico_oz",
+          "texto": "Última da noite, pessoal! ...Faz três horas que eu falo isso. Agora deixa o artista trabalhar."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "cliente_sinuca",
+      "name": "Cliente da Sinuca",
+      "x": 0.0927,
+      "y": 0.3222,
+      "interactable": true,
+      "dialogueSpeaker": "cliente_sinuca",
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "cliente_sinuca",
+           "texto": "O chefe da gangue está lá nos fundos, girando a chave do banheiro no dedo. Se quiser respeito neste bar, é naquela mesa ali. Eu topo."
+          },
+          {
+           "acao": "set_flag",
+           "chave": "sinucaVista",
+           "valor": true
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "cliente_sinuca",
+           "texto": "Cuidado com o grandão: quando ele perde a compostura, o escapamento estoura no ouvido de todo mundo. Fica esperto na hora de desviar."
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "cliente_sinuca",
+           "texto": "Jogo sinuca há vinte anos. Nunca ganhei. Mas o taco é lindo, né?"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "cliente_sinuca",
+          "texto": "Chega de papo, que eu estou concentrado. Concentrado em não derramar."
+         }
+        ]
+       },
+       {
+        "requer": [
+         "gangueDerrotada"
+        ],
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "cliente_sinuca",
+           "texto": "Aquele barulho todo foi vocês?! Respeito máximo. Pode furar a fila da sinuca."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "cliente_sinuca",
+          "texto": "Vai lá, lenda!"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "id": "porta_estoque",
+      "name": "Porta dupla",
+      "x": 0.1354,
+      "y": 0.7759,
+      "interactable": true,
+      "label": "Examinar a porta",
+      "alcance": 40,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "expressao": "octaviano_manipulador",
+           "texto": "Essa aí é a do estoque, mermão. A saída para a rua é a de baixo."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "expressao": "arrepio",
+          "texto": "Trancada. E com cheiro de calabresa. Que crueldade."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "danca_de_novo",
+      "name": "Dancinha",
+      "x": 0.225,
+      "y": 0.43,
+      "interactable": true,
+      "label": "Dançar no Reels",
+      "curioso": "💃",
+      "requerFlag": "dancaVista",
+      "alcance": 44,
+      "acaoCutscene": [
+       {
+        "acao": "minigame",
+        "id": "danca",
+        "venceu": [
+         {
+          "acao": "fala",
+          "personagem": "celular_oz",
+          "texto": "Melhorou! Agora parece dança em pelo menos dois ângulos."
+         },
+         {
+          "acao": "premio_unico",
+          "chave": "danca_ok",
+          "xp": 40,
+          "contos": 20,
+          "item": "hashtag"
+         },
+         {
+          "acao": "set_flag",
+          "chave": "dancaFeita",
+          "valor": true
+         }
+        ],
+        "perdeu": [
+         {
+          "acao": "fala",
+          "personagem": "celular_oz",
+          "texto": "Isso aí já é um gênero novo. Vou chamar de “susto coreografado”."
+         },
+         {
+          "acao": "set_flag",
+          "chave": "dancaFeita",
+          "valor": true
+         }
+        ],
+        "depois": [],
+        "perfeito": [
+         {
+          "acao": "fala",
+          "personagem": "celular_oz",
+          "texto": "De novo! DE NOVO! O algoritmo está em prantos!"
+         },
+         {
+          "acao": "premio_unico",
+          "chave": "danca_top",
+          "xp": 60,
+          "contos": 35,
+          "item": "hashtag"
+         },
+         {
+          "acao": "set_flag",
+          "chave": "dancaFeita",
+          "valor": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mesa_sinuca",
+      "name": "Mesa de Sinuca",
+      "x": 0.1562,
+      "y": 0.237,
+      "interactable": true,
+      "label": "Jogar sinuca",
+      "curioso": "🎱",
+      "alcance": 72,
+      "acaoCutscene": [
+       {
+        "acao": "se",
+        "flag": "!sinucaVista",
+        "entao": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "Uma mesa de sinuca livre? Isso não existe na natureza.",
+          "expressao": "convencido"
+         },
+         {
+          "acao": "fala",
+          "personagem": "cliente_sinuca",
+          "texto": "Livre não. Eu estou concentrado nela há vinte anos. Quer jogar?"
+         },
+         {
+          "acao": "set_flag",
+          "chave": "sinucaVista",
+          "valor": true
+         }
+        ],
+        "senao": []
+       },
+       {
+        "acao": "escolha",
+        "personagem": "cliente_sinuca",
+        "texto": "Quatro pontos, a preta vale dois. Vai valendo alguma coisa ou é só pela humilhação?",
+        "opcoes": [
+         {
+          "texto": "Pela humilhação",
+          "acoes": [
+           {
+            "acao": "minigame",
+            "id": "sinuca",
+            "venceu": [
+             {
+              "acao": "fala",
+              "personagem": "cliente_sinuca",
+              "texto": "Vinte anos de mesa... e foi para ISSO que eu treinei? Toma. O taco é seu. Cuida dele melhor que eu."
+             },
+             {
+              "acao": "premio_unico",
+              "chave": "sinuca",
+              "xp": 60,
+              "item": "taco"
+             },
+             {
+              "acao": "set_flag",
+              "chave": "sinucaVencida",
+              "valor": true
+             }
+            ],
+            "perdeu": [
+             {
+              "acao": "fala",
+              "personagem": "cliente_sinuca",
+              "texto": "EU GANHEI! EU GANHEI! Alguém filmou?!"
+             },
+             {
+              "acao": "fala",
+              "personagem": "cinegrafista",
+              "texto": "Estava trocando a bateria.",
+              "expressao": "camera_tedio"
+             },
+             {
+              "acao": "premio_unico",
+              "chave": "sinuca_perdeu",
+              "xp": 15
+             }
+            ],
+            "depois": [],
+            "arg": 0
+           }
+          ],
+          "nota": "sem aposta"
+         },
+         {
+          "texto": "Valendo 15 contos",
+          "acoes": [
+           {
+            "acao": "minigame",
+            "id": "sinuca",
+            "venceu": [
+             {
+              "acao": "fala",
+              "personagem": "cliente_sinuca",
+              "texto": "Vinte anos de mesa... e foi para ISSO que eu treinei? Toma. O taco é seu. Cuida dele melhor que eu."
+             },
+             {
+              "acao": "premio",
+              "contos": 15
+             },
+             {
+              "acao": "premio_unico",
+              "chave": "sinuca",
+              "xp": 60,
+              "item": "taco"
+             },
+             {
+              "acao": "set_flag",
+              "chave": "sinucaVencida",
+              "valor": true
+             }
+            ],
+            "perdeu": [
+             {
+              "acao": "fala",
+              "personagem": "cliente_sinuca",
+              "texto": "EU GANHEI! EU GANHEI! Alguém filmou?!"
+             },
+             {
+              "acao": "fala",
+              "personagem": "cinegrafista",
+              "texto": "Estava trocando a bateria.",
+              "expressao": "camera_tedio"
+             },
+             {
+              "acao": "premio",
+              "contos": -15
+             },
+             {
+              "acao": "premio_unico",
+              "chave": "sinuca_perdeu",
+              "xp": 15
+             }
+            ],
+            "depois": [],
+            "arg": 15
+           }
+          ],
+          "se": "contos:15"
+         },
+         {
+          "texto": "Valendo 40 contos",
+          "acoes": [
+           {
+            "acao": "minigame",
+            "id": "sinuca",
+            "venceu": [
+             {
+              "acao": "fala",
+              "personagem": "cliente_sinuca",
+              "texto": "Vinte anos de mesa... e foi para ISSO que eu treinei? Toma. O taco é seu. Cuida dele melhor que eu."
+             },
+             {
+              "acao": "premio",
+              "contos": 40
+             },
+             {
+              "acao": "premio_unico",
+              "chave": "sinuca",
+              "xp": 60,
+              "item": "taco"
+             },
+             {
+              "acao": "set_flag",
+              "chave": "sinucaVencida",
+              "valor": true
+             }
+            ],
+            "perdeu": [
+             {
+              "acao": "fala",
+              "personagem": "cliente_sinuca",
+              "texto": "EU GANHEI! EU GANHEI! Alguém filmou?!"
+             },
+             {
+              "acao": "fala",
+              "personagem": "cinegrafista",
+              "texto": "Estava trocando a bateria.",
+              "expressao": "camera_tedio"
+             },
+             {
+              "acao": "premio",
+              "contos": -40
+             },
+             {
+              "acao": "premio_unico",
+              "chave": "sinuca_perdeu",
+              "xp": 15
+             }
+            ],
+            "depois": [],
+            "arg": 40
+           }
+          ],
+          "se": "contos:40",
+          "nota": "o Octaviano engasgou"
+         },
+         {
+          "texto": "Depois eu volto",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "cliente_sinuca",
+            "texto": "É o que todos dizem. Eu, inclusive."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "entrega_pizza",
+      "name": "Balcão",
+      "x": 0.776,
+      "y": 0.775,
+      "interactable": true,
+      "label": "Entregar a pizza",
+      "curioso": "🍕",
+      "requerFlag": "pizzaPega",
+      "ateFlag": "pizzaEntregue",
+      "alcance": 62,
+      "acaoCutscene": [
+       {
+        "acao": "fala",
+        "personagem": "dono_oz",
+        "texto": "Minha pizza! Pedi às sete. De que ano, não lembro."
+       },
+       {
+        "acao": "fala",
+        "personagem": "rodrigo",
+        "texto": "Poh, mermão... falta uma fatia, mas já veio assim.",
+        "expressao": "arrepio"
+       },
+       {
+        "acao": "fala",
+        "personagem": "cinegrafista",
+        "texto": "Eu filmei quem comeu. Vocês querem saber?",
+        "expressao": "camera_rindo"
+       },
+       {
+        "acao": "fala",
+        "personagem": "dono_oz",
+        "texto": "Pega aqui a gorjeta. E fica o troco pela companhia."
+       },
+       {
+        "acao": "tirar_item",
+        "item": "pizza",
+        "qtd": 1
+       },
+       {
+        "acao": "set_flag",
+        "chave": "pizzaEntregue",
+        "valor": true
+       },
+       {
+        "acao": "premio_unico",
+        "chave": "pizza",
+        "xp": 35,
+        "contos": 30
+       }
+      ]
+     }
+    ],
+    "frente": [
+     {
+      "id": "viga_arco",
+      "x": 0.6792,
+      "y": 0.4019,
+      "w": 0.0938,
+      "h": 0.0296,
+      "base": 0.4333
+     },
+     {
+      "id": "pulpito",
+      "x": 0.1906,
+      "y": 0.7704,
+      "w": 0.0328,
+      "h": 0.0833,
+      "base": 0.8537
+     },
+     {
+      "id": "caixa_registradora",
+      "x": 0.7937,
+      "y": 0.5759,
+      "w": 0.0349,
+      "h": 0.0593,
+      "base": 0.7037
+     },
+     {
+      "id": "torneiras",
+      "x": 0.8557,
+      "y": 0.5648,
+      "w": 0.0474,
+      "h": 0.0657,
+      "base": 0.7037
+     },
+     {
+      "id": "garrafas",
+      "x": 0.9198,
+      "y": 0.5907,
+      "w": 0.0365,
+      "h": 0.0398,
+      "base": 0.7037
+     }
+    ],
+    "escuro": [
+     {
+      "id": "banheiro",
+      "x": 0.7849,
+      "y": 0.2231,
+      "w": 0.1745,
+      "h": 0.1796,
+      "ateFlag": "daniloResgatado",
+      "acesoFlag": "luzBanheiro",
+      "luzFlag": "banheiroAberto"
+     }
+    ],
+    "areasSemGrupo": [
+     {
+      "id": "banheiro",
+      "x": 0.7849,
+      "y": 0.3333,
+      "w": 0.1745,
+      "h": 0.0741
+     }
+    ],
+    "doors": [
+     {
+      "id": "porta_rua",
+      "x": 0.0969,
+      "y": 0.9074,
+      "w": 0.0828,
+      "h": 0.0759,
+      "label": "Sair para a avenida",
+      "proximaCena": "avenida",
+      "spawn": {
+       "x": 0.685,
+       "y": 0.374
+      }
+     },
+     {
+      "id": "portal_fundos",
+      "x": 0.2719,
+      "y": 0.088,
+      "w": 0.0802,
+      "h": 0.1019,
+      "label": "Ir para o pátio dos fundos",
+      "proximaCena": "fundos_oz"
+     },
+     {
+      "id": "porta_banheiro_oz",
+      "x": 0.7266,
+      "y": 0.3056,
+      "w": 0.0547,
+      "h": 0.0944,
+      "label": "Banheiro",
+      "requerFlags": [
+       "chaveBanheiro"
+      ],
+      "fechadaComFlag": "daniloResgatado",
+      "avisoFechada": "Danilo já saiu. Deixa esse banheiro descansar.",
+      "avisoTrancada": "Trancada. A chave está com o Clube da Mobilete.",
+      "pista": true,
+      "destino": {
+       "x": 0.799,
+       "y": 0.3667
+      },
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "narrador",
+           "texto": "*TOC TOC TOC*"
+          },
+          {
+           "acao": "fala",
+           "personagem": "danilo",
+           "expressao": "danilo_medroso",
+           "texto": "Quem é?! Se for a gangue, o Danilo não está!"
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "expressao": "confuso",
+           "emote": "?",
+           "texto": "Poh, mermão... Danilo? Sou eu, o Gordão!"
+          },
+          {
+           "acao": "fala",
+           "personagem": "danilo",
+           "expressao": "danilo_medroso",
+           "texto": "GORDÃO! Me tira daqui! Apagaram a luz e eu não enxergo nem o papel!"
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "danilo",
+           "expressao": "danilo_medroso",
+           "texto": "Os caras da mobilete levaram a chave para o pátio dos fundos! Fala com o dono do bar, ele viu tudo!"
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "danilo",
+           "expressao": "danilo_medroso",
+           "texto": "Gordão... tem alguma coisa pingando aqui dentro."
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "expressao": "convencido",
+           "texto": "Deve ser a pia."
+          },
+          {
+           "acao": "fala",
+           "personagem": "danilo",
+           "expressao": "danilo_medroso",
+           "texto": "A pia está do outro lado!"
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "danilo",
+          "expressao": "danilo_medroso",
+          "texto": "Para de bater e vai logo atrás dessa chave! Eu não vou a lugar nenhum mesmo."
+         }
+        ]
+       }
+      ],
+      "aoAbrir": [
+       {
+        "acao": "som",
+        "nome": "chave"
+       },
+       {
+        "acao": "fala",
+        "personagem": "narrador",
+        "texto": "A chave gira. A porta do banheiro range e abre."
+       },
+       {
+        "acao": "fala",
+        "personagem": "rodrigo",
+        "expressao": "arrepio",
+        "emote": "💧",
+        "texto": "Poh, mermão... está um breu aqui dentro. Não enxergo nada."
+       },
+       {
+        "acao": "fala",
+        "personagem": "octaviano",
+        "expressao": "octaviano_nervoso",
+        "texto": "Vai na frente, Rodrigo. Eu... vigio a porta. Alguém tem que vigiar a porta."
+       },
+       {
+        "acao": "fala",
+        "personagem": "cinegrafista",
+        "expressao": "camera_focado",
+        "texto": "(acende a luzinha da câmera) Entra que eu ilumino daqui."
+       },
+       {
+        "acao": "set_flag",
+        "chave": "banheiroAberto",
+        "valor": true
+       },
+       {
+        "acao": "teleportar",
+        "x": 0.799,
+        "y": 0.3667
+       }
+      ]
+     },
+     {
+      "id": "saida_banheiro",
+      "x": 0.7849,
+      "y": 0.3333,
+      "w": 0.0276,
+      "h": 0.0685,
+      "label": "Sair do banheiro",
+      "requerFlags": [
+       "banheiroAberto"
+      ],
+      "destino": {
+       "x": 0.7615,
+       "y": 0.3667
+      }
+     }
+    ]
+   },
+   "objetivos": [
+    {
+     "texto": "Procure o Danilo. O dono da Oz, atrás do balcão no fim do salão, deve saber de alguma coisa."
+    },
+    {
+     "requer": [
+      "ozQuestApresentada"
+     ],
+     "texto": "A chave do banheiro está com o Clube da Mobilete, no pátio dos fundos (suba o corredor de pedra). Vá descansado: eles são três."
+    },
+    {
+     "requer": [
+      "chaveBanheiro"
+     ],
+     "texto": "Você tem a chave! O banheiro fica subindo a escada ao lado do balcão, passando o arco."
+    },
+    {
+     "requer": [
+      "banheiroAberto"
+     ],
+     "texto": "Está um breu. Procure o Danilo dentro do banheiro."
+    },
+    {
+     "requer": [
+      "daniloResgatado"
+     ],
+     "texto": "Danilo voltou ao grupo! A próxima pista é o Lusga, no Calçaralho Urbanoide."
+    }
+   ]
+  },
+  "fundos_oz": {
+   "titulo": "Fundos da Oz",
+   "musica": "bar_oz",
+   "fundo": "./assets/fundos_oz.png",
+   "palcoBatalha": "./assets/palco_batalha_fundos_oz.png",
+   "mapa": {
+    "walkableRegions": [
+     {
+      "id": "patio",
+      "x": 0.0625,
+      "y": 0.363,
+      "w": 0.875,
+      "h": 0.3704
+     },
+     {
+      "id": "arco_entrada",
+      "x": 0.449,
+      "y": 0.713,
+      "w": 0.0938,
+      "h": 0.2546
+     }
+    ],
+    "colliders": [
+     {
+      "id": "parede_esquerda",
+      "pontos": [
+       [
+        0.0,
+        0.3519
+       ],
+       [
+        0.1432,
+        0.3519
+       ],
+       [
+        0.1448,
+        0.5481
+       ],
+       [
+        0.125,
+        0.6389
+       ],
+       [
+        0.1016,
+        0.6833
+       ],
+       [
+        0.1172,
+        0.7037
+       ],
+       [
+        0.1484,
+        0.7333
+       ],
+       [
+        0.1484,
+        0.7778
+       ],
+       [
+        0.0,
+        0.7778
+       ]
+      ]
+     },
+     {
+      "id": "pneus",
+      "x": 0.1292,
+      "y": 0.2963,
+      "w": 0.0776,
+      "h": 0.1083
+     },
+     {
+      "id": "mobilete_azul",
+      "pontos": [
+       [
+        0.2214,
+        0.3565
+       ],
+       [
+        0.2604,
+        0.3352
+       ],
+       [
+        0.2948,
+        0.3259
+       ],
+       [
+        0.3125,
+        0.463
+       ],
+       [
+        0.3,
+        0.4833
+       ],
+       [
+        0.2812,
+        0.4778
+       ],
+       [
+        0.224,
+        0.4352
+       ]
+      ]
+     },
+     {
+      "id": "mobilete_vermelha",
+      "pontos": [
+       [
+        0.1458,
+        0.4815
+       ],
+       [
+        0.2083,
+        0.4583
+       ],
+       [
+        0.2396,
+        0.4583
+       ],
+       [
+        0.263,
+        0.5463
+       ],
+       [
+        0.2552,
+        0.5806
+       ],
+       [
+        0.1562,
+        0.5787
+       ],
+       [
+        0.1458,
+        0.5556
+       ]
+      ]
+     },
+     {
+      "id": "mobilete_preta",
+      "pontos": [
+       [
+        0.1286,
+        0.6065
+       ],
+       [
+        0.1875,
+        0.5833
+       ],
+       [
+        0.224,
+        0.588
+       ],
+       [
+        0.2479,
+        0.6806
+       ],
+       [
+        0.237,
+        0.7056
+       ],
+       [
+        0.138,
+        0.7009
+       ],
+       [
+        0.1286,
+        0.6806
+       ]
+      ]
+     },
+     {
+      "id": "caixa_garrafas",
+      "x": 0.2969,
+      "y": 0.6389,
+      "w": 0.0479,
+      "h": 0.0722
+     },
+     {
+      "id": "barril_gato",
+      "x": 0.3339,
+      "y": 0.6019,
+      "w": 0.0432,
+      "h": 0.0852
+     },
+     {
+      "id": "estrado_parede",
+      "x": 0.3099,
+      "y": 0.2824,
+      "w": 0.0495,
+      "h": 0.1074
+     },
+     {
+      "id": "tabuas",
+      "x": 0.3594,
+      "y": 0.2824,
+      "w": 0.0656,
+      "h": 0.1065
+     },
+     {
+      "id": "balde",
+      "x": 0.4339,
+      "y": 0.338,
+      "w": 0.0198,
+      "h": 0.0481
+     },
+     {
+      "id": "caixotes",
+      "x": 0.4583,
+      "y": 0.2731,
+      "w": 0.0781,
+      "h": 0.1231
+     },
+     {
+      "id": "bancada_ferramentas",
+      "x": 0.5406,
+      "y": 0.2083,
+      "w": 0.1255,
+      "h": 0.1981
+     },
+     {
+      "id": "barris_fundo",
+      "x": 0.6667,
+      "y": 0.2917,
+      "w": 0.087,
+      "h": 0.125
+     },
+     {
+      "id": "mobilete_chefe",
+      "pontos": [
+       [
+        0.5766,
+        0.4444
+       ],
+       [
+        0.6198,
+        0.4167
+       ],
+       [
+        0.6573,
+        0.4074
+       ],
+       [
+        0.6771,
+        0.5463
+       ],
+       [
+        0.6625,
+        0.5713
+       ],
+       [
+        0.6432,
+        0.5574
+       ],
+       [
+        0.5833,
+        0.5204
+       ]
+      ]
+     },
+     {
+      "id": "barracao",
+      "pontos": [
+       [
+        0.7536,
+        0.3519
+       ],
+       [
+        0.7536,
+        0.3889
+       ],
+       [
+        0.7812,
+        0.5593
+       ],
+       [
+        0.9062,
+        0.5593
+       ],
+       [
+        0.9062,
+        0.3519
+       ]
+      ]
+     },
+     {
+      "id": "parede_direita",
+      "pontos": [
+       [
+        0.9052,
+        0.3519
+       ],
+       [
+        0.9104,
+        0.4954
+       ],
+       [
+        0.9104,
+        0.5954
+       ],
+       [
+        0.925,
+        0.6389
+       ],
+       [
+        0.9151,
+        0.7083
+       ],
+       [
+        0.9375,
+        0.7407
+       ],
+       [
+        1.0,
+        0.7407
+       ],
+       [
+        1.0,
+        0.3519
+       ]
+      ]
+     },
+     {
+      "id": "tambor",
+      "x": 0.874,
+      "y": 0.5185,
+      "w": 0.0365,
+      "h": 0.0787
+     },
+     {
+      "id": "barril_inox",
+      "x": 0.8948,
+      "y": 0.5648,
+      "w": 0.0302,
+      "h": 0.0713
+     },
+     {
+      "id": "estrado_direito",
+      "x": 0.8125,
+      "y": 0.662,
+      "w": 0.0875,
+      "h": 0.0815
+     },
+     {
+      "id": "estrado_centro",
+      "x": 0.7318,
+      "y": 0.6898,
+      "w": 0.0682,
+      "h": 0.0537
+     },
+     {
+      "id": "tampas",
+      "x": 0.6797,
+      "y": 0.7083,
+      "w": 0.05,
+      "h": 0.0352
+     }
+    ],
+    "playerStart": {
+     "x": 0.4958,
+     "y": 0.8398
+    },
+    "npcs": [
+     {
+      "id": "octaviano",
+      "x": 0.4714,
+      "y": 0.8861,
+      "follower": true,
+      "followerOrder": 1,
+      "interactable": false
+     },
+     {
+      "id": "cinegrafista",
+      "x": 0.5208,
+      "y": 0.8907,
+      "follower": true,
+      "followerOrder": 2,
+      "interactable": false
+     },
+     {
+      "id": "capanga_retrovisor",
+      "name": "Capanga do Retrovisor",
+      "x": 0.4401,
+      "y": 0.5222,
+      "interactable": true,
+      "adversario": true,
+      "ateFlag": "gangueDerrotada",
+      "corpo": 24,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "capanga_retrovisor",
+           "texto": "Bonito o seu espelho. Ah, você não tem? Eu tenho doze."
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "capanga_retrovisor",
+           "texto": "Objetos no retrovisor são mais chatos do que parecem."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "capanga_retrovisor",
+          "texto": "Circulando, circulando!"
+         }
+        ]
+       }
+      ],
+      "raioVisao": 62
+     },
+     {
+      "id": "chefe_mobilete",
+      "name": "Zé do Cano Estralado",
+      "x": 0.5,
+      "y": 0.437,
+      "interactable": true,
+      "adversario": true,
+      "ateFlag": "gangueDerrotada",
+      "corpo": 24,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "chefe_mobilete",
+           "texto": "Está perdido, Gordão? Aqui é território do Clube da Mobilete."
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "expressao": "confuso",
+           "texto": "Poh, mermão... só vim ver o gato."
+          },
+          {
+           "acao": "fala",
+           "personagem": "chefe_mobilete",
+           "texto": "Então vê o gato e some."
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "chefe_mobilete",
+           "texto": "Se o assunto é o cabeludo da Biz, pergunta primeiro para o dono do bar por que ele está onde está."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "chefe_mobilete",
+          "texto": "Já falei: sem assunto, sem papo. E não encosta na minha mobilete."
+         }
+        ]
+       }
+      ],
+      "raioVisao": 62
+     },
+     {
+      "id": "capanga_corta_giro",
+      "name": "Capanga Corta-Giro",
+      "x": 0.551,
+      "y": 0.5444,
+      "interactable": true,
+      "adversario": true,
+      "ateFlag": "gangueDerrotada",
+      "corpo": 24,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "fala",
+           "personagem": "capanga_corta_giro",
+           "texto": "Randandandan! Ouviu? É o som da liberdade."
+          },
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "expressao": "octaviano_nervoso",
+           "texto": "É o som de uma multa."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "capanga_corta_giro",
+          "texto": "Randandan para você também. Fui!"
+         }
+        ]
+       }
+      ],
+      "raioVisao": 62
+     }
+    ],
+    "frente": [
+     {
+      "id": "viga_arco",
+      "x": 0.3688,
+      "y": 0.6824,
+      "w": 0.2531,
+      "h": 0.0417,
+      "base": 0.963
+     },
+     {
+      "id": "pilar_esquerdo",
+      "x": 0.3797,
+      "y": 0.7241,
+      "w": 0.0193,
+      "h": 0.2389,
+      "base": 0.963
+     },
+     {
+      "id": "pilar_direito",
+      "x": 0.5932,
+      "y": 0.7241,
+      "w": 0.0193,
+      "h": 0.2389,
+      "base": 0.963
+     },
+     {
+      "id": "vaso_esquerdo",
+      "x": 0.3958,
+      "y": 0.8148,
+      "w": 0.0531,
+      "h": 0.1509,
+      "base": 0.963
+     },
+     {
+      "id": "vaso_direito",
+      "x": 0.5427,
+      "y": 0.7778,
+      "w": 0.05,
+      "h": 0.188,
+      "base": 0.963
+     },
+     {
+      "id": "gato",
+      "x": 0.3438,
+      "y": 0.5398,
+      "w": 0.0276,
+      "h": 0.0639,
+      "base": 0.687,
+      "ateFlag": "gatoRecrutado"
+     },
+     {
+      "id": "barril_gato",
+      "x": 0.3339,
+      "y": 0.6019,
+      "w": 0.0432,
+      "h": 0.0852,
+      "base": 0.687
+     },
+     {
+      "id": "caixa_garrafas",
+      "x": 0.2969,
+      "y": 0.6259,
+      "w": 0.0479,
+      "h": 0.0852,
+      "base": 0.7111
+     },
+     {
+      "id": "mobilete_chefe",
+      "pontos": [
+       [
+        0.5766,
+        0.4444
+       ],
+       [
+        0.5938,
+        0.4306
+       ],
+       [
+        0.6198,
+        0.4444
+       ],
+       [
+        0.6188,
+        0.4185
+       ],
+       [
+        0.6302,
+        0.4213
+       ],
+       [
+        0.651,
+        0.4074
+       ],
+       [
+        0.6625,
+        0.463
+       ],
+       [
+        0.6771,
+        0.5463
+       ],
+       [
+        0.6625,
+        0.5713
+       ],
+       [
+        0.6432,
+        0.5574
+       ],
+       [
+        0.6198,
+        0.537
+       ],
+       [
+        0.5833,
+        0.5204
+       ]
+      ],
+      "base": 0.5556
+     }
+    ],
+    "doors": [
+     {
+      "id": "arco_oz",
+      "x": 0.4427,
+      "y": 0.8611,
+      "w": 0.1062,
+      "h": 0.1065,
+      "label": "Voltar para o bar",
+      "proximaCena": "oz_interior",
+      "spawn": {
+       "x": 0.3115,
+       "y": 0.2167
+      }
+     }
+    ],
+    "props": [
+     {
+      "id": "gato_barril",
+      "name": "Gato do Barril",
+      "x": 0.3568,
+      "y": 0.6222,
+      "interactable": true,
+      "label": "Fazer carinho no gato",
+      "pista": true,
+      "conversas": [
+       {
+        "falas": [
+         [
+          {
+           "acao": "som",
+           "nome": "miado"
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "expressao": "confuso",
+           "texto": "E aí, bichano, está vigiando as mobiletes?"
+          },
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "expressao": "octaviano_nervoso",
+           "texto": "Cuidado, que esse gato deve ser o olheiro da gangue, mermão!"
+          },
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "expressao": "convencido",
+           "texto": "Ele ronronou. Acho que fechamos negócio."
+          },
+          {
+           "acao": "premio_unico",
+           "chave": "gato_carinho",
+           "xp": 15
+          }
+         ],
+         [
+          {
+           "acao": "fala",
+           "personagem": "rodrigo",
+           "expressao": "confuso",
+           "emote": "?",
+           "texto": "Ele piscou. Isso é código?"
+          },
+          {
+           "acao": "fala",
+           "personagem": "octaviano",
+           "expressao": "octaviano_manipulador",
+           "texto": "É um gato, Rodrigo. Gato pisca."
+          }
+         ],
+         [
+          {
+           "acao": "som",
+           "nome": "miado"
+          },
+          {
+           "acao": "fala",
+           "personagem": "cinegrafista",
+           "expressao": "camera_focado",
+           "texto": "(dá zoom no gato) Finalmente um ator profissional."
+          }
+         ]
+        ],
+        "encerrar": [
+         {
+          "acao": "fala",
+          "personagem": "narrador",
+          "texto": "O gato vira de costas. A audiência está encerrada."
+         }
+        ]
+       }
+      ],
+      "ateFlag": "gangueDerrotada"
+     },
+     {
+      "id": "gato_socio",
+      "name": "Gato do Barril",
+      "x": 0.3568,
+      "y": 0.6222,
+      "interactable": true,
+      "label": "Negociar com o gato",
+      "curioso": "🐾",
+      "requerFlag": "gangueDerrotada",
+      "ateFlag": "gatoRecrutado",
+      "acaoCutscene": [
+       {
+        "acao": "som",
+        "nome": "miado"
+       },
+       {
+        "acao": "se",
+        "flag": [
+         "!gatoQuest",
+         "!papoGato"
+        ],
+        "entao": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "expressao": "confuso",
+          "texto": "E aí, bichano, está vigiando as mobiletes?"
+         },
+         {
+          "acao": "fala",
+          "personagem": "octaviano",
+          "expressao": "octaviano_nervoso",
+          "texto": "Cuidado, que esse gato deve ser o olheiro da gangue, mermão!"
+         },
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "expressao": "convencido",
+          "texto": "Ele ronronou. Acho que fechamos negócio."
+         },
+         {
+          "acao": "premio_unico",
+          "chave": "gato_carinho",
+          "xp": 15
+         }
+        ],
+        "senao": []
+       },
+       {
+        "acao": "se",
+        "flag": "!gatoQuest",
+        "entao": [
+         {
+          "acao": "fala",
+          "personagem": "rodrigo",
+          "texto": "A gangue foi embora e deixou o gato. Olheiro desempregado é triste.",
+          "expressao": "confuso"
+         },
+         {
+          "acao": "fala",
+          "personagem": "cinegrafista",
+          "texto": "Ele está olhando para a câmera. Ele SABE.",
+          "expressao": "camera_focado"
+         },
+         {
+          "acao": "set_flag",
+          "chave": "gatoQuest",
+          "valor": true
+         }
+        ],
+        "senao": []
+       },
+       {
+        "acao": "escolha",
+        "personagem": "gato",
+        "texto": "(O gato avalia o grupo. Demora em cada um. Demora mais no Gordão.)",
+        "opcoes": [
+         {
+          "texto": "Oferecer a sardinha",
+          "acoes": [
+           {
+            "acao": "tirar_item",
+            "item": "sardinha",
+            "qtd": 1
+           },
+           {
+            "acao": "som",
+            "nome": "miado"
+           },
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "O gato come, limpa a pata, desce do barril e passa na frente de todo mundo.",
+            "nome": "Narrador"
+           },
+           {
+            "acao": "fala",
+            "personagem": "rodrigo",
+            "texto": "Poh, mermão... acho que a gente foi contratado.",
+            "expressao": "convencido"
+           },
+           {
+            "acao": "set_flag",
+            "chave": "gatoRecrutado",
+            "valor": true
+           },
+           {
+            "acao": "entrar_grupo",
+            "personagem": "gato"
+           },
+           {
+            "acao": "premio_unico",
+            "chave": "gato",
+            "xp": 40
+           }
+          ],
+          "se": "item:sardinha",
+          "nota": "usa 1 Lata de Sardinha"
+         },
+         {
+          "texto": "Prometer uma sardinha",
+          "acoes": [
+           {
+            "acao": "fala",
+            "personagem": "narrador",
+            "texto": "O gato fecha os olhos. Em língua de gato, isso é um contrato.",
+            "nome": "Narrador"
+           },
+           {
+            "acao": "aviso",
+            "texto": "A Lojinha da avenida e o Tião vendem sardinha."
+           }
+          ]
+         },
+         {
+          "texto": "Fazer carinho",
+          "acoes": [
+           {
+            "acao": "sortear",
+            "opcoes": [
+             {
+              "peso": 2,
+              "acoes": [
+               {
+                "acao": "som",
+                "nome": "miado"
+               },
+               {
+                "acao": "fala",
+                "personagem": "narrador",
+                "texto": "Ronrom liberado. Cinco segundos. Cronometrados.",
+                "nome": "Narrador"
+               }
+              ]
+             },
+             {
+              "peso": 1,
+              "acoes": [
+               {
+                "acao": "fala",
+                "personagem": "narrador",
+                "texto": "Três arranhões. Precisos. Profissionais.",
+                "nome": "Narrador"
+               },
+               {
+                "acao": "fala",
+                "personagem": "rodrigo",
+                "texto": "AI! Contratado!",
+                "expressao": "bravo"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "nome": "Gato do Barril"
+       }
+      ]
+     }
+    ],
+    "remendos": [
+     {
+      "flag": "gatoRecrutado",
+      "arte": "remendo_gato",
+      "x": 0.33676,
+      "y": 0.53595,
+      "w": 0.03824,
+      "h": 0.07712
+     }
+    ]
+   },
+   "objetivos": [
+    {
+     "texto": "O Clube da Mobilete manda neste pátio. Fale antes com o dono da Oz, atrás do balcão."
+    },
+    {
+     "requer": [
+      "ozQuestApresentada"
+     ],
+     "texto": "Encare o Zé do Cano e o Clube da Mobilete para pegar a chave do banheiro."
+    },
+    {
+     "requer": [
+      "gangueDerrotada"
+     ],
+     "texto": "A chave é sua! Volte para o bar e abra o banheiro."
+    },
+    {
+     "requer": [
+      "daniloResgatado"
+     ],
+     "texto": "O pátio está em paz. Siga a pista do Lusga no Calçaralho Urbanoide."
+    }
+   ]
+  }
+ },
+ "fimFlag": "daniloResgatado",
+ "conclusao": {
+  "chamada": "Um amigo a menos perdido por Osasco",
+  "titulo": "O RESGATE NA OZ CERVEJARIA!",
+  "amigos": "Danilo • 1 de 5",
+  "pista": "Lusga, no Calçaralho Urbanoide"
+ }
 }

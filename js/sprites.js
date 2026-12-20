@@ -1,3 +1,5 @@
+import { carregarArte, reduzir } from './imagens.js?v=26';
+
 // Detecta silhuetas e quadros de retrato diretamente das artes do projeto.
 const EXPRESSOES = {
   neutro: [0, 0], cafe: [1, 0], confuso: [2, 0], bravo: [3, 0], convencido: [4, 0], arrepio: [5, 0],
@@ -11,6 +13,42 @@ const EXPRESSOES = {
 // olhamEsquerda: quadros desenhados para a esquerda na folha, corrigidos ao desenhar.
 // alternarPes: espelha o passo de frente/costas para trocar o pé. Só serve para quem é
 //   simétrico; em quem segura câmera ou tem rabo de cavalo, o objeto pularia de lado.
+// Folhas no formato padrão: bonecos sobre magenta na metade de cima, retratos na de baixo.
+// Para criar personagens, acrescente a folha aqui e diga quais quadros são de cada um: [parado, passo/ataque].
+const FOLHAS = {
+  octaviano2: null,
+  ambulantes: { arquivo: 'ambulantes.png', quadros: 8, retratos: 3, quem: { panfleteiro: { q: { baixo: [0, 1], lado: [2, 2] }, r: 0 }, vendedor_oculos: { q: { baixo: [3, 4], lado: [5, 5] }, r: 1 }, tio_amendoim: { q: { baixo: [6, 6], lado: [7, 7] }, r: 2 } } },
+  npc_rua: { arquivo: 'npc_rua.png', quadros: 6, retratos: 2, quem: { bebado: { q: { baixo: [0, 1], lado: [2, 2] }, r: 0 }, morador_rua: { q: { baixo: [3, 4], lado: [5, 5] }, r: 1 } } },
+  danilo: { arquivo: 'danilo.png', quadros: 8, retratos: 4, quem: { danilo: { andador: true, r: 0, expressoes: ['danilo_medroso', 'danilo_meme', 'danilo_sommelier', 'danilo_aliviado'] } } },
+  npc_oz: { arquivo: 'npc_oz_bar.png', quadros: 8, retratos: 4, quem: { recepcionista_oz: { q: [0, 1], r: 0 }, dono_oz: { q: [2, 3], r: 1 }, musico_oz: { q: [4, 5], r: 2 }, cliente_sinuca: { q: [6, 7], r: 3 } } },
+  clientes: { arquivo: 'clientes_mesas.png', quadros: 4, retratos: 4, quem: { hipster: { q: [0, 0], r: 0, fixo: true }, cansado_oz: { q: [1, 1], r: 1, fixo: true }, celular_oz: { q: [2, 2], r: 2, fixo: true }, tio_oz: { q: [3, 3], r: 3, fixo: true } } },
+  gangue: { arquivo: 'gangue_mobilete.png', quadros: 6, retratos: 3, quem: { capanga_retrovisor: { q: [0, 1], r: 0 }, capanga_corta_giro: { q: [2, 3], r: 1 }, ze_cano: { q: [4, 5], r: 2 } } },
+  lusga: { arquivo: 'lusga.png', quadros: 8, retratos: 4, quem: { lusga: { andador: true, r: 0, expressoes: ['lusga_normal', 'lusga_rindo', 'lusga_esperto', 'lusga_nervoso'] } } },
+  eventos: { arquivo: 'npc_eventos.png', quadros: 8, retratos: 4, quem: { tiao: { q: [0, 1], r: 0 }, cobrador: { q: [2, 3], r: 1 }, coach: { q: [4, 5], r: 2 }, rifa: { q: [6, 7], r: 3, olhamEsquerda: [7] } } },
+  bichos: { arquivo: 'bichos.png', quadros: 8, retratos: 3, quem: { gato: { q: [0, 3], anda: [1, 2], refe: 0, r: 0 }, caramelo: { q: [4, 5], r: 1 }, pombo: { q: [6, 7], r: 2 } } },
+  calcadao: { arquivo: 'npc_calcadao.png', quadros: 8, retratos: 4, quem: { dona_cida: { q: [0, 1], r: 0 }, seu_nonato: { q: [2, 3], r: 1 }, seguranca: { q: [4, 5], r: 2, olhamEsquerda: [5] }, locutor: { q: [6, 7], r: 3, olhamEsquerda: [7] } } },
+  augusta: { arquivo: 'npc_augusta.png', quadros: 8, retratos: 4, quem: { filosofo_augusta: { q: [0, 1], r: 0, olhamEsquerda: [1] }, baleiro: { q: [2, 3], r: 1 }, profeta: { q: [4, 5], r: 2 }, shirley: { q: [6, 7], r: 3 } } },
+  muriludo: { arquivo: 'muriludo.png', quadros: 8, retratos: 4, quem: { muriludo: { andador: true, r: 0, expressoes: ['murilo_normal', 'murilo_rindo', 'murilo_nervoso', 'murilo_encantado'] } } },
+  reino: { arquivo: 'reino.png', quadros: 8, retratos: 4, quem: { rei_five: { q: [0, 1], r: 0 }, sudito: { q: [2, 3], r: 1 }, wallacke: { q: [4, 5], r: 2 }, mitsunga: { q: [6, 7], r: 3 } } },
+  arena: { arquivo: 'npc_arena.png', quadros: 8, retratos: 4, quem: { fanatico: { q: [0, 1], r: 0 }, peao: { q: [2, 3], r: 1 }, moca_bombom: { q: [4, 5], r: 2, olhamEsquerda: [5] }, porteiro: { q: [6, 7], r: 3 } } },
+  evandrildo: { arquivo: 'evandrildo.png', quadros: 4, retratos: 2, quem: { evandrildo: { q: [0, 1], r: 0 }, mimosa: { q: [2, 3], r: 1 } } },
+  pradola: { arquivo: 'pradola.png', quadros: 8, retratos: 4, quem: { pradola: { andador: true, r: 0, expressoes: ['pradoca_normal', 'pradoca_rindo', 'pradoca_galante', 'pradoca_coracao'] } } },
+  zelington: { arquivo: 'zelington.png', quadros: 8, retratos: 4, quem: { zelington: { andador: true, r: 0, expressoes: ['zel_normal', 'zel_rindo', 'zel_sonhando', 'zel_nervoso'] } } },
+  casarao_turma: { arquivo: 'casarao_turma.png', quadros: 8, retratos: 4, quem: { leao_chacara: { q: [0, 1], r: 0 }, garcom_comanda: { q: [2, 3], r: 1 }, marido_fuga: { q: [4, 5], r: 2 }, dona_neide: { q: [6, 7], r: 3 } } },
+  casarao_casa: { arquivo: 'casarao_casa.png', quadros: 8, retratos: 4, quem: { madame_su: { q: [0, 1], r: 0 }, suellen: { q: [2, 3], r: 1 }, genival: { q: [4, 5], r: 2 }, samara: { q: [6, 7], r: 3 } } },
+  hotline_turma: { arquivo: 'hotline_turma.png', quadros: 8, retratos: 4, quem: { dj_tubo: { q: [0, 1], r: 0 }, conde_loop: { q: [2, 3], r: 1 }, vampiro: { q: [4, 5], r: 2 }, alternativo: { q: [6, 7], r: 3 } } },
+  hotline_povo: { arquivo: 'hotline_povo.png', quadros: 8, retratos: 4, quem: { cara_pelado: { q: [0, 1], r: 0 }, morgana_lista: { q: [2, 3], r: 1 }, seu_valvula: { q: [4, 5], r: 2, olhamEsquerda: [5] }, estatua_viva: { q: [6, 7], r: 3 } } },
+  hotline_rua: { arquivo: 'hotline_rua.png', quadros: 8, retratos: 4, quem: { morcego: { q: [0, 1], r: 0 }, marreteiro: { q: [2, 3], r: 1 }, bia_laje: { q: [4, 5], r: 2 }, dona_rute: { q: [6, 7], r: 3 } } },
+  damas: { arquivo: 'damas.png', quadros: 4, retratos: 2, quem: { berenice: { q: [0, 1], r: 0 }, soraia: { q: [2, 3], r: 1 } } }
+};
+delete FOLHAS.octaviano2;
+const DONO = Object.fromEntries(Object.entries(FOLHAS).flatMap(([f, d]) => Object.entries(d.quem).map(([id, q]) => [id, { folha: f, ...q }])));
+export const FOLHAS_CAPITULO = { 1: [], 2: ['ambulantes', 'npc_rua', 'danilo', 'npc_oz', 'clientes', 'gangue', 'eventos', 'bichos'], 3: ['ambulantes', 'npc_rua', 'danilo', 'npc_oz', 'clientes', 'gangue', 'eventos', 'bichos', 'lusga', 'calcadao', 'augusta', 'damas'] };
+FOLHAS_CAPITULO[4] = [...FOLHAS_CAPITULO[3], 'muriludo', 'reino', 'arena', 'evandrildo'];
+FOLHAS_CAPITULO[5] = [...FOLHAS_CAPITULO[4], 'pradola', 'casarao_turma', 'casarao_casa'];
+FOLHAS_CAPITULO[6] = [...FOLHAS_CAPITULO[5], 'zelington', 'hotline_turma', 'hotline_povo', 'hotline_rua'];
+FOLHAS_CAPITULO[7] = FOLHAS_CAPITULO[6];
+
 const PERFIS = {
   rodrigo: {
     linha: 0,
@@ -50,8 +88,7 @@ export class CatalogoSprites {
     this.promessa = null;
     this.porLinha = [];
     this.retratos = [];
-    this.ambulantes = null;
-    this.npcRua = null;
+    this.folhas = {};
     this.folhaFumaca = null;
   }
 
@@ -72,21 +109,24 @@ export class CatalogoSprites {
     if (!this.promessa) await this.carregar();
     await this.promessa;
     if (this.octaviano) return this;
-    this.octaviano = cortarFolhaOctaviano(await carregarImagem(caminho));
+    const img = await carregarImagem(caminho);
+    this.octaviano = cortarFolhaOctaviano(img); img.src = '';
     return this;
   }
 
-  async carregarAmbulantes(caminho = './assets/ambulantes.png') {
-    if (this.ambulantes) return this;
-    this.ambulantes = cortarFolhaExtra(await carregarImagem(caminho), 8, 3);
+  // Uma folha por vez: abrir todas juntas estourava a memória de canvas do iPhone e o NPC ficava invisível.
+  async carregarFolhas(nomes) {
+    this.folhas ||= {};
+    for (const n of nomes) {
+      if (this.folhas[n] || !FOLHAS[n]) continue;
+      const img = await carregarArte(`./assets/${FOLHAS[n].arquivo}`);
+      this.folhas[n] = cortarFolhaExtra(img, FOLHAS[n].quadros, FOLHAS[n].retratos); img.src = '';
+    }
     return this;
   }
 
-  async carregarNpcsRua(caminho = './assets/npc_rua.png') {
-    if (this.npcRua) return this;
-    this.npcRua = cortarFolhaExtra(await carregarImagem(caminho), 6, 2);
-    return this;
-  }
+  // Folhas extras de que uma lista de personagens precisa.
+  folhasDe(ids) { return [...new Set(ids.map(id => DONO[id]?.folha).filter(Boolean))]; }
 
   async carregarFumaca(caminho = './assets/fumaca.png') {
     if (!this.folhaFumaca) this.folhaFumaca = await carregarImagem(caminho);
@@ -147,12 +187,13 @@ export class CatalogoSprites {
   retrato(canvas, personagem, expressao = 'neutro') {
     if (!canvas) return;
     const id = this.idDoPersonagem(personagem);
+    this._expressaoAtual = expressao;
     const folhaExtra = this.folhaExtra(id);
     if (folhaExtra?.retratos?.length) {
       const retrato = folhaExtra.retratos[this.indiceRetratoExtra(id)] || folhaExtra.retratos[0];
       canvas.hidden = !retrato;
       if (retrato) {
-        const c = canvas.getContext('2d'); c.imageSmoothingEnabled = false; c.clearRect(0, 0, canvas.width, canvas.height);
+        const c = canvas.getContext('2d'); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.clearRect(0, 0, canvas.width, canvas.height);
         c.drawImage(retrato.canvas, 0, 0, retrato.largura, retrato.altura, 0, 0, canvas.width, canvas.height);
       }
       return;
@@ -162,7 +203,7 @@ export class CatalogoSprites {
       const quadroOct = this.octaviano.retratos[Math.max(0, expressoesOct.indexOf(expressao))] || this.octaviano.retratos[0];
       canvas.hidden = !quadroOct;
       if (quadroOct) {
-        const c = canvas.getContext('2d'); c.imageSmoothingEnabled = false; c.clearRect(0, 0, canvas.width, canvas.height);
+        const c = canvas.getContext('2d'); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.clearRect(0, 0, canvas.width, canvas.height);
         c.drawImage(quadroOct.canvas, 0, 0, quadroOct.largura, quadroOct.altura, 0, 0, canvas.width, canvas.height);
       }
       return;
@@ -178,7 +219,7 @@ export class CatalogoSprites {
     }
     canvas.hidden = false;
     const c = canvas.getContext('2d');
-    c.imageSmoothingEnabled = false;
+    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     c.clearRect(0, 0, canvas.width, canvas.height);
     c.drawImage(
       this.folhaExpressoes,
@@ -248,14 +289,11 @@ export class CatalogoSprites {
     return lista[indice] ? { ...lista[indice], flip, bobY } : null;
   }
 
-  folhaExtra(id) {
-    if (['panfleteiro', 'vendedor_oculos', 'tio_amendoim'].includes(id)) return this.ambulantes;
-    if (['bebado', 'morador_rua'].includes(id)) return this.npcRua;
-    return null;
-  }
+  folhaExtra(id) { return DONO[id] ? this.folhas?.[DONO[id].folha] : null; }
 
   indiceRetratoExtra(id) {
-    return ({ panfleteiro: 0, vendedor_oculos: 1, tio_amendoim: 2, bebado: 0, morador_rua: 1 })[id] ?? 0;
+    const d = DONO[id], i = d?.expressoes ? d.expressoes.indexOf(this._expressaoAtual) : -1;
+    return i >= 0 ? i : d?.r ?? 0;
   }
 
   desenhar(ctx, personagem, x, y, pose, direcao, quadro, alturaVisual = 58) {
@@ -263,20 +301,17 @@ export class CatalogoSprites {
     if (!sprite) return;
 
     // Usa a mesma escala em todos os quadros da linha para não esticar/encolher ao andar.
-    const escala = alturaVisual / (sprite.alturaRef || sprite.altura);
-    const largura = Math.round(sprite.largura * escala);
-    const altura = Math.round(sprite.altura * escala);
-    const posY = Math.round(y - altura + (sprite.bobY || 0));
-    const ancora = (sprite.ancoraX ?? sprite.largura / 2) * escala;
-
-    ctx.imageSmoothingEnabled = false;
+    const escala = alturaVisual / (sprite.alturaRef || sprite.altura), largura = sprite.largura * escala, altura = sprite.altura * escala;
+    const ancora = (sprite.ancoraX ?? sprite.largura / 2) * escala, posY = y - altura + (sprite.bobY || 0), t = ctx.getTransform();
+    const k = Math.hypot(t.a, t.b), arte = versaoReduzida(sprite, altura * k);
     ctx.save();
-    if (sprite.flip) {
-      ctx.translate(Math.round(x), 0);
-      ctx.scale(-1, 1);
-      ctx.drawImage(sprite.canvas, Math.round(-ancora), posY, largura, altura);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    if (!t.b && !t.c && Math.abs(t.a - t.d) < 0.001) {
+      // Alinha no pixel real da tela: nítido em qualquer zoom, sem tremer.
+      const px = Math.round((x - (sprite.flip ? -ancora : ancora)) * t.a + t.e), py = Math.round(posY * t.d + t.f), w = Math.round(largura * k), h = Math.round(altura * k);
+      ctx.setTransform(sprite.flip ? -1 : 1, 0, 0, 1, px, py); ctx.drawImage(arte, 0, 0, w, h);
     } else {
-      ctx.drawImage(sprite.canvas, Math.round(x - ancora), posY, largura, altura);
+      if (sprite.flip) { ctx.translate(x, 0); ctx.scale(-1, 1); ctx.drawImage(arte, -ancora, posY, largura, altura); } else ctx.drawImage(arte, x - ancora, posY, largura, altura);
     }
     ctx.restore();
   }
@@ -321,6 +356,17 @@ export class CatalogoSprites {
     ctx.restore();
   }
 }
+
+// Guarda o boneco já reduzido para o tamanho em que aparece. Poucas versões por quadro, para não acumular memória.
+function versaoReduzida(sprite, alturaPx) {
+  const h = Math.max(8, Math.round(alturaPx));
+  if (h >= sprite.altura * 0.92) return sprite.canvas;
+  const lista = CACHE.get(sprite.canvas) || []; if (!lista.length) CACHE.set(sprite.canvas, lista);
+  let achou = lista.find(v => Math.abs(v.h - h) <= h * 0.03);
+  if (!achou) { achou = { h, c: reduzir(sprite.canvas, sprite.largura, sprite.altura, sprite.largura * h / sprite.altura, h) }; lista.push(achou); if (lista.length > 5) lista.shift(); }
+  return achou.c;
+}
+const CACHE = new WeakMap();
 
 function prepararFolhaSprites(imagem) {
   const canvas = novoCanvas(imagem.width, imagem.height);
@@ -375,6 +421,7 @@ function cortarFolhaOctaviano(imagem) {
     const x = r.inicio + 5, w = Math.max(1, r.fim - r.inicio - 10), h = Math.max(1, Math.min(w, yBottom - yTop));
     return extrairSprite(folha, x, yTop, w, h);
   });
+  folha.width = folha.height = 1;
   return { sprites: caixas, retratos: portraits };
 }
 
@@ -393,18 +440,22 @@ function frameOctaviano(sprites, pose, direcao, quadro) {
 }
 
 function frameExtra(sprites, id, pose, direcao, quadro) {
-  const perfis = {
-    panfleteiro: { baixo: [0, 1], cima: [0, 1], direita: [2, 2], esquerda: [2, 2] },
-    vendedor_oculos: { baixo: [3, 4], cima: [3, 4], direita: [5, 5], esquerda: [5, 5] },
-    tio_amendoim: { baixo: [6, 6], cima: [6, 6], direita: [7, 7], esquerda: [7, 7] },
-    bebado: { baixo: [0, 1], cima: [0, 1], direita: [2, 2], esquerda: [2, 2] },
-    morador_rua: { baixo: [3, 4], cima: [3, 4], direita: [5, 5], esquerda: [5, 5] }
-  }[id];
-  const dir = ['baixo', 'cima', 'direita', 'esquerda'].includes(direcao) ? direcao : 'baixo';
-  const [idle, walk] = perfis[dir];
-  const fase = Math.abs(quadro) % 4;
-  const idx = pose === 'andar' && (fase === 1 || fase === 3) ? walk : idle;
-  return sprites[idx] ? { ...sprites[idx], flip: dir === 'esquerda', bobY: pose === 'andar' && fase === 2 ? -1 : 0 } : null;
+  const d = DONO[id]; if (!d) return null;
+  const dir = ['baixo', 'cima', 'direita', 'esquerda'].includes(direcao) ? direcao : 'baixo', lado = dir === 'direita' || dir === 'esquerda';
+  const fase = Math.abs(quadro) % 4, mexendo = pose === 'andar' || pose === 'atacar', impar = fase === 1 || fase === 3;
+  let idx, parado;
+  if (d.fixo) { idx = parado = d.q[0]; return sprites[idx] ? { ...sprites[idx], flip: false, bobY: 0 } : null; }
+  if (d.andador) {
+    // Danilo, Lusga e Murilo: 0-2 frente, 3-4 costas, 5-7 lado direito. Um quadro para cada pé.
+    const ciclo = { baixo: [0, 1, 0, 2], cima: [3, 4, 3, 4], lado: [5, 6, 5, 7] }[lado ? 'lado' : dir];
+    parado = ciclo[0]; idx = mexendo ? ciclo[fase] : parado;
+  } else {
+    const par = Array.isArray(d.q) ? d.q : (lado ? d.q.lado : d.q.baixo);
+    parado = par[0]; idx = pose === 'atacar' || (pose === 'andar' && impar) ? par[1] : par[0];
+    if (d.anda && pose === 'andar') idx = d.anda[impar ? 1 : 0];
+  }
+  // Mesma escala do quadro parado: levantar o braço não encolhe o corpo.
+  return sprites[idx] ? { ...sprites[idx], alturaRef: sprites[parado]?.altura, flip: lado && (dir === 'esquerda') !== !!d.olhamEsquerda?.includes(idx), bobY: mexendo && fase === 2 ? -1 : 0 } : null;
 }
 
 function cortarFolhaExtra(imagem, quadrosEsperados, retratosEsperados) {
@@ -423,7 +474,7 @@ function cortarFolhaExtra(imagem, quadrosEsperados, retratosEsperados) {
     const i = (y * folha.width + x) * 4;
     if (data[i] + data[i + 1] + data[i + 2] > 250) { lowW[x]++; lowH[y - meio]++; }
   }
-  const boxes = projectionRuns(lowW, Math.max(2, (folha.height - meio) * 0.02), folha.width * 0.055, 16).slice(0, retratosEsperados);
+  const boxes = projectionRuns(lowW, Math.max(2, (folha.height - meio) * 0.007), folha.width * 0.055, 16).slice(0, retratosEsperados);
   const bands = projectionRuns(lowH, Math.max(2, folha.width * 0.012), (folha.height - meio) * 0.12, 8);
   const top = meio + (bands[0]?.inicio ?? 0) + 5;
   const bottom = meio + (bands[bands.length - 1]?.fim ?? (folha.height - meio)) - 5;
@@ -431,6 +482,7 @@ function cortarFolhaExtra(imagem, quadrosEsperados, retratosEsperados) {
     const x = r.inicio + 5, w = Math.max(1, r.fim - r.inicio - 10), h = Math.max(1, Math.min(w, bottom - top));
     return extrairSprite(folha, x, top, w, h);
   });
+  folha.width = folha.height = 1;
   return { sprites, retratos };
 }
 
@@ -458,7 +510,15 @@ function separarSilhuetas(folha, data, alturaUtil, esperados) {
     }
     grupos.push(g);
   }
-  return [...grupos].sort((a, b) => b.area - a.area).slice(0, esperados).sort((a, b) => a.x0 + a.x1 - b.x0 - b.x1).map(g => {
+  const porArea = [...grupos].sort((a, b) => b.area - a.area), donos = porArea.slice(0, esperados), maior = donos[0]?.area || 0;
+  // Pedaço grande solto (o corvo da Berê voando) fica com o boneco em cuja caixa ele está.
+  for (const g of porArea.slice(esperados)) {
+    if (g.area < maior * 0.04) break;
+    const cx = (g.x0 + g.x1) / 2, d = donos.find(m => cx >= m.x0 && cx <= m.x1 && g.y1 >= m.y0 - 4); if (!d) continue;
+    for (let i = 0; i < dono.length; i++) if (dono[i] === g.id) dono[i] = d.id;
+    d.x0 = Math.min(d.x0, g.x0); d.x1 = Math.max(d.x1, g.x1); d.y0 = Math.min(d.y0, g.y0); d.y1 = Math.max(d.y1, g.y1);
+  }
+  return donos.sort((a, b) => a.x0 + a.x1 - b.x0 - b.x1).map(g => {
     const x = g.x0 * L, y = g.y0 * L, w = Math.min(folha.width, (g.x1 + 1) * L) - x, h = Math.min(alturaUtil, (g.y1 + 1) * L) - y;
     const sprite = extrairSprite(folha, x, y, w, h), c = sprite.canvas.getContext('2d');
     const pixels = c.getImageData(0, 0, w, h);
@@ -593,14 +653,7 @@ function projectionRuns(projecao, limite, min, gap) {
   return raw;
 }
 
-function carregarImagem(caminho) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`Não foi possível carregar ${caminho}`));
-    img.src = caminho;
-  });
-}
+const carregarImagem = carregarArte;
 
 function novoCanvas(w, h) {
   if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, h);
