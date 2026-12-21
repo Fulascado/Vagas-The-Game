@@ -386,3 +386,31 @@ em.medio { background: linear-gradient(90deg, #d08a2c, #f2c14e) !important; } em
 @media (max-width: 620px) { .ficha-caixa { grid-template-columns: 1fr; gap: 12px; } .ficha-orelhao { min-height: 120px; } .ficha-moeda { width: 40px; height: 40px; margin-left: -20px; font-size: 18px; } }
 @media (max-height: 520px) and (orientation: landscape) { .ficha-tela { place-items: start center; padding: 8px; } .ficha-orelhao { min-height: 0; } .ficha-linha { min-height: 70px; } .ficha-linha canvas { width: 60px; height: 60px; } .ficha-acoes button { min-height: 42px; } }
 @media (prefers-reduced-motion: reduce) { .ficha-moeda, .ficha-fio, .ficha-medidor i { transition: none; } .quase .ficha-moeda { animation: none; } }
+
+/* ===== v29: um minijogo por personagem ===== */
+.luta-tempo em.decorando, .luta-tempo.decorando em { background: #8fd0ff; }
+.luta-comando.colarinho, .luta-comando.mastigar, .luta-comando.bote { grid-auto-flow: column; justify-content: center; align-items: center; gap: 22px; }
+.luta-comando.mastigar { grid-auto-flow: row; }
+.luta-copo { position: relative; width: 70px; height: 120px; border: 4px solid #e9eef5; border-top: 0; border-radius: 0 0 14px 14px; background: #17212c; overflow: hidden; }
+.luta-copo i { position: absolute; left: 0; right: 0; z-index: 2; } .luta-copo .boa { border-top: 2px dashed #8fd0ff; border-bottom: 2px dashed #8fd0ff; background: #3f7fae40; } .luta-copo .ouro { background: #ffd34e70; box-shadow: 0 0 10px #ffd34e; }
+.luta-copo em { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(#fff8e0 0 14px, #f2b53a 14px); }
+.luta-pista { position: relative; width: 100%; height: 52px; border-radius: 10px; background: repeating-linear-gradient(90deg, #17212c 0 40px, #1c2836 40px 80px); overflow: hidden; }
+.luta-pista .linha { position: absolute; left: 14%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: #ffd34e; box-shadow: 0 0 12px #ffd34e; }
+.luta-pista .nota { position: absolute; top: 9px; width: 34px; height: 34px; margin-left: -17px; display: grid; place-items: center; border-radius: 50%; background: #e94f9a; color: #fff; font: 900 20px system-ui; font-style: normal; }
+.luta-pista .nota.ok { background: #3f7fae; } .luta-pista .nota.ouro { background: #ffd34e; color: #18202d; } .luta-pista .nota.erro { background: #5a2b2b; opacity: .5; }
+.luta-fome { position: relative; width: min(360px, 90%); height: 16px; border-radius: 8px; background: #17212c; overflow: hidden; } .luta-fome em { display: block; height: 100%; background: linear-gradient(90deg, #f2a03d, #ffd34e); } .luta-fome i { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff8; }
+.burger { font-size: 54px; line-height: 1; transition: transform .06s; }
+.luta-barra span[data-cortes] { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #fff; font: 900 16px system-ui; text-shadow: 0 1px 2px #000; }
+.luta-dial { position: relative; width: 100%; height: 46px; border-radius: 23px; background: linear-gradient(90deg, #23170f, #3a2a14 50%, #23170f); overflow: hidden; box-shadow: inset 0 0 0 3px #5b4421; }
+.luta-dial .sinal { position: absolute; top: 0; bottom: 0; background: #3f7fae80; transition: background .15s; } .luta-dial .sinal.dentro { background: #ffd34ecc; box-shadow: 0 0 16px #ffd34e; }
+.luta-dial b { position: absolute; top: -2px; bottom: -2px; width: 5px; margin-left: -2px; background: #ff5a3c; box-shadow: 0 0 8px #ff5a3c; }
+.toque .luta-setas.dois { grid-template-columns: 1fr 1fr; }
+.luta-toca { position: relative; display: flex; align-items: center; gap: 18px; padding: 10px 18px; border-radius: 40px; background: #17212c; min-width: 200px; } .luta-toca span { font-size: 40px; transition: transform .05s; } .luta-toca b { font: 900 34px system-ui; color: #7f8da1; } .luta-toca b.ja { color: #ffd34e; text-shadow: 0 0 12px #ffd34e; transform: scale(1.3); }
+.luta-mochila { margin: 0 0 6px; color: #ffe5a0; font-size: 13px; }
+.luta-extras button.gratis, [data-mochila].gratis { box-shadow: inset 0 0 0 2px #8dffb0; } [data-mochila] i { display: block; font-style: normal; font-size: 10.5px; color: #8dffb0; }
+.lista-grupo small.jeito { display: block; color: #8fd0ff; margin-top: 2px; }
+.nota-luta { display: flex; align-items: center; gap: 14px; margin: 12px auto 0; padding: 8px 14px; border-radius: 12px; background: #101722b0; text-align: left; max-width: 460px; }
+.nota-luta > b { font: 900 52px/1 system-ui; width: 60px; text-align: center; } .nota-luta small { display: block; color: #aebdd0; font-weight: 800; } .nota-luta span { font-size: 13px; color: #dfe6f0; }
+.nota-S > b { color: #ffd34e; text-shadow: 0 0 18px #ffd34e; } .nota-A > b { color: #8dffb0; } .nota-B > b { color: #8fd0ff; } .nota-C > b { color: #c9a6a6; }
+.trofeu { display: flex; gap: 12px; align-items: center; margin: 8px auto; padding: 10px 14px; max-width: 460px; border: 2px solid #ffd34e; border-radius: 12px; background: #2a2412; text-align: left; } .trofeu > span { font-size: 40px; } .trofeu small { color: #ffd34e; font-weight: 900; } .trofeu b { display: block; color: #fff1bd; } .trofeu p { margin: 2px 0 0; font-size: 12.5px; color: #dfe6f0; }
+@media (max-height: 520px) { .luta-copo { height: 96px; width: 58px; } .burger { font-size: 40px; } .nota-luta > b { font-size: 38px; } .trofeu { padding: 6px 10px; } .trofeu > span { font-size: 28px; } }

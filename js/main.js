@@ -1,13 +1,14 @@
-import { carregarSave, reiniciarCapitulo, salvarSave, apagarSave, exportarSave, lerSaveExportado, importarSave } from './storage.js?v=27';
-import { InterfaceJogo } from './ui.js?v=27';
-import { Jogo } from './game.js?v=27';
-import { AudioJogo } from './audio.js?v=27';
-import { CatalogoSprites, FOLHAS_CAPITULO } from './sprites.js?v=27';
-import { carregarFundo, carregarArte, LEVE, VERSAO } from './imagens.js?v=27';
-import { ehToque, MEMBROS } from './telas.js?v=27';
-import { Cinema } from './cinema.js?v=27';
-import { TelaInicial, mostrarCarregamento, esperarEntrada, claquete, fraseDeSaida, abrirPausa } from './inicio.js?v=27';
-import { FREQUENCIAS } from './eventos.js?v=27';
+import { carregarSave, reiniciarCapitulo, salvarSave, apagarSave, exportarSave, lerSaveExportado, importarSave } from './storage.js?v=29';
+import { InterfaceJogo } from './ui.js?v=29';
+import { Jogo } from './game.js?v=29';
+import { AudioJogo } from './audio.js?v=29';
+import { CatalogoSprites, FOLHAS_CAPITULO } from './sprites.js?v=29';
+import { carregarFundo, carregarArte, LEVE, VERSAO } from './imagens.js?v=29';
+import { ehToque, MEMBROS } from './telas.js?v=29';
+import { DIFICULDADE } from './dados.js?v=29';
+import { Cinema } from './cinema.js?v=29';
+import { TelaInicial, mostrarCarregamento, esperarEntrada, claquete, fraseDeSaida, abrirPausa } from './inicio.js?v=29';
+import { FREQUENCIAS } from './eventos.js?v=29';
 
 const canvas = document.querySelector('#game');
 const app = document.querySelector('#app');
@@ -228,7 +229,7 @@ async function mostrarMenu(opcoes = {}) {
     chamada: primeiraVez ? '' : faltam === 5 ? 'Faltam cinco amigos para o churrasco.' : faltam > 1 ? `Faltam ${faltam} amigos para o churrasco.` : faltam === 1 ? 'Falta um amigo para o churrasco.' : feito(7) ? 'O filme acabou. O Gordão ainda não sabe.' : 'Turma completa. Sábado tem churrasco.',
     capitulos: numeros.map(k => ({ numero: k, titulo: CAPITULOS[k], sinopse: SINOPSES[k], concluido: feito(k), liberado: liberado(k), jogar: () => carregarCapitulo(k, true), continuar: liberado(k) && comecado(k) && (k > 1 || !feito(1)) ? () => carregarCapitulo(k) : null })),
     verCena: async id => { const c = dadosCinema.cenas[id]; await passar(c); audio.setCena('titulo'); },
-    opcoes: { mudo: () => audio.mutado, alternarSom, eventos: () => FREQUENCIAS[freq()].nome, trocarEventos: () => { const l = ['normal', 'raros', 'muitos']; save.opcoes.eventos = l[(l.indexOf(freq()) + 1) % 3]; salvarSave(save); }, apagar: () => { apagarSave(save); mostrarMenu(); },
+    opcoes: { mudo: () => audio.mutado, alternarSom, eventos: () => FREQUENCIAS[freq()].nome, trocarEventos: () => { const l = ['normal', 'raros', 'muitos']; save.opcoes.eventos = l[(l.indexOf(freq()) + 1) % 3]; salvarSave(save); }, dificuldade: () => DIFICULDADE[save.opcoes.dificuldade || 'normal'], trocarDificuldade: () => { const l = ['facil', 'normal', 'dificil']; save.opcoes.dificuldade = l[(l.indexOf(save.opcoes.dificuldade || 'normal') + 1) % 3]; salvarSave(save); }, apagar: () => { apagarSave(save); mostrarMenu(); },
       levar: async () => { const texto = await exportarSave(save), d = new Date(), nome = `braulios-progresso-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.txt`, url = URL.createObjectURL(new Blob([texto], { type: 'text/plain' })), a = Object.assign(document.createElement('a'), { href: url, download: nome }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); },
       trazer: async texto => { const dados = await lerSaveExportado(texto), caps = (dados.capitulosConcluidos || []).join(', ') || 'nenhum'; if (!window.confirm(`Trocar o progresso deste aparelho pelo do arquivo?\n\nCapítulos concluídos no arquivo: ${caps}.\n\nO progresso que está neste aparelho agora será substituído.`)) return false; importarSave(save, dados); mostrarMenu(); return true; } }
   };

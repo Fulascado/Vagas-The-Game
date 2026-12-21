@@ -1,6 +1,6 @@
 // Telas e diálogos; cores de personagens vêm do JSON do capítulo. As telas do RPG ficam em telas.js.
-import { TelaBatalha, telaVitoria, telaDerrota, MenuGrupo, telaLoja, telaHub, ehToque, MEMBROS } from './telas.js?v=27';
-import { TIPOS, GOLPES } from './dados.js?v=27';
+import { TelaBatalha, telaVitoria, telaDerrota, MenuGrupo, telaLoja, telaHub, ehToque, MEMBROS } from './telas.js?v=29';
+import { TIPOS, GOLPES } from './dados.js?v=29';
 const AMIGOS = ['danilo', 'lusga', 'muriludo', 'pradola', 'zelington'];
 const NOMES_AMIGOS = { danilo: 'Danilo', lusga: 'Lusga', zelington: 'Zelington', muriludo: 'Murilo', pradola: 'Pradoca' };
 export class InterfaceJogo {
@@ -67,7 +67,7 @@ export class InterfaceJogo {
     this.root.querySelector('[data-close]').onclick = fechar;
   }
 
-  mostrarItemEquipavel(nome, descricao, equipar, imagem = './assets/leve/escapamento_cromado.webp?v=27') {
+  mostrarItemEquipavel(nome, descricao, equipar, imagem = './assets/leve/escapamento_cromado.webp?v=29') {
     this.root.innerHTML = `<section class="panel item-panel"><div class="card item-card"><div class="eyebrow">ITEM EQUIPÁVEL OBTIDO!</div><h1>${escapar(nome)}</h1><p class="subtitle">${escapar(descricao)}</p><img class="item-art" src="${escapar(imagem)}" alt="Escapamento cromado 2T" onerror="this.hidden=true"><button class="primary" data-equip>Equipar Agora</button></div></section>`;
     let feito = false; this.root.querySelector('[data-equip]').onclick = () => { if (feito) return; feito = true; equipar(); };
   }

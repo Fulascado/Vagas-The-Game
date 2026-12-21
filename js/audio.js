@@ -1,6 +1,6 @@
 // Sons e chiptune gerados na hora. As músicas gravadas ficam em musicas.js.
-import { MUSICAS } from './musicas.js?v=27';
-import { VERSAO } from './imagens.js?v=27';
+import { MUSICAS } from './musicas.js?v=29';
+import { VERSAO } from './imagens.js?v=29';
 
 export class AudioJogo {
   constructor() {
@@ -47,7 +47,9 @@ export class AudioJogo {
   setCena(cena) {
     const proxima = this.padroes[cena] || MUSICAS[cena] ? cena : 'casa';
     if (proxima === this.cena) return;
-    this.cena = proxima;
+    const agora = MUSICAS[this.cena]?.arquivo; this.cena = proxima;
+    if (agora && this.fonte && MUSICAS[proxima]?.arquivo === agora) return; // mesma faixa com outro nome: segue tocando
+    this.tensao(false);
     if (this.ctx) this.trocarMusica();
   }
   // Toca a gravação da cena, se houver. Sem arquivo ou sem internet, fica a versão de videogame.
@@ -57,9 +59,11 @@ export class AudioJogo {
     try {
       const som = await this.carregarMusica(m.arquivo); if (this.cena !== cena || this.fonte) return;
       const t = this.ctx.currentTime, f = this.ctx.createBufferSource(), g = this.ctx.createGain(); f.buffer = som; f.loop = true; const de = m.entrada ?? 0.5; f.loopStart = de; f.loopEnd = de + m.volta;
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(m.ganho ?? 0.75, t + 0.35); f.connect(g); g.connect(this.gravada); f.start(t, m.entrada ? 0 : 0.5); this.fonte = { f, g };
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(m.ganho ?? 0.75, t + 0.35); f.connect(g); g.connect(this.gravada); f.start(t, m.entrada ? 0 : 0.5); this.fonte = { f, g }; if (this.tenso) f.playbackRate.value = 1.07;
     } catch (e) { console.warn('música', m.arquivo, e); if (this.cena === cena && !this.timer) this.tocarLoop(); }
   }
+  // Segunda fase do chefe: a música acelera um pouco.
+  tensao(sim) { this.tenso = sim; const f = this.fonte?.f; if (f) f.playbackRate.setTargetAtTime(sim ? 1.07 : 1, this.ctx.currentTime, 0.4); }
   soltarGravacao() {
     const x = this.fonte; this.fonte = null; if (!x) return; const t = this.ctx.currentTime;
     x.g.gain.cancelScheduledValues(t); x.g.gain.setTargetAtTime(0, t, 0.18); x.f.stop(t + 1);

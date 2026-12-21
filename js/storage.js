@@ -1,6 +1,6 @@
 // Save global. Cada capítulo guarda o próprio progresso em `caps[n]`:
 // { flags, conversas, cena, entrada, concluido, rpg }. Recomeçar um capítulo não mexe nos outros.
-import { rpgInicial } from './rpg.js?v=27';
+import { rpgInicial } from './rpg.js?v=29';
 const SAVE_KEY = 'braulios-save-v1';
 const vazio = () => ({ capitulosConcluidos: [], caps: {}, opcoes: {}, ultimo: null, cenas: [], tomadas: 0 });
 

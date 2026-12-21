@@ -1830,7 +1830,7 @@
   },
   "avenida_arena": {
    "titulo": "Avenida da Arena",
-   "musica": "augusta",
+   "musica": "avenida_arena",
    "fundo": "./assets/avenida_arena.png",
    "palcoBatalha": "./assets/palco_batalha_augusta.png",
    "fitMap": true,
@@ -4265,7 +4265,7 @@
     "cutscene": [
      {
       "acao": "musica",
-      "cena": "augusta"
+      "cena": "avenida_arena"
      },
      {
       "acao": "panorama",

@@ -24,6 +24,7 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 | Quero mudar... | Arquivo |
 |---|---|
 | Golpes, itens, preços, habilidades, adversários, lojas, missões | `js/dados.js` |
+| Golpes especiais dos chefes, estados e dificuldade | `js/especiais.js` |
 | Falas, escolhas e cenas de um capítulo | `data/cap1.json` a `data/cap7.json` |
 | Eventos aleatórios, vendedor, fonte, pesca, caramelo | `data/mundo.json` |
 | De quanto em quanto tempo vem um evento | `FREQUENCIAS` em `js/eventos.js` (`passos` andados e `pausa` em segundos) |
@@ -39,13 +40,13 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 
 **Trocou ou criou arte?** Rode `python3 ferramentas/gerar_leve.py`. Ele refaz `assets/leve`, as versões que o celular baixa (26 MB em vez de 166 MB).
 
-**Vai publicar?** Suba o número de `?v=27` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
+**Vai publicar?** Suba o número de `?v=29` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
 
 Roteiro, mapas, personagens, falas, cutscenes e paletas ficam nos arquivos de `data/`. Os sprites do mapa são recortados automaticamente de `assets/personagens.png`; os retratos vêm de `assets/expressoes.png`. O áudio chiptune e os efeitos são sintetizados pela Web Audio API. Para conferir o recorte transparente dos sprites, abra `http://localhost:8000/?debug=sprites`; `?debug=1` mostra colisões (vermelho, com o nome do objeto), piso (azul), porta (amarelo), pés dos personagens (rosa) e áreas de interação (verde). Com `?direto=1` o jogo pula a capa, a claquete e a espera do resumo; `?cenas=todas` libera a galeria de cutscenes inteira.
 
 ## Música
 
-As músicas gravadas ficam em `assets/musicas` e são ligadas em `js/musicas.js`: cena ou luta, arquivo, duração da volta e volume. Cena sem gravação toca a versão de videogame, de `js/audio.js`. A música abaixa sozinha durante as falas.
+As músicas gravadas ficam em `assets/musicas` e são ligadas em `js/musicas.js`: cena ou luta, arquivo, duração da volta e volume. Cada luta escolhe a faixa pelo lugar (`LUTAS` em `js/musicas.js`): rua, Oz, Casarão ou Centro. Luta com `musica` própria (chefes: `boss`, de videogame, ou `rei`, gravada) toca a dela. Cena sem gravação toca a versão de videogame, de `js/audio.js`. A música abaixa sozinha durante as falas.
 
 ## Mapa de colisão
 
@@ -90,6 +91,17 @@ Ao sair pela pausa, o jogo guarda a cena e a posição exata (`ultimo`), e o bot
 Até 4 ativos (`MAX_GRUPO`). Gordão e Cinegrafista são fixos (`fixo: true` em `MEMBROS`). Quem entra com o grupo cheio vai para o sofá, e a troca é na casa do Gordão, ação `hub`. A paciência não volta sozinha depois da luta: coma, compre lanche ou descanse em casa.
 
 ## Combate
+
+### Versão 29: luta com estratégia
+
+- **Um minijogo por pessoa** (`comando` e `jeito` em `MEMBROS`): Gordão marretada (faixa dourada), Cinegrafista foco (anel), Octaviano decoreba (setas que somem), Danilo colarinho (servir e parar), Lusga ritmo (notas na linha), Murilo mastigada (toque rápido), Pradoca dois cortes, Zelington sintonia (segurar o ponteiro com ◀ ▶) e Gato bote (esperar o “!”). Golpe com `comando: 'nenhum'` não tem minijogo. A habilidade com `facil` deixa o minijogo de quem a tem mais fácil. O treino do capítulo 1 continua com a barra
+- **Golpes especiais** (`js/especiais.js`): chefes e mini-chefes têm `especiais: { fase1: [...], fase2: [...] }`. O especial é avisado uma rodada antes, com balão roxo ⚠️ e uma barra roxa embaixo da vida. Tirar `quebra` (parte da vida máxima) nessa rodada corta o golpe; atordoar, Água Benta, Chinelo e Laço ajudam. Na fase 2 (fúria) eles avisam a cada 2 rodadas
+- **Estados** (`ESTADOS`): queimado, zonzo, chorando, preso, praga e encanto. Itens e golpes com `limpa` tiram; equipamentos com `imune` protegem
+- **Efeitos de equipamento** em `ef`: `contra` (ex.: `{ vampiro: 0.35 }` com `familia: 'vampiro'` no adversário), `imune`, `antiSuga`, `resisteSom`, `roubaVida`, `queima`, `zoomCrit`, `reduzArea`, `sorte`, `encantaCrit`, `espinhos`, `interrompe`, `quebraEscudo`, `coragemInicial`
+- **Mochila**: o primeiro item de cada rodada não gasta a vez. Itens com `arremesso` vão no adversário (Água Benta)
+- **Nota da luta** (C, B, A, S) pelo dano levado, quem caiu, esquivas perfeitas, especiais cortados e rodadas (`REGRAS.par`). A nota S dá +30% de XP e contos e a A, +15%; S e A em luta forte rendem um item. Primeira vitória contra um chefe dá +1 ponto de malandragem; equipamento de chefe aparece como troféu
+- **Dificuldade** em Opções: Tranquila, Normal ou Pesada (`DIFICULDADE` em `js/especiais.js`)
+- `js/especiais.js` fica fora de `dados.js` porque as ferramentas de equilíbrio refazem partes de `dados.js`
 
 Cada ativo age uma vez por rodada; depois vêm os ataques e a esquiva. Em `INIMIGOS`:
 

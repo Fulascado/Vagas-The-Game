@@ -1,14 +1,15 @@
-import { ExecutorCutscene } from './cutscenes.js?v=27';
-import { salvarSave } from './storage.js?v=27';
-import { CombateRua } from './battle.js?v=27';
-import { Grupo } from './rpg.js?v=27';
-import { MEMBROS, ITENS, LOJAS, INIMIGOS } from './dados.js?v=27';
-import { MINIGAMES } from './minigames.js?v=27';
-import { MINIGAMES_NOITE } from './minigames_noite.js?v=27';
-import { ehToque } from './telas.js?v=27';
-import { Eventos } from './eventos.js?v=27';
-import { reduzir } from './imagens.js?v=27';
-import { GUIA, NOME_CURTO, tipoDe, explicar } from './guia.js?v=27';
+import { musicaDaLuta } from './musicas.js?v=29';
+import { ExecutorCutscene } from './cutscenes.js?v=29';
+import { salvarSave } from './storage.js?v=29';
+import { CombateRua } from './battle.js?v=29';
+import { Grupo } from './rpg.js?v=29';
+import { MEMBROS, ITENS, LOJAS, INIMIGOS } from './dados.js?v=29';
+import { MINIGAMES } from './minigames.js?v=29';
+import { MINIGAMES_NOITE } from './minigames_noite.js?v=29';
+import { ehToque } from './telas.js?v=29';
+import { Eventos } from './eventos.js?v=29';
+import { reduzir } from './imagens.js?v=29';
+import { GUIA, NOME_CURTO, tipoDe, explicar } from './guia.js?v=29';
 
 const DIRECOES = {
   arrowup: [0, -1], w: [0, -1],
@@ -136,7 +137,7 @@ export class Jogo {
   }
   async apresentarChefe(cfg) {
     const c = this.dados.cinema?.cartazes?.[cfg.boss === 'todos' ? cfg.inimigos[0] : cfg.boss]; if (!c || this.flags[`cartaz_${c.id}`]) return;
-    this.flags[`cartaz_${c.id}`] = true; this.audio?.setCena(cfg.musica || 'boss');
+    this.flags[`cartaz_${c.id}`] = true; this.audio?.setCena(musicaDaLuta(cfg, this.cenaId));
     await this.rodarCinema({ planos: [{ tipo: 'cartaz', ...c, dur: 3000, som: 'impacto', corte: 'seco' }] });
   }
 
