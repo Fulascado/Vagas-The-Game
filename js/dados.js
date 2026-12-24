@@ -2,7 +2,7 @@
 // Tudo que é balanceamento mora aqui. Mexeu num número, salvou, recarregou: já vale.
 
 // Golpes especiais, estados e dificuldade moram em especiais.js (as ferramentas de equilíbrio refazem partes deste arquivo).
-export { ESPECIAIS, ESTADOS, DIFICULDADE } from './especiais.js?v=29';
+export { ESPECIAIS, ESTADOS, DIFICULDADE } from './especiais.js?v=35';
 
 export const MAX_GRUPO = 4;
 export const MOEDA = 'contos';
@@ -29,10 +29,10 @@ export const MEMBROS = {
     recusa: ['Poh, mermão, eu sou o protagonista! Vai trocar o nome do jogo também?', 'Poh, mermão... a casa é MINHA. Quem sai é você.', 'Poh, mermão, sem mim isso aqui vira documentário.']
   },
   cinegrafista: {
-    nome: 'Cinegrafista', papel: 'Câmera • enche o Zoom Dramático', tipo: 'flash', comando: 'foco', jeito: 'Foco: aperte quando o anel encaixar no alvo.', hp: 70, atk: 6, fixo: true,
+    nome: 'Cinegrafista', papel: 'Câmera • filma de fora e solta o Zoom Dramático', tipo: 'flash', comando: 'foco', jeito: 'Foco: aperte quando o anel encaixar no alvo.', hp: 82, atk: 8,
     golpes: ['filmar', 'luz', 'zoom'],
-    bio: 'Ninguém sabe o nome dele. Enche a barra de zoom, cega o adversário e solta o clarão que acerta todo mundo.',
-    recusa: ['(continua filmando) Finge que eu nem tô aqui. Inclusive na hora de trocar o grupo.', 'Trocar o câmera? E quem vai filmar a troca?']
+    bio: 'Ninguém sabe o nome dele. Não ocupa vaga e não apanha: filma a briga, enche o Zoom sozinho, cega o adversário e solta o clarão.',
+    entra: 'Alguém segura a câmera? Ninguém? Tá, eu bato com ela na mão.', sai: 'Volto pra trás da lente. Lá ninguém me acerta.'
   },
   octaviano: {
     nome: 'Octaviano', papel: 'Enrolador • abre a guarda', tipo: 'labia', comando: 'memoria', jeito: 'Decoreba: as setas aparecem e somem. Repita de cabeça.', hp: 75, atk: 7,
@@ -98,7 +98,7 @@ export const GOLPES = {
   peruca: { nome: 'Peruca Voadora', icone: '💇', alvo: 'um', pot: 2.5, tipo: 'labia', comando: 'setas', recarga: 3, desc: 'Dano alto. A peruca volta, quase sempre.', fala: '“Tem cabelo na minha boca!”', texto: 'A peruca do Dr. Octaviano ganha vida própria.' },
 
   espuma: { nome: 'Banho de Espuma', icone: '🍺', alvo: 'um', pot: 1.7, tipo: 'zoeira', comando: 'barra', desc: 'Dano bom, com colarinho.', fala: '“Que desperdício!”', texto: 'Danilo sacode o litrinho. Perdeu-se cerveja, ganhou-se moral.' },
-  harmonizar: { nome: 'Harmonização', icone: '🧀', alvo: 'grupo', cura: 0.18, recarga: 3, limpa: ['queimado', 'chorando'], comando: 'setas', desc: 'Cura 18% de todo o grupo e tira queimadura e choro.', texto: '“Notas de malte, coragem e calabresa.” O grupo inteiro respira.' },
+  harmonizar: { nome: 'Harmonização', icone: '🧀', alvo: 'grupo', cura: 0.18, recarga: 3, limpa: ['queimado', 'chorando', 'erva'], comando: 'setas', desc: 'Cura 18% de todo o grupo e tira queimadura e choro.', texto: '“Notas de malte, coragem e calabresa.” O grupo inteiro respira.' },
   palestra: { nome: 'Palestra de Lúpulo', icone: '🌿', alvo: 'todos', pot: 0.95, tipo: 'zoeira', comando: 'setas', recarga: 2, sono: 0.25, desc: 'Dano em todos, com 25% de chance de dar sono.', fala: '“Ainda está no slide 2?”', texto: 'Quarenta minutos sobre IBU condensados em quatro segundos. Pior ainda.' },
   litrinho: { nome: 'Litrinho da Coragem', icone: '🥃', alvo: 'grupo', coragem: 2, recarga: 4, comando: 'nenhum', desc: 'Todo o grupo bate 30% mais forte por 2 rodadas.', texto: 'Uma rodada para todos. Coragem líquida, juízo evaporado.' },
 
@@ -181,7 +181,7 @@ export const HABILIDADES = {
     { id: 'p5', nome: 'Coração de Crochê', icone: '🧶', desc: '+18% de ataque e 8% menos dano. Remendado segura melhor.', final: true, ef: { atk: 0.18, def: 0.08 } }
   ],
   zelington: [
-    { id: 'z1', nome: 'Palha de Aço na Antena', icone: '📡', desc: 'Começa a luta com 30 de Zoom, e o sinal da sintonia fica mais largo.', ef: { zoomInicial: 30, facil: 0.35 } },
+    { id: 'z1', nome: 'Palha de Aço na Antena', icone: '📡', desc: 'Começa a luta com 30 de Zoom. O sinal da sintonia fica bem mais largo e puxa o ponteiro sozinho.', ef: { zoomInicial: 30, facil: 0.35, ima: true } },
     { id: 'z2', nome: 'TV na Cabeça', icone: '🤖', desc: 'Libera o golpe em que ele veste o capacete.', req: 'z1', ef: { libera: 'tvcabeca' } },
     { id: 'z3', nome: 'Bota de Couro', icone: '🥾', desc: '+20% de paciência máxima.', ef: { hp: 0.2 } },
     { id: 'z4', nome: 'Grave no Talo', icone: '🔊', desc: '+18% de ataque.', req: 'z3', ef: { atk: 0.18 } },
@@ -284,8 +284,8 @@ export const ITENS = {
   babador: { nome: 'Babador de Plástico', icone: '🦞', tipo: 'equip', espaco: 'corpo', ef: { hp: 30, def: 0.04, imune: ['queimado'] }, preco: 90, desc: 'Cheddar, molho, sopa: nada queima quem usa.' },
   coracao_pedra: { nome: 'Coração de Pedra (bijuteria)', icone: '🪨', tipo: 'equip', espaco: 'trambique', ef: { crit: 0.04, imune: ['encanto', 'praga', 'preso'] }, preco: 150, desc: 'Imune a encanto, praga e abraço. A bijuteria não sente nada.' },
   agua_benta: { nome: 'Água Benta (garrafa PET)', icone: '💧', tipo: 'uso', arremesso: { familia: 'vampiro', dano: 0.16 }, interrompe: true, preco: 40, desc: 'Jogue no adversário: corta na hora o golpe especial que ele prepara. Em vampiro, ainda queima um bom pedaço da paciência dele (no chefe, menos).' },
-  pomada: { nome: 'Pomada de Bolso', icone: '🧴', tipo: 'uso', cura: 40, limpa: ['queimado'], preco: 22, desc: 'Recupera 40 e tira a queimadura.' },
-  chiclete: { nome: 'Chiclete de Hortelã Forte', icone: '🫧', tipo: 'uso', cura: 20, limpa: ['praga', 'zonzo', 'chorando', 'preso'], preco: 18, desc: 'Recupera 20 e acorda de praga, encanto, tontura e choro.' },
+  pomada: { nome: 'Pomada de Bolso', icone: '🧴', tipo: 'uso', cura: 40, limpa: ['queimado', 'erva', 'mofo'], preco: 22, desc: 'Recupera 40 e tira queimadura, erva-daninha e mofo.' },
+  chiclete: { nome: 'Chiclete de Hortelã Forte', icone: '🫧', tipo: 'uso', cura: 20, limpa: ['praga', 'zonzo', 'chorando', 'preso', 'raiz', 'marcado'], preco: 18, desc: 'Recupera 20 e acorda de praga, encanto, tontura, choro, raiz e marca.' },
   energetico: { nome: 'Energético Genérico', icone: '⚡', tipo: 'uso', zera: true, preco: 35, desc: 'Zera a espera de todos os golpes de uma pessoa.' },
   caixa_tv: { nome: 'Caixa do Trampo Difícil', icone: '📦', tipo: 'chave', desc: 'O Zelington não diz o que tem dentro. Só suspira. Faz “tlim”.' }
 };
@@ -363,6 +363,10 @@ export const INIMIGOS = {
   amiga_blase: { nome: 'Amiga Mais Blasé', sprite: 'alternativo', hp: 250, dano: 86, janela: 560, ritmo: 1080, golpes: ['(revira os olhos)', 'Prefiro o vinil.'], fraco: ['zoeira', 'gula'], resiste: 'labia', xp: 54, contos: [10, 18], forca: 1, ajudante: true, tam: 76 },
   morcego: { nome: 'Morcego Residente', sprite: 'morcego', hp: 230, dano: 88, janela: 560, ritmo: 1080, golpes: ['Squiiii!', 'Rasante no topete!'], fraco: ['chiado', 'musica'], resiste: 'labia', xp: 50, contos: [4, 12], forca: 1, ajudante: true, tam: 76 }
 };
+
+
+
+
 
 
 

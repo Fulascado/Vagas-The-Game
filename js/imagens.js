@@ -1,7 +1,7 @@
 // Carrega as artes. No celular usa as versões leves de assets/leve (geradas por ferramentas/gerar_leve.py)
 // e nunca deixa folhas gigantes paradas na memória: era isso que fazia NPC sumir e a página recarregar sozinha.
-import { ehToque } from './telas.js?v=29';
-export const VERSAO = '29';
+import { ehToque } from './telas.js?v=35';
+export const VERSAO = '35';
 export const LEVE = ehToque();
 let manifesto = null;
 

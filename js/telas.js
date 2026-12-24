@@ -1,7 +1,9 @@
 // Telas do RPG: batalha, menu do grupo, loja, casa (hub), resultado de luta e escolhas.
-import { MEMBROS, GOLPES, ITENS, HABILIDADES, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS, DIFICULDADE, ESTADOS } from './dados.js?v=29';
-import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=29';
-import { FREQUENCIAS } from './eventos.js?v=29';
+import { MEMBROS, GOLPES, ITENS, HABILIDADES, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS, DIFICULDADE, ESTADOS } from './dados.js?v=35';
+import { SKINS } from './skins.js?v=35';
+import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=35';
+import { FREQUENCIAS } from './eventos.js?v=35';
+import { FAMILIAS, RARIDADES, LACRES } from './gerador.js?v=35';
 
 export const ehToque = () => matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && innerWidth < 1100);
 export function esc(t) { return String(t).replace(/[&<>"']/g, l => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[l])); }
@@ -10,12 +12,18 @@ const SETA = { cima: '▲', baixo: '▼', esquerda: '◀', direita: '▶' };
 const pct = v => `${Math.round(v * 100)}%`;
 const NOME_ESTADO = k => ESTADOS[k]?.nome.toLowerCase() || k;
 const NOMES_EF = {
-  contra: v => Object.entries(v).map(([f, x]) => `+${pct(x)} contra ${f}`).join(' • '), antiSuga: () => 'Vampiro não suga', resisteSom: v => `Barulho -${pct(v)} e sem tontura`,
+  contra: v => Object.entries(v).map(([f, x]) => `+${pct(x)} contra ${FAMILIAS[f]?.[1] || f}`).join(' • '), antiSuga: () => 'Vampiro não suga', resisteSom: v => `Barulho -${pct(v)} e sem tontura`,
   imune: v => `Imune a ${v.map(NOME_ESTADO).join(', ')}`, roubaVida: v => `Recupera ${pct(v)} do que bate`, queima: v => `${pct(v)} de chance de queimar`, zoomCrit: v => `Crítico dá +${v} de Zoom`,
   reduzArea: v => `Golpe em todos -${pct(v)}`, coragemInicial: v => `Começa com coragem (${v} rodadas)`, sorte: v => `${pct(v)} de desviar sozinho`, encantaCrit: v => `Crítico pode encantar (${pct(v)})`,
   espinhos: v => `Devolve ${pct(v)} do dano`, interrompe: v => `Corta especial +${pct(v)}`, quebraEscudo: () => 'Rasga escudo em dobro',
+  // Torre
+  doTipo: v => Object.entries(v).map(([t, x]) => `Golpe de ${TIPOS[t].nome} +${pct(x)}`).join(' • '), erva: v => `${pct(v)} de chance de plantar erva-daninha`, execucao: v => `+${pct(v)} em quem está no fim`, primeiro: v => `+${pct(v)} na primeira rodada`,
+  raiva: v => `+${pct(v)} de dano com pouca vida`, regen: v => `Recupera ${pct(v)} por rodada`, atkPct: v => `Ataque +${pct(v)}`, hpPct: v => `Paciência +${pct(v)}`,
+  eco: v => `ECO: ${pct(v)} de repetir o golpe`, fenix: () => 'FÊNIX: levanta sozinho 1 vez por luta', corrente: v => `DOMINÓ: crítico acerta o vizinho (${pct(v)})`, brota: () => 'CASCA: começa a luta com escudo', folego: v => `FÔLEGO: crítico tem ${pct(v)} de dar outra ação`,
   atk: v => `Ataque +${v}`, hp: v => `Paciência +${v}`, def: v => `Defesa +${pct(v)}`, crit: v => `Crítico +${pct(v)}`, janela: v => `Reflexo +${pct(v)}`, moedas: v => `Contos +${pct(v)}`, xp: v => `XP +${pct(v)}`, zoom: v => `Zoom +${pct(v)}`, cura: v => `Cura +${pct(v)}` };
 export const efeitosTexto = it => [...Object.entries(it.ef || {}).map(([k, v]) => NOMES_EF[k]?.(v)), it.libera && `Golpe: ${GOLPES[it.libera].nome}`, it.quem && `Só ${it.quem.map(q => MEMBROS[q].nome).join(', ')}`].filter(Boolean).join(' • ');
+
+const corItem = id => ITENS[id]?.raro ? `style="color:${RARIDADES[ITENS[id].raro].cor}"` : '';
 
 // ================= batalha =================
 export class TelaBatalha {
@@ -24,35 +32,39 @@ export class TelaBatalha {
     root.innerHTML = `<section class="luta ${s.boss ? 'luta-boss' : ''}">
       <div class="luta-palco"><canvas data-palco></canvas><div class="luta-topo"><b>${esc(s.titulo)}</b><span data-rodada></span>${s.cfg.treino ? '' : avisoForca([...s.inimigos].map(e => e.def).sort((a, b) => (b.forca || 1) - (a.forca || 1) || (a.ajudante ? 1 : 0) - (b.ajudante ? 1 : 0))[0], jogo)}</div><div class="luta-rec">REC ●</div><div class="luta-ordem" data-ordem aria-label="Ordem da rodada"></div></div>
       <div class="luta-lado">
-        <div class="luta-zoom"><b>🎬 ZOOM</b><i><em data-zoom></em></i><small data-zoomtxt></small></div>
-        <div class="luta-grupo">${s.aliados.map((a, i) => `<button type="button" class="luta-card" data-vez="${i}"><canvas width="96" height="96"></canvas><span><b>${esc(a.nome)}</b><i><em></em></i><small></small></span></button>`).join('')}</div>
+        <div class="luta-zoom"><b>🎬 ZOOM</b><i><em data-zoom></em></i><small data-zoomtxt></small>${s.aliados.some(a => a.apoio) ? '<button type="button" class="luta-cam" data-cam><canvas width="64" height="64"></canvas><span></span></button>' : ''}</div>
+        <div class="luta-grupo">${s.aliados.filter(a => !a.apoio).map((a, i) => `<button type="button" class="luta-card" data-vez="${i}"><canvas width="96" height="96"></canvas><span><b>${esc(a.nome)}</b><i><em></em></i><small></small></span></button>`).join('')}</div>
         <p class="luta-log" aria-live="polite"></p>
         <div class="luta-acoes"></div>
       </div></section>`;
     this.el = root.querySelector('.luta'); this.palco = root.querySelector('[data-palco]'); this.acoes = root.querySelector('.luta-acoes'); this.log = root.querySelector('.luta-log');
     this.cards = [...root.querySelectorAll('.luta-card')];
     this.cards.forEach((b, i) => { jogo.sprites.retrato(b.querySelector('canvas'), { id: s.aliados[i].id }, EXPR[s.aliados[i].id] || 'neutro'); b.onclick = () => controles.vez(i); });
+    this.cam = root.querySelector('[data-cam]'); const iCam = s.aliados.findIndex(a => a.apoio);
+    if (this.cam) { jogo.sprites.retrato(this.cam.querySelector('canvas'), { id: 'cinegrafista' }, 'camera_gravando'); this.cam.onclick = () => { if (s.vez === iCam) this.sairDaCamera(); else { this.antes = s.vez; controles.vez(iCam); } }; }
     const medir = () => { const r = this.palco.parentElement.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); this.palco.width = Math.max(2, Math.round(r.width * k)); this.palco.height = Math.max(2, Math.round(r.height * k)); };
     medir(); this.obs = new ResizeObserver(medir); this.obs.observe(this.palco.parentElement);
     // A tela inteira serve de botão na hora de desviar ou travar o golpe. Responde ao encostar, não ao soltar.
     this.el.addEventListener('pointerdown', e => {
       const f = s.fase; if (s.fim) return;
       if (['aviso', 'finta', 'dodge'].includes(f) || (f === 'comando' && !['setas', 'memoria', 'sintonia'].includes(s.comando.tipo))) { e.preventDefault(); controles.apertar(); return; }
-      if (f === 'escolha' && e.target === this.palco) { const r = this.palco.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; const alvo = s.inimigos.filter(i => i.hp > 0).map(i => ({ i, d: Math.hypot(i.x - x, i.y - 0.15 - y) })).sort((a, b) => a.d - b.d)[0]; if (alvo?.d < 0.28) controles.alvo(alvo.i.uid); }
+      if (f === 'escolha' && e.target === this.palco) { const r = this.palco.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; const alvo = s.inimigos.filter(i => i.hp > 0).map(i => ({ i, d: Math.hypot(i.x - x, i.y - (i.def.parte || i.def.colosso ? 0 : 0.15) - y) })).sort((a, b) => a.d - b.d)[0]; if (alvo?.d < 0.28) controles.alvo(alvo.i.uid); }
     });
   }
 
   atualizar(s, motor) {
     this.s = s; this.motor = motor;
     this.el.dataset.fase = s.fase;
-    this.root.querySelector('[data-rodada]').textContent = `rodada ${s.rodada}`;
+    this.root.querySelector('[data-rodada]').textContent = `rodada ${s.rodada}${s.regra?.limite ? ` de ${s.regra.limite}` : ''}`; this.root.querySelector('.luta-topo b').textContent = s.titulo;
     this.root.querySelector('[data-zoom]').style.width = `${s.zoom}%`; this.root.querySelector('[data-zoomtxt]').textContent = s.zoom >= 100 ? 'PRONTO!' : `${s.zoom}%`;
     this.root.querySelector('.luta-zoom').classList.toggle('cheio', s.zoom >= 100);
-    s.aliados.forEach((a, i) => {
+    const grupo = s.aliados.filter(a => !a.apoio), cam = s.aliados.find(a => a.apoio);
+    if (this.cam) { const livre = !cam.agiu, forte = livre && s.zoom >= 100; this.cam.disabled = s.fase !== 'escolha' || !livre; this.cam.className = `luta-cam${forte ? ' pronta' : ''}${s.aliados[s.vez] === cam && s.fase === 'escolha' ? ' vez' : ''}`; this.cam.querySelector('span').textContent = forte ? 'SOLTAR ZOOM!' : livre ? 'Câmera livre' : 'Filmando'; }
+    grupo.forEach((a, i) => {
       const card = this.cards[i], f = a.hp / a.max; card.classList.toggle('vez', s.fase !== 'fim' && ['escolha', 'comando'].includes(s.fase) && s.vez === i); card.classList.toggle('agiu', a.agiu && a.hp > 0); card.classList.toggle('caido', a.hp <= 0);
       const barra = card.querySelector('em'); barra.style.width = `${f * 100}%`; barra.className = f > 0.5 ? '' : f > 0.25 ? 'medio' : 'baixo'; card.querySelector('small').textContent = a.hp > 0 ? `${a.hp}/${a.max}` : 'caiu';
     });
-    s.aliados.forEach((a, i) => {
+    grupo.forEach((a, i) => {
       const n = ['escolha', 'comando', 'resolvendo', 'moral'].includes(s.fase) && !s.vezDeles ? s.planos.filter(p => p.e.hp > 0 && !p.e.status.atordoado && (p.area ? a.hp > 0 : motor.alvoDoPlano(p) === a)).length : 0, card = this.cards[i];
       if (n) card.dataset.mira = n > 1 ? `👊${n}` : '👊'; else delete card.dataset.mira; card.classList.toggle('extra', a.hp > 0 && a.extra > 0);
     });
@@ -69,7 +81,7 @@ export class TelaBatalha {
       c.innerHTML = `<div class="luta-desvio ${f}"><b>${f === 'dodge' ? 'DESVIA!' : f === 'finta' ? 'AGO...' : 'Espera...'}</b><small>${f === 'dodge' ? (ehToque() ? 'toque em qualquer lugar' : 'E / ESPAÇO') : 'só no VERDE'}</small></div>`; return;
     }
     if (f === 'moral') {
-      c.innerHTML = `<div class="luta-golpes moral">${s.aliados.map((a, i) => a.hp > 0 ? `<button type="button" data-moral="${i}">${tecla(s.aliados.slice(0, i + 1).filter(x => x.hp > 0).length)}<span class="ic">📣</span><span><b>Vai lá, ${esc(a.nome)}!</b><small>${a.agiu ? 'age de novo agora' : 'age duas vezes nesta rodada'} • ${a.hp}/${a.max}</small></span></button>` : '').join('')}</div>`;
+      c.innerHTML = `<div class="luta-golpes moral">${s.aliados.map((a, i) => a.hp > 0 && !a.apoio ? `<button type="button" data-moral="${i}">${tecla(s.aliados.slice(0, i + 1).filter(x => x.hp > 0).length)}<span class="ic">📣</span><span><b>Vai lá, ${esc(a.nome)}!</b><small>${a.agiu ? 'age de novo agora' : 'age duas vezes nesta rodada'} • ${a.hp}/${a.max}</small></span></button>` : '').join('')}</div>`;
       c.querySelectorAll('[data-moral]').forEach(b => { b.onclick = () => this.c.moral(+b.dataset.moral); }); return;
     }
     if (f === 'comando') { this.desenharComando(s.comando); return; }
@@ -81,11 +93,13 @@ export class TelaBatalha {
     const itens = Object.keys(rpg.d.itens).filter(i => ITENS[i]?.tipo === 'uso');
     const conhecido = t => e?.enjoo?.tipo === t ? '<i class="ruim">🥱 enjoou</i>' : e && rpg.d.feitos[`tipo_${e.id}_${t}`] ? ([].concat(e.def.fraco).includes(t) ? '<i class="bom">▲ fraco</i>' : [].concat(e.def.resiste).includes(t) ? '<i class="ruim">▼ resiste</i>' : '') : '';
     c.innerHTML = `<div class="luta-golpes">${golpes.map((g, i) => `<button type="button" data-golpe="${g.id}" ${g.pode ? '' : 'disabled'} class="${g.id === 'zoom' && g.pode ? 'especial' : ''}">${tecla(i + 1)}<span class="ic">${g.icone}</span><span><b>${esc(g.nome)}</b><small>${g.espera ? `espera ${g.espera} rodada${g.espera > 1 ? 's' : ''}` : g.custoZoom && !g.pode ? `zoom ${s.zoom}/100` : esc(g.desc)}</small></span>${g.tipo ? `<em title="${TIPOS[g.tipo].nome}">${TIPOS[g.tipo].icone}${conhecido(g.tipo)}</em>` : ''}</button>`).join('')}</div>
-      <div class="luta-extras">${s.cfg.treino ? '' : `<button type="button" data-mochila ${itens.length ? '' : 'disabled'} class="${s.itemGratis && itens.length ? 'gratis' : ''}">${tecla(golpes.length + 1)}🎒 Mochila${s.itemGratis && itens.length ? ' <i>não gasta a vez</i>' : ''}</button>`}${s.cfg.fugir ? `<button type="button" data-fugir>${tecla(golpes.length + 2)}🏃 Fugir</button>` : ''}</div>`;
+      <div class="luta-extras">${a.apoio ? `<button type="button" data-grupo>${tecla(golpes.length + 1)}↩ Voltar ao grupo</button>` : ''}${s.cfg.treino || a.apoio || s.regra?.semItens ? '' : `<button type="button" data-mochila ${itens.length ? '' : 'disabled'} class="${s.itemGratis && itens.length ? 'gratis' : ''}">${tecla(golpes.length + 1)}🎒 Mochila${s.itemGratis && itens.length ? ' <i>não gasta a vez</i>' : ''}</button>`}${s.cfg.fugir && !a.apoio ? `<button type="button" data-fugir>${tecla(golpes.length + 2)}🏃 Fugir</button>` : ''}</div>`;
     c.querySelectorAll('[data-golpe]').forEach(b => { b.onclick = () => this.c.golpe(b.dataset.golpe); });
+    const vg = c.querySelector('[data-grupo]'); if (vg) vg.onclick = () => this.sairDaCamera();
     const m = c.querySelector('[data-mochila]'); if (m) m.onclick = () => { this.modo = 'mochila'; this.desenharAcoes(); };
     const fu = c.querySelector('[data-fugir]'); if (fu) fu.onclick = () => this.c.fugir();
   }
+  sairDaCamera() { const s = this.s, i = s.aliados[this.antes]?.hp > 0 && !s.aliados[this.antes].agiu ? this.antes : s.aliados.findIndex(a => a.hp > 0 && !a.agiu && !a.apoio); if (i >= 0) this.c.vez(i); }
   desenharMochila() {
     const rpg = this.jogo.rpg, itens = Object.keys(rpg.d.itens).filter(i => ITENS[i]?.tipo === 'uso');
     const alvo = this.motor.alvoAtual();
@@ -95,7 +109,7 @@ export class TelaBatalha {
   }
   desenharQuem() {
     const it = ITENS[this.item];
-    this.acoes.innerHTML = `<div class="luta-golpes">${this.s.aliados.map((a, i) => `<button type="button" data-quem="${a.id}" ${(it.levanta ? a.hp > 0 : a.hp <= 0) ? 'disabled' : ''}>${tecla(i + 1)}<span class="ic">${it.icone}</span><span><b>${esc(a.nome)}</b><small>${a.hp}/${a.max}</small></span></button>`).join('')}</div><div class="luta-extras"><button type="button" data-voltar>${tecla('Esc')}Voltar</button></div>`;
+    this.acoes.innerHTML = `<div class="luta-golpes">${this.s.aliados.filter(a => !a.apoio).map((a, i) => `<button type="button" data-quem="${a.id}" ${(it.levanta ? a.hp > 0 : a.hp <= 0) ? 'disabled' : ''}>${tecla(i + 1)}<span class="ic">${it.icone}</span><span><b>${esc(a.nome)}</b><small>${a.hp}/${a.max}</small></span></button>`).join('')}</div><div class="luta-extras"><button type="button" data-voltar>${tecla('Esc')}Voltar</button></div>`;
     this.acoes.querySelectorAll('[data-quem]').forEach(b => { b.onclick = () => this.c.item(this.item, b.dataset.quem); });
     this.acoes.querySelector('[data-voltar]').onclick = () => this.voltar();
   }
@@ -103,9 +117,8 @@ export class TelaBatalha {
     const z = c.zona * 100, boa = c.faixas.boa * 100, ouro = c.faixas.ouro * 100, toque = ehToque() ? 'TOQUE' : 'E / ESPAÇO', A = this.acoes;
     const setas = (quais = ['esquerda', 'cima', 'baixo', 'direita']) => `<div class="luta-setas ${quais.length === 2 ? 'dois' : ''}">${quais.map(d => `<button type="button" data-seta="${d}" aria-label="${d}">${SETA[d]}</button>`).join('')}</div>`;
     const ligarSetas = (segurar = false) => A.querySelectorAll('[data-seta]').forEach(b => {
-      let rep = null; const parar = () => { clearInterval(rep); rep = null; };
-      b.onpointerdown = e => { e.preventDefault(); e.stopPropagation(); this.c.seta(b.dataset.seta); if (segurar) { parar(); rep = setInterval(() => this.c.seta(b.dataset.seta), 90); } };
-      b.onpointerup = b.onpointerleave = b.onpointercancel = parar;
+      b.onpointerdown = e => { e.preventDefault(); e.stopPropagation(); this.c.seta(b.dataset.seta); };
+      if (segurar) b.onpointerup = b.onpointerleave = b.onpointercancel = () => this.c.soltar(b.dataset.seta);
     });
     const tempo = '<div class="luta-tempo"><em data-tempo></em></div>';
     switch (c.tipo) {
@@ -122,7 +135,8 @@ export class TelaBatalha {
       case 'corte':
         A.innerHTML = `<div class="luta-comando"><div class="luta-barra">${c.zonas.map(zz => `<i class="boa" style="left:${zz * 100 - boa}%;width:${boa * 2}%"></i><i class="ouro" style="left:${zz * 100 - ouro}%;width:${ouro * 2}%"></i>`).join('')}<b data-marca></b><span data-cortes></span></div><b class="luta-dica">${toque} em cada faixa: corte 1, corte 2!</b></div>`; break;
       case 'sintonia':
-        A.innerHTML = `<div class="luta-comando"><div class="luta-dial"><i class="sinal" data-sinal style="width:${c.larg * 200}%"></i><b data-agulha></b></div>${tempo}${setas(['esquerda', 'direita'])}</div>`; ligarSetas(true); break;
+        A.innerHTML = `<div class="luta-comando"><div class="luta-dial"><i class="sinal" data-sinal style="width:${c.larg * 200}%"></i><b data-agulha></b></div>${tempo}${setas(['esquerda', 'direita'])}<b class="luta-dica">Segure as setas ou arraste no visor</b></div>`; ligarSetas(true);
+        { const v = A.querySelector('.luta-dial'), leva = e => { e.preventDefault(); e.stopPropagation(); const r = v.getBoundingClientRect(); this.c.arrastar(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))); }; v.onpointerdown = e => { try { v.setPointerCapture(e.pointerId); } catch { /* sem captura, segue igual */ } leva(e); }; v.onpointermove = e => { if (e.buttons || e.pointerType === 'touch') leva(e); }; } break;
       case 'bote':
         A.innerHTML = `<div class="luta-comando bote"><div class="luta-toca"><span data-rato>🐭</span><b data-sinal>...</b></div><b class="luta-dica">Só depois do “!”. ${toque}!</b></div>`; break;
       default:
@@ -161,6 +175,7 @@ export function telaVitoria(root, s, p, continuar) {
     <div class="premios"><div><small>XP de Rolê</small><b>+${p.xp}</b></div><div><small>Contos</small><b>+${p.contos}</b></div><div><small>Esquivas perfeitas</small><b>${p.perfeitas}</b></div></div>
     ${(p.trofeus || []).map(id => `<div class="trofeu"><span>${ITENS[id].icone}</span><div><small>Troféu de chefe</small><b>${esc(ITENS[id].nome)}</b><p>${esc(ITENS[id].desc)}</p></div></div>`).join('')}
     ${p.ponto ? '<p class="subiu">🏆 Primeira vez vencendo este chefe: +1 ponto de malandragem!</p>' : ''}
+    ${p.torre ? `<p class="achados">🍃 +${p.torre.folhas} folhas${p.torre.lanches.length ? ` • ${p.torre.lanches.map(i => `${ITENS[i].icone} ${esc(ITENS[i].nome)}`).join(', ')}` : ''}</p>${p.torre.extra ? `<p class="subiu">${esc(p.torre.extra)}</p>` : ''}${p.torre.itens.map(i => { const it = ITENS[i], c = RARIDADES[it.raro] || LACRES[it.lacre]; return `<p class="achados" style="color:${c.cor}">${it.icone} ${esc(it.nome)}${it.raro ? ` (${c.nome})` : ''}</p>`; }).join('')}` : ''}
     ${p.itens.length ? `<p class="achados">Ganhou: ${p.itens.map(esc).join(', ')}</p>` : ''}
     ${p.subiu ? `<p class="subiu">⬆ NÍVEL ${p.nivel}! +${p.subiu} ponto${p.subiu > 1 ? 's' : ''} de malandragem no menu Habilidades.</p>` : ''}
     <button class="primary" data-ok>Continuar</button></div></section>`;
@@ -186,7 +201,7 @@ export class MenuGrupo {
   constructor(root, jogo, aba = 'grupo', fechar) { this.root = root; this.jogo = jogo; this.aba = aba; this.fecharFn = fechar; this.membro = 'rodrigo'; this.espaco = 'mao'; this.desenhar(); }
   get rpg() { return this.jogo.rpg; }
   desenhar() {
-    const d = this.rpg.d, abas = [['grupo', '👥', 'Grupo'], ['equip', '🧤', 'Equipar'], ['habs', '🧠', 'Habilidades'], ['mochila', '🎒', 'Mochila'], ['missoes', '📌', 'Missões'], ['guia', '❔', 'Guia'], ['opcoes', '⚙️', 'Opções']];
+    const d = this.rpg.d, abas = [['grupo', '👥', 'Grupo'], ['equip', '🧤', 'Equipar'], ['habs', '🧠', 'Habilidades'], ['mochila', '🎒', 'Mochila'], ...(this.jogo.save?.visual?.tem?.length ? [['visual', '👕', 'Visual']] : []), ['missoes', '📌', 'Missões'], ['guia', '❔', 'Guia'], ['opcoes', '⚙️', 'Opções']];
     const rolagem = this.root.querySelector('.menu-corpo')?.scrollTop || 0, mesma = this.abaAntes === this.aba; this.abaAntes = this.aba;
     this.root.innerHTML = `<section class="panel menu-rpg"><div class="menu-caixa"><header><div><b>Nível ${d.nivel}</b><i class="xp"><em style="width:${d.xp / this.rpg.xpParaSubir * 100}%"></em></i><small>${d.xp}/${this.rpg.xpParaSubir} XP</small></div><span class="contos">🪙 ${d.contos} contos</span><button type="button" data-fechar aria-label="Fechar menu">✕</button></header>
       <nav>${abas.map(([id, ic, nome]) => `<button type="button" data-aba="${id}" class="${id === this.aba ? 'ativa' : ''}">${ic}<span>${nome}</span>${id === 'habs' && d.pontos ? `<i>${d.pontos}</i>` : ''}</button>`).join('')}</nav>
@@ -197,28 +212,33 @@ export class MenuGrupo {
     this.root.querySelectorAll('[data-membro]').forEach(b => { b.onclick = () => { this.membro = b.dataset.membro; this.desenhar(); }; });
     this.ligar(); if (mesma) this.root.querySelector('.menu-corpo').scrollTop = rolagem;
   }
-  fichas() { return `<div class="fichas">${this.rpg.d.equipe.map(id => `<button type="button" data-membro="${id}" class="${id === this.membro ? 'ativa' : ''} ${this.rpg.d.ativos.includes(id) ? '' : 'reserva'}"><canvas data-rosto="${id}" width="96" height="96"></canvas><b>${esc(MEMBROS[id].nome)}</b></button>`).join('')}</div>`; }
+  fichas() { return `<div class="fichas">${this.rpg.turma.map(id => `<button type="button" data-membro="${id}" class="${id === this.membro ? 'ativa' : ''} ${this.rpg.emCena.includes(id) ? '' : 'reserva'}"><canvas data-rosto="${id}" width="96" height="96"></canvas><b>${esc(MEMBROS[id].nome)}</b></button>`).join('')}</div>`; }
   grupo() {
     const r = this.rpg;
-    return `<p class="menu-nota">Grupo ativo: <b>${r.d.ativos.length}/${MAX_GRUPO}</b>. A troca e o descanso são na <b>casa do Gordão</b>.</p><div class="lista-grupo">${[...r.d.ativos, ...r.reservas].map(id => { const m = MEMBROS[id], st = r.stats(id), v = r.vida(id), fora = !r.d.ativos.includes(id); return `<article class="${fora ? 'reserva' : ''}"><canvas data-rosto="${id}" width="96" height="96"></canvas><div><b>${esc(m.nome)}</b> <small>${m.fixo ? '🔒 ' : ''}${esc(m.papel)}${fora ? ' • em casa' : ''}</small>${m.jeito ? `<small class="jeito">🎮 ${esc(m.jeito)}</small>` : ''}<i class="vida"><em style="width:${v * 100}%" class="${v > 0.5 ? '' : v > 0.25 ? 'medio' : 'baixo'}"></em></i><p>${TIPOS[m.tipo].icone} ${TIPOS[m.tipo].nome} • ❤ ${r.hpAtual(id)}/${st.hp} • ⚔ ${st.atk.toFixed(1)} • 🛡 ${pct(st.def)} • 🎯 ${pct(st.crit)}</p><p class="bio">${esc(m.bio)}</p></div></article>`; }).join('')}</div>`;
+    return `<p class="menu-nota">Grupo ativo: <b>${r.d.ativos.length}/${MAX_GRUPO}</b>. A troca e o descanso são na <b>casa do Gordão</b>.</p>${r.noApoio.length ? '<p class="menu-nota camera">🎥 O <b>Cinegrafista</b> filma de fora: não ocupa vaga, não apanha e age de graça uma vez por rodada. Dele, só contam Ataque, Crítico e Zoom.</p>' : ''}<div class="lista-grupo">${[...r.d.ativos, ...r.reservas.filter(id => id !== 'cinegrafista')].map(id => { const m = MEMBROS[id], st = r.stats(id), v = r.vida(id), fora = !r.d.ativos.includes(id); return `<article class="${fora ? 'reserva' : ''}"><canvas data-rosto="${id}" width="96" height="96"></canvas><div><b>${esc(m.nome)}</b> <small>${m.fixo ? '🔒 ' : ''}${esc(m.papel)}${fora ? ' • em casa' : ''}</small>${m.jeito ? `<small class="jeito">🎮 ${esc(m.jeito)}</small>` : ''}<i class="vida"><em style="width:${v * 100}%" class="${v > 0.5 ? '' : v > 0.25 ? 'medio' : 'baixo'}"></em></i><p>${TIPOS[m.tipo].icone} ${TIPOS[m.tipo].nome} • ❤ ${r.hpAtual(id)}/${st.hp} • ⚔ ${st.atk.toFixed(1)} • 🛡 ${pct(st.def)} • 🎯 ${pct(st.crit)}</p><p class="bio">${esc(m.bio)}</p></div></article>`; }).join('')}</div>`;
   }
   equip() {
     const r = this.rpg, e = r.equipDe(this.membro), st = r.stats(this.membro);
     const cabem = Object.keys(r.d.itens).filter(i => ITENS[i]?.espaco === this.espaco);
     return `${this.fichas()}<p class="menu-nota">${esc(MEMBROS[this.membro].nome)}: ❤ ${st.hp} • ⚔ ${st.atk.toFixed(1)} • 🛡 ${pct(st.def)} • 🎯 ${pct(st.crit)} • ⚡ ${pct(st.janela - 1)} de reflexo</p>
-      <div class="espacos">${Object.entries(ESPACOS).map(([k, nome]) => `<button type="button" data-espaco="${k}" class="${k === this.espaco ? 'ativa' : ''}"><small>${nome}</small>${e[k] ? `<b>${iconeItem(e[k])} ${esc(ITENS[e[k]].nome)}</b><em>${esc(efeitosTexto(ITENS[e[k]]))}</em>` : '<b>— vazio —</b>'}</button>`).join('')}</div>
-      <div class="lista-itens">${e[this.espaco] ? '<button type="button" data-tirar><span class="ic">✋</span><span><b>Tirar</b><small>Guardar na mochila</small></span></button>' : ''}${cabem.map(i => `<button type="button" data-por="${i}" ${r.podeUsarEquip(this.membro, i) ? '' : 'disabled'}><span class="ic">${iconeItem(i)}</span><span><b>${esc(ITENS[i].nome)}${r.qtd(i) > 1 ? ` x${r.qtd(i)}` : ''}</b><small>${esc(efeitosTexto(ITENS[i]))}</small><small class="bio">${esc(ITENS[i].desc)}</small></span></button>`).join('') || (e[this.espaco] ? '' : '<p class="vazio">Nada para pôr aqui ainda. Lojas, brigas e o canal resolvem isso.</p>')}</div>`;
+      <div class="espacos">${Object.entries(ESPACOS).map(([k, nome]) => `<button type="button" data-espaco="${k}" class="${k === this.espaco ? 'ativa' : ''}"><small>${nome}</small>${e[k] ? `<b ${corItem(e[k])}>${iconeItem(e[k])} ${esc(ITENS[e[k]].nome)}</b><em>${esc(efeitosTexto(ITENS[e[k]]))}</em>` : '<b>— vazio —</b>'}</button>`).join('')}</div>
+      <div class="lista-itens">${e[this.espaco] ? '<button type="button" data-tirar><span class="ic">✋</span><span><b>Tirar</b><small>Guardar na mochila</small></span></button>' : ''}${cabem.map(i => `<button type="button" data-por="${i}" ${r.podeUsarEquip(this.membro, i) ? '' : 'disabled'}><span class="ic">${iconeItem(i)}</span><span><b ${corItem(i)}>${esc(ITENS[i].nome)}${r.qtd(i) > 1 ? ` x${r.qtd(i)}` : ''}</b><small>${esc(efeitosTexto(ITENS[i]))}</small><small class="bio">${esc(ITENS[i].desc)}</small></span></button>`).join('') || (e[this.espaco] ? '' : '<p class="vazio">Nada para pôr aqui ainda. Lojas, brigas e o canal resolvem isso.</p>')}</div>`;
   }
   habs() {
     const r = this.rpg, m = this.membro, caixa = h => { const tem = r.temHab(h.id), pode = r.podeAprender(m, h); return `<button type="button" data-hab="${h.id}" class="hab ${tem ? 'tem' : pode ? 'pode' : 'presa'} ${h.final ? 'final' : ''}" ${pode ? '' : 'disabled'}><span class="ic">${h.icone}</span><b>${esc(h.nome)}</b><small>${esc(h.desc)}</small><em>${tem ? '✓ aprendida' : pode ? 'Aprender (1 ponto)' : h.final ? 'precisa de 3 anteriores' : h.req && !r.temHab(h.req) ? 'aprenda a de cima' : 'sem pontos'}</em></button>`; };
     const l = HABILIDADES[m];
     return `${this.fichas()}<p class="menu-nota"><b>${r.d.pontos}</b> ponto${r.d.pontos === 1 ? '' : 's'} de malandragem. Cada nível dá 1.</p><div class="arvore"><div>${caixa(l[0])}<i></i>${caixa(l[1])}</div><div>${caixa(l[2])}<i></i>${caixa(l[3])}</div><div class="cume">${caixa(l[4])}</div></div>`;
   }
+  // Roupas ganhas nas provas e na torre. Só mudam a aparência.
+  visual() {
+    const v = this.jogo.save.visual, linha = id => { const s = SKINS[id], usa = v.usa[s.quem] === id; return `<button type="button" data-skin="${id}" class="${usa ? 'ativa' : ''}"><canvas data-prova="${id}" width="110" height="130"></canvas><span><b>${s.icone} ${esc(s.nome)}</b><small>${esc(MEMBROS[s.quem].nome)}</small><small class="bio">${esc(s.desc)}</small></span><em>${usa ? '✓ usando' : 'vestir'}</em></button>`; };
+    return `<p class="menu-nota">Visual não muda a luta. Toque de novo para voltar à roupa de sempre. <b>${v.tem.length}/${Object.values(SKINS).filter(s => s.quem).length}</b> encontrados.</p><div class="lista-itens visuais">${v.tem.filter(id => SKINS[id]).map(linha).join('')}</div>`;
+  }
   mochila() {
-    const r = this.rpg, ids = Object.keys(r.d.itens).filter(i => ITENS[i]), ordem = { uso: 0, equip: 1, chave: 2 };
+    const r = this.rpg, ids = Object.keys(r.d.itens).filter(i => ITENS[i]), ordem = { uso: 0, lacrado: 1, equip: 2, chave: 3 };
     ids.sort((a, b) => ordem[ITENS[a].tipo] - ordem[ITENS[b].tipo]);
     if (this.usando && r.qtd(this.usando)) return `<p class="menu-nota">${ITENS[this.usando].icone} ${esc(ITENS[this.usando].nome)}: quem recebe?</p><div class="lista-itens">${r.d.ativos.map(id => `<button type="button" data-dar="${id}"><canvas data-rosto="${id}" width="96" height="96"></canvas><span><b>${esc(MEMBROS[id].nome)}</b><small>${r.hpAtual(id)}/${r.stats(id).hp}</small></span></button>`).join('')}<button type="button" data-cancelar><span class="ic">↩</span><b>Voltar</b></button></div>`;
-    return `<div class="lista-itens">${ids.map(i => { const it = ITENS[i], usa = it.tipo === 'uso' && (it.cura || it.curaGrupo || it.levanta); return `<button type="button" data-usar="${i}" ${usa ? '' : 'disabled'} class="${it.tipo}"><span class="ic">${iconeItem(i)}</span><span><b>${esc(it.nome)}${r.qtd(i) > 1 ? ` x${r.qtd(i)}` : ''}</b><small>${esc(it.desc)}</small></span><em>${usa ? 'usar' : it.tipo === 'chave' ? 'missão' : it.tipo === 'equip' ? 'equipar na aba 🧤' : 'só na luta'}</em></button>`; }).join('') || '<p class="vazio">Mochila vazia. Nem recibo tem.</p>'}</div>`;
+    return `<div class="lista-itens">${ids.map(i => { const it = ITENS[i], usa = it.tipo === 'uso' && (it.cura || it.curaGrupo || it.levanta); return `<button type="button" data-usar="${i}" ${usa ? '' : 'disabled'} class="${it.tipo}"><span class="ic">${iconeItem(i)}</span><span><b>${esc(it.nome)}${r.qtd(i) > 1 ? ` x${r.qtd(i)}` : ''}</b><small>${esc(it.desc)}</small></span><em>${usa ? 'usar' : it.tipo === 'lacrado' ? 'o Cleitovisque abre' : it.tipo === 'chave' ? 'missão' : it.tipo === 'equip' ? 'equipar na aba 🧤' : 'só na luta'}</em></button>`; }).join('') || '<p class="vazio">Mochila vazia. Nem recibo tem.</p>'}</div>`;
   }
   missoes() {
     const f = this.jogo.flags, cap = this.jogo.dados.capitulo;
@@ -245,6 +265,8 @@ export class MenuGrupo {
     const r = this.rpg, j = this.jogo, todos = (s, fn) => this.root.querySelectorAll(s).forEach(b => { b.onclick = () => fn(b); }), salvar = () => { j.salvarProgresso(); j.atualizarHUD(); this.desenhar(); };
     todos('[data-espaco]', b => { this.espaco = b.dataset.espaco; this.desenhar(); });
     todos('[data-por]', b => { if (r.equipar(this.membro, b.dataset.por)) { j.audio?.tocarSomEquipar(); salvar(); } });
+    this.root.querySelectorAll('canvas[data-prova]').forEach(c => { const id = c.dataset.prova, x = c.getContext('2d'); j.sprites.desenhar(x, { id: SKINS[id].quem, skin: id }, 55, 122, 'parado', 'baixo', 0, SKINS[id].quem === 'gato' ? 62 : 92); });
+    todos('[data-skin]', b => { const id = b.dataset.skin, u = j.save.visual.usa, q = SKINS[id].quem; if (u[q] === id) delete u[q]; else u[q] = id; j.audio?.tocarSomEquipar(); salvar(); });
     todos('[data-tirar]', () => { r.desequipar(this.membro, this.espaco); salvar(); });
     todos('[data-hab]', b => { if (r.aprender(this.membro, b.dataset.hab)) { j.audio?.tocarSomEquipar(); salvar(); } });
     todos('[data-usar]', b => { const it = ITENS[b.dataset.usar]; if (it.curaGrupo) { r.dar(b.dataset.usar, -1); r.curarGrupo(it.curaGrupo); j.audio?.goleCafe(); salvar(); } else { this.usando = b.dataset.usar; this.desenhar(); } });
@@ -258,8 +280,9 @@ export class MenuGrupo {
 }
 // Com ARTES_OPCIONAIS.itens preenchido (grade 6x6, na ordem de ITENS), a folha substitui os emojis.
 let folhaItens = null;
-if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=29').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
+if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=35').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
 export function iconeItem(id) {
+  if (!ITENS[id]) return '❔'; if (ITENS[id].torre) return ITENS[id].icone;
   const i = Object.keys(ITENS).indexOf(id); if (!folhaItens || i > 32) return ITENS[id].icone; // a folha tem 33 desenhos; os itens novos usam emoji
   const col = i % 6, lin = Math.floor(i / 6);
   return `<i class="sprite-item" style="background-image:url('${folhaItens}');background-position:${col * 20}% ${lin * 20}%"></i>`;
@@ -271,7 +294,7 @@ const contaEquip = (r, id) => r.qtd(id) + Object.values(r.d.equip).flatMap(e => 
 export function telaLoja(root, jogo, idLoja, estoque, fechar) {
   const l = LOJAS[idLoja], r = jogo.rpg; let aviso = l.falas[Math.floor(Math.random() * l.falas.length)], modo = 'comprar';
   const render = () => {
-    const venda = Object.keys(r.d.itens).filter(i => ['equip', 'uso'].includes(ITENS[i]?.tipo)), lista = modo === 'comprar' ? estoque : venda, rol = root.querySelector('.menu-corpo')?.scrollTop || 0;
+    const venda = Object.keys(r.d.itens).filter(i => ['equip', 'uso'].includes(ITENS[i]?.tipo) && !ITENS[i].torre), lista = modo === 'comprar' ? estoque : venda, rol = root.querySelector('.menu-corpo')?.scrollTop || 0;
     root.innerHTML = `<section class="panel menu-rpg loja"><div class="menu-caixa"><header><div><b>${l.icone} ${esc(l.nome)}</b><small>${esc(l.dono)}</small></div><span class="contos">🪙 ${r.d.contos} contos</span><button type="button" data-fechar aria-label="Sair da loja">✕</button></header>
       <p class="fala-loja">“${esc(aviso)}”</p><nav><button type="button" data-modo="comprar" class="${modo === 'comprar' ? 'ativa' : ''}">🛒<span>Comprar</span></button><button type="button" data-modo="vender" class="${modo === 'vender' ? 'ativa' : ''}">💰<span>Vender</span></button></nav>
       <div class="menu-corpo"><div class="lista-itens">${lista.map(i => { const it = ITENS[i], p = modo === 'comprar' ? r.preco(i) : r.precoVenda(i), tem = modo === 'comprar' && it.tipo === 'equip' && contaEquip(r, i) >= (it.quem ? 1 : 2), serve = modo === 'comprar' && it.tipo === 'equip' && !tem ? r.d.ativos.filter(m => r.podeUsarEquip(m, i) && !r.equipDe(m)[it.espaco]).map(m => MEMBROS[m].nome) : []; return `<button type="button" data-item="${i}" ${modo === 'comprar' && (p > r.d.contos || tem) ? 'disabled' : ''}><span class="ic">${iconeItem(i)}</span><span><b>${esc(it.nome)}${r.qtd(i) ? ` <small>(tem ${r.qtd(i)})</small>` : ''}</b><small>${esc(efeitosTexto(it) || it.desc)}</small>${serve.length ? `<small class="serve">▲ Vaga livre (${ESPACOS[it.espaco].toLowerCase()}): ${esc(serve.join(', '))}</small>` : ''}${it.ef ? `<small class="bio">${esc(it.desc)}</small>` : ''}</span><em>${tem ? 'já tem' : `🪙 ${p}`}</em></button>`; }).join('') || '<p class="vazio">Nada para vender. Nem a dignidade, essa já foi.</p>'}</div></div><footer><button type="button" class="primary" data-fechar>Sair da loja</button></footer></div></section>`;
@@ -292,9 +315,9 @@ export function telaLoja(root, jogo, idLoja, estoque, fechar) {
 export function telaHub(root, jogo, fechar) {
   const r = jogo.rpg, emCasa = jogo.cenaId === 'casa'; let recado = r.reservas.length ? 'Toque em alguém do grupo para mandar para o sofá e chamar outro.' : 'Por enquanto a turma cabe toda no grupo. Encontre mais gente por aí!';
   const render = () => {
-    const card = (id, dentro) => { const m = MEMBROS[id]; return `<button type="button" data-${dentro ? 'sai' : 'entra'}="${id}" class="${dentro ? '' : 'reserva'}"><canvas data-rosto="${id}" width="96" height="96"></canvas><b>${m.fixo ? '🔒 ' : ''}${esc(m.nome)}</b><small>${esc(m.papel)}</small><i class="vida"><em style="width:${r.vida(id) * 100}%"></em></i></button>`; };
+    const card = (id, dentro) => { const m = MEMBROS[id]; return `<button type="button" data-${dentro ? 'sai' : 'entra'}="${id}" class="${dentro ? '' : 'reserva'}"><canvas data-rosto="${id}" width="96" height="96"></canvas><b>${m.fixo ? '🔒 ' : ''}${esc(m.nome)}</b><small>${id === 'cinegrafista' && !dentro ? 'filmando de fora' : esc(m.papel)}</small><i class="vida"><em style="width:${r.vida(id) * 100}%"></em></i></button>`; };
     root.innerHTML = `<section class="panel menu-rpg hub"><div class="menu-caixa"><header><div><b>${emCasa ? '🏠 Casa do Gordão' : '📣 Reunião na calçada'}</b><small>${emCasa ? 'sofá, geladeira e reunião de equipe' : 'troque quem vai no rolê. Para descansar, só em casa'}</small></div><button type="button" data-fechar aria-label="Fechar">✕</button></header><p class="fala-loja">${esc(recado)}</p>
-      <div class="menu-corpo"><h3>No rolê <small>${r.d.ativos.length}/${MAX_GRUPO}</small></h3><div class="hub-grupo">${r.d.ativos.map(id => card(id, true)).join('')}${Array.from({ length: MAX_GRUPO - r.d.ativos.length }, () => '<div class="vaga">vaga livre</div>').join('')}</div><h3>No sofá</h3><div class="hub-grupo">${r.reservas.map(id => card(id, false)).join('') || '<p class="vazio">Ninguém. O sofá agradece.</p>'}</div></div>
+      <div class="menu-corpo"><h3>No rolê <small>${r.d.ativos.length}/${MAX_GRUPO}</small></h3><div class="hub-grupo">${r.d.ativos.map(id => card(id, true)).join('')}${Array.from({ length: MAX_GRUPO - r.d.ativos.length }, () => '<div class="vaga">vaga livre</div>').join('')}</div>${r.d.camera ? '' : '<p class="menu-nota camera">🎥 O <b>Cinegrafista</b> vai junto, filmando. Ele não ocupa vaga.</p>'}<h3>${r.reservas.includes('cinegrafista') ? 'No sofá e atrás da câmera' : 'No sofá'}</h3><div class="hub-grupo">${r.reservas.map(id => card(id, false)).join('') || '<p class="vazio">Ninguém. O sofá agradece.</p>'}</div></div>
       <footer>${emCasa ? '<button type="button" data-descansar>🛌 Descansar<small>recupera todo mundo</small></button>' : ''}<button type="button" class="primary" data-fechar>Pronto</button></footer></div></section>`;
     root.querySelectorAll('canvas[data-rosto]').forEach(c => jogo.sprites.retrato(c, { id: c.dataset.rosto }, EXPR[c.dataset.rosto] || 'neutro'));
     root.querySelectorAll('[data-fechar]').forEach(b => { b.onclick = fechar; });

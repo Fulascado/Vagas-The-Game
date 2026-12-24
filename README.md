@@ -40,7 +40,7 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 
 **Trocou ou criou arte?** Rode `python3 ferramentas/gerar_leve.py`. Ele refaz `assets/leve`, as versões que o celular baixa (26 MB em vez de 166 MB).
 
-**Vai publicar?** Suba o número de `?v=29` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
+**Vai publicar?** Suba o número de `?v=35` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
 
 Roteiro, mapas, personagens, falas, cutscenes e paletas ficam nos arquivos de `data/`. Os sprites do mapa são recortados automaticamente de `assets/personagens.png`; os retratos vêm de `assets/expressoes.png`. O áudio chiptune e os efeitos são sintetizados pela Web Audio API. Para conferir o recorte transparente dos sprites, abra `http://localhost:8000/?debug=sprites`; `?debug=1` mostra colisões (vermelho, com o nome do objeto), piso (azul), porta (amarelo), pés dos personagens (rosa) e áreas de interação (verde). Com `?direto=1` o jogo pula a capa, a claquete e a espera do resumo; `?cenas=todas` libera a galeria de cutscenes inteira.
 
@@ -88,7 +88,44 @@ Ao sair pela pausa, o jogo guarda a cena e a posição exata (`ultimo`), e o bot
 
 ## Grupo, XP e casa
 
-Até 4 ativos (`MAX_GRUPO`). Gordão e Cinegrafista são fixos (`fixo: true` em `MEMBROS`). Quem entra com o grupo cheio vai para o sofá, e a troca é na casa do Gordão, ação `hub`. A paciência não volta sozinha depois da luta: coma, compre lanche ou descanse em casa.
+Até 4 ativos (`MAX_GRUPO`). Só o Gordão é fixo (`fixo: true` em `MEMBROS`). O Cinegrafista filma de fora: entra na luta como `apoio`, age uma vez por rodada sem gastar a vez de ninguém e não pode ser atingido. No capítulo 8 ele entra para a turma (`rpg.d.camera`) e passa a poder ocupar uma vaga; fora dela, continua filmando. `PELO_GRUPO`, em `battle.js`, ajusta vida e força dos inimigos da cidade pelo tamanho do grupo. Quem entra com o grupo cheio vai para o sofá, e a troca é na casa do Gordão, ação `hub`. A paciência não volta sozinha depois da luta: coma, compre lanche ou descanse em casa.
+
+## Ruas grandes (Vila da Saideira, Rua Augusta e Avenida da Arena)
+
+- `js/ruas.js` desenha as ruas montadas por peças (`assets/v33/*.webp`). `js/vila.js`, `js/augusta.js` e `js/arena.js` dizem onde fica cada coisa.
+- A Rua Augusta tem duas versões. A grande (2880x1620) é a padrão; a clássica volta em **Opções > Rua Augusta**. Falas e lojas são as mesmas nas duas e continuam em `data/cap3.json`. A missão "A vez do 107", os segredos e os três moradores só existem na grande.
+- A Avenida da Arena também tem duas versões. A grande (3360x1620) é a padrão; a clássica volta em **Opções > Avenida da Arena**. As falas da história continuam em `data/cap4.json`. A missão "O banco de reservas" (depois de vencer o Rei), os dois segredos, a Leda e o Bira só existem na grande.
+- Para trocar uma peça de arte, salve outro arquivo com o mesmo nome em `assets/v33/` (fundo transparente ou magenta).
+- Moradores (`elza`, `neco`, `iara`, `leda`, `bira`...): três quadros de 190x190 lado a lado (parado, segundo gesto, retrato). `leda.webp` e `bira.webp` são provisórios, recoloridos de bonecos do jogo.
+
+## Torre do Filipo (capítulo 8, versões 30 a 32)
+
+Fim de jogo em formato de roguelike. Cada subida é sorteada por código, sem IA.
+
+- **`js/gerador.js`**: tudo que é sorteado. Não mexe em tela nem em save, então roda no Node. Parte de uma semente: a mesma semente gera a mesma torre. Para ter mais variedade, acrescente linhas às tabelas:
+  - `BASES_ITEM`, `AFIXOS` e `PODERES`: itens (base + efeitos, com raridade de Comum a Lendário)
+  - `BASES_INIMIGO`, `PAPEIS` e `MODIFICADORES`: inimigos (base + papel + modificadores como “com Capacete” ou “que Brota de Novo”)
+  - `SUBSTANTIVO` e `EFEITO_GOLPE`: golpes novos • `LIVROS`: bênçãos da subida • `REGRAS_ANDAR`: regra de cada andar
+  - `POVO`, `JEITOS` e `OFERTAS`: NPCs • `CHEFES` e `gerarFilipo`: chefes (andares 5, 10, 15...)
+- **Dificuldade**: constante `K` no começo de `js/gerador.js` (`hp` e `dano` do andar 1, `ghp` e `gdano` quanto cresce por andar)
+- **`js/torre.js`**: a subida, o baú, a carteira de folhas e a loja do Cleitovisque. **`js/torre_telas.js`**: as telas
+- **Andar** = 2 salas com três portas à escolha + guardião. Depois de cada andar o grupo volta à biblioteca, que é segura
+- **Queda**: perde os itens da torre que estão com o grupo e metade das folhas da subida. O que está no baú fica. Equipamento da cidade nunca se perde
+- **Melhorias permanentes** (folhas 🍃): espaço no baú (de 2 a 12, preço e andar mínimo em `ESPACOS_BAU`), marmita, carteirinha e aula de reforço
+- **Colossos** (`COLOSSOS` e `gerarColosso`): corpo + três partes com vida própria. `precisa` diz de qual parte cada especial depende. A arte tem 4 camadas de 640x640 lado a lado: corpo, cabeça, braço-escudo e braço forte
+- **Dono da Torre** (`gerarDono`): invade lutas comuns do andar 3 em diante. A vida dele fica em `save.torre.dono`
+- **Itens lacrados** (`LACRES`, `gerarLacrado` e `abrirLacrado`): só mostram o que são quando o Cleitovisque abre
+- **Estados novos**: erva-daninha, enraizado, mofado e marcado (`js/especiais.js`)
+- **Save**: `save.torre`. Recomeçar o capítulo 8 zera a subida em andamento, mas mantém baú, folhas e recorde
+- Os textos da história ficam em `data/cap8.json`, na chave `torre`
+- A arte é provisória. Prompts em `PROMPTS_TORRE.md`
+
+### Versão 32: provas, noite e visuais
+
+- `js/provas.js`: as oito provas do quadro da biblioteca, as relíquias (itens únicos que crescem com o andar) e os golpes únicos. `regra` liga as condições que a luta conhece: `semItens`, `semRepetir`, `forca`, `contra`, `limite`, `cura`. `peso` ajusta vida e força deles.
+- Torre Noturna: abre depois de vencer o Filipo. `NOITE` (em `gerador.js`) diz quantos andares mais forte ela é, `REGRAS_NOITE` tem a segunda regra de cada andar, e `gerarFilipoNoturno` tem a segunda forma (`forma2`).
+- `js/skins.js`: visuais feitos por código. Trocam as cores da roupa e desenham capa, asas ou chapéu por cima do boneco. Ficam em `save.visual` e valem em todos os capítulos. Se a arte de um personagem mudar, confira as faixas de cor dele.
+- Bichos: `torre_bichos1.png` e `torre_bichos2.png`. Em `BASES_INIMIGO`, o último número é o peso no sorteio.
 
 ## Combate
 

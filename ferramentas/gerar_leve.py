@@ -13,9 +13,9 @@ ORIGEM, DESTINO = os.path.join(AQUI, '..', 'assets'), os.path.join(AQUI, '..', '
 FOLHAS = {'ambulantes.png', 'npc_rua.png', 'danilo.png', 'npc_oz_bar.png', 'clientes_mesas.png', 'gangue_mobilete.png', 'octaviano.png',
           'lusga.png', 'npc_calcadao.png', 'npc_eventos.png', 'npc_augusta.png', 'damas.png', 'bichos.png',
           'muriludo.png', 'reino.png', 'npc_arena.png', 'evandrildo.png',
-          'pradola.png', 'zelington.png', 'casarao_turma.png', 'casarao_casa.png', 'hotline_turma.png', 'hotline_povo.png', 'hotline_rua.png'}
+          'pradola.png', 'zelington.png', 'casarao_turma.png', 'casarao_casa.png', 'hotline_turma.png', 'hotline_povo.png', 'hotline_rua.png', 'torre_turma.png', 'torre_dono.png', 'torre_bichos1.png', 'torre_bichos2.png'}
 INTEIRAS = {'personagens.png'}                      # bonecos já são pequenos na folha: mantém o tamanho
-PULAR = {'capa.png', 'remendo_gato.png', 'remendo_tvs.png', 'remendo_pao.png', 'touro_boi.png', 'touro_ringue.png', 'estatueta.png'}
+PULAR = {'capa.png', 'remendo_gato.png', 'remendo_tvs.png', 'remendo_pao.png', 'touro_boi.png', 'touro_ringue.png', 'estatueta.png', 'torre_mapa.png', 'colosso_vaso.png', 'colosso_estante.png'}
 
 
 def reduzir_folha(im, escala, inteira=False):

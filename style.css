@@ -414,3 +414,49 @@ em.medio { background: linear-gradient(90deg, #d08a2c, #f2c14e) !important; } em
 .nota-S > b { color: #ffd34e; text-shadow: 0 0 18px #ffd34e; } .nota-A > b { color: #8dffb0; } .nota-B > b { color: #8fd0ff; } .nota-C > b { color: #c9a6a6; }
 .trofeu { display: flex; gap: 12px; align-items: center; margin: 8px auto; padding: 10px 14px; max-width: 460px; border: 2px solid #ffd34e; border-radius: 12px; background: #2a2412; text-align: left; } .trofeu > span { font-size: 40px; } .trofeu small { color: #ffd34e; font-weight: 900; } .trofeu b { display: block; color: #fff1bd; } .trofeu p { margin: 2px 0 0; font-size: 12.5px; color: #dfe6f0; }
 @media (max-height: 520px) { .luta-copo { height: 96px; width: 58px; } .burger { font-size: 40px; } .nota-luta > b { font-size: 38px; } .trofeu { padding: 6px 10px; } .trofeu > span { font-size: 28px; } }
+
+/* ===== v30: a Torre do Filipo ===== */
+.folhas { color: #a9ee7e; font: 800 16px 'DM Mono', monospace; white-space: nowrap; }
+.torre .menu-caixa { border-color: #7fbf5a; background: linear-gradient(160deg, #1f3a33, #101c1c); } .torre .menu-caixa header, .torre .menu-caixa footer { background: #0d1817; }
+.torre h3 { margin: 14px 0 6px; color: #c9f2a5; font-size: 15px; } .torre h3:first-child { margin-top: 0; }
+.torre .raro { display: block; font: 700 11px system-ui; font-style: normal; } .torre .lista-itens em { text-align: right; }
+.torre-icone { font-size: 54px; line-height: 1.15; text-align: center; } .torre .card .torre-rosto { display: block; width: 104px; height: 104px; margin: 0 auto 8px; border-radius: 12px; background: #24433a; }
+.torre-regra { margin: 0 0 10px; padding: 8px 12px; border-left: 4px solid #ff8a5c; border-radius: 0 8px 8px 0; background: #2c1f1b; color: #f2dccf; font-size: 13.5px; } .torre-regra.boa { border-color: #7ee29a; background: #17302a; color: #d5f2dc; }
+.torre-vidas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; } .torre-vidas > div { display: flex; align-items: center; gap: 6px; min-width: 0; font: 700 12px system-ui; color: #dfe9e2; } .torre-vidas canvas { width: 32px; height: 32px; flex: none; } .torre-vidas span { flex: 1; min-width: 0; } .torre-vidas .vida { display: block; height: 7px; border-radius: 4px; background: #26324a; overflow: hidden; } .torre-vidas .vida em { display: block; height: 100%; background: #54c07a; } .torre-vidas .vida em.medio { background: #e8b84a; } .torre-vidas .vida em.baixo { background: #e0503f; }
+.portas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .portas.n1 { grid-template-columns: minmax(0, 460px); justify-content: center; }
+.porta { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 190px; padding: 14px 10px; border: 2px solid #4b6a58; border-radius: 60px 60px 10px 10px; background: linear-gradient(#22382f, #14211d); text-align: center; } .porta b { color: #f1f7e9; font-size: 15px; } .porta small { color: #b9cdbf; font-size: 12px; line-height: 1.35; } .porta em { color: #ffb36b; font: 700 12px system-ui; }
+.porta-ic { font-size: 34px; line-height: 1.2; } .porta ul { width: 100%; margin: 6px 0 0; padding: 6px 0 0; border-top: 1px solid #4b6a58; list-style: none; text-align: left; } .porta li { margin-bottom: 5px; } .porta li b { display: block; color: #ffe2a6; font-size: 12.5px; }
+.porta-forte, .porta-guardiao { border-color: #b0603f; } .porta-chefe { border-color: #ffd84a; box-shadow: 0 0 22px #ffd84a40; } .porta-tesouro { border-color: #d9b66a; } .porta.livro { border-radius: 6px 14px 14px 6px; border-left-width: 9px; } .porta.livro.risco { border-color: #b0603f; }
+@media (hover: hover) { .porta:hover { border-color: #a9ee7e; transform: translateY(-2px); } }
+.torre-livros span { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 10px; background: #1d322a; font-size: 12px; }
+.carta-item { border: 3px solid var(--raro); box-shadow: 0 0 34px -6px var(--raro); } .carta-item h1 { color: var(--raro); font-size: clamp(20px, 5vw, 30px); } .efeitos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 6px 0; } .efeitos span { padding: 4px 10px; border-radius: 12px; background: #1d2b3c; color: #dff0ff; font: 700 13px system-ui; }
+.torre .tira { min-height: 40px; background: #2a2226; color: #f0c4bb; font-size: 13px; } .torre .par { display: grid; gap: 3px; } .torre .par.aberto .tira { background: #7a2e22; color: #fff; } .torre .compra { width: 100%; margin-top: 8px; background: #24452f; text-align: center; }
+.torre-chips { display: flex; gap: 8px; } .torre-chips button { min-width: 54px; text-align: center; } .torre-chips .ativa { background: #f6b84b; color: #18202d; }
+.torre-fala { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; } .torre-fala canvas { width: 72px; height: 72px; } .torre-fala p { margin: 0; color: #ffe9ac; font-style: italic; } .torre-oferta { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; padding: 10px; border-radius: 10px; background: #16261f; } .torre-oferta b, .torre-oferta small { display: block; }
+.torre .opcoes button { min-height: 46px; } .torre .subtitle { margin: 4px 0 10px; }
+@media (max-width: 620px) { .portas { grid-template-columns: 1fr; } .porta { min-height: 0; display: grid; grid-template-columns: 46px 1fr; align-items: center; justify-items: start; gap: 1px 10px; padding: 10px 12px; border-radius: 12px; text-align: left; } .porta-ic { grid-row: 1 / span 2; } .porta ul, .porta em { grid-column: 1 / -1; } .torre-vidas { grid-template-columns: 1fr 1fr; } }
+@media (max-height: 520px) { .torre .torre-icone { font-size: 32px; } .porta { min-height: 0; padding: 8px; border-radius: 26px 26px 8px 8px; } .porta-ic { font-size: 24px; } .carta-item .opcoes { grid-template-columns: 1fr 1fr; } }
+
+.panel.torre { z-index: 21; } .torre .lista-itens .vaga { min-height: 52px; height: auto; aspect-ratio: auto; }
+
+.torre-regra.dono { border-color: #8a6cff; background: #231c3a; color: #ddd2ff; }
+
+/* ===== v32: câmera de apoio ===== */
+.luta-zoom:has(.luta-cam) { grid-template-columns: auto 1fr auto auto; }
+.luta-cam { display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 2px 10px 2px 3px; border: 2px solid #2d3a50; border-radius: 9px; background: #182235; color: #d6deea; font: 800 11px 'DM Mono', monospace; }
+.luta-cam canvas { width: 28px; height: 28px; border-radius: 5px; background: #8399a9; } .luta-cam span { white-space: nowrap; }
+.luta-cam:hover:not(:disabled) { transform: none; background: #1f2b42; } .luta-cam:disabled { opacity: .55; }
+.luta-cam.vez { border-color: #ffce66; background: #33405a; }
+.luta-cam.pronta { border-color: #ffe15e; background: #4a3a10; color: #fff2b0; animation: camPronta 1s ease-in-out infinite alternate; }
+@keyframes camPronta { to { box-shadow: 0 0 14px #ffe15ecc; } }
+@media (prefers-reduced-motion: reduce) { .luta-cam.pronta { animation: none; } }
+.luta-dial { cursor: ew-resize; touch-action: none; }
+.menu-nota.camera { padding: 7px 10px; border-left: 3px solid #4bb9e8; border-radius: 6px; background: #16243a; }
+.torre-chips.turno { margin-bottom: 8px; } .torre-chips.turno button { flex: 1; min-width: 130px; }
+.torre-regra.noite { border-color: #8f6cff; background: #221a44; } .torre-portas.de-noite .menu-caixa { background: linear-gradient(180deg, #1a1440, #10142a); }
+.porta-altar, .porta-sonho { border-color: #8f6cff; }
+.provas .feita { border-color: #3fae6a; } .provas button:disabled { opacity: .5; }
+.visuais canvas { width: 74px; height: 88px; border-radius: 8px; background: radial-gradient(#5b7893, #26344a); } .visuais .ativa { border-color: #ffce66; background: #33405a; }
+.carta-item.unico { box-shadow: 0 0 34px #ff8ad855; } .prova-roupa { width: 195px; height: 180px; margin: 4px auto; display: block; border-radius: 14px; background: radial-gradient(#6b5a9a, #1b1836); }
+.torre-portas.de-noite .porta { background: linear-gradient(180deg, #2c2463, #171238); } .torre-portas.de-noite .porta:hover:not(:disabled) { background: #3a2f7c; }
+@media (max-width: 480px) { .menu-caixa nav { gap: 2px; padding: 6px 4px 0; } .menu-caixa nav button { flex: 1 1 auto; min-width: 0; padding: 7px 1px; } .menu-caixa nav span { font-size: 9px; letter-spacing: -.2px; } }

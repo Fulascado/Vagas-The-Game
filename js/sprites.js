@@ -1,4 +1,5 @@
-import { carregarArte, reduzir } from './imagens.js?v=29';
+import { carregarArte, reduzir } from './imagens.js?v=35';
+import { vestir, vestirRetrato } from './skins.js?v=35';
 
 // Detecta silhuetas e quadros de retrato diretamente das artes do projeto.
 const EXPRESSOES = {
@@ -39,6 +40,10 @@ const FOLHAS = {
   hotline_turma: { arquivo: 'hotline_turma.png', quadros: 8, retratos: 4, quem: { dj_tubo: { q: [0, 1], r: 0 }, conde_loop: { q: [2, 3], r: 1 }, vampiro: { q: [4, 5], r: 2 }, alternativo: { q: [6, 7], r: 3 } } },
   hotline_povo: { arquivo: 'hotline_povo.png', quadros: 8, retratos: 4, quem: { cara_pelado: { q: [0, 1], r: 0 }, morgana_lista: { q: [2, 3], r: 1 }, seu_valvula: { q: [4, 5], r: 2, olhamEsquerda: [5] }, estatua_viva: { q: [6, 7], r: 3 } } },
   hotline_rua: { arquivo: 'hotline_rua.png', quadros: 8, retratos: 4, quem: { morcego: { q: [0, 1], r: 0 }, marreteiro: { q: [2, 3], r: 1 }, bia_laje: { q: [4, 5], r: 2 }, dona_rute: { q: [6, 7], r: 3 } } },
+  torre: { arquivo: 'torre_turma.png', quadros: 8, retratos: 4, quem: { filipo: { q: [0, 1], r: 0 }, cleitovisque: { q: [2, 3], r: 1 }, muda_brava: { q: [4, 5], r: 2 }, vaso: { q: [6, 7], r: 3 } } },
+  bichos_t1: { arquivo: 'torre_bichos1.png', quadros: 8, retratos: 4, quem: { orc: { q: [0, 1], r: 0, olhamEsquerda: [0, 1] }, elfo: { q: [2, 3], r: 1, olhamEsquerda: [2, 3] }, mula: { q: [4, 5], r: 2, olhamEsquerda: [4, 5] }, capivara: { q: [6, 7], r: 3, olhamEsquerda: [6, 7] } } },
+  bichos_t2: { arquivo: 'torre_bichos2.png', quadros: 8, retratos: 4, quem: { duende: { q: [0, 1], r: 0, olhamEsquerda: [0, 1] }, minotauro: { q: [2, 3], r: 1, olhamEsquerda: [2, 3] }, esqueleto: { q: [4, 5], r: 2, olhamEsquerda: [4, 5] }, dragao: { q: [6, 7], r: 3, olhamEsquerda: [6, 7] } } },
+  dono: { arquivo: 'torre_dono.png', quadros: 2, retratos: 1, quem: { dono: { q: [0, 1], r: 0 } } },
   damas: { arquivo: 'damas.png', quadros: 4, retratos: 2, quem: { berenice: { q: [0, 1], r: 0 }, soraia: { q: [2, 3], r: 1 } } }
 };
 delete FOLHAS.octaviano2;
@@ -48,6 +53,7 @@ FOLHAS_CAPITULO[4] = [...FOLHAS_CAPITULO[3], 'muriludo', 'reino', 'arena', 'evan
 FOLHAS_CAPITULO[5] = [...FOLHAS_CAPITULO[4], 'pradola', 'casarao_turma', 'casarao_casa'];
 FOLHAS_CAPITULO[6] = [...FOLHAS_CAPITULO[5], 'zelington', 'hotline_turma', 'hotline_povo', 'hotline_rua'];
 FOLHAS_CAPITULO[7] = FOLHAS_CAPITULO[6];
+FOLHAS_CAPITULO[8] = [...FOLHAS_CAPITULO[7], 'torre', 'dono', 'bichos_t1', 'bichos_t2'];
 
 const PERFIS = {
   rodrigo: {
@@ -81,6 +87,7 @@ const PERFIS = {
   }
 };
 
+import { morador } from './ruas.js?v=35';
 export class CatalogoSprites {
   constructor() {
     this.folhaAndar = null;
@@ -90,6 +97,7 @@ export class CatalogoSprites {
     this.retratos = [];
     this.folhas = {};
     this.folhaFumaca = null;
+    this.skins = {}; // membro: visual escolhido (skins.js)
   }
 
   carregar(caminhoAndar = './assets/personagens.png', caminhoExpressoes = './assets/expressoes.png') {
@@ -184,8 +192,13 @@ export class CatalogoSprites {
     return 'neutro';
   }
 
+  skinDe(p) { return p?.skin || this.skins[this.idDoPersonagem(p)]; }
   retrato(canvas, personagem, expressao = 'neutro') {
     if (!canvas) return;
+    if(personagem?.morador){canvas.hidden=false;const c=canvas.getContext('2d'); c.clearRect(0,0,canvas.width,canvas.height);morador(c,personagem.id,canvas.width/2,canvas.height,canvas.width,2);return}
+    this.pintarRetrato(canvas, personagem, expressao); const s = this.skinDe(personagem); if (s && !canvas.hidden) vestirRetrato(canvas, s);
+  }
+  pintarRetrato(canvas, personagem, expressao) {
     const id = this.idDoPersonagem(personagem);
     this._expressaoAtual = expressao;
     const folhaExtra = this.folhaExtra(id);
@@ -235,6 +248,9 @@ export class CatalogoSprites {
   }
 
   frame(personagem, pose = 'parado', direcao = 'baixo', quadro = 0) {
+    const f = this.quadroLimpo(personagem, pose, direcao, quadro), s = f && this.skinDe(personagem); return s ? vestir(f, s, direcao === 'cima') : f;
+  }
+  quadroLimpo(personagem, pose, direcao, quadro) {
     const id = this.idDoPersonagem(personagem);
     if (id === 'narrador') return null;
     const folhaExtra = this.folhaExtra(id);
@@ -368,13 +384,15 @@ function versaoReduzida(sprite, alturaPx) {
 }
 const CACHE = new WeakMap();
 
-function prepararFolhaSprites(imagem) {
+export function prepararFolhaSprites(imagem, preservarAlfa = false) {
   const canvas = novoCanvas(imagem.width, imagem.height);
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(imagem, 0, 0);
   const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const data = pixels.data;
+  // A transparência das peças WebP protege tons roxos do figurino.
+  if (preservarAlfa && data[3] < 16 && data[data.length-1] < 16) return imagem;
   for (let i = 0; i < data.length; i += 4) {
     const r = data[i], g = data[i + 1], b = data[i + 2];
     const magentaPuro = r > 140 && b > 140 && g < 120;

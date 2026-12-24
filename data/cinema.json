@@ -1904,6 +1904,37 @@
      }
     }
    ]
+  },
+  "abre_8": {
+   "id": "abre_8",
+   "titulo": "A Torre do Filipo",
+   "capitulo": 8,
+   "escondida": true,
+   "planos": [
+    {
+     "fundo": "palco_batalha_torre",
+     "de": [
+      0.3,
+      0.5,
+      1.5
+     ],
+     "ate": [
+      0.6,
+      0.42,
+      1.25
+     ],
+     "camera": 5200,
+     "dur": 4200,
+     "sombra": "rgba(4,20,10,.3)",
+     "letreiro": {
+      "acima": "CAPÍTULO 8",
+      "t": "A TORRE DO FILIPO",
+      "y": 0.52,
+      "tam": 44,
+      "em": 450
+     }
+    }
+   ]
   }
  }
 }

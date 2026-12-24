@@ -1,5 +1,5 @@
 // Executor de eventos roteirizados em JSON, sem cenas codificadas no motor.
-import { ITENS, MEMBROS, MAX_GRUPO } from './dados.js?v=29';
+import { ITENS, MEMBROS, MAX_GRUPO } from './dados.js?v=35';
 
 const SONS = { gole_cafe: 'goleCafe', campainha: 'campainha', nargas: 'nargas', miado: 'miado', chave: 'chaveBanheiro', descarga: 'descarga', latido: 'latido', telefone: 'telefone', moeda: 'moeda', equipar: 'tocarSomEquipar', motor: 'motor', vitoria: 'vitoriaBatalha', violao: 'violao', pum: 'pum', mugido: 'mugido', corneta: 'corneta' };
 
@@ -53,6 +53,7 @@ export class ExecutorCutscene {
         case 'batalha': await this.batalha(acao); break;
         case 'minigame': await this.minigame(acao); break;
         case 'loja': await this.jogo.abrirLoja(acao.id); this.travar(); break;
+        case 'torre': await this.jogo.torre?.abrir(acao.tela); this.travar(); break;
         case 'hub': await this.jogo.abrirHub(); this.travar(); break;
         case 'entrar_grupo': await this.entrarNoGrupo(acao.personagem); break;
         default: this.proxima = this.aplicarDireto(acao) || this.proxima;
@@ -224,4 +225,4 @@ export class ExecutorCutscene {
 }
 
 // Estas sempre acontecem, mesmo quando a cena é pulada.
-const OBRIGATORIAS = ['conclusao_capitulo', 'escolha', 'batalha', 'minigame', 'loja', 'hub', 'se', 'sortear', 'entrar_grupo'];
+const OBRIGATORIAS = ['conclusao_capitulo', 'escolha', 'batalha', 'minigame', 'loja', 'hub', 'torre', 'se', 'sortear', 'entrar_grupo'];

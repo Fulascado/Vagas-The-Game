@@ -1,0 +1,96 @@
+{
+ "moradores":{
+  "nair":["Nair",1290,752,"Eu revelo em uma hora. O que vocês contam em casa é por conta de vocês.","Abre os dois olhos, Rodrigo. O desconto por quantidade é nas cópias.","Achou um negativo meu? Tem coisa que só aparece no escuro."],
+  "dito":["Dito",1560,826,"Dois diretos e uma pausa. Meu auxiliar voltou de licença hoje.","Se o boneco cair, conta até dez. Se levantar, me chama.","Naquela foto antiga a guarda de vocês era péssima. Ninguém largava ninguém."],
+  "fiscal":["Cida da Garoa",2600,756,"Embarque pela ponta, desembarque pelo cabo. Guarda-chuva aberto paga dois.","O circular voltou mais cedo. Deu uma volta e sentiu falta do ponto.","Essa foto dá passe de acompanhante. Pra vocês eu solto a catraca."],
+  "valdir":["Valdir",2624,1488,"Pra reconhecer firma, assine aqui. Pra reconhecer voz, assine alto.","Seu eco pediu segunda via. Via.","Declaro autêntica a foto achada. A bagunça eu reconheço de ouvido."],
+  "dora":["Dora",1238,1480,"Conserto amanhã. Se tiver pressa, dá entrada ontem.","Esse relógio atrasa dez minutos por hora. Tô juntando pra tirar férias.","Nem mexi nessa foto que você achou e já voltou um monte de coisa."]
+ },
+ "objetos":[
+  ["bancoV","banco",1142,762,"Banco de cinco","Reservado pra quem ainda vem. Pode sentar enquanto isso."],
+  ["placaV","placa",951,814,"Treino gratuito","A primeira pancada é por conta da casa. As demais são por conta do boneco."],
+  ["saco","alvo",1668,785,"Golpear o X",""],
+  ["armario","caixa",1880,804,"Armário","Faltam dois dígitos. Consulte o bilhete no Terminal e a certidão no Cartório."],
+  ["bilhete","placa",2806,780,"Bilhete furado","Armário da praça • A dezena é o número da única plataforma coberta."],
+  ["sombrinha","chuva",2455,745,"Sombrinha roxa","Achados e perdidos • Veio sozinha. Acompanhantes aguardem a próxima chuva."],
+  ["vias","placa",2830,1510,"Certidão","Armário da praça • A unidade é o total de vias deste documento. Uma original e seis cópias."],
+  ["telefoneV","orelhao",2402,1480,"Orelhão","Fale depois do sinal. Antes do sinal a conversa é particular do aparelho."],
+  ["pontoV","caixa",1422,1506,"Bater o ponto","Quem chegar antes do próprio atraso deverá aguardar lá fora."],
+  ["fotoVelha","carta",427,409,"Envelope",""],
+  ["mercado","placa",2065,751,"Dogão da madrugada",""],
+  ["ringue","placa",1786,1498,"Desafio de rua",""],
+  ["relato","placa",2130,1460,"Aviso da feira","Feira do rolo • Aceita-se troca de relógio parado por tempo livre."],
+  ["dica","placa",530,790,"Bilhete da Nair","Perdi um envelope no beco atrás da padaria do lado oeste. Se achar, não dobre a turma."],
+  ["mirante","banco",3294,1900,"Banco da saudade","O banco é de dois. A saudade senta no meio."],
+  ["caixaV","placa",1880,1254,"Achados do dia","Devolvo a segunda-feira a quem provar que é dono."]
+ ],
+ "placas":{"placaV":"TREINO","bilhete":"BILHETE","vias":"CERTIDÃO","relato":"FEIRA","dica":"PROCURA-SE","caixaV":"ACHADOS","cidade":"MAPA","saida":"AV. OZ","bus":"PLATAFORMA 2","armario":"??","pontoV":"03:17","mercado":"DOGÃO","ringue":"RINGUE"},
+ "requisitos":["pradola","lusga","zelington"],
+ "passos":[
+  {"id":"nair","meta":"Fale com Nair na Foto Firme","falas":[
+   "nair|Chegaram as cinco cópias daquela foto de vocês. O problema é que só saíram quatro.",
+   "rodrigo|Eu, o Lusga, o Pradoca e o Zelington. Sumiu um dos nossos.",
+   "cinegrafista|Eu tirei a foto. Posso mostrar de onde.",
+   "rodrigo|Fica com a câmera e vem comigo. Você é a única testemunha.",
+   "nair|Na beiradinha saiu uma sombrinha com placa de ônibus. A Cida fiscaliza essas lá no Terminal.",
+   "rodrigo|Vou mandar no grupo. Ninguém vai embora faltando um."
+  ]},
+  {"id":"fiscal","meta":"Procure Cida no Terminal da Garoa","falas":[
+   "fiscal|Pra abrir ocorrência, preciso da linha, do horário e da cor do cabo.",
+   "rodrigo|O rapaz tem cabo?",
+   "fiscal|O passageiro que me interessa desceu pingando e tem dezesseis varetas.",
+   "cinegrafista|Ampliação da vitrine. A sombrinha tá em cima da minha cabeça.",
+   "fiscal|É a roxa ali na fila. Pode interrogar sem abrir."
+  ]},
+  {"id":"sombrinha","meta":"Examine a sombrinha roxa","falas":[
+   "narrador|Etiqueta de bagagem • Uma câmera, um tripé e um sujeito que disse “eu tiro”.",
+   "cinegrafista|Meu adesivo no cabo. Dez segundos de detalhe, por garantia.",
+   "rodrigo|Poh, mermão... roubaram teu adesivo também?",
+   "lusga|Deixa eu ouvir a gravação de novo. Bem no fim.",
+   "narrador|… eu tiro. Tiro… iro…",
+   "lusga|Conheço essa acústica. Registrei três términos no Cartório do Eco."
+  ]},
+  {"id":"valdir","meta":"Leve a gravação ao Cartório do Eco","falas":[
+   "valdir|Três declarações de mesmo teor. Vou cobrar pelas três.",
+   "rodrigo|É um cara só.",
+   "valdir|Defiro o recurso. Repita a frase original no orelhão ao lado.",
+   "cinegrafista|Posso fazer de novo. A voz ainda é minha."
+  ]},
+  {"id":"telefoneV","meta":"Reproduza a frase no orelhão","falas":["narrador|Após o sinal, repita o que disse o sujeito atrás da câmera."],
+   "pergunta":"O que ficou gravado na alça?","opcoes":["Eu saio.","Eu fico.","Eu tiro."],"certa":2,"erro":"Voz não confere. A etiqueta diz “eu tiro”.",
+   "fim":["cinegrafista|Eu tiro.","narrador|Voz idêntica à da testemunha. Testemunha dispensada por excesso de semelhança.","rodrigo|É teu irmão.","cinegrafista|Plano fechado no meu rosto. Sou filho único.","valdir|Dou fé que o ausente estava presente. A prova tá numa fita que só roda amanhã.","zelington|Minha TV tem essa entrada. Leva na oficina da Dora que eu explico por áudio."]},
+  {"id":"dora","meta":"Mostre a fita à Dora, na Oficina do Amanhã","falas":[
+   "dora|Essa fita veio do futuro. Olha a data de devolução.",
+   "zelington|Isso é a garantia, Dora.",
+   "dora|Então já veio vencida. Vou passar na parede.",
+   "narrador|Quatro amigos no banco. No vidro da padaria, um quinto segura a câmera.",
+   "cinegrafista|Pausa nesse de boné, segurando a minha câmera. Sou eu.",
+   "rodrigo|A gente sentou do lado errado do vidro.",
+   "pradola|(clic) Rodrigo, conta de novo. Inclui o rapaz que tá falando com você. (clic)",
+   "rodrigo|Um, dois, três, quatro... com ele dá cinco.",
+   "cinegrafista|Mantém o plano.",
+   "rodrigo|Vamos chamar ele pra vaga do cara.",
+   "cinegrafista|Pode cortar. Eu aceito.",
+   "dora|Tenho um disparador de dez segundos. Falta tirar os dez segundos do relógio de ponto."
+  ]},
+  {"id":"pontoV","meta":"Peça dez segundos ao relógio","falas":["narrador|Saldo de dez segundos extras. Uso restrito a casos de extrema necessidade.","rodrigo|É pra caber um amigo."],
+   "pergunta":"Quem precisa de tempo pra sentar?","opcoes":["O Cinegrafista","O relógio","O banco"],"certa":0,"erro":"Objeto sem vínculo de amizade. Indique quem tá filmando.",
+   "fim":["narrador|Crédito transferido. Prazo de utilização de ontem até ontem.","dora|Adiantei um dia. Leva pro Dito destravar a mola na praça."]},
+  {"id":"dito","meta":"Leve a mola ao Dito na praça","falas":["dito|A mola tá com medo de apanhar. Prendi no colete do meu auxiliar.","rodrigo|Ele concordou?","dito|O X é a assinatura dele. Três golpes bem ali."]},
+  {"id":"saco","meta":"Acerte o X três vezes","falas":["dito|A mola soltou. Meu auxiliar pediu as contas.","rodrigo|Avisa a turma que o banco é o mesmo.","pradola|(clic) Tô saindo. Vou levar as laranjas. (clic)","lusga|Vou pegar o violão.","zelington|Ir sem a TV vai ser um trampo difícil. Já tô indo."]},
+  {"id":"bancoV","meta":"Reúna a turma no banco da Foto Firme","falas":[
+   "narrador|Pouco depois, Lusga, Pradoca e Zelington se juntam ao Rodrigo no banco.",
+   "nair|Achei o quinto na primeira foto. Era só virar.",
+   "narrador|No verso • Foto de nós cinco, tirada por mim. Se der, me põe junto na próxima.",
+   "rodrigo|A letra é igual à do rapaz aqui.",
+   "cinegrafista|Tripé firme. Dez segundos de plano fixo.",
+   "lusga|Se eu puxar um acorde dá tempo de cantar a primeira parte.",
+   "pradola|(clic) Dá tempo de não cantar também. (clic)",
+   "zelington|Senta aqui no meio. A TV eu deixo no chão.",
+   "cinegrafista|Eu nunca sei onde pôr a mão.",
+   "rodrigo|Poh, mermão... põe no meu ombro.",
+   "nair|Cinco na foto. Quer quantas cópias?",
+   "rodrigo|Seis. Vai que o outro volta."
+  ]}
+ ]
+}

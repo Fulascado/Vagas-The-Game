@@ -1,0 +1,2297 @@
+{
+ "id": 8,
+ "titulo": "A Torre do Filipo",
+ "initialScene": "overworld",
+ "fimFlag": "filipoVencido",
+ "torre": {
+  "camera": [
+   {
+    "acao": "fala",
+    "personagem": "cinegrafista",
+    "texto": "(abaixa a câmera e coloca no chão, devagar) Eu queria dizer uma coisa.",
+    "expressao": "camera_focado"
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Poh, mermão... ele FALA olhando pra gente?",
+    "expressao": "confuso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cinegrafista",
+    "texto": "Eu filmei sete capítulos de vocês apanhando. De um ângulo ótimo.",
+    "expressao": "camera_gravando"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cinegrafista",
+    "texto": "Aí eu pensei: o filme acabou. Eu não sou mais equipe técnica. Eu também posso bater em alguém.",
+    "expressao": "camera_rindo"
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "E quem vai segurar a câmera?",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cinegrafista",
+    "texto": "Tripé.",
+    "expressao": "camera_focado"
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "...Tinha TRIPÉ esse tempo todo?!",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cinegrafista",
+    "texto": "Eu gostava do passeio.",
+    "expressao": "camera_rindo"
+   },
+   {
+    "acao": "entrar_grupo",
+    "personagem": "cinegrafista"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Se ele for no grupo, ocupa vaga e apanha como todo mundo. Se ficar de fora, continua filmando e ajudando de graça. A troca é na mesa de leitura."
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "E eu preguei um quadro novo ali na parede: as minhas provas. Cada uma dá uma coisa que só existe nela."
+   },
+   {
+    "acao": "aviso",
+    "texto": "Novo: 📋 Provas do Cleitovisque, na parede à esquerda da escada"
+   }
+  ],
+  "noite": [
+   {
+    "acao": "fade_texto",
+    "texto": "ONZE DA NOITE",
+    "duracao": 1100
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "(de pijama, com uma vela) Vocês sobem de noite? Ninguém sobe de noite."
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "De noite a torre muda de lugar. O andar 1 já bate como o 5. Cada andar tem duas regras. E os bichos... os bichos dormem mal."
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Cena noturna! Isso é caro, hein? Olha essa lua.",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "A lua está DENTRO da torre, Gordão.",
+    "expressao": "octaviano_nervoso"
+   }
+  ],
+  "filipoNoite": [
+   {
+    "acao": "musica",
+    "cena": "boss"
+   },
+   {
+    "acao": "fala",
+    "personagem": "narrador",
+    "texto": "O trono está aceso. O Filipo anda em círculos, de olheira, falando com uma planilha.",
+    "nome": "Narrador"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Vocês sabem que HORAS são?!"
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Hora do rush, mermão!",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Eu não durmo desde o boleto! O Dono dobrou o aluguel! Então eu assinei uma coisa..."
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "Você LEU a coisa?",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Ninguém lê a coisa! QUE COMECE A CENA NOTURNA!"
+   }
+  ],
+  "noiteVitoria": [
+   {
+    "acao": "som",
+    "nome": "vitoria"
+   },
+   {
+    "acao": "fala",
+    "personagem": "narrador",
+    "texto": "A cartola rola pela escada. O contrato rasga sozinho, da cláusula 1 à cláusula 9.",
+    "nome": "Narrador"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Acabou... (senta no chão) eu posso dormir?"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Pode. Mas é proibido dormir na biblioteca."
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "E no trono?"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "O trono é meu. Eu te emprestei em 2011."
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Reviravolta! Eu NÃO vi essa vindo!",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "narrador",
+    "texto": "Lá em cima, atrás da última porta, alguém arrasta uma cadeira. O Dono da Torre continua acordado.",
+    "nome": "Narrador"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "O contrato era com ele. Um dia vocês vão ter que conversar. Com pancada, que é o idioma dele."
+   }
+  ],
+  "noiteDeNovo": [
+   {
+    "acao": "som",
+    "nome": "vitoria"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Eu assinei DE NOVO. Tinha brinde."
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "(suspira) Vou começar a cobrar por contrato rasgado."
+   }
+  ],
+  "provasFim": [
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Oito provas. (fecha o caderno) Eu fiz oito porque achei que ninguém ia passar da terceira."
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Todas gravadas, né?",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cinegrafista",
+    "texto": "Todas. Em uma eu esqueci de tirar a tampa da lente.",
+    "expressao": "camera_tedio"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Podem repetir quando quiserem. O prêmio não volta, mas eu dou umas folhas. Folha eu tenho."
+   }
+  ],
+  "primeira": [
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Primeira subida. Um conselho: olhem a porta antes de entrar. Ela conta quem está do outro lado."
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "E leiam um livro. Um só. Em biblioteca de verdade, ninguém sai de mãos vazias."
+   }
+  ],
+  "andar1": [
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Voltaram! (risca um nome do caderno) Eu tinha apostado contra."
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Muito realista a pancada, viu? Até doeu.",
+    "expressao": "confuso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Guardem no baú o que quiserem ver de novo."
+   }
+  ],
+  "andar5": [
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "O quinto andar! Ninguém passava do quinto desde a Dona Zica, e ela só queria a caixa-d’água."
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Pronto: a partir de agora o elevador também para no 6. Podem começar de lá, se quiserem."
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "(voz no alto-falante) EU OUVI ISSO! VOU SUBIR O PREÇO DO CONDOMÍNIO!"
+   }
+  ],
+  "dono": [
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "(derruba a caneca) Vocês viram o DONO? E voltaram andando?"
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "Aquele de cartola? Ele atravessou a parede para cobrar!",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Ótimo figurante. Entrou na deixa certinha.",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Ele não esquece. Mas também não sara: cada pancada que vocês dão nele fica nele. Hoje, amanhã, mês que vem."
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Um dia, se juntarem pancada suficiente... (olha para os lados) eu não falei nada."
+   }
+  ],
+  "queda_1": [
+   {
+    "acao": "fala",
+    "personagem": "narrador",
+    "texto": "A porta do elevador abre. O grupo sai empilhado.",
+    "nome": "Narrador"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Andar por andar. Ninguém sobe de primeira."
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Corta! Vamos gravar de novo. Eu errei a marca.",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "GORDÃO, A GENTE QUASE MORREU.",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Com as folhas que sobraram, passem no meu balcão. Aula de reforço vale para sempre."
+   }
+  ],
+  "queda_2": [
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "De novo? (carimba) O que estava no baú continua no baú. O resto virou adubo."
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Tem muito figurante nesse andar. Vou falar com o diretor.",
+    "expressao": "bravo"
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "Eu não sou o diretor DISSO.",
+    "expressao": "octaviano_nervoso"
+   }
+  ],
+  "queda_3": [
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Uma dica de quem lê muito: planta odeia fogo, e quem brota de novo não brota queimando."
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Decorei minha fala. Agora vai.",
+    "expressao": "convencido"
+   }
+  ],
+  "filipo": [
+   {
+    "acao": "musica",
+    "cena": "boss"
+   },
+   {
+    "acao": "fala",
+    "personagem": "narrador",
+    "texto": "Último andar. O teto é uma folha só. No trono, um homem de capa verde come uma salada sem tempero.",
+    "nome": "Narrador"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Vocês... subiram... TUDO?"
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Boa noite. É aqui a cena final?",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "EU SOU O CAOS! Eu fiz esta torre brotar com a FORÇA DO PENSAMENTO! E ADUBO!"
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "O figurino está ótimo. Isso é cetim?",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "...É cetim. (se ajeita) MAS EU VOU MATAR GERAL!"
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "Ele falou sério de novo, Gordão! ELE FALA SÉRIO!",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "QUE COMECE O ÚLTIMO DESAFIO!"
+   }
+  ],
+  "filipoDeNovo": [
+   {
+    "acao": "musica",
+    "cena": "boss"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "VOCÊS DE NOVO?! Eu acabei de replantar o trono!"
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Take dois, mermão!",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Eu mudei os decretos! Agora vai ser DIFERENTE!"
+   }
+  ],
+  "vitoria": [
+   {
+    "acao": "som",
+    "nome": "vitoria"
+   },
+   {
+    "acao": "fala",
+    "personagem": "narrador",
+    "texto": "A coroa cai. Quica três vezes. Vira muda.",
+    "nome": "Narrador"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Está bem. Está BEM! Vocês venceram. Ninguém morre."
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "(baixinho) Eu fiz teste para o filme de vocês, sabia? Para Rei."
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "...Você era o candidato do cetim.",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Você deu o papel para o seu CONTADOR!"
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "Ele tinha coroa própria!",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Eu achei a sua atuação excelente, Filipo. Acreditei em tudo.",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "...Acreditou?"
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Em TUDO.",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "narrador",
+    "texto": "O Filipo chora. É um choro verde. O Cleitovisque entrega um lenço e uma multa por onze livros.",
+    "nome": "Narrador"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Agora, o detalhe. A escada continua subindo."
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Ah, isso não é meu. Eu só ALUGO do décimo para baixo."
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "E quem é o dono?",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Nunca vi. Ele manda o boleto pela janela."
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Parte dois, mermão! PARTE DOIS!",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "premio",
+    "contos": 600
+   },
+   {
+    "acao": "aviso",
+    "texto": "A torre agora não tem fim. Até que andar vocês chegam?"
+   }
+  ],
+  "vitoriaDeNovo": [
+   {
+    "acao": "som",
+    "nome": "vitoria"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Perdi. De novo. Eu vou pedir para mudar o nome para “Rei da Verde, Interino”."
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "A escada continua. Se quiserem parar aqui, o baú está aberto."
+   }
+  ]
+ },
+ "conclusao": {
+  "final": true,
+  "chamada": "O caos foi multado",
+  "titulo": "A TORRE DO FILIPO",
+  "amigos": "5 de 5, e um rei demitido",
+  "rotuloPista": "Crítica do Gordão",
+  "pista": "Melhor filme que ele já viu. Não era filme."
+ },
+ "abertura": [
+  {
+   "acao": "cinema",
+   "id": "abre_8"
+  },
+  {
+   "acao": "fala",
+   "personagem": "narrador",
+   "texto": "Três semanas depois da premiação. O Gordão usa a estatueta para segurar a porta do banheiro.",
+   "nome": "Narrador"
+  },
+  {
+   "acao": "fala",
+   "personagem": "rodrigo",
+   "texto": "Poh, mermão... a minha mulher me explicou ontem. Com desenho. Era tudo um FILME!",
+   "expressao": "convencido"
+  },
+  {
+   "acao": "fala",
+   "personagem": "octaviano",
+   "texto": "(cai de joelhos) FINALMENTE! Sete capítulos! SETE!",
+   "expressao": "octaviano_rindo"
+  },
+  {
+   "acao": "fala",
+   "personagem": "rodrigo",
+   "texto": "Então agora ninguém me engana mais. Tudo que acontecer daqui para a frente é filme. Entendi o esquema.",
+   "expressao": "convencido"
+  },
+  {
+   "acao": "fala",
+   "personagem": "octaviano",
+   "texto": "Não, Gordão, agora ACABOU. Agora é vida normal.",
+   "expressao": "octaviano_nervoso"
+  },
+  {
+   "acao": "som",
+   "nome": "motor"
+  },
+  {
+   "acao": "tremer_tela",
+   "duracao": 900
+  },
+  {
+   "acao": "fala",
+   "personagem": "cinegrafista",
+   "texto": "(abaixa a câmera) Isso não estava no roteiro.",
+   "expressao": "camera_tedio"
+  },
+  {
+   "acao": "fala",
+   "personagem": "octaviano",
+   "texto": "Não tem roteiro. ACABOU o roteiro.",
+   "expressao": "octaviano_nervoso"
+  },
+  {
+   "acao": "som",
+   "nome": "portao"
+  },
+  {
+   "acao": "set_flag",
+   "chave": "torreNasceu",
+   "valor": true
+  },
+  {
+   "acao": "tremer_tela",
+   "duracao": 2800
+  },
+  {
+   "acao": "fala",
+   "personagem": "narrador",
+   "texto": "No Sul da cidade, o chão abre. Uma torre sobe da terra, com janela, com trepadeira e com cara de poucos amigos.",
+   "nome": "Narrador"
+  },
+  {
+   "acao": "fala",
+   "personagem": "filipo",
+   "texto": "MORTAIS DE OSASCO! EU SOU O LORDE DO CAOS! EU SOU FILIPO! O REI DA VERDE!"
+  },
+  {
+   "acao": "fala",
+   "personagem": "rodrigo",
+   "texto": "Da verde o quê?",
+   "expressao": "confuso"
+  },
+  {
+   "acao": "fala",
+   "personagem": "filipo",
+   "texto": "DA VERDE!"
+  },
+  {
+   "acao": "fala",
+   "personagem": "rodrigo",
+   "texto": "Verde é cor, mermão. Rei de cor não tem.",
+   "expressao": "confuso"
+  },
+  {
+   "acao": "fala",
+   "personagem": "filipo",
+   "texto": "SILÊNCIO! A minha torre tem desafios. Se ninguém vencer os meus desafios... EU VOU MATAR GERAL!"
+  },
+  {
+   "acao": "fala",
+   "personagem": "narrador",
+   "texto": "Silêncio na rua. Um cachorro atravessa. Uma alface rola no asfalto, sozinha.",
+   "nome": "Narrador"
+  },
+  {
+   "acao": "fala",
+   "personagem": "octaviano",
+   "texto": "Gordão. Presta atenção. Isso NÃO É MEU. Eu não contratei esse homem.",
+   "expressao": "octaviano_nervoso"
+  },
+  {
+   "acao": "fala",
+   "personagem": "rodrigo",
+   "texto": "(pisca para ele) Claro que não, mermão. “Não é meu.” Que efeito especial bom, hein?",
+   "expressao": "convencido"
+  },
+  {
+   "acao": "fala",
+   "personagem": "octaviano",
+   "texto": "É SÉRIO! ELE VAI MATAR GERAL!",
+   "expressao": "octaviano_nervoso"
+  },
+  {
+   "acao": "fala",
+   "personagem": "rodrigo",
+   "texto": "Matar geral! Que falazinha boa. Quem escreveu?",
+   "expressao": "convencido"
+  },
+  {
+   "acao": "fala",
+   "personagem": "cinegrafista",
+   "texto": "Ele passou o filme inteiro achando que era verdade. Agora que é verdade, ele acha que é filme.",
+   "expressao": "camera_focado"
+  },
+  {
+   "acao": "fala",
+   "personagem": "rodrigo",
+   "texto": "Bora lá gravar essa cena. A torre fica no Sul do mapa.",
+   "expressao": "convencido"
+  },
+  {
+   "acao": "aviso",
+   "texto": "A torre nasceu! Desça até o Sul do mapa."
+  }
+ ],
+ "personagens": {
+  "filipo": {
+   "name": "Filipo",
+   "spriteId": "filipo",
+   "faceId": "filipo",
+   "palette": "filipo"
+  },
+  "cleitovisque": {
+   "name": "Cleitovisque",
+   "spriteId": "cleitovisque",
+   "faceId": "cleitovisque",
+   "palette": "cleitovisque"
+  },
+  "muda_brava": {
+   "name": "Muda Brava",
+   "spriteId": "muda_brava",
+   "faceId": "muda_brava",
+   "palette": "muda_brava"
+  },
+  "vaso": {
+   "name": "Golem de Vaso",
+   "spriteId": "vaso",
+   "faceId": "vaso",
+   "palette": "vaso"
+  }
+ },
+ "dialogoPaleta": {
+  "filipo": {
+   "nome": "#b4f58a",
+   "borda": "#3f9a4a",
+   "texto": "#ffffff",
+   "destaque": "#b4f58a"
+  },
+  "cleitovisque": {
+   "nome": "#f0c8e4",
+   "borda": "#8a4a78",
+   "texto": "#ffffff",
+   "destaque": "#f0c8e4"
+  },
+  "muda_brava": {
+   "nome": "#b4f58a",
+   "borda": "#3f9a4a",
+   "texto": "#ffffff",
+   "destaque": "#b4f58a"
+  },
+  "vaso": {
+   "nome": "#ffc9a0",
+   "borda": "#b0683e",
+   "texto": "#ffffff",
+   "destaque": "#ffc9a0"
+  }
+ },
+ "eventos": [],
+ "cenas": {
+  "overworld": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ],
+   "mapa": {
+    "remendos": [
+     {
+      "id": "torre_mapa",
+      "arte": "torre_mapa",
+      "flag": "torreNasceu",
+      "x": 0.4828,
+      "y": 0.499,
+      "w": 0.0969,
+      "h": 0.4935,
+      "base": 0.985,
+      "sobe": 2600
+     }
+    ],
+    "props": [
+     {
+      "id": "torre",
+      "name": "Torre do Filipo",
+      "x": 0.4583,
+      "y": 0.905,
+      "node": true,
+      "alcance": 80,
+      "radius": 34,
+      "interactable": true,
+      "label": "Entrar na torre",
+      "status": "liberado",
+      "statusLabel": "cresceu ontem",
+      "icone": "🌿",
+      "dialogue": "",
+      "requerFlag": "torreNasceu",
+      "acaoCutscene": [
+       {
+        "acao": "fade_texto",
+        "texto": "TORRE DO FILIPO",
+        "duracao": 600
+       },
+       {
+        "acao": "trocar_cena",
+        "cena": "biblioteca"
+       }
+      ],
+      "situacoes": [
+       {
+        "requer": [
+         "filipoVencido"
+        ],
+        "statusLabel": "sem fim ♾️"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "casa": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "avenida": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "oz_interior": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "fundos_oz": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "augusta": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "calcadao": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "avenida_arena": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "five_kings": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "arena": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "bar_country": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "shopping": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "casarao_fachada": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "casarao_salao": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "casarao_andar": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "centro": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "galeria": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "hotline": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "laje": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "braulios": {
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ]
+  },
+  "biblioteca": {
+   "titulo": "Biblioteca do Cleitovisque",
+   "musica": "memoria",
+   "fundo": "./assets/biblioteca.png",
+   "palcoBatalha": "./assets/palco_batalha_torre.png",
+   "fitMap": true,
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ],
+   "mapa": {
+    "walkableRegions": [
+     {
+      "x": 0.079,
+      "y": 0.34,
+      "w": 0.842,
+      "h": 0.575
+     }
+    ],
+    "colliders": [
+     {
+      "id": "parede",
+      "x": 0.0781,
+      "y": 0.0556,
+      "w": 0.8438,
+      "h": 0.2889
+     },
+     {
+      "id": "esq",
+      "x": 0.0521,
+      "y": 0.0556,
+      "w": 0.0271,
+      "h": 0.8796
+     },
+     {
+      "id": "dir",
+      "x": 0.9208,
+      "y": 0.0556,
+      "w": 0.0271,
+      "h": 0.8796
+     },
+     {
+      "id": "baixo_e",
+      "x": 0.0781,
+      "y": 0.9056,
+      "w": 0.376,
+      "h": 0.0296
+     },
+     {
+      "id": "baixo_d",
+      "x": 0.5458,
+      "y": 0.9056,
+      "w": 0.376,
+      "h": 0.0296
+     },
+     {
+      "id": "balcao",
+      "x": 0.625,
+      "y": 0.4749,
+      "w": 0.1882,
+      "h": 0.0741
+     },
+     {
+      "id": "bau",
+      "x": 0.1471,
+      "y": 0.5353,
+      "w": 0.114,
+      "h": 0.0673
+     },
+     {
+      "id": "achados",
+      "x": 0.8096,
+      "y": 0.7443,
+      "w": 0.1007,
+      "h": 0.0714
+     },
+     {
+      "id": "mesa",
+      "x": 0.1721,
+      "y": 0.7958,
+      "w": 0.1206,
+      "h": 0.0591
+     },
+     {
+      "id": "vaso_230",
+      "x": 0.0846,
+      "y": 0.401,
+      "w": 0.0713,
+      "h": 0.0408
+     },
+     {
+      "id": "vaso_1700",
+      "x": 0.85,
+      "y": 0.401,
+      "w": 0.0713,
+      "h": 0.0408
+     }
+    ],
+    "frente": [
+     {
+      "id": "balcao",
+      "base": 0.545,
+      "pontos": [
+       [
+        0.8007,
+        0.3712
+       ],
+       [
+        0.7897,
+        0.3843
+       ],
+       [
+        0.7772,
+        0.3725
+       ],
+       [
+        0.7868,
+        0.4039
+       ],
+       [
+        0.786,
+        0.4065
+       ],
+       [
+        0.7801,
+        0.4065
+       ],
+       [
+        0.7794,
+        0.434
+       ],
+       [
+        0.7684,
+        0.4327
+       ],
+       [
+        0.7699,
+        0.4275
+       ],
+       [
+        0.7699,
+        0.4157
+       ],
+       [
+        0.7684,
+        0.4105
+       ],
+       [
+        0.7625,
+        0.4026
+       ],
+       [
+        0.7566,
+        0.4026
+       ],
+       [
+        0.7507,
+        0.4105
+       ],
+       [
+        0.7493,
+        0.4157
+       ],
+       [
+        0.75,
+        0.434
+       ],
+       [
+        0.6838,
+        0.434
+       ],
+       [
+        0.6831,
+        0.417
+       ],
+       [
+        0.6809,
+        0.4157
+       ],
+       [
+        0.6809,
+        0.4026
+       ],
+       [
+        0.6787,
+        0.4013
+       ],
+       [
+        0.6787,
+        0.3882
+       ],
+       [
+        0.6765,
+        0.3869
+       ],
+       [
+        0.6765,
+        0.3725
+       ],
+       [
+        0.6449,
+        0.3725
+       ],
+       [
+        0.6434,
+        0.4013
+       ],
+       [
+        0.6412,
+        0.4026
+       ],
+       [
+        0.6412,
+        0.4157
+       ],
+       [
+        0.6397,
+        0.417
+       ],
+       [
+        0.6397,
+        0.4327
+       ],
+       [
+        0.6243,
+        0.434
+       ],
+       [
+        0.6243,
+        0.4824
+       ],
+       [
+        0.6294,
+        0.4837
+       ],
+       [
+        0.6294,
+        0.549
+       ],
+       [
+        0.8081,
+        0.549
+       ],
+       [
+        0.8081,
+        0.4837
+       ],
+       [
+        0.8132,
+        0.4824
+       ],
+       [
+        0.8132,
+        0.434
+       ],
+       [
+        0.7985,
+        0.434
+       ],
+       [
+        0.7978,
+        0.4065
+       ],
+       [
+        0.7912,
+        0.4052
+       ]
+      ]
+     },
+     {
+      "id": "bau",
+      "base": 0.5986,
+      "pontos": [
+       [
+        0.1493,
+        0.4771
+       ],
+       [
+        0.1493,
+        0.4797
+       ],
+       [
+        0.1522,
+        0.4837
+       ],
+       [
+        0.1588,
+        0.4863
+       ],
+       [
+        0.1559,
+        0.515
+       ],
+       [
+        0.1529,
+        0.515
+       ],
+       [
+        0.1463,
+        0.5216
+       ],
+       [
+        0.1463,
+        0.5242
+       ],
+       [
+        0.1493,
+        0.5281
+       ],
+       [
+        0.1551,
+        0.5307
+       ],
+       [
+        0.1551,
+        0.5582
+       ],
+       [
+        0.1471,
+        0.566
+       ],
+       [
+        0.1478,
+        0.5699
+       ],
+       [
+        0.1551,
+        0.5765
+       ],
+       [
+        0.1551,
+        0.6026
+       ],
+       [
+        0.261,
+        0.6026
+       ],
+       [
+        0.261,
+        0.5176
+       ],
+       [
+        0.2529,
+        0.4667
+       ],
+       [
+        0.164,
+        0.4667
+       ],
+       [
+        0.1625,
+        0.4706
+       ],
+       [
+        0.1603,
+        0.4706
+       ],
+       [
+        0.1596,
+        0.4745
+       ],
+       [
+        0.1559,
+        0.4706
+       ]
+      ]
+     },
+     {
+      "id": "achados",
+      "base": 0.8117,
+      "pontos": [
+       [
+        0.825,
+        0.5595
+       ],
+       [
+        0.8243,
+        0.5817
+       ],
+       [
+        0.8088,
+        0.5817
+       ],
+       [
+        0.8088,
+        0.6
+       ],
+       [
+        0.8118,
+        0.6013
+       ],
+       [
+        0.8118,
+        0.8157
+       ],
+       [
+        0.9066,
+        0.8157
+       ],
+       [
+        0.9066,
+        0.6013
+       ],
+       [
+        0.9103,
+        0.6
+       ],
+       [
+        0.9103,
+        0.5817
+       ],
+       [
+        0.8941,
+        0.5817
+       ],
+       [
+        0.8934,
+        0.5595
+       ]
+      ]
+     },
+     {
+      "id": "mesa",
+      "base": 0.8509,
+      "pontos": [
+       [
+        0.1713,
+        0.7582
+       ],
+       [
+        0.1713,
+        0.7686
+       ],
+       [
+        0.1735,
+        0.7765
+       ],
+       [
+        0.1838,
+        0.7908
+       ],
+       [
+        0.2007,
+        0.8013
+       ],
+       [
+        0.2206,
+        0.8052
+       ],
+       [
+        0.2235,
+        0.8078
+       ],
+       [
+        0.2235,
+        0.8288
+       ],
+       [
+        0.2125,
+        0.8327
+       ],
+       [
+        0.2074,
+        0.8392
+       ],
+       [
+        0.2074,
+        0.8444
+       ],
+       [
+        0.2096,
+        0.8484
+       ],
+       [
+        0.2235,
+        0.8549
+       ],
+       [
+        0.2397,
+        0.8549
+       ],
+       [
+        0.2537,
+        0.8484
+       ],
+       [
+        0.2559,
+        0.8444
+       ],
+       [
+        0.2559,
+        0.8392
+       ],
+       [
+        0.2537,
+        0.8353
+       ],
+       [
+        0.2404,
+        0.8288
+       ],
+       [
+        0.2404,
+        0.8078
+       ],
+       [
+        0.2434,
+        0.8052
+       ],
+       [
+        0.2632,
+        0.8013
+       ],
+       [
+        0.2787,
+        0.7922
+       ],
+       [
+        0.286,
+        0.7843
+       ],
+       [
+        0.2926,
+        0.7686
+       ],
+       [
+        0.2926,
+        0.7582
+       ],
+       [
+        0.2904,
+        0.7503
+       ],
+       [
+        0.2801,
+        0.7359
+       ],
+       [
+        0.2559,
+        0.7229
+       ],
+       [
+        0.2331,
+        0.7203
+       ],
+       [
+        0.2301,
+        0.7163
+       ],
+       [
+        0.2301,
+        0.7059
+       ],
+       [
+        0.1919,
+        0.7059
+       ],
+       [
+        0.1919,
+        0.7294
+       ],
+       [
+        0.1779,
+        0.7425
+       ]
+      ]
+     },
+     {
+      "id": "vaso_230",
+      "base": 0.4378,
+      "pontos": [
+       [
+        0.1191,
+        0.3046
+       ],
+       [
+        0.1147,
+        0.3425
+       ],
+       [
+        0.1147,
+        0.3608
+       ],
+       [
+        0.1118,
+        0.3464
+       ],
+       [
+        0.1037,
+        0.3268
+       ],
+       [
+        0.1022,
+        0.3268
+       ],
+       [
+        0.1022,
+        0.3477
+       ],
+       [
+        0.1074,
+        0.3634
+       ],
+       [
+        0.1066,
+        0.366
+       ],
+       [
+        0.0985,
+        0.349
+       ],
+       [
+        0.0934,
+        0.3503
+       ],
+       [
+        0.089,
+        0.3451
+       ],
+       [
+        0.0838,
+        0.3503
+       ],
+       [
+        0.0838,
+        0.3529
+       ],
+       [
+        0.0912,
+        0.3516
+       ],
+       [
+        0.1147,
+        0.3922
+       ],
+       [
+        0.1022,
+        0.3935
+       ],
+       [
+        0.1074,
+        0.4418
+       ],
+       [
+        0.1316,
+        0.4418
+       ],
+       [
+        0.1375,
+        0.3935
+       ],
+       [
+        0.1257,
+        0.3922
+       ],
+       [
+        0.1471,
+        0.3569
+       ],
+       [
+        0.1522,
+        0.3516
+       ],
+       [
+        0.1522,
+        0.349
+       ],
+       [
+        0.1412,
+        0.3451
+       ],
+       [
+        0.1382,
+        0.3516
+       ],
+       [
+        0.1375,
+        0.3268
+       ],
+       [
+        0.136,
+        0.3268
+       ],
+       [
+        0.1272,
+        0.3451
+       ],
+       [
+        0.1257,
+        0.3529
+       ],
+       [
+        0.1206,
+        0.3046
+       ]
+      ]
+     },
+     {
+      "id": "vaso_1700",
+      "base": 0.4378,
+      "pontos": [
+       [
+        0.8846,
+        0.3046
+       ],
+       [
+        0.8801,
+        0.3425
+       ],
+       [
+        0.8801,
+        0.3608
+       ],
+       [
+        0.8772,
+        0.3464
+       ],
+       [
+        0.8699,
+        0.3281
+       ],
+       [
+        0.8676,
+        0.3268
+       ],
+       [
+        0.8684,
+        0.3477
+       ],
+       [
+        0.875,
+        0.3686
+       ],
+       [
+        0.8743,
+        0.3712
+       ],
+       [
+        0.864,
+        0.349
+       ],
+       [
+        0.8588,
+        0.3503
+       ],
+       [
+        0.8544,
+        0.3451
+       ],
+       [
+        0.8493,
+        0.3503
+       ],
+       [
+        0.8493,
+        0.3529
+       ],
+       [
+        0.8566,
+        0.3516
+       ],
+       [
+        0.8801,
+        0.3922
+       ],
+       [
+        0.8684,
+        0.3935
+       ],
+       [
+        0.8735,
+        0.4418
+       ],
+       [
+        0.8978,
+        0.4418
+       ],
+       [
+        0.9029,
+        0.3935
+       ],
+       [
+        0.8912,
+        0.3922
+       ],
+       [
+        0.9125,
+        0.3569
+       ],
+       [
+        0.9176,
+        0.3516
+       ],
+       [
+        0.9176,
+        0.349
+       ],
+       [
+        0.9066,
+        0.3451
+       ],
+       [
+        0.9037,
+        0.3516
+       ],
+       [
+        0.9029,
+        0.3268
+       ],
+       [
+        0.9015,
+        0.3268
+       ],
+       [
+        0.8934,
+        0.3451
+       ],
+       [
+        0.8912,
+        0.3569
+       ],
+       [
+        0.886,
+        0.3046
+       ]
+      ]
+     }
+    ],
+    "playerStart": {
+     "x": 0.5,
+     "y": 0.82
+    },
+    "escala": 1.3,
+    "npcs": [
+     {
+      "id": "cleitovisque",
+      "x": 0.592,
+      "y": 0.545,
+      "interactable": true,
+      "label": "Falar com o Cleitovisque",
+      "alcance": 80,
+      "acaoCutscene": [
+       {
+        "acao": "torre",
+        "tela": "balcao"
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "id": "escada_t",
+      "name": "Escada dos andares",
+      "x": 0.5,
+      "y": 0.372,
+      "interactable": true,
+      "label": "Subir a torre",
+      "alcance": 92,
+      "curioso": "🪜",
+      "prioridade": 3,
+      "acaoCutscene": [
+       {
+        "acao": "torre",
+        "tela": "escada"
+       }
+      ]
+     },
+     {
+      "id": "bau_t",
+      "name": "Baú do bibliotecário",
+      "x": 0.208,
+      "y": 0.635,
+      "interactable": true,
+      "label": "Abrir o baú",
+      "alcance": 84,
+      "curioso": "🧰",
+      "prioridade": 2,
+      "acaoCutscene": [
+       {
+        "acao": "torre",
+        "tela": "bau"
+       }
+      ]
+     },
+     {
+      "id": "achados_t",
+      "name": "Estante de achados",
+      "x": 0.862,
+      "y": 0.845,
+      "interactable": true,
+      "label": "Ver os achados",
+      "alcance": 84,
+      "curioso": "🛒",
+      "acaoCutscene": [
+       {
+        "acao": "torre",
+        "tela": "banca"
+       }
+      ]
+     },
+     {
+      "id": "provas_t",
+      "name": "Quadro de provas",
+      "x": 0.359,
+      "y": 0.372,
+      "interactable": true,
+      "label": "Ver as provas",
+      "alcance": 78,
+      "curioso": "📋",
+      "prioridade": 2,
+      "acaoCutscene": [
+       {
+        "acao": "torre",
+        "tela": "provas"
+       }
+      ]
+     },
+     {
+      "id": "mesa_t",
+      "name": "Mesa de leitura",
+      "x": 0.232,
+      "y": 0.885,
+      "interactable": true,
+      "label": "Trocar quem sobe",
+      "alcance": 74,
+      "curioso": "👥",
+      "acaoCutscene": [
+       {
+        "acao": "torre",
+        "tela": "mesa"
+       }
+      ]
+     },
+     {
+      "id": "rua_t",
+      "name": "Porta da rua",
+      "x": 0.5,
+      "y": 0.9,
+      "interactable": true,
+      "label": "Sair da torre",
+      "alcance": 48,
+      "curioso": "🚪",
+      "acaoCutscene": [
+       {
+        "acao": "torre",
+        "tela": "rua"
+       }
+      ]
+     }
+    ],
+    "cutscene": [
+     {
+      "acao": "musica",
+      "cena": "memoria"
+     },
+     {
+      "acao": "fade_texto",
+      "texto": "DENTRO DA TORRE • TÉRREO",
+      "duracao": 1200
+     },
+     {
+      "acao": "fala",
+      "personagem": "rodrigo",
+      "texto": "Ué. Uma biblioteca.",
+      "expressao": "confuso"
+     },
+     {
+      "acao": "fala",
+      "personagem": "cleitovisque",
+      "texto": "Shhh."
+     },
+     {
+      "acao": "fala",
+      "personagem": "rodrigo",
+      "texto": "(sussurrando) Ué. Uma biblioteca.",
+      "expressao": "confuso"
+     },
+     {
+      "acao": "fala",
+      "personagem": "cleitovisque",
+      "texto": "Cleitovisque. Bibliotecário. Eu estava aqui antes da torre. A torre nasceu embaixo da minha biblioteca, e agora a biblioteca sobe junto."
+     },
+     {
+      "acao": "fala",
+      "personagem": "octaviano",
+      "texto": "Dá para sair pela janela?",
+      "expressao": "octaviano_nervoso"
+     },
+     {
+      "acao": "fala",
+      "personagem": "cleitovisque",
+      "texto": "A janela só abre para dentro. Eu também não gosto."
+     },
+     {
+      "acao": "fala",
+      "personagem": "cleitovisque",
+      "texto": "Aqui é lugar seguro. O Filipo não entra: ele deve onze livros. Entre um andar e outro, vocês voltam para cá."
+     },
+     {
+      "acao": "fala",
+      "personagem": "cleitovisque",
+      "texto": "Lá em cima, cada subida é diferente. Os andares mudam, os bichos mudam, até os golpes mudam. O caos é assim: não repete."
+     },
+     {
+      "acao": "fala",
+      "personagem": "cleitovisque",
+      "texto": "O que vocês acharem lá só existe na torre. Caiu, perdeu. A não ser que esteja no meu baú. São dois espaços. Por enquanto."
+     },
+     {
+      "acao": "fala",
+      "personagem": "rodrigo",
+      "texto": "E se a gente morrer?",
+      "expressao": "convencido"
+     },
+     {
+      "acao": "fala",
+      "personagem": "cleitovisque",
+      "texto": "O elevador passa e pesca vocês. Eu cobro meia folha."
+     },
+     {
+      "acao": "fala",
+      "personagem": "rodrigo",
+      "texto": "Dublê, elevador, tudo! Que produção.",
+      "expressao": "convencido"
+     },
+     {
+      "acao": "fala",
+      "personagem": "octaviano",
+      "texto": "(baixinho, para o Cleitovisque) Ele acha que é um filme.",
+      "expressao": "octaviano_nervoso"
+     },
+     {
+      "acao": "fala",
+      "personagem": "cleitovisque",
+      "texto": "(baixinho) Todo mundo que entra aqui acha alguma coisa."
+     },
+     {
+      "acao": "aviso",
+      "texto": "Baú guarda itens raros • Balcão vende melhorias • Escada verde começa a subida"
+     }
+    ],
+    "doors": []
+   }
+  },
+  "torre_topo": {
+   "titulo": "Trono Verde",
+   "musica": "memoria",
+   "fundo": "./assets/palco_batalha_trono_verde.png",
+   "palcoBatalha": "./assets/palco_batalha_trono_verde.png",
+   "objetivos": [
+    {
+     "texto": "Uma torre nasceu no Sul da cidade. Vá até lá."
+    },
+    {
+     "requer": [
+      "vista_biblioteca"
+     ],
+     "texto": "Suba a Torre do Filipo. A biblioteca é o lugar seguro."
+    },
+    {
+     "requer": [
+      "filipoVencido"
+     ],
+     "texto": "O Filipo caiu. Agora dá para subir de noite, vencer as provas ou ver até onde a torre vai."
+    }
+   ],
+   "mapa": {
+    "walkableRegions": [
+     {
+      "x": 0,
+      "y": 0.6,
+      "w": 1,
+      "h": 0.4
+     }
+    ],
+    "colliders": [],
+    "playerStart": {
+     "x": 0.5,
+     "y": 0.8
+    },
+    "npcs": [],
+    "props": [],
+    "doors": []
+   }
+  }
+ }
+}

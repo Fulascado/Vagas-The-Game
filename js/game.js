@@ -1,15 +1,20 @@
-import { musicaDaLuta } from './musicas.js?v=29';
-import { ExecutorCutscene } from './cutscenes.js?v=29';
-import { salvarSave } from './storage.js?v=29';
-import { CombateRua } from './battle.js?v=29';
-import { Grupo } from './rpg.js?v=29';
-import { MEMBROS, ITENS, LOJAS, INIMIGOS } from './dados.js?v=29';
-import { MINIGAMES } from './minigames.js?v=29';
-import { MINIGAMES_NOITE } from './minigames_noite.js?v=29';
-import { ehToque } from './telas.js?v=29';
-import { Eventos } from './eventos.js?v=29';
-import { reduzir } from './imagens.js?v=29';
-import { GUIA, NOME_CURTO, tipoDe, explicar } from './guia.js?v=29';
+import { cameraRua, desenharRua, entrarRua, prepararMoradores, morador, efeitos } from './ruas.js?v=35';
+import { interagirVila, objetivoVila } from './vila.js?v=35';
+import { interagirAugusta, objetivoAugusta } from './augusta.js?v=35';
+import { interagirArena, objetivoArena } from './arena.js?v=35';
+import { musicaDaLuta } from './musicas.js?v=35';
+import { ExecutorCutscene } from './cutscenes.js?v=35';
+import { salvarSave } from './storage.js?v=35';
+import { CombateRua } from './battle.js?v=35';
+import { Grupo } from './rpg.js?v=35';
+import { MEMBROS, ITENS, LOJAS, INIMIGOS } from './dados.js?v=35';
+import { MINIGAMES } from './minigames.js?v=35';
+import { MINIGAMES_NOITE } from './minigames_noite.js?v=35';
+import { ehToque } from './telas.js?v=35';
+import { Eventos } from './eventos.js?v=35';
+import { reduzir } from './imagens.js?v=35';
+import { Torre } from './torre.js?v=35';
+import { GUIA, NOME_CURTO, tipoDe, explicar } from './guia.js?v=35';
 
 const DIRECOES = {
   arrowup: [0, -1], w: [0, -1],
@@ -63,6 +68,8 @@ export class Jogo {
     this.conversas = { ...(this.progresso.conversas || {}) };
     this.rpg = new Grupo(this.progresso.rpg);
     this.progresso.rpg = this.rpg.d;
+    const v = save.visual ||= { tem: [], usa: {} }; v.tem ||= []; v.usa ||= {}; if (this.sprites) this.sprites.skins = v.usa;
+    this.torre = this.capitulo >= 8 ? new Torre(this) : null;
     this.mini = null;
     this.estoques = {};
     this.miniObjetivoDisparado = false;
@@ -92,7 +99,7 @@ export class Jogo {
     window.addEventListener('resize', this.aoRedimensionar);
 
     this.onKeyDown = e => this.teclaBaixa(e);
-    this.onKeyUp = e => { const k = e.key.toLowerCase(); this.teclas.delete(k); this.mini?.tecla(k, false); };
+    this.onKeyUp = e => { const k = e.key.toLowerCase(); this.teclas.delete(k); this.mini?.tecla(k, false); this.combate?.soltar(k); };
     this.onBlur = () => this.teclas.clear();
     this.onCanvasPointer = e => this.cliqueMapa(e);
     window.addEventListener('keydown', this.onKeyDown);
@@ -133,6 +140,10 @@ export class Jogo {
   async panorama(acao) {
     const [a, b] = acao.camera || [[0.36, 0.42, 1.28], [0.64, 0.56, 1.28]], [titulo, ...resto] = String(acao.texto || this.cena.titulo).split(' • ');
     if (!this.fundos[this.cenaId]) return;
+    if (this.rua) { // a rua grande não é uma pintura: quem passeia é a própria câmera
+      if (!this.mapa.passeio || !efeitos(this)) return;
+      this.textoCinema = [titulo, ...resto].join(' • '); this.rua.panorama = performance.now(); await this.cutscene.aguardar(3000); this.textoCinema = ''; if (this.rua) this.rua.panorama = 0; return;
+    }
     await this.rodarCinema({ planos: [{ fundo: this.cenaId, de: a, ate: b, camera: 4200, dur: 3300, letreiro: { t: titulo, abaixo: resto.join(' • '), y: 0.8, tam: 34, em: 350 } }] });
   }
   async apresentarChefe(cfg) {
@@ -196,8 +207,11 @@ export class Jogo {
     this.canvas.style.cursor = this.mapa.modo === 'overworld' ? 'pointer' : 'default';
 
     const fundo = this.fundos[id];
-    this.worldW = 960;
-    this.worldH = fundo ? Math.round(this.worldW * (fundo.height / fundo.width)) : 540;
+    this.fotoAte=0;
+    entrarRua(this);
+    if (this.mapa.grande) prepararMoradores(this.mapa);
+    this.worldW = this.mapa.grande ? this.mapa.w : 960;
+    this.worldH = this.mapa.grande ? this.mapa.h : fundo ? Math.round(this.worldW * (fundo.height / fundo.width)) : 540;
     this.zoomBase = cena.fitMap ? 1 : 1.65;
 
     this.jogador = {
@@ -218,7 +232,7 @@ export class Jogo {
 
     // Quem está no grupo ativo anda atrás do Gordão em qualquer cena.
     if (this.grupoNaRua()) {
-      this.rpg.d.ativos.filter(m => m !== 'rodrigo').forEach((m, i) => {
+      this.rpg.emCena.filter(m => m !== 'rodrigo').forEach((m, i) => {
         const marcado = (this.mapa.npcs || []).find(n => n.id === m && n.follower);
         this.npcs.push({ ...this.pessoaDoGrupo(m), x: marcado?.x ?? this.jogador.x, y: marcado?.y ?? this.jogador.y, prevX: 0, prevY: 0, follower: true, followerOrder: i + 1,
           interactable: false, direcaoCardeal: 'baixo', animacaoBase: 'parado', animacao: 'parado', semLugar: !marcado });
@@ -250,7 +264,11 @@ export class Jogo {
     this.atualizarHUD();
     this.clareandoDesde = performance.now();
     this.estoques = {}; this.eventos.entrou(id);
+    if (id === 'augusta') this.progresso.augustaGrande = !!cena.mapa.grande;
+    if (id === 'avenida_arena') this.progresso.arenaGrande = !!cena.mapa.grande;
     this.progresso.cena = id; this.progresso.entrada = pontoEntrada; this.salvarProgresso();
+    // Fechou o jogo no meio de um andar da torre: as portas abrem de novo.
+    if (id === 'biblioteca' && this.torre?.noMeio && this.flags[`vista_${id}`]) { this.cutscene.executar([{ acao: 'torre', tela: 'escada' }]); return; }
     const vista = `vista_${id}`;
     const abertura = `abertura_${this.capitulo}`;
     if (this.dados.abertura && !this.flags[abertura]) this.cutscene.executar(this.dados.abertura, () => { this.flags[abertura] = true; this.salvarProgresso(); });
@@ -284,8 +302,8 @@ export class Jogo {
   grupoNaRua() { return this.temCidade && (!!this.flags.rotaDefinida || this.cenaId !== 'casa'); }
   ehDoGrupo(n) { return this.temCidade && !!MEMBROS[n.id] && (n.follower || (this.rpg.d.equipe.includes(n.id) && this.grupoNaRua())); }
   pessoaDoGrupo(id) { return { ...(this.dados.personagens[id] || {}), id, spriteId: id, faceId: id, palette: id, name: this.dados.personagens[id]?.name || MEMBROS[id]?.nome, altura: { gato: 32, pradola: 62 }[id] }; }
-  porReservasEmCasa() {
-    this.rpg.reservas.forEach((m, i) => {
+  porReservasEmCasa() { // o Cinegrafista nunca fica no sofá: fora do grupo, ele filma
+    this.rpg.reservas.filter(m => m !== 'cinegrafista').forEach((m, i) => {
       const [x, y] = (this.cena.lugaresReserva || [[0.2, 0.8]])[i % (this.cena.lugaresReserva?.length || 1)];
       this.npcs.push({ ...this.pessoaDoGrupo(m), x, y, prevX: x, prevY: y, interactable: true, label: `Falar com ${MEMBROS[m].nome}`, direcaoCardeal: 'baixo', animacaoBase: 'parado', animacao: 'parado',
         acaoCutscene: [{ acao: 'fala', personagem: m, texto: RESERVA_FALAS[m]?.[Math.floor(Math.random() * RESERVA_FALAS[m].length)] || '...' }, { acao: 'hub' }] });
@@ -294,7 +312,7 @@ export class Jogo {
 
   // `requerFlag`: só existe depois dela. `ateFlag`: some quando ela é marcada.
   estaNaCena(p) {
-    if (p.seFora && this.rpg.d.ativos.includes(p.seFora)) return false; // quem já está andando com o grupo não aparece parado na festa
+    if (p.seFora && this.rpg.emCena.includes(p.seFora)) return false; // quem já está andando com o grupo não aparece parado na festa
     return (!p.requerFlag || !!this.flags[p.requerFlag]) && (!p.ateFlag || !this.flags[p.ateFlag]) && (p.chance === undefined || Math.random() < p.chance);
   }
 
@@ -344,6 +362,9 @@ export class Jogo {
     let objetivo = etapa?.texto || this.cena.objetivo || (this.mapa.modo === 'overworld' ? 'Escolha um lugar no mapa para procurar pistas.' : 'Explore o local e siga em frente.');
     const mini = this.mapa.miniObjetivo;
     if (mini && !this.flags.rotaDefinida) objetivo = this.miniObjetivoDisparado ? mini.objetivoCompleto || 'Octaviano chegou. Saia pela porta da frente para procurar os amigos.' : this.flags.nargasFeito ? 'Agora vá até a porta do banheiro. Com urgência.' : 'Use a maleta do narguilé e depois vá ao banheiro.';
+    if (this.cenaId === 'vila') objetivo = objetivoVila(this);
+    if (this.cenaId === 'augusta') objetivo = objetivoAugusta(this) || objetivo;
+    if (this.cenaId === 'avenida_arena') objetivo = objetivoArena(this) || objetivo;
     const r = this.rpg, d = r.d, mudou = objetivo !== this.objetivoAtual; this.objetivoAtual = objetivo;
     const baixo = this.temCidade && r.cansaco < 0.4;
     this.hud.innerHTML = `
@@ -402,7 +423,7 @@ export class Jogo {
   }
   recarregarGrupo() {
     this.npcs = this.npcs.filter(n => !MEMBROS[n.id]);
-    this.rpg.d.ativos.filter(m => m !== 'rodrigo').forEach((m, i) => this.npcs.push({ ...this.pessoaDoGrupo(m), x: this.jogador.x, y: this.jogador.y, prevX: this.jogador.x, prevY: this.jogador.y, follower: true, followerOrder: i + 1, interactable: false, direcaoCardeal: 'baixo', animacaoBase: 'parado', animacao: 'parado', semLugar: true }));
+    this.rpg.emCena.filter(m => m !== 'rodrigo').forEach((m, i) => this.npcs.push({ ...this.pessoaDoGrupo(m), x: this.jogador.x, y: this.jogador.y, prevX: this.jogador.x, prevY: this.jogador.y, follower: true, followerOrder: i + 1, interactable: false, direcaoCardeal: 'baixo', animacaoBase: 'parado', animacao: 'parado', semLugar: true }));
     if (this.cena.hub) this.porReservasEmCasa();
     this.posicionarSeguidores(true); this.reiniciarTrilha();
   }
@@ -650,6 +671,15 @@ export class Jogo {
 
   // Só bloqueia o que piora a situação, para ninguém ficar preso se começar dentro de algo.
   colisaoBloqueia(x, y, pessoa = this.jogador) {
+    if (this.rua) {
+      const w=this.worldW,h=this.worldH,u=x*w,v=y*h+14;
+      if (u<16||u>w-16||v<48||v>h-14) return true;
+      for (const b of this.mapa.colliders) {
+        if(u+12>b.x*w && u-12<(b.x+b.w)*w && v>b.y*h && v-10<(b.y+b.h)*h) return true;
+      }
+      for(const n of this.npcs)if(!n.follower && n!==pessoa && n.visible!==false && Math.abs(n.x-x)*w<28 && Math.hypot((n.x-x)*w,(n.y-y)*h)<(n.corpo||26))return true;
+      return false;
+    }
     const nova = this.caixaPes(x, y), atual = this.caixaPes(pessoa.x, pessoa.y);
 
     const fora = this.foraDoPiso(nova);
@@ -733,7 +763,8 @@ export class Jogo {
       const antes = { x: seguidor.x, y: seguidor.y };
       this.deslocar(seguidor, (nx - seguidor.x) * this.worldW, (ny - seguidor.y) * this.worldH);
       // Se uma colisão de cenário bloqueia o caminho, os seguidores não ficam congelados.
-      if (seguidor.x === antes.x && seguidor.y === antes.y && dist > 58) { seguidor.x = nx; seguidor.y = ny; }
+      if (this.rua && dist>64 && seguidor.x===antes.x && seguidor.y===antes.y && !this.colisaoBloqueia(alvo.x,alvo.y,seguidor)) { seguidor.x=alvo.x;seguidor.y=alvo.y; }
+      if (!this.rua && seguidor.x === antes.x && seguidor.y === antes.y && dist > 58) { seguidor.x = nx; seguidor.y = ny; }
     }
   }
 
@@ -758,10 +789,13 @@ export class Jogo {
     this.interagirCom(this.alvoProximo());
   }
 
-  interagirCom(pessoa) {
+  interagirCom(pessoa, semMissao = false) {
     if (!pessoa) return;
     if (pessoa.porta) { this.usarPorta(pessoa); return; }
+    if (this.cenaId === 'augusta' && semMissao !== true && interagirAugusta(this, pessoa)) return;
+    if (this.cenaId === 'avenida_arena' && semMissao !== true && interagirArena(this, pessoa)) return;
     if (pessoa.loja) { this.registrarPista(pessoa); this.abrirLoja(pessoa.loja); return; }
+    if (this.cenaId === 'vila') return interagirVila(this, pessoa);
     if (pessoa.adversario && this.combate?.aceitaAbordagem(pessoa)) { this.combate.abordar(pessoa); return; }
     if (pessoa.conversas) { this.conversar(pessoa); return; }
     if (pessoa.acaoCutscene && !(pessoa.requerFlags || []).some(f => !this.flags[f])) { this.registrarPista(pessoa); this.cutscene.executar(pessoa.acaoCutscene, () => this.checarMiniObjetivo()); return; }
@@ -995,6 +1029,7 @@ export class Jogo {
   }
 
   atualizarCamera(dt) {
+    if (this.rua) return cameraRua(this, dt);
     const alvoX = this.jogador.x * this.worldW;
     const alvoY = this.jogador.y * this.worldH;
     const escalaX = this.canvas.width / this.worldW, escalaY = this.canvas.height / this.worldH;
@@ -1037,11 +1072,13 @@ export class Jogo {
     if (agora < this.tremerAte) c.translate(Math.random() * 4 - 2, Math.random() * 4 - 2);
     c.translate(-this.camera.x, -this.camera.y);
 
+    if (this.rua) desenharRua(this, agora);
+    else {
     const fundo = this.fundoDaCena();
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (fundo) {
       c.drawImage(fundo, 0, 0, this.worldW, this.worldH);
-      for (const r of m.remendos || []) if (this.flags[r.flag] && this.fundos[r.arte]) c.drawImage(this.fundos[r.arte], r.x * this.worldW, r.y * this.worldH, r.w * this.worldW, r.h * this.worldH);
+      for (const r of m.remendos || []) if (!r.base && this.flags[r.flag] && this.fundos[r.arte]) c.drawImage(this.fundos[r.arte], r.x * this.worldW, r.y * this.worldH, r.w * this.worldW, r.h * this.worldH);
     } else {
       c.fillStyle = m.floorColor || '#c8c4b5';
       c.fillRect(0, 0, this.worldW, this.worldH);
@@ -1054,7 +1091,8 @@ export class Jogo {
     // Personagens e objetos altos (`frente`) em ordem de profundidade: quem está mais embaixo cobre.
     const camadas = [
       ...[...this.npcs.filter(p => p.visible !== false), this.jogador].map(p => ({ base: p.y * this.worldH + PES.base, pintar: () => this.desenharPessoa(p, agora) })),
-      ...(fundo ? (m.frente || []).filter(o => (!o.ateFlag || !this.flags[o.ateFlag]) && this.cobreAlguem(o)) : []).map(o => ({ base: o.base * this.worldH, pintar: () => this.desenharFrente(o, fundo) }))
+      ...(fundo ? (m.frente || []).filter(o => (!o.ateFlag || !this.flags[o.ateFlag]) && this.cobreAlguem(o)) : []).map(o => ({ base: o.base * this.worldH, pintar: () => this.desenharFrente(o, fundo) })),
+      ...(m.remendos || []).filter(r => r.base && this.fundos[r.arte] && this.nasceu(r)).map(r => ({ base: r.base * this.worldH, pintar: () => this.desenharAlto(r, agora) }))
     ].sort((a, b) => a.base - b.base);
     for (const camada of camadas) camada.pintar();
     if (m.modo === 'overworld') this.desenharNosMapa(true);
@@ -1064,6 +1102,7 @@ export class Jogo {
 
     if (this.debug) this.desenharDebugPes();
 
+    }
     this.desenharPromptInteracao();
     this.desenharTextoFlutuante(agora);
     c.restore();
@@ -1139,6 +1178,14 @@ export class Jogo {
     this.ctx.closePath();
   }
 
+  // Construção que aparece no mapa durante o jogo (a torre). Na primeira vez, sobe do chão em `sobe` milissegundos.
+  nasceu(r) { const v = this.nascidos ||= {}; if (!this.flags[r.flag]) { v[r.id] = 0; return false; } if (v[r.id] === 0) v[r.id] = performance.now(); return true; }
+  desenharAlto(r, agora) {
+    const c = this.ctx, x = r.x * this.worldW, y = r.y * this.worldH, w = r.w * this.worldW, h = r.h * this.worldH, t0 = this.nascidos[r.id], k = t0 && r.sobe ? Math.min(1, (agora - t0) / r.sobe) : 1;
+    const atras = [this.jogador, ...this.npcs.filter(n => n.follower)].some(p => p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.base - 0.02);
+    c.save(); if (k < 1) { c.beginPath(); c.rect(x - 20, y - 20, w + 40, h + 20); c.clip(); c.translate((Math.random() - 0.5) * 3, h * (1 - (1 - (1 - k) ** 3))); }
+    if (atras) c.globalAlpha = 0.45; c.drawImage(this.fundos[r.arte], x, y, w, h); c.restore();
+  }
   desenharFrente(o, fundo) {
     if (o.pontos) {
       this.ctx.save();
@@ -1184,8 +1231,9 @@ export class Jogo {
     const quadro = andando ? Math.floor(agora / (p.animacao === 'animado' ? 260 : 135)) % 4 : 0;
 
     const altura = this.alturaDe(p);
-    this.sprites.desenhar(c, p, x, y + PES.base, pose, direcao, quadro, altura);
-    if (!this.comodoEscuro(p) && !p.follower && !p.semRotulo && (p !== this.jogador || !this.alvoPerto) && (this.mapa.modo !== 'overworld' || (p !== this.jogador && Math.hypot((p.x - this.jogador.x) * this.worldW, (p.y - this.jogador.y) * this.worldH) < 90))) this.rotulo(p.name, x, y + 12 - altura, '#fff');
+    if(p.morador) morador(c,p.id,x,y+PES.base,altura,p.expressaoAtual || (efeitos(this) && (agora+x)%5600<830) ? 1 : 0);
+    else this.sprites.desenhar(c, p, x, y + PES.base, pose, direcao, quadro, altura);
+    if ((!this.rua || p!==this.jogador) && !this.comodoEscuro(p) && !p.follower && !p.semRotulo && (p !== this.jogador || !this.alvoPerto) && (this.mapa.modo !== 'overworld' || (p !== this.jogador && Math.hypot((p.x - this.jogador.x) * this.worldW, (p.y - this.jogador.y) * this.worldH) < 90))) this.rotulo(p.name, x, y + 12 - altura, '#fff');
     if (p.emote) this.desenharEmote(p.emote, x, y - altura - 8);
   }
 
@@ -1232,7 +1280,7 @@ export class Jogo {
     const alvo = this.alvoPerto = this.alvoProximo();
     const nome = alvo ? (alvo.feito && this.flags[alvo.feito[0]] ? alvo.feito[1] : alvo.label) || (alvo.prop ? 'Examinar' : 'Falar') : '';
     if (this.toque && this.rotuloBotao !== nome) { this.rotuloBotao = nome; const b = this.controlesToque?.querySelector('[data-action="interagir"]'); if (b) { b.classList.toggle('pronto', !!alvo); b.querySelector('span').textContent = nome || 'Interagir'; } }
-    if (!alvo || this.dialogoAtivo || this.cutsceneAtiva || this.combate.ativo) return;
+    if (!alvo || this.dialogoAtivo || this.cutsceneAtiva || this.combate.ativo || this.fotoAte > performance.now()) return;
     // Nas portas e nos objetos no chão, o aviso aparece em cima do Rodrigo.
     const base = alvo.porta ? this.jogador : alvo;
     const y = base.y * this.worldH - 4 - this.alturaDe(base) - (alvo.porta ? 8 : 0);

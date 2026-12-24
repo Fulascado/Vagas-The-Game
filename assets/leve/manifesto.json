@@ -27,6 +27,10 @@
   "arquivo": "bar_country.webp",
   "bytes": 2691948
  },
+ "biblioteca.png": {
+  "arquivo": "biblioteca.webp",
+  "bytes": 1861421
+ },
  "bichos.png": {
   "arquivo": "bichos.webp",
   "bytes": 1216447
@@ -227,6 +231,18 @@
   "arquivo": "palco_batalha_oz.webp",
   "bytes": 3112419
  },
+ "palco_batalha_torre.png": {
+  "arquivo": "palco_batalha_torre.webp",
+  "bytes": 4625345
+ },
+ "palco_batalha_trono_verde.png": {
+  "arquivo": "palco_batalha_trono_verde.webp",
+  "bytes": 4546355
+ },
+ "palco_batalha_vila.png": {
+  "arquivo": "palco_batalha_vila.webp",
+  "bytes": 2460126
+ },
  "palco_danca.png": {
   "arquivo": "palco_danca.webp",
   "bytes": 2537603
@@ -254,6 +270,22 @@
  "tapete_vermelho.png": {
   "arquivo": "tapete_vermelho.webp",
   "bytes": 5251159
+ },
+ "torre_bichos1.png": {
+  "arquivo": "torre_bichos1.webp",
+  "bytes": 58664
+ },
+ "torre_bichos2.png": {
+  "arquivo": "torre_bichos2.webp",
+  "bytes": 60312
+ },
+ "torre_dono.png": {
+  "arquivo": "torre_dono.webp",
+  "bytes": 308140
+ },
+ "torre_turma.png": {
+  "arquivo": "torre_turma.webp",
+  "bytes": 849618
  },
  "zelington.png": {
   "arquivo": "zelington.webp",

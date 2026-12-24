@@ -1,6 +1,6 @@
 // Cinema: cenas de tela cheia com câmera, atores, filtros e legenda. Roteiros em data/cinema.json.
 // Funciona dentro do jogo (ação `cinema`) e fora dele (menu > Cenas), por isso não depende do Jogo.
-import { carregarFundo, carregarArte, LEVE } from './imagens.js?v=29';
+import { carregarFundo, carregarArte, LEVE } from './imagens.js?v=35';
 
 const NARRADOR = '#f6b84b';
 const suave = t => t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
@@ -70,9 +70,10 @@ export class Cinema {
     await this.sprites.carregar(); if (atores.has('octaviano')) await this.sprites.carregarOctaviano();
     await this.sprites.carregarFolhas(this.sprites.folhasDe([...atores]));
     for (const o of new Set(roteiro.planos.flatMap(p => p.objetos || []).map(o => o.arte))) (this.objetos ||= {})[o] ||= await carregarArte(`./assets/${o}.png`).catch(() => null);
-    for (const a of artes) if (!this.fundos[a] && !this.proprios[a]) this.proprios[a] = await carregarFundo(`./assets/${a}.png`);
+    for (const a of artes) if (!this.arte(a)) this.proprios[a] = await carregarFundo(`./assets/${a}.png`);
   }
-  arte(nome) { return this.fundos[nome] || this.proprios[nome]; }
+  // Rua grande não é uma pintura (o fundo dela é só `true`): a cena usa a arte clássica do lugar.
+  arte(nome) { const f = this.fundos[nome]; return f && f !== true ? f : this.proprios[nome]; }
 
   async rodarPlano(p) {
     await this.cortina(1, this.plano && p.corte !== 'seco' ? 260 : 0);

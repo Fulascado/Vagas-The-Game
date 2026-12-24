@@ -1,8 +1,8 @@
 // Save global. Cada capítulo guarda o próprio progresso em `caps[n]`:
 // { flags, conversas, cena, entrada, concluido, rpg }. Recomeçar um capítulo não mexe nos outros.
-import { rpgInicial } from './rpg.js?v=29';
+import { rpgInicial } from './rpg.js?v=35';
 const SAVE_KEY = 'braulios-save-v1';
-const vazio = () => ({ capitulosConcluidos: [], caps: {}, opcoes: {}, ultimo: null, cenas: [], tomadas: 0 });
+const vazio = () => ({ capitulosConcluidos: [], caps: {}, opcoes: {}, ultimo: null, cenas: [], tomadas: 0, torre: null, visual: null });
 
 export function carregarSave() {
   try {
@@ -13,7 +13,9 @@ export function carregarSave() {
       opcoes: dados.opcoes || {},
       ultimo: dados.ultimo && dados.caps?.[dados.ultimo.capitulo] ? dados.ultimo : null, // onde parou, para o cartão de Continuar
       cenas: Array.isArray(dados.cenas) ? dados.cenas : [], // cenas de cinema já vistas
-      tomadas: Number(dados.tomadas) || 0
+      tomadas: Number(dados.tomadas) || 0,
+      torre: dados.torre && typeof dados.torre === 'object' ? dados.torre : null, // baú, folhas e subida (torre.js)
+      visual: dados.visual && typeof dados.visual === 'object' ? dados.visual : null // roupas ganhas e quem usa qual (skins.js)
     };
     // O capítulo 3 foi reescrito: quem parou na versão antiga (a da estátua) recomeça ele com o grupo do capítulo 2.
     if (save.caps[3] && save.caps[3].versao !== 2) { delete save.caps[3]; save.capitulosConcluidos = save.capitulosConcluidos.filter(n => n !== 3); }
@@ -73,8 +75,9 @@ export function reiniciarCapitulo(save, numero) {
   const novo = { flags: {}, conversas: {}, rpg };
   // O capítulo 3 continua na mesma cidade do 2: o que aconteceu lá continua valendo.
   if (numero >= 3 && anterior) { novo.flags = copiar(anterior.flags || {}); novo.conversas = copiar(anterior.conversas || {}); }
-  if (numero === 2) { rpg.equipe = ['rodrigo', 'cinegrafista']; rpg.ativos = ['rodrigo', 'cinegrafista']; }
+  if (numero === 2) { rpg.equipe = ['rodrigo']; rpg.ativos = ['rodrigo']; }
   if (numero === 3) novo.versao = 2;
+  if (numero === 8 && save.torre) save.torre.run = null; // o baú e as folhas ficam; a subida em andamento, não
   save.caps[numero] = novo;
   salvarSave(save);
 }

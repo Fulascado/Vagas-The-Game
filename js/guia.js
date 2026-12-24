@@ -1,5 +1,5 @@
 // Explica o que cada coisa da rua faz. Lê as ações da própria cena, então lugar novo já nasce explicado.
-import { MISSOES, INIMIGOS, FORCAS } from './dados.js?v=29';
+import { MISSOES, INIMIGOS, FORCAS } from './dados.js?v=35';
 
 export const GUIA = {
   missao: { nome: 'Missão', icone: '!', cor: '#ffce4a', texto: 'Faz a história ou uma missão andar. Comece por aqui.' },
@@ -18,9 +18,15 @@ export const NA_LUTA = [
   ['🙈', '#ff8a5c', 'Pagou Mico', 'Golpe errado em cima de quem resiste dá um ataque a mais para ele.'],
   ['🥱', '#aab4c1', 'Essa eu já ouvi', 'Fortes e chefes enjoam depois de apanhar duas vezes na mesma fraqueza. Troque o tipo de golpe por um tempo.'],
   ['⚠️', '#e6d2ff', 'Golpe especial', 'Chefe e mini-chefe avisam o especial com balão roxo e uma barra roxa embaixo da vida. Bata forte para esvaziar a barra e cortar o golpe. Atordoar 💫 e Água Benta também cortam, e Chinelo ou Laço equipados ajudam a esvaziar a barra. Na segunda fase eles avisam mais vezes.'],
+  ['🎥', '#ffe28a', 'Câmera', 'O Cinegrafista filma de fora: não ocupa vaga e ninguém acerta ele. O botão da câmera, ao lado do Zoom, dá uma ação de graça por rodada: cegar alguém ou soltar o Zoom Dramático. Se ninguém pedir nada, ele só filma e o Zoom sobe.'],
   ['🎒', '#c9f7d6', 'Item grátis', 'O primeiro item da mochila em cada rodada não gasta a vez. O segundo gasta.'],
   ['🔥', '#ffb08a', 'Estados', '♨️ Queimado perde vida no fim da rodada (Pomada, Babador). 😵 Zonzo tem menos tempo para desviar. 😭 Chorando bate mais fraco. 🐻 Preso perde a vez. Chiclete e o Conselho do Pradola limpam quase tudo.'],
-  ['🧄', '#fff3c4', 'Vampiro tem medo', 'Alho equipado aumenta o dano em vampiros e impede que eles suguem a sua vida. Água Benta arremessada queima vampiro e corta o especial dele.']
+  ['🧄', '#fff3c4', 'Vampiro tem medo', 'Alho equipado aumenta o dano em vampiros e impede que eles suguem a sua vida. Água Benta arremessada queima vampiro e corta o especial dele.'],
+  ['🌿', '#b4f58a', 'Estados da torre', '🌿 Erva-daninha dói mais a cada rodada. 🌱 Enraizado não faz esquiva perfeita. 🍄 Mofado se cura pela metade. 🎯 Marcado leva 30% a mais. Pomada tira os 🌿 e 🍄, Chiclete tira os 🌱 e 🎯, e o Conselho do Pradoca tira todos.'],
+  ['🏺', '#ffc9a0', 'Colosso', 'Chefe gigante da torre. Toque na cabeça, no braço ou no corpo para mirar. Quebrar o braço-escudo tira a proteção do corpo, quebrar o braço forte acaba com o golpe mais pesado, e quebrar a cabeça deixa ele tonto. Cada parte quebrada rende prêmio.'],
+  ['🧾', '#ddd2ff', 'Dono da Torre', 'Invade lutas do andar 3 em diante e fica 4 rodadas. Dá para fugir (85%), aguentar até ele ir embora ou bater: a vida que ele perde não volta, nem em outra subida.'],
+  ['🪖', '#cfd6e2', 'Inimigo modificado', 'Na torre, o ícone em cima do inimigo diz o truque dele: 🪖 escudo, 🌵 espinhos, 🍀 se cura (fogo impede), 🧨 explode ao cair, 💎 bate forte e quebra fácil. A porta avisa antes.'],
+  ['📋', '#ff8ad8', 'Provas e noite', 'O quadro da biblioteca tem oito provas com condição e prêmio único: visual, golpe ou relíquia, que nunca se perdem. Depois de vencer o Filipo, dá para subir de noite: duas regras por andar, inimigos mais fortes e itens melhores.']
 ];
 // Nome que cabe na plaquinha do mapa da cidade.
 export const NOME_CURTO = { 'Casa do Gordão': 'Casa', 'Oz Cervejaria Nota Mil': 'Oz', 'Calçaralho Urbanoide': 'Calçadão', 'Rua Augusta': 'Augusta', 'Avenida da Arena': 'Arena', 'O Casarão': 'Casarão', 'Estação do Trem': 'Estação', 'Laje da Bia': 'Laje' };
@@ -60,6 +66,7 @@ export function tipoDe(p, j) {
   if (p.adversario && j.combate?.aceitaAbordagem(p)) return 'briga';
   // No mapa, o lugar com pista da história também ganha o “!”.
   if (p.node) return p.status === 'liberado' && /^(pista|liberado)/i.test(p.statusLabel || '') ? 'missao' : 'lugar';
+  if (p.missao) return 'missao';
   if (p.porta) return 'lugar';
   if (p.feito && j.flags[p.feito[0]]) return p.prop ? 'curiosidade' : 'conversa'; // `feito: [flag, rótulo]`: já resolvido
   const l = ler(p);
@@ -76,6 +83,7 @@ export function explicar(p, j) {
   const t = tipoDe(p, j);
   if (p.porta) return '';
   if (p.node) return (p.statusLabel || '').replace(/^./, c => c.toUpperCase());
+  if (p === j.mapa?.guia?.(j)) return '❗ Missão';
   if (t === 'briga') { const d = INIMIGOS[p.id]; if (!d) return 'Encrenca'; const f = FORCAS[d.forca || 1]; return `${f[0]} ${f[1]} • nível ${nivelDe(d, j.capitulo)}`; }
   if (t === 'missao') return '❗ Missão';
   if (t === 'loja') return '🛒 Loja';

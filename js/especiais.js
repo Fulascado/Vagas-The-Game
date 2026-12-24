@@ -38,7 +38,23 @@ export const ESPECIAIS = {
   // Capítulo 7: figurantes em greve
   nota_fiscal: { nome: 'Nota Fiscal do Cachê', icone: '🧾', alvos: 2, dano: 1.3, esquiva: 0.6, status: { chorando: 2 }, quebra: 0.12, texto: 'O valor da nota faz qualquer um chorar.' },
   hora_extra: { nome: 'Hora Extra', icone: '⏰', cura: 0.15, quebra: 0.09, texto: 'Os figurantes cobram hora extra e voltam renovados.' },
-  greve_geral: { nome: 'Greve Geral', icone: '✊', recarga: 2, quebra: 0.11, texto: 'Piquete! Todo golpe com espera fica travado por 2 rodadas.' }
+  greve_geral: { nome: 'Greve Geral', icone: '✊', recarga: 2, quebra: 0.11, texto: 'Piquete! Todo golpe com espera fica travado por 2 rodadas.' },
+  // Torre do Filipo
+  t_jardim: { nome: 'Jardim Hostil', icone: '🌿', area: true, dano: 0.7, esquiva: 0.5, status: { erva: 3 }, quebra: 0.12, texto: 'Nasce erva-daninha em todo mundo. Ela cresce a cada rodada.' },
+  t_raizes: { nome: 'Raiz Forte', icone: '🌱', area: true, dano: 0.8, esquiva: 0.5, status: { raiz: 2 }, quebra: 0.12, texto: 'O chão segura o pé do grupo: sem esquiva perfeita por 2 rodadas.' },
+  t_poda: { nome: 'Poda Radical', icone: '✂️', dano: 1.9, esquiva: 0.65, quebra: 0.13, texto: 'Um golpe só. Enorme. Com tesoura de jardim.' },
+  t_mofo: { nome: 'Arquivo Mofado', icone: '🍄', area: true, dano: 0.75, esquiva: 0.5, status: { mofo: 3 }, quebra: 0.11, texto: 'Quem leva fica mofado: toda cura vale metade.' },
+  t_alvo: { nome: 'Lista Negra', icone: '🎯', alvos: 2, dano: 0.9, esquiva: 0.6, status: { marcado: 3 }, quebra: 0.11, texto: 'Quem entra na lista leva 30% a mais.' },
+  t_muda: { nome: 'Plantar Mudas', icone: '🪴', invoca: ['t_muda_brava', 't_muda_brava_2'], quebra: 0.09, texto: 'Duas mudas brotam do rejunte. Já nascem bravas.' },
+  t_estufa: { nome: 'Efeito Estufa', icone: '🏡', cura: 0.1, escudo: 0.12, quebradoPor: ['flash', 'gula'], quebra: 0.11, texto: 'O ar esquenta. Ele se recupera e cria uma casca.' },
+  t_boleto: { nome: 'Boleto Vencido', icone: '🧾', area: true, dano: 0.7, esquiva: 0.55, status: { marcado: 2 }, quebra: 0.035, texto: 'Com juros, multa e correção. Quem recebe fica marcado.' },
+  t_marretada: { nome: 'Marretada de Barro', icone: '🏺', dano: 2, esquiva: 0.65, status: { zonzo: 1 }, quebra: 0.09, texto: 'O braço inteiro desce. Quebrar o braço acaba com este golpe.' },
+  t_bafo: { nome: 'Bafo de Adubo', icone: '💨', area: true, dano: 0.85, esquiva: 0.5, status: { erva: 2 }, quebra: 0.09, texto: 'Sai da boca dele e fica na roupa. Quebrar a cabeça acaba com este golpe.' },
+  t_terremoto: { nome: 'Pisão', icone: '🦶', area: true, dano: 1, esquiva: 0.5, quebra: 0.1, texto: 'O andar de baixo reclamou do barulho.' },
+  t_livrada: { nome: 'Avalanche de Livros', icone: '📚', area: true, dano: 0.95, esquiva: 0.5, status: { zonzo: 1 }, quebra: 0.09, texto: 'Capa dura. Quebrar o braço que arremessa acaba com este golpe.' },
+  t_silencio: { nome: 'SHHHH Definitivo', icone: '🤫', recarga: 2, quebra: 0.08, texto: 'Golpe com espera fica proibido por 2 rodadas. Quebrar a cabeça acaba com este golpe.' },
+  t_decreto: { nome: 'Decreto Verde nº 1', icone: '📜', recarga: 2, quebra: 0.11, texto: 'Fica proibido golpe com espera por 2 rodadas. Revogam-se as disposições em contrário.' },
+  t_caos: { nome: 'CAOS TOTAL', icone: '🌪️', area: true, dano: 1.25, esquiva: 0.55, status: { erva: 2, marcado: 1 }, quebra: 0.14, texto: 'Folha, terra, vaso e móvel. Tudo voando.' }
 };
 
 // Estados que os especiais deixam no grupo, e o que tira cada um.
@@ -48,7 +64,12 @@ export const ESTADOS = {
   chorando: { nome: 'Chorando', icone: '😭', desc: 'Bate mais fraco. Chiclete, Harmonização e Conselho tiram. Medalha do Pelado protege.' },
   preso: { nome: 'Preso', icone: '🐻', desc: 'Perde a próxima vez. Chiclete e Conselho tiram. Coração de Pedra protege.' },
   praga: { nome: 'Praga', icone: '🦇', desc: 'Perde a próxima vez. Chiclete e Conselho tiram. Coração de Pedra protege.' },
-  encanto: { nome: 'Encanto', icone: '💘', desc: 'Perde a próxima vez. Chiclete e Conselho tiram. Coração de Pedra protege.' }
+  encanto: { nome: 'Encanto', icone: '💘', desc: 'Perde a próxima vez. Chiclete e Conselho tiram. Coração de Pedra protege.' },
+  // Estados da torre
+  erva: { nome: 'Erva-daninha', icone: '🌿', desc: 'Perde vida no fim da rodada, e cada rodada dói mais que a anterior. Pomada, Harmonização e Conselho tiram.' },
+  raiz: { nome: 'Enraizado', icone: '🌱', desc: 'O pé está preso: a esquiva perfeita vira esquiva comum. Chiclete e Conselho tiram.' },
+  mofo: { nome: 'Mofado', icone: '🍄', desc: 'Toda cura vale metade. Pomada e Conselho tiram.' },
+  marcado: { nome: 'Marcado', icone: '🎯', desc: 'Leva 30% a mais de dano. Chiclete e Conselho tiram.' }
 };
 
 // Escolha em Opções. `cada`: de quantas em quantas rodadas o chefe prepara um especial na primeira fase.

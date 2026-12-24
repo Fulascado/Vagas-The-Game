@@ -1,14 +1,17 @@
-import { carregarSave, reiniciarCapitulo, salvarSave, apagarSave, exportarSave, lerSaveExportado, importarSave } from './storage.js?v=29';
-import { InterfaceJogo } from './ui.js?v=29';
-import { Jogo } from './game.js?v=29';
-import { AudioJogo } from './audio.js?v=29';
-import { CatalogoSprites, FOLHAS_CAPITULO } from './sprites.js?v=29';
-import { carregarFundo, carregarArte, LEVE, VERSAO } from './imagens.js?v=29';
-import { ehToque, MEMBROS } from './telas.js?v=29';
-import { DIFICULDADE } from './dados.js?v=29';
-import { Cinema } from './cinema.js?v=29';
-import { TelaInicial, mostrarCarregamento, esperarEntrada, claquete, fraseDeSaida, abrirPausa } from './inicio.js?v=29';
-import { FREQUENCIAS } from './eventos.js?v=29';
+import { instalarVila } from './vila.js?v=35';
+import { augusta } from './augusta.js?v=35';
+import { avenidaArena } from './arena.js?v=35';
+import { carregarSave, reiniciarCapitulo, salvarSave, apagarSave, exportarSave, lerSaveExportado, importarSave } from './storage.js?v=35';
+import { InterfaceJogo } from './ui.js?v=35';
+import { Jogo } from './game.js?v=35';
+import { AudioJogo } from './audio.js?v=35';
+import { CatalogoSprites, FOLHAS_CAPITULO } from './sprites.js?v=35';
+import { carregarFundo, carregarArte, LEVE, VERSAO } from './imagens.js?v=35';
+import { ehToque, MEMBROS } from './telas.js?v=35';
+import { DIFICULDADE } from './dados.js?v=35';
+import { Cinema } from './cinema.js?v=35';
+import { TelaInicial, mostrarCarregamento, esperarEntrada, claquete, fraseDeSaida, abrirPausa } from './inicio.js?v=35';
+import { FREQUENCIAS } from './eventos.js?v=35';
 
 const canvas = document.querySelector('#game');
 const app = document.querySelector('#app');
@@ -23,11 +26,12 @@ const cinema = new Cinema(app, sprites, audio, fundos), inicio = new TelaInicial
 // `?direto=1` (testes): sem capa, sem claquete e sem esperar o toque do resumo. `?cenas=todas` abre a galeria inteira.
 const parametros = new URLSearchParams(location.search), DIRETO = parametros.has('direto');
 // Capítulos que já existem no jogo. Ao criar data/cap7.json, acrescente-o aqui.
-const CAPITULOS = { 1: 'O Diagnóstico', 2: 'Em Busca dos Velhos Amigos', 3: 'O Encontro Duplo do Lusga', 4: 'O Feitiço do Five Kings', 5: 'O Coração do Pradoca', 6: 'Alô, Hotline?', 7: 'O Churrasco na Braulios' };
+const CAPITULOS = { 1: 'O Diagnóstico', 2: 'Em Busca dos Velhos Amigos', 3: 'O Encontro Duplo do Lusga', 4: 'O Feitiço do Five Kings', 5: 'O Coração do Pradoca', 6: 'Alô, Hotline?', 7: 'O Churrasco na Braulios', 8: 'A Torre do Filipo' };
 const SINOPSES = {
   1: 'O Gordão acorda, toma café e vai ao médico. O médico tem uma risada conhecida.', 2: 'Um último rolê para juntar a turma. O Danilo entrou em uma cervejaria e não saiu mais.', 3: 'O Lusga sumiu com duas moças góticas embaixo da Rua Augusta.',
   4: 'O Murilo mordeu um hambúrguer e não consegue parar. Nem ele, nem o salão inteiro.', 5: 'O Pradoca perdeu o coração em uma “danceteria”. Em três pedaços.', 6: 'O Zelington toca há três dias seguidos, com uma TV presa na cabeça.',
-  7: 'A turma inteira, uma churrasqueira e um diretor que não aguenta mais guardar segredo.'
+  7: 'A turma inteira, uma churrasqueira e um diretor que não aguenta mais guardar segredo.',
+  8: 'Uma torre nasceu no Sul da cidade. Cada subida é diferente, e o dono dela promete matar geral.'
 };
 // O que já aconteceu quando cada capítulo está em andamento.
 const RESUMOS = {
@@ -37,7 +41,8 @@ const RESUMOS = {
   4: 'O Lusga saiu da cripta com o violão inteiro e o coração em dois. À meia-noite, o Murilo mandou uma mensagem do Five Kings pedindo gelo.',
   5: 'Um Contra-Hambúrguer quebrou o feitiço do Rei Cheddarico, e o Murilo voltou para casa. Depois chegou uma foto: alguém acenando no segundo andar do Casarão, que não tem segundo andar.',
   6: 'O Pradoca saiu do Casarão com o coração remendado em crochê. Aí a TV da sala ligou sozinha: era o Zelington, pedindo socorro de dentro de uma TV.',
-  7: 'O Zelington instalou duas TVs, que foi o trampo mais difícil da vida dele. A turma está completa e todo mundo sabe que é um filme. Quer dizer: quase todo mundo.'
+  7: 'O Zelington instalou duas TVs, que foi o trampo mais difícil da vida dele. A turma está completa e todo mundo sabe que é um filme. Quer dizer: quase todo mundo.',
+  8: 'O Gordão finalmente entendeu que era tudo um filme. Aí uma torre de verdade saiu do chão, com um vilão de verdade, e ele acha que é a continuação.'
 };
 let dadosCinema = null;
 let jogoAtual = null;
@@ -157,7 +162,13 @@ async function lerCinema() { dadosCinema ||= await lerJson('cinema').catch(() =>
 
 async function prepararCapitulo(numero) {
   const dados = await montarDados(numero); dados.cinema = await lerCinema();
-  dados.capitulo = numero; dados.proximoCapitulo = !!CAPITULOS[numero + 1];
+  dados.capitulo = numero;
+  if (numero >= 3) {
+    instalarVila(dados, await lerJson('vila')); augusta(dados, save); avenidaArena(dados, save);
+    // Trocou de Augusta clássica para grande (ou o contrário): o cenário antigo sai da memória.
+    for (const id of ['augusta', 'avenida_arena']) if (dados.cenas[id] && !!dados.cenas[id].mapa.grande !== (fundos[id] === true)) delete fundos[id];
+  }
+  dados.proximoCapitulo = !!CAPITULOS[numero + 1];
   // São muitos lugares para a memória de um celular: lá, cada cenário só é carregado quando o jogador entra nele.
   const inicial = save.caps[numero]?.cena; if (inicial && !visitas.includes(inicial)) visitas.push(inicial);
   const sobDemanda = LEVE && numero >= 3, jaComeca = new Set(['casa', 'overworld', save.caps[numero]?.cena]);
@@ -167,7 +178,7 @@ async function prepararCapitulo(numero) {
     () => sprites.carregar('./assets/personagens.png', './assets/expressoes.png'),
     ...(numero >= 2 ? [() => sprites.carregarOctaviano('./assets/octaviano.png'), () => sprites.carregarFumaca('./assets/fumaca.png'), ...FOLHAS_CAPITULO[numero].map(f => () => sprites.carregarFolhas([f]))] : []),
     ...Object.entries(dados.cenas).filter(([id]) => !sobDemanda || jaComeca.has(id)).flatMap(([id, cena]) => [
-      async () => { fundos[id] ||= await carregarFundo(cena.fundo); },
+      async () => { fundos[id] ||= cena.mapa.grande ? true : await carregarFundo(cena.fundo); },
       ...(cena.palcoBatalha ? [async () => { const c = `palco:${cena.palcoBatalha}`; fundos[c] ||= await carregarFundo(cena.palcoBatalha).catch(() => fundos[id]); fundos[`palcoBatalha:${id}`] = fundos[c]; }] : []),
       ...(cena.mapa.remendos || []).map(r => async () => { fundos[r.arte] ||= await carregarArte(`./assets/${r.arte}.png`); })
     ])
@@ -183,7 +194,7 @@ async function prepararCapitulo(numero) {
 // Carrega o cenário e o palco de luta de um lugar e solta os que não são visitados há mais tempo.
 async function garantirCena(dados, id) {
   const cena = dados.cenas[id], palco = `palcoBatalha:${id}`;
-  fundos[id] ||= await carregarFundo(cena.fundo);
+  fundos[id] ||= cena.mapa.grande ? true : await carregarFundo(cena.fundo);
   if (cena.palcoBatalha) fundos[palco] ||= await carregarFundo(cena.palcoBatalha).catch(() => fundos[id]);
   for (const r of cena.mapa.remendos || []) fundos[r.arte] ||= await carregarArte(`./assets/${r.arte}.png`);
   const i = visitas.indexOf(id); if (i >= 0) visitas.splice(i, 1); visitas.push(id);
@@ -226,10 +237,10 @@ async function mostrarMenu(opcoes = {}) {
   const faltam = ['danilo', 'lusga', 'muriludo', 'pradola', 'zelington'].filter(id => !equipe.includes(id)).length;
   const info = {
     save, continuar, cenas, equipe, alcance: Math.max(feito(1) ? 2 : 1, ...numeros.filter(k => comecado(k) || feito(k))), temProgresso: !primeiraVez,
-    chamada: primeiraVez ? '' : faltam === 5 ? 'Faltam cinco amigos para o churrasco.' : faltam > 1 ? `Faltam ${faltam} amigos para o churrasco.` : faltam === 1 ? 'Falta um amigo para o churrasco.' : feito(7) ? 'O filme acabou. O Gordão ainda não sabe.' : 'Turma completa. Sábado tem churrasco.',
+    chamada: primeiraVez ? '' : faltam === 5 ? 'Faltam cinco amigos para o churrasco.' : faltam > 1 ? `Faltam ${faltam} amigos para o churrasco.` : faltam === 1 ? 'Falta um amigo para o churrasco.' : feito(8) ? 'A torre não tem fim. O Gordão está adorando o filme.' : feito(7) ? 'O filme acabou. E nasceu uma torre no Sul da cidade.' : 'Turma completa. Sábado tem churrasco.',
     capitulos: numeros.map(k => ({ numero: k, titulo: CAPITULOS[k], sinopse: SINOPSES[k], concluido: feito(k), liberado: liberado(k), jogar: () => carregarCapitulo(k, true), continuar: liberado(k) && comecado(k) && (k > 1 || !feito(1)) ? () => carregarCapitulo(k) : null })),
     verCena: async id => { const c = dadosCinema.cenas[id]; await passar(c); audio.setCena('titulo'); },
-    opcoes: { mudo: () => audio.mutado, alternarSom, eventos: () => FREQUENCIAS[freq()].nome, trocarEventos: () => { const l = ['normal', 'raros', 'muitos']; save.opcoes.eventos = l[(l.indexOf(freq()) + 1) % 3]; salvarSave(save); }, dificuldade: () => DIFICULDADE[save.opcoes.dificuldade || 'normal'], trocarDificuldade: () => { const l = ['facil', 'normal', 'dificil']; save.opcoes.dificuldade = l[(l.indexOf(save.opcoes.dificuldade || 'normal') + 1) % 3]; salvarSave(save); }, apagar: () => { apagarSave(save); mostrarMenu(); },
+    opcoes: { augustaGrande: () => save.opcoes.augustaGrande !== false, trocarAugusta: () => { save.opcoes.augustaGrande = save.opcoes.augustaGrande === false; salvarSave(save); }, arenaGrande: () => save.opcoes.arenaGrande !== false, trocarArena: () => { save.opcoes.arenaGrande = save.opcoes.arenaGrande === false; salvarSave(save); }, mudo: () => audio.mutado, alternarSom, eventos: () => FREQUENCIAS[freq()].nome, trocarEventos: () => { const l = ['normal', 'raros', 'muitos']; save.opcoes.eventos = l[(l.indexOf(freq()) + 1) % 3]; salvarSave(save); }, dificuldade: () => DIFICULDADE[save.opcoes.dificuldade || 'normal'], trocarDificuldade: () => { const l = ['facil', 'normal', 'dificil']; save.opcoes.dificuldade = l[(l.indexOf(save.opcoes.dificuldade || 'normal') + 1) % 3]; salvarSave(save); }, apagar: () => { apagarSave(save); mostrarMenu(); },
       levar: async () => { const texto = await exportarSave(save), d = new Date(), nome = `braulios-progresso-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.txt`, url = URL.createObjectURL(new Blob([texto], { type: 'text/plain' })), a = Object.assign(document.createElement('a'), { href: url, download: nome }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); },
       trazer: async texto => { const dados = await lerSaveExportado(texto), caps = (dados.capitulosConcluidos || []).join(', ') || 'nenhum'; if (!window.confirm(`Trocar o progresso deste aparelho pelo do arquivo?\n\nCapítulos concluídos no arquivo: ${caps}.\n\nO progresso que está neste aparelho agora será substituído.`)) return false; importarSave(save, dados); mostrarMenu(); return true; } }
   };
