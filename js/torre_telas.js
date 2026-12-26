@@ -1,9 +1,9 @@
 // Telas da torre. Cada função devolve uma promessa com a escolha do jogador. As regras ficam em torre.js.
-import { ITENS, MEMBROS, ESPACOS, TIPOS, GOLPES } from './dados.js?v=35';
-import { esc, efeitosTexto, iconeItem, ehToque } from './telas.js?v=35';
-import { RARIDADES, MODIFICADORES, FAMILIAS, PORTAS, REGRAS_ANDAR, LIVROS, LACRES, SALAS, NOITE, REGRAS_NOITE, ehChefe } from './gerador.js?v=35';
-import { RELIQUIAS, GOLPES_UNICOS } from './provas.js?v=35';
-import { SKINS } from './skins.js?v=35';
+import { ITENS, MEMBROS, ESPACOS, TIPOS, GOLPES } from './dados.js?v=39';
+import { esc, efeitosTexto, iconeItem, ehToque } from './telas.js?v=39';
+import { RARIDADES, MODIFICADORES, FAMILIAS, PORTAS, REGRAS_ANDAR, LIVROS, LACRES, SALAS, NOITE, REGRAS_NOITE, ehChefe } from './gerador.js?v=39';
+import { RELIQUIAS, GOLPES_UNICOS } from './provas.js?v=39';
+import { SKINS } from './skins.js?v=39';
 
 const folhas = n => `<span class="folhas">🍃 ${n}</span>`;
 const cor = it => RARIDADES[it.raro]?.cor || LACRES[it.lacre]?.cor || '#c9d1dc';
@@ -52,6 +52,28 @@ export function telaPartida(torre) {
     $('[data-por]').forEach(b => { b.onclick = () => { leva[b.dataset.por] = (leva[b.dataset.por] || 0) + 1; pintar(); }; }); $('[data-tirar]').forEach(b => { b.onclick = () => { leva[b.dataset.tirar]--; pintar(); }; });
     $('[data-volta]')[0].onclick = () => fim(null); $('[data-vai]')[0].onclick = () => fim({ andar, noite, marmita: leva });
   });
+}
+
+// ---------------- como subir ----------------
+export function telaModo(torre) {
+  const op = (id, ic, nome, desc, em) => `<button type="button" class="porta" data-m="${id}"><span class="porta-ic">${ic}</span><b>${nome}</b><small>${desc}</small><em>${em}</em></button>`;
+  return abrir(torre, () => caixa(torre, '🗺️ Como vocês vão subir?', 'vale para esta subida inteira',
+    `<div class="portas n2">${op('mapa', '🧭', 'Explorar os andares', 'Cada andar é um lugar grande, com missão, segredo, gente e bicho andando. Tem refúgio com fogueira no caminho.', 'caiu? o dado pode levar vocês de volta à fogueira')}${op('rapida', '🚪', 'Subida rápida', 'Só as portas: três salas por andar, uma atrás da outra.', 'do jeito antigo, para partidas curtas')}</div>`, '<button type="button" data-volta>Agora não</button>'),
+  (fim, _, $) => { $('[data-m]').forEach(b => { b.onclick = () => fim(b.dataset.m); }); $('[data-volta]')[0].onclick = () => fim(null); });
+}
+// ---------------- o dado do Cleitovisque ----------------
+// O número já vem sorteado de masmorra.js. Aqui é só o suspense.
+export function telaDado(torre, { alvo, bonus, soma, n, passou, refugio, chama, fala }) {
+  let fase = 'espera', mostra = 20; const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, au = torre.jogo.audio;
+  return abrir(torre, () => `<section class="panel resultado torre dado-tela ${fase} ${fase === 'fim' ? (passou ? 'passou' : 'falhou') : ''}"><div class="card"><div class="eyebrow">Vocês caíram</div><canvas class="torre-rosto" data-rosto="cleitovisque" width="96" height="96"></canvas><p class="subtitle">${esc(fase === 'fim' ? fala : chama)}</p>
+    <div class="dado"><svg viewBox="0 0 120 130" aria-hidden="true"><polygon points="60,4 114,34 114,96 60,126 6,96 6,34"/><path d="M60 4 28 78h64ZM28 78 60 126l32-48M6 34l22 44L6 96M114 34 92 78l22 18"/></svg><b data-n aria-live="polite">${mostra}</b></div>
+    <p class="dado-conta">${fase === 'fim' ? (n === 20 ? 'Vinte natural!' : n === 1 ? 'Um natural.' : `${n}${bonus ? ` + ${bonus}` : ''} = <b>${n + bonus}</b> contra <b>${alvo}</b>`) : `Precisa de <b>${alvo}</b> ou mais${bonus ? `, com <b>+${bonus}</b> no dado` : ''}`}</p>
+    ${soma.length ? `<p class="achados">${soma.map(([v, t]) => `+${v} ${esc(t)}`).join(' • ')}</p>` : ''}<p class="subiu">${fase === 'fim' ? (passou ? `🔥 Vocês acordam em volta da fogueira: ${esc(refugio)}.` : 'A subida acaba aqui. O que está no baú continua a salvo.') : `Passou: voltam para a fogueira (${esc(refugio)}). Não passou: a torre recomeça do zero.`}</p>
+    <button class="primary" data-ok ${fase === 'gira' ? 'disabled' : ''}>${fase === 'fim' ? 'Continuar' : 'Rolar o dado'}</button></div></section>`,
+  (fim, pintar, $) => { $('[data-ok]')[0].onclick = () => {
+    if (fase === 'fim') { fim(passou); return; } fase = 'gira'; pintar(); let i = 0; const max = quieto ? 1 : 16;
+    const gira = () => { if (torre.jogo.estado !== 'jogando') return; if (++i >= max) { mostra = n; fase = 'fim'; pintar(); if (passou) au?.vitoriaBatalha?.(); else au?.beep?.(110, 0.5, 'sawtooth', 0.09); return; } const x = $('[data-n]')[0]; if (x) x.textContent = 1 + Math.floor(Math.random() * 20); au?.beep?.(300 + (i % 4) * 90, 0.03, 'square', 0.04); setTimeout(gira, 45 + i * i * 1.1); }; gira();
+  }; });
 }
 
 // ---------------- portas ----------------

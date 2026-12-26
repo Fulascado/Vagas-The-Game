@@ -40,13 +40,17 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 
 **Trocou ou criou arte?** Rode `python3 ferramentas/gerar_leve.py`. Ele refaz `assets/leve`, as versões que o celular baixa (26 MB em vez de 166 MB).
 
-**Vai publicar?** Suba o número de `?v=35` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
+**Vai publicar?** Suba o número de `?v=39` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
 
 Roteiro, mapas, personagens, falas, cutscenes e paletas ficam nos arquivos de `data/`. Os sprites do mapa são recortados automaticamente de `assets/personagens.png`; os retratos vêm de `assets/expressoes.png`. O áudio chiptune e os efeitos são sintetizados pela Web Audio API. Para conferir o recorte transparente dos sprites, abra `http://localhost:8000/?debug=sprites`; `?debug=1` mostra colisões (vermelho, com o nome do objeto), piso (azul), porta (amarelo), pés dos personagens (rosa) e áreas de interação (verde). Com `?direto=1` o jogo pula a capa, a claquete e a espera do resumo; `?cenas=todas` libera a galeria de cutscenes inteira.
 
 ## Música
 
 As músicas gravadas ficam em `assets/musicas` e são ligadas em `js/musicas.js`: cena ou luta, arquivo, duração da volta e volume. Cada luta escolhe a faixa pelo lugar (`LUTAS` em `js/musicas.js`): rua, Oz, Casarão ou Centro. Luta com `musica` própria (chefes: `boss`, de videogame, ou `rei`, gravada) toca a dela. Cena sem gravação toca a versão de videogame, de `js/audio.js`. A música abaixa sozinha durante as falas.
+
+`abafada: 900` numa entrada de `MUSICAS` corta o agudo, como som do outro lado da parede. O passeio no Bar da Oz, no Casarão, na Galeria, no Hotline e no estádio usa a música de luta do lugar abafada; quando a briga começa, a mesma faixa abre sem recomeçar.
+
+As sete da masmorra (`biblioteca`, `horta`, `ciclofaixa`, `jardim`, `refugio`, `luta_torre`, `luta_chefe`) são compostas em código: `python3 ferramentas/musicas/faixas.py horta` grava o MP3 em `/tmp/mus`. Precisa de numpy, scipy e ffmpeg.
 
 ## Mapa de colisão
 
@@ -89,6 +93,11 @@ Ao sair pela pausa, o jogo guarda a cena e a posição exata (`ultimo`), e o bot
 ## Grupo, XP e casa
 
 Até 4 ativos (`MAX_GRUPO`). Só o Gordão é fixo (`fixo: true` em `MEMBROS`). O Cinegrafista filma de fora: entra na luta como `apoio`, age uma vez por rodada sem gastar a vez de ninguém e não pode ser atingido. No capítulo 8 ele entra para a turma (`rpg.d.camera`) e passa a poder ocupar uma vaga; fora dela, continua filmando. `PELO_GRUPO`, em `battle.js`, ajusta vida e força dos inimigos da cidade pelo tamanho do grupo. Quem entra com o grupo cheio vai para o sofá, e a troca é na casa do Gordão, ação `hub`. A paciência não volta sozinha depois da luta: coma, compre lanche ou descanse em casa.
+
+## O que se vê nas lutas da torre
+`js/clima.js` desenha o evento do andar (chuva, névoa, teatro...), os estados no corpo de cada um e os golpes especiais. Ele não muda nenhuma conta.
+- Evento novo: uma linha em `REGRAS_ANDAR` ou `REGRAS_NOITE` (`js/gerador.js`), uma função com o mesmo nome em `FUNDO` ou `FRENTE` e o texto curto em `CURTO`.
+- Golpe especial novo: uma linha em `js/especiais.js` e uma função com o mesmo nome em `GOLPE`. `abreSi: 1` deixa quem bateu de guarda aberta na rodada seguinte (Tosse Real).
 
 ## Ruas grandes (Vila da Saideira, Rua Augusta e Avenida da Arena)
 
@@ -211,3 +220,24 @@ Cada cena de `data/cinema.json` tem `titulo`, `capitulo`, `icone`, `musica`, `fi
 ## Novo capítulo
 
 Crie `data/cap8.json` e acrescente o 8 em `CAPITULOS`, em `js/main.js`, e em `FOLHAS_CAPITULO`, em `js/sprites.js`. Do 2 em diante, o capítulo herda a cidade: `cap2.json` é a base, `mundo.json` é o comum e cada capítulo seguinte só acrescenta ou troca (NPC ou objeto com o mesmo `id` é atualizado). Veja `cap3.json`: `abertura`, `fimFlag`, `conclusao` e `cenas`.
+
+## Versão 39: objetos que faltavam
+
+- Estantes, colunas, estátuas, arbustos, cone, lampião e elevador com a arte final, em `assets/masmorra/objetos2.webp`. O elevador do refúgio abre a porta quando alguém chega perto.
+
+## Versão 38: arte definitiva da masmorra e músicas
+
+- Personagens da torre, Filipo, bichos e moradores dos refúgios com a arte final. Seis inimigos novos: Livro Mordedor, Tomate Brigão, Cogumelo Coach, Espantalho Fiscal, Fantasma do Síndico e Slime de Chorume. Cada um aparece mais no andar que tem a cara dele (`CASA` em `js/gerador.js`). O Baú que Morde agora tem dentes de verdade.
+- Turma com oito poses de luta por pessoa (`assets/luta`, ligadas em `js/poses.js`). As roupas da torre funcionam em cima delas. O cinegrafista continua com o boneco antigo.
+- Chão, parede e objetos da masmorra em `assets/masmorra`, ligados em `js/masmorra_arte.js`. As peças que faltavam chegaram na versão 39.
+- Todas as cenas da história com música gravada. Só as fitas de lembrança seguem com o som de videogame.
+
+## Versão 37: torre explorável, combate animado e a ladeira da Augusta
+
+- **Dois jeitos de subir a torre.** "Explorar os andares" abre andares grandes para andar; "Subida rápida" é a torre de portas de antes. A escolha fica em `run.modo` (`mapa` ou `rapida`). Subida salva sem esse campo continua nas portas.
+- **Arquivos da masmorra:** `js/masmorra.js` (regras, missões, refúgio, fogueira, dado), `js/masmorra_mapa.js` (sorteio do mapa), `js/masmorra_falas.js` (todas as falas, missões, acontecimentos, segredos e receitas) e `js/masmorra_arte.js` (arte provisória, desenhada pelo código). Para mudar uma piada, mexa só em `masmorra_falas.js`.
+- **Conversa nova da turma:** um item a mais em `PAPOS`. `quem` lista quem precisa estar no grupo.
+- **Refúgios** depois dos andares 2, 5, 7 e 10 (e assim por diante). Acender a fogueira marca o ponto de volta.
+- **Dado:** d20 contra 10, mais 3 a cada volta. Bônus de até +5: missões e segredos, prato quente e o gato no grupo. 20 passa sem perder nada; 1 sempre falha.
+- **Combate:** movimento, impacto, clarão e respiração de cada personagem em `js/movimento.js` (tabela `JEITO`). A faca do Pradoca e a marreta do Gordão estão em `js/golpes_tela.js`.
+- **Rua Augusta:** uma rua só, com `ladeira` no mapa. A inclinação é só desenho; colisão e saves usam a conta plana.

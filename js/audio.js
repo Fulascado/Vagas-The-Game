@@ -1,6 +1,6 @@
 // Sons e chiptune gerados na hora. As músicas gravadas ficam em musicas.js.
-import { MUSICAS } from './musicas.js?v=35';
-import { VERSAO } from './imagens.js?v=35';
+import { MUSICAS } from './musicas.js?v=39';
+import { VERSAO } from './imagens.js?v=39';
 
 export class AudioJogo {
   constructor() {
@@ -48,7 +48,7 @@ export class AudioJogo {
     const proxima = this.padroes[cena] || MUSICAS[cena] ? cena : 'casa';
     if (proxima === this.cena) return;
     const agora = MUSICAS[this.cena]?.arquivo; this.cena = proxima;
-    if (agora && this.fonte && MUSICAS[proxima]?.arquivo === agora) return; // mesma faixa com outro nome: segue tocando
+    if (agora && this.fonte && MUSICAS[proxima]?.arquivo === agora) { this.abrir(MUSICAS[proxima]); return; } // mesma faixa com outro nome: segue tocando
     this.tensao(false);
     if (this.ctx) this.trocarMusica();
   }
@@ -59,8 +59,14 @@ export class AudioJogo {
     try {
       const som = await this.carregarMusica(m.arquivo); if (this.cena !== cena || this.fonte) return;
       const t = this.ctx.currentTime, f = this.ctx.createBufferSource(), g = this.ctx.createGain(); f.buffer = som; f.loop = true; const de = m.entrada ?? 0.5; f.loopStart = de; f.loopEnd = de + m.volta;
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(m.ganho ?? 0.75, t + 0.35); f.connect(g); g.connect(this.gravada); f.start(t, m.entrada ? 0 : 0.5); this.fonte = { f, g }; if (this.tenso) f.playbackRate.value = 1.07;
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(m.ganho ?? 0.75, t + 0.35); const p = this.ctx.createBiquadFilter(); p.type = 'lowpass'; p.Q.value = 0.4; p.frequency.value = m.abafada || 20000; f.connect(p); p.connect(g); g.connect(this.gravada); f.start(t, m.entrada ? 0 : 0.5); this.fonte = { f, g, p }; if (this.tenso) f.playbackRate.value = 1.07;
     } catch (e) { console.warn('música', m.arquivo, e); if (this.cena === cena && !this.timer) this.tocarLoop(); }
+  }
+  // Abre (ou abafa) a faixa que já está tocando: é a porta do bar abrindo quando a briga começa.
+  abrir(m) {
+    const { g, p } = this.fonte, t = this.ctx.currentTime; this.tensao(false);
+    p.frequency.cancelScheduledValues(t); p.frequency.setValueAtTime(p.frequency.value, t); p.frequency.exponentialRampToValueAtTime(m.abafada || 20000, t + (m.abafada ? 1.6 : 0.5));
+    g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(m.ganho ?? 0.75, t, 0.25);
   }
   // Segunda fase do chefe: a música acelera um pouco.
   tensao(sim) { this.tenso = sim; const f = this.fonte?.f; if (f) f.playbackRate.setTargetAtTime(sim ? 1.07 : 1, this.ctx.currentTime, 0.4); }
@@ -120,7 +126,7 @@ export class AudioJogo {
   }
   voz(id) {
     this.abaixar();
-    const tons = { rodrigo: 390, esposa: 660, enfermeira: 660, medico: 820, cinegrafista: 590, narrador: 480, octaviano: 455, panfleteiro: 740, vendedor_oculos: 910, tio_amendoim: 620, bebado: 270, morador_rua: 350, danilo: 520, lusga: 430, tiao: 300, cobrador: 250, coach: 700, rifa: 560, dona_cida: 640, seu_nonato: 240, seguranca: 180, locutor: 800, berenice: 300, soraia: 760, shirley: 420, baleiro: 480, profeta: 690, filosofo_augusta: 230, raul: 260, caramelo: 330, pombo: 950, gato: 880, muriludo: 500, rei_five: 160, sudito: 670, wallacke: 280, mitsunga: 610, fanatico: 720, peao: 220, moca_bombom: 750, porteiro: 210, evandrildo: 130, mimosa: 140, pradola: 360, zelington: 400, leao_chacara: 120, garcom_comanda: 290, marido_fuga: 640, dona_neide: 620, madame_su: 540, suellen: 700, genival: 230, samara: 660, dj_tubo: 190, conde_loop: 150, vampiro: 340, alternativo: 580, cara_pelado: 450, morgana_lista: 520, seu_valvula: 240, estatua_viva: 600, morcego: 990, marreteiro: 730, bia_laje: 710, dona_rute: 560 };
+    const tons = { rodrigo: 390, esposa: 660, enfermeira: 660, medico: 820, cinegrafista: 590, narrador: 480, octaviano: 455, panfleteiro: 740, vendedor_oculos: 910, tio_amendoim: 620, bebado: 270, morador_rua: 350, danilo: 520, lusga: 430, tiao: 300, cobrador: 250, coach: 700, rifa: 560, dona_cida: 640, seu_nonato: 240, seguranca: 180, locutor: 800, berenice: 300, soraia: 760, shirley: 420, baleiro: 480, profeta: 690, filosofo_augusta: 230, raul: 260, caramelo: 330, pombo: 950, gato: 880, muriludo: 500, rei_five: 160, sudito: 670, wallacke: 280, mitsunga: 610, fanatico: 720, peao: 220, moca_bombom: 750, porteiro: 210, evandrildo: 130, mimosa: 140, pradola: 360, zelington: 400, leao_chacara: 120, garcom_comanda: 290, marido_fuga: 640, dona_neide: 620, madame_su: 540, suellen: 700, genival: 230, samara: 660, dj_tubo: 190, conde_loop: 150, vampiro: 340, alternativo: 580, cara_pelado: 450, morgana_lista: 520, seu_valvula: 240, estatua_viva: 600, morcego: 990, marreteiro: 730, bia_laje: 710, dona_rute: 560, filipo: 370, cleitovisque: 240, orc: 130, elfo: 690, mula: 210, capivara: 170, duende: 860, minotauro: 120, esqueleto: 780, dragao: 320, muda_brava: 900, vaso: 150, tia_raiz: 280, seu_rolo: 420, brisa: 560, dona_zica: 640, capacete: 720, pedala: 500, fiscal: 300, livro: 200, tomate: 830, cogumelo: 670, espantalho: 260, fantasma: 340, slime: 190, dono: 90, mimico: 230 };
     this.beep(tons[id] || 500, 0.055, 'square', 0.055);
   }
   pausarMusica(sim) { this.musicaPausada = sim; if (this.gravada) { const t = this.ctx.currentTime; this.gravada.gain.cancelScheduledValues(t); this.gravada.gain.setTargetAtTime(sim ? 0 : 1, t, 0.12); } }

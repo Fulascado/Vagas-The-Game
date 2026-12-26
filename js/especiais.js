@@ -40,6 +40,8 @@ export const ESPECIAIS = {
   hora_extra: { nome: 'Hora Extra', icone: '⏰', cura: 0.15, quebra: 0.09, texto: 'Os figurantes cobram hora extra e voltam renovados.' },
   greve_geral: { nome: 'Greve Geral', icone: '✊', recarga: 2, quebra: 0.11, texto: 'Piquete! Todo golpe com espera fica travado por 2 rodadas.' },
   // Torre do Filipo
+  t_tosse: { nome: 'Tosse Real', icone: '😮‍💨', area: true, dano: 0.8, esquiva: 0.55, status: { zonzo: 1 }, abreSi: 1, quebra: 0.12, texto: 'A fumaça deixa o grupo zonzo, e ele perde o fôlego: guarda aberta. É a hora de bater!' },
+  t_bonde: { nome: 'Bonde da Bike', icone: '🚲', area: true, dano: 1.05, esquiva: 0.6, quebra: 0.13, texto: 'A gangue da bicicleta atravessa a sala. Ninguém deu sinal com o braço.' },
   t_jardim: { nome: 'Jardim Hostil', icone: '🌿', area: true, dano: 0.7, esquiva: 0.5, status: { erva: 3 }, quebra: 0.12, texto: 'Nasce erva-daninha em todo mundo. Ela cresce a cada rodada.' },
   t_raizes: { nome: 'Raiz Forte', icone: '🌱', area: true, dano: 0.8, esquiva: 0.5, status: { raiz: 2 }, quebra: 0.12, texto: 'O chão segura o pé do grupo: sem esquiva perfeita por 2 rodadas.' },
   t_poda: { nome: 'Poda Radical', icone: '✂️', dano: 1.9, esquiva: 0.65, quebra: 0.13, texto: 'Um golpe só. Enorme. Com tesoura de jardim.' },

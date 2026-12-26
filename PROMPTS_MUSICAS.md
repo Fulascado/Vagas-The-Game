@@ -73,6 +73,45 @@ dark synthwave, pulsing analog bass, underground club, hypnotic repeating riff, 
 rooftop party groove, light brazilian funk beat, melodica, happy chiptune lead, summer night in Sao Paulo, 118 bpm, C minor, instrumental, no vocals, steady loop, no intro, no fade out
 ```
 
+## Masmorra do Filipo
+
+O jogo já toca uma versão minha, feita em código, em cada uma destas. Troque as que quiser: gere como **Cover** da minha (o arquivo está em `assets/musicas`) para manter a melodia e ganhar instrumento de verdade. Cover Strength perto de **0,6**.
+
+### Biblioteca Engolida → `biblioteca`
+```
+sneaky mysterious library exploration, pizzicato strings, music box, soft electric piano, upright bass, tiptoe comedy, 92 bpm, A minor, instrumental, no vocals, video game, steady loop, no intro, no fade out
+```
+
+### Horta Suspensa → `horta`
+```
+cheerful brazilian baião, accordion lead, triangle, zabumba, acoustic guitar, marimba, rooftop vegetable garden, 106 bpm, G mixolydian, instrumental, no vocals, video game, steady loop, no intro, no fade out
+```
+
+### Ciclofaixa Perdida → `ciclofaixa`
+```
+funky street groove, gritty bass, muted guitar, organ stabs, square synth lead, bicycle bells, running late on a bike, 116 bpm, E minor, instrumental, no vocals, video game, steady loop, no intro, no fade out
+```
+
+### Jardim Fumacê → `jardim`
+```
+dreamy foggy garden at night, wooden flute, glass bells, warm pads, harp arpeggio, distant choir, slightly eerie and funny, 70 bpm, D minor, instrumental, no vocals, video game, steady loop, no intro, no fade out
+```
+
+### Refúgios → `refugio`
+```
+cozy bossa nova, nylon guitar, soft flute, brushed percussion, warm electric piano, tavern inside a tree root, 84 bpm, C major, instrumental, no vocals, video game, steady loop, no intro, no fade out
+```
+
+### Luta da masmorra → `luta_torre`
+```
+fast dungeon battle rock, palm muted electric guitars, driving drums, hammond organ, square synth lead, agogo bells, 150 bpm, E minor, instrumental, no vocals, video game, steady loop, no intro, no fade out
+```
+
+### Filipo e chefes → `luta_chefe`
+```
+epic silly boss battle, heavy guitars, church organ, choir, middle section in dub reggae with offbeat organ, 138 bpm, C minor, instrumental, no vocals, video game, steady loop, no intro, no fade out
+```
+
 ## Se sobrar vontade
 
 - `country` (Boi na Linha): `comic country hoedown, banjo, fiddle, chiptune lead, 144 bpm, instrumental, no vocals`

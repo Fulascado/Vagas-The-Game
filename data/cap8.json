@@ -229,6 +229,29 @@
     "texto": "Podem repetir quando quiserem. O prêmio não volta, mas eu dou umas folhas. Folha eu tenho."
    }
   ],
+  "primeiraMapa": [
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Primeira subida a pé? Então escutem: bicho que viu vocês corre atrás. Bicho de costas, não."
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "Tem um refúgio depois do segundo andar. Acendam a fogueira de lá antes de fazer besteira."
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Marcação de cena, entendi.",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "cleitovisque",
+    "texto": "E leiam um livro. Um só. Em biblioteca de verdade, ninguém sai de mãos vazias."
+   }
+  ],
   "primeira": [
    {
     "acao": "fala",
@@ -375,46 +398,68 @@
    {
     "acao": "fala",
     "personagem": "narrador",
-    "texto": "Último andar. O teto é uma folha só. No trono, um homem de capa verde come uma salada sem tempero.",
+    "texto": "Último andar. O trono é feito de quadros de bicicleta. Nele, um homem de óculos, pochete e meia até o joelho tosse por onze segundos.",
     "nome": "Narrador"
    },
    {
     "acao": "fala",
     "personagem": "filipo",
-    "texto": "Vocês... subiram... TUDO?"
-   },
-   {
-    "acao": "fala",
-    "personagem": "rodrigo",
-    "texto": "Boa noite. É aqui a cena final?",
-    "expressao": "convencido"
-   },
-   {
-    "acao": "fala",
-    "personagem": "filipo",
-    "texto": "EU SOU O CAOS! Eu fiz esta torre brotar com a FORÇA DO PENSAMENTO! E ADUBO!"
-   },
-   {
-    "acao": "fala",
-    "personagem": "rodrigo",
-    "texto": "O figurino está ótimo. Isso é cetim?",
-    "expressao": "convencido"
-   },
-   {
-    "acao": "fala",
-    "personagem": "filipo",
-    "texto": "...É cetim. (se ajeita) MAS EU VOU MATAR GERAL!"
+    "texto": "Vocês... (tosse) subiram... (tosse) TUDO?"
    },
    {
     "acao": "fala",
     "personagem": "octaviano",
-    "texto": "Ele falou sério de novo, Gordão! ELE FALA SÉRIO!",
+    "texto": "Pera. Esse óculos. Essa pochete. FILIPO? O Filipo do GRUPO?!",
     "expressao": "octaviano_nervoso"
    },
    {
     "acao": "fala",
     "personagem": "filipo",
-    "texto": "QUE COMECE O ÚLTIMO DESAFIO!"
+    "texto": "EX-grupo! Eu saí! Eu não gostava mais de vocês!"
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "A gente achou que era problema no seu celular.",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Eu achei gente que me ENTENDE! Alternativos! Uma gangue de bicicleta! A gente só anda no centro! Em RODA!"
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Figurino impecável, mermão. A meia no joelho, o piercing, a unha pintada. Quanto tempo de maquiagem?",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "ISSO É A MINHA ROUPA! Eu fiz esta torre brotar com a FORÇA DO PENSAMENTO! E eu vou... eu vou... (tosse) o que eu ia falar mesmo?"
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "Que ia matar geral.",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Isso. Valeu. EU VOU MATAR GERAL!"
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "Ele está falando sério, Gordão! ELE FALA SÉRIO!",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "QUE COMECE O ÚLTIMO DESAF— cof! COF! ...FIO!"
    }
   ],
   "filipoDeNovo": [
@@ -425,7 +470,7 @@
    {
     "acao": "fala",
     "personagem": "filipo",
-    "texto": "VOCÊS DE NOVO?! Eu acabei de replantar o trono!"
+    "texto": "VOCÊS DE NOVO?! Eu saí do grupo JUSTAMENTE para isso não acontecer!"
    },
    {
     "acao": "fala",
@@ -436,7 +481,7 @@
    {
     "acao": "fala",
     "personagem": "filipo",
-    "texto": "Eu mudei os decretos! Agora vai ser DIFERENTE!"
+    "texto": "O bonde da bike está comigo! Agora vai ser... (tosse) vai ser... diferente! Isso!"
    }
   ],
   "vitoria": [
@@ -453,7 +498,7 @@
    {
     "acao": "fala",
     "personagem": "filipo",
-    "texto": "Está bem. Está BEM! Vocês venceram. Ninguém morre."
+    "texto": "Está bem. (tosse) Está BEM! Vocês venceram. Ninguém morre."
    },
    {
     "acao": "fala",
@@ -497,7 +542,35 @@
    {
     "acao": "fala",
     "personagem": "narrador",
-    "texto": "O Filipo chora. É um choro verde. O Cleitovisque entrega um lenço e uma multa por onze livros.",
+    "texto": "O Filipo chora. Limpa o óculos na pochete. O Cleitovisque entrega um lenço, um copo d’água e uma multa por onze livros.",
+    "nome": "Narrador"
+   },
+   {
+    "acao": "fala",
+    "personagem": "octaviano",
+    "texto": "Filipo... quer voltar para o grupo? Eu ainda sou admin.",
+    "expressao": "octaviano_nervoso"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "(tosse) ...Tem churrasco?"
+   },
+   {
+    "acao": "fala",
+    "personagem": "rodrigo",
+    "texto": "Tem SEMPRE churrasco.",
+    "expressao": "convencido"
+   },
+   {
+    "acao": "fala",
+    "personagem": "filipo",
+    "texto": "Eu vou pensar. Eu só respondo de noite. E só se eu lembrar onde pus o celular."
+   },
+   {
+    "acao": "fala",
+    "personagem": "narrador",
+    "texto": "O celular está na pochete. Sempre esteve.",
     "nome": "Narrador"
    },
    {
@@ -638,7 +711,7 @@
   {
    "acao": "fala",
    "personagem": "filipo",
-   "texto": "MORTAIS DE OSASCO! EU SOU O LORDE DO CAOS! EU SOU FILIPO! O REI DA VERDE!"
+   "texto": "MORTAIS DE OSASCO! EU SOU O LORDE DO C— (tosse) ...DO CAOS! EU SOU FILIPO! O REI DA VERDE!"
   },
   {
    "acao": "fala",
@@ -1197,7 +1270,7 @@
   },
   "biblioteca": {
    "titulo": "Biblioteca do Cleitovisque",
-   "musica": "memoria",
+   "musica": "biblioteca",
    "fundo": "./assets/biblioteca.png",
    "palcoBatalha": "./assets/palco_batalha_torre.png",
    "fitMap": true,
@@ -2161,7 +2234,7 @@
     "cutscene": [
      {
       "acao": "musica",
-      "cena": "memoria"
+      "cena": "biblioteca"
      },
      {
       "acao": "fade_texto",
@@ -2254,7 +2327,7 @@
   },
   "torre_topo": {
    "titulo": "Trono Verde",
-   "musica": "memoria",
+   "musica": "jardim",
    "fundo": "./assets/palco_batalha_trono_verde.png",
    "palcoBatalha": "./assets/palco_batalha_trono_verde.png",
    "objetivos": [

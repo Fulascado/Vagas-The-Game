@@ -1,5 +1,5 @@
-import { carregarArte, reduzir } from './imagens.js?v=35';
-import { vestir, vestirRetrato } from './skins.js?v=35';
+import { carregarArte, reduzir } from './imagens.js?v=39';
+import { vestir, vestirRetrato } from './skins.js?v=39';
 
 // Detecta silhuetas e quadros de retrato diretamente das artes do projeto.
 const EXPRESSOES = {
@@ -15,6 +15,7 @@ const EXPRESSOES = {
 // alternarPes: espelha o passo de frente/costas para trocar o pé. Só serve para quem é
 //   simétrico; em quem segura câmera ou tem rabo de cavalo, o objeto pularia de lado.
 // Folhas no formato padrão: bonecos sobre magenta na metade de cima, retratos na de baixo.
+// porte: altura do bicho em relação a uma pessoa (slime 0.6), para gosma não ficar do tamanho de gente.
 // Para criar personagens, acrescente a folha aqui e diga quais quadros são de cada um: [parado, passo/ataque].
 const FOLHAS = {
   octaviano2: null,
@@ -40,10 +41,14 @@ const FOLHAS = {
   hotline_turma: { arquivo: 'hotline_turma.png', quadros: 8, retratos: 4, quem: { dj_tubo: { q: [0, 1], r: 0 }, conde_loop: { q: [2, 3], r: 1 }, vampiro: { q: [4, 5], r: 2 }, alternativo: { q: [6, 7], r: 3 } } },
   hotline_povo: { arquivo: 'hotline_povo.png', quadros: 8, retratos: 4, quem: { cara_pelado: { q: [0, 1], r: 0 }, morgana_lista: { q: [2, 3], r: 1 }, seu_valvula: { q: [4, 5], r: 2, olhamEsquerda: [5] }, estatua_viva: { q: [6, 7], r: 3 } } },
   hotline_rua: { arquivo: 'hotline_rua.png', quadros: 8, retratos: 4, quem: { morcego: { q: [0, 1], r: 0 }, marreteiro: { q: [2, 3], r: 1 }, bia_laje: { q: [4, 5], r: 2 }, dona_rute: { q: [6, 7], r: 3 } } },
-  torre: { arquivo: 'torre_turma.png', quadros: 8, retratos: 4, quem: { filipo: { q: [0, 1], r: 0 }, cleitovisque: { q: [2, 3], r: 1 }, muda_brava: { q: [4, 5], r: 2 }, vaso: { q: [6, 7], r: 3 } } },
-  bichos_t1: { arquivo: 'torre_bichos1.png', quadros: 8, retratos: 4, quem: { orc: { q: [0, 1], r: 0, olhamEsquerda: [0, 1] }, elfo: { q: [2, 3], r: 1, olhamEsquerda: [2, 3] }, mula: { q: [4, 5], r: 2, olhamEsquerda: [4, 5] }, capivara: { q: [6, 7], r: 3, olhamEsquerda: [6, 7] } } },
-  bichos_t2: { arquivo: 'torre_bichos2.png', quadros: 8, retratos: 4, quem: { duende: { q: [0, 1], r: 0, olhamEsquerda: [0, 1] }, minotauro: { q: [2, 3], r: 1, olhamEsquerda: [2, 3] }, esqueleto: { q: [4, 5], r: 2, olhamEsquerda: [4, 5] }, dragao: { q: [6, 7], r: 3, olhamEsquerda: [6, 7] } } },
-  dono: { arquivo: 'torre_dono.png', quadros: 2, retratos: 1, quem: { dono: { q: [0, 1], r: 0 } } },
+  torre: { arquivo: 'torre_turma.png', quadros: 8, retratos: 4, quem: { filipo: { q: [0, 1], r: 0, olhamEsquerda: [0, 1] }, cleitovisque: { q: [2, 3], r: 1, olhamEsquerda: [2, 3] }, muda_brava: { q: [4, 5], r: 2, olhamEsquerda: [4, 5], porte: 0.8 }, vaso: { q: [6, 7], r: 3, olhamEsquerda: [6, 7] } } },
+  bichos_t1: { arquivo: 'torre_bichos1.png', quadros: 8, retratos: 4, quem: { orc: { q: [0, 1], r: 0, olhamEsquerda: [0, 1] }, elfo: { q: [2, 3], r: 1, olhamEsquerda: [2, 3] }, mula: { q: [4, 5], r: 2, olhamEsquerda: [4, 5] }, capivara: { q: [6, 7], r: 3, olhamEsquerda: [6, 7], porte: 0.9 } } },
+  bichos_t2: { arquivo: 'torre_bichos2.png', quadros: 8, retratos: 4, quem: { duende: { q: [0, 1], r: 0, olhamEsquerda: [0, 1], porte: 0.9 }, minotauro: { q: [2, 3], r: 1, olhamEsquerda: [2, 3], porte: 1.08 }, esqueleto: { q: [4, 5], r: 2, olhamEsquerda: [4, 5] }, dragao: { q: [6, 7], r: 3, olhamEsquerda: [6, 7], porte: 0.9 } } },
+  refugio1: { arquivo: 'torre_refugio1.png', quadros: 8, retratos: 4, quem: { tia_raiz: { q: [0, 1], r: 0 }, seu_rolo: { q: [2, 3], r: 1 }, brisa: { q: [4, 5], r: 2, olhamEsquerda: [5] }, dona_zica: { q: [6, 7], r: 3 } } },
+  refugio2: { arquivo: 'torre_refugio2.png', quadros: 8, retratos: 4, quem: { capacete: { q: [0, 1], r: 0 }, pedala: { q: [2, 3], r: 1 }, neco_torre: { q: [4, 5], r: 2 }, fiscal: { q: [6, 7], r: 3 } } },
+  masmorra1: { arquivo: 'torre_masmorra1.png', quadros: 8, retratos: 4, quem: { livro: { q: [0, 1], r: 0, olhamEsquerda: [0, 1], porte: 0.74 }, tomate: { q: [2, 3], r: 1, olhamEsquerda: [2, 3], porte: 0.76 }, cogumelo: { q: [4, 5], r: 2, olhamEsquerda: [4, 5], porte: 0.92 }, espantalho: { q: [6, 7], r: 3, olhamEsquerda: [6, 7] } } },
+  mimico: { arquivo: 'torre_mimico.png', quadros: 2, retratos: 1, quem: { mimico: { q: [0, 1], r: 0, olhamEsquerda: [0, 1], porte: 0.8 } } },
+  masmorra2: { arquivo: 'torre_masmorra2.png', quadros: 6, retratos: 3, quem: { fantasma: { q: [0, 1], r: 0, olhamEsquerda: [0, 1] }, slime: { q: [2, 3], r: 1, olhamEsquerda: [2, 3], porte: 0.6 }, dono: { q: [4, 5], r: 2, olhamEsquerda: [4, 5] } } },
   damas: { arquivo: 'damas.png', quadros: 4, retratos: 2, quem: { berenice: { q: [0, 1], r: 0 }, soraia: { q: [2, 3], r: 1 } } }
 };
 delete FOLHAS.octaviano2;
@@ -53,7 +58,7 @@ FOLHAS_CAPITULO[4] = [...FOLHAS_CAPITULO[3], 'muriludo', 'reino', 'arena', 'evan
 FOLHAS_CAPITULO[5] = [...FOLHAS_CAPITULO[4], 'pradola', 'casarao_turma', 'casarao_casa'];
 FOLHAS_CAPITULO[6] = [...FOLHAS_CAPITULO[5], 'zelington', 'hotline_turma', 'hotline_povo', 'hotline_rua'];
 FOLHAS_CAPITULO[7] = FOLHAS_CAPITULO[6];
-FOLHAS_CAPITULO[8] = [...FOLHAS_CAPITULO[7], 'torre', 'dono', 'bichos_t1', 'bichos_t2'];
+FOLHAS_CAPITULO[8] = [...FOLHAS_CAPITULO[7], 'torre', 'bichos_t1', 'bichos_t2', 'refugio1', 'refugio2', 'masmorra1', 'masmorra2', 'mimico'];
 
 const PERFIS = {
   rodrigo: {
@@ -87,7 +92,8 @@ const PERFIS = {
   }
 };
 
-import { morador } from './ruas.js?v=35';
+import { morador } from './ruas.js?v=39';
+import { posesDe } from './poses.js?v=39';
 export class CatalogoSprites {
   constructor() {
     this.folhaAndar = null;
@@ -253,6 +259,7 @@ export class CatalogoSprites {
   quadroLimpo(personagem, pose, direcao, quadro) {
     const id = this.idDoPersonagem(personagem);
     if (id === 'narrador') return null;
+    if (typeof pose === 'number') { const l = posesDe(id)?.[pose]; if (l) return { ...l, flip: direcao === 'esquerda', bobY: 0 }; pose = 'parado'; }
     const folhaExtra = this.folhaExtra(id);
     if (folhaExtra?.sprites?.length) return frameExtra(folhaExtra.sprites, id, pose, direcao, quadro);
     if (id === 'octaviano' && this.octaviano?.sprites?.length) return frameOctaviano(this.octaviano.sprites, pose, direcao, quadro);
@@ -473,7 +480,7 @@ function frameExtra(sprites, id, pose, direcao, quadro) {
     if (d.anda && pose === 'andar') idx = d.anda[impar ? 1 : 0];
   }
   // Mesma escala do quadro parado: levantar o braço não encolhe o corpo.
-  return sprites[idx] ? { ...sprites[idx], alturaRef: sprites[parado]?.altura, flip: lado && (dir === 'esquerda') !== !!d.olhamEsquerda?.includes(idx), bobY: mexendo && fase === 2 ? -1 : 0 } : null;
+  return sprites[idx] ? { ...sprites[idx], alturaRef: sprites[parado] && sprites[parado].altura / (d.porte || 1), flip: lado && (dir === 'esquerda') !== !!d.olhamEsquerda?.includes(idx), bobY: mexendo && fase === 2 ? -1 : 0 } : null;
 }
 
 function cortarFolhaExtra(imagem, quadrosEsperados, retratosEsperados) {

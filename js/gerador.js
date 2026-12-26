@@ -154,9 +154,15 @@ const BASES_INIMIGO = [
   ['orc', 'maquina', 'bruto', ['Orc Futebolista', 'Orc Camisa 10', 'Orc Perna de Pau'], ['FALTA? QUE FALTA?', 'Carrinho por trás!', 'Olha a bola! E a canela!'], 2.6], ['elfo', 'assombracao', 'truqueiro', ['Elfo do Pé Torto', 'Elfo de Gesso', 'Elfo Afastado pelo INSS'], ['Chute de gesso!', 'Eu tinha uma dança tão bonita...', 'Foi pisar em Lego!'], 2.6],
   ['mula', 'assombracao', 'bruto', ['Mula COM Cabeça', 'Mula com Muita Cabeça'], ['Eu TENHO cabeça! Olha o crachá!', 'Coice com opinião!', 'Bafo quente!'], 2.6], ['capivara', 'planta', 'tanque', ['Capivara Maconheira', 'Capivara de Boa', 'Capivara Zen'], ['Cê tá muito tenso, mano...', 'Abraço... devagar...', '(encosta e não levanta mais)'], 2.6],
   ['duende', 'papelada', 'rapido', ['Duende do Boleto', 'Goblin da Segunda Via'], ['Vence HOJE!', 'Código de barras na testa!', 'Tem juros, hein!'], 2.6], ['minotauro', 'maquina', 'tanque', ['Minotauro sem GPS', 'Minotauro Turista'], ['Onde fica a SAÍDA?', 'Era à esquerda! ERA À ESQUERDA!', 'Mapada!'], 2.6],
-  ['esqueleto', 'vampiro', 'rapido', ['Esqueleto Fitness', 'Esqueleto em Cutting', 'Personal do Além'], ['Só osso, zero desculpa!', 'Mais uma série!', 'Tá pago!'], 2.6], ['dragao', 'planta', 'apoio', ['Dragão Asmático', 'Dragão de Bombinha'], ['Eu vou cuspir f— cof, cof!', 'Fumacinha!', 'Peraí... (bombinha)'], 2.6]
+  ['esqueleto', 'vampiro', 'rapido', ['Esqueleto Fitness', 'Esqueleto em Cutting', 'Personal do Além'], ['Só osso, zero desculpa!', 'Mais uma série!', 'Tá pago!'], 2.6], ['dragao', 'planta', 'apoio', ['Dragão Asmático', 'Dragão de Bombinha'], ['Eu vou cuspir f— cof, cof!', 'Fumacinha!', 'Peraí... (bombinha)'], 2.6],
+  // Bichos da masmorra: aparecem mais nos andares que têm a cara deles (ver CASA).
+  ['livro', 'papelada', 'rapido', ['Livro Mordedor', 'Volume Único', 'Best-Seller Raivoso'], ['Capítulo um: DOR!', 'Virada de página na testa!', 'Me devolve no prazo!'], 2.2], ['tomate', 'planta', 'rapido', ['Tomate Brigão', 'Tomate Peso-Mosca', 'Tomate Orgânico'], ['Direto de direita!', 'Eu não sou LEGUME!', 'Ketchup é a sua mãe!'], 2.2],
+  ['cogumelo', 'planta', 'apoio', ['Cogumelo Coach', 'Cogumelo de Palco'], ['Saia da sua zona de esporo!', 'Pensa grande! Pensa fungo!', 'Bora crescer na sombra!'], 2.2], ['espantalho', 'maquina', 'truqueiro', ['Espantalho Fiscal', 'Espantalho Concursado'], ['Cadê o alvará?', 'Prancheta na moleira!', 'O corvo é testemunha!'], 2.2],
+  ['fantasma', 'assombracao', 'truqueiro', ['Fantasma do Síndico', 'Síndico Vitalício'], ['Barulho depois das dez!', 'Isso vai para a ata!', 'Quem deixou o portão aberto?!'], 2.2], ['slime', 'papelada', 'tanque', ['Slime de Chorume', 'Slime da Lixeira Errada'], ['Blub!', 'Recicla ISTO!', '(cheira a segunda-feira)'], 2.2]
 ];
-const BICHOS = ['orc', 'elfo', 'mula', 'capivara', 'duende', 'minotauro', 'esqueleto', 'dragao'];
+// Que bicho gosta de que lugar. No andar dele, a chance triplica.
+const CASA = { biblioteca: ['livro', 'fantasma', 'duende'], horta: ['tomate', 'cogumelo', 'espantalho', 'capivara', 'muda_brava'], ciclofaixa: ['slime', 'orc', 'minotauro', 'esqueleto'], jardim: ['fantasma', 'cogumelo', 'slime', 'elfo', 'mula'] };
+const BICHOS = ['orc', 'elfo', 'mula', 'capivara', 'duende', 'minotauro', 'esqueleto', 'dragao', 'livro', 'tomate', 'cogumelo', 'espantalho', 'fantasma', 'slime'];
 const PAPEIS = { // hp e dano multiplicam a referência do andar
   bruto: { hp: 1.1, dano: 1.12, ataques: 1, janela: 540, icone: '💪' }, rapido: { hp: 0.8, dano: 0.62, ataques: 2, janela: 490, icone: '💨' }, truqueiro: { hp: 0.9, dano: 0.95, ataques: 1, janela: 520, finta: 0.5, icone: '🎭' },
   tanque: { hp: 1.45, dano: 0.8, ataques: 1, janela: 570, icone: '🧱' }, apoio: { hp: 0.95, dano: 0.75, ataques: 1, janela: 540, area: 0.35, icone: '📣' }
@@ -182,8 +188,8 @@ export const MODIFICADORES = {
 const LISTA_MOD = Object.keys(MODIFICADORES);
 const ESPECIAIS_POR = { planta: ['t_jardim', 't_raizes', 't_poda'], papelada: ['reuniao', 't_mofo', 'patada'], assombracao: ['visualizou', 'praga_meia_noite', 't_alvo'], vampiro: ['mordidinha', 'grave_alem', 't_poda'], maquina: ['corneta', 'randandan_ensurdecedor', 't_alvo'] };
 
-export function gerarInimigo(r, andar, { id, parte = 1, mods = null, elite = false, evitar = [], especial = false, sprite: qual = null, noite = false } = {}) {
-  const livres = BASES_INIMIGO.filter(b => qual ? b[0] === qual : !evitar.includes(b[0])), [sprite, familia, papel, nomes, golpes] = r.peso((livres.length ? livres : BASES_INIMIGO).map(b => [b, (b[5] || 1) * (noite && b[5] ? 2 : 1)])), P = PAPEIS[papel];
+export function gerarInimigo(r, andar, { id, parte = 1, mods = null, elite = false, evitar = [], especial = false, sprite: qual = null, noite = false, lugar = null } = {}) {
+  const livres = BASES_INIMIGO.filter(b => qual ? b[0] === qual : !evitar.includes(b[0])), [sprite, familia, papel, nomes, golpes] = r.peso((livres.length ? livres : BASES_INIMIGO).map(b => [b, (b[5] || 1) * (noite && b[5] ? 2 : 1) * (CASA[lugar]?.includes(b[0]) ? 3 : 1)])), P = PAPEIS[papel];
   const quantos = mods ?? (r.chance(Math.min(0.95, 0.15 + andar * 0.13)) ? 1 : 0) + (r.chance(Math.max(0, (andar - 4) * 0.12)) ? 1 : 0) + (elite ? 1 : 0), sem = r.varios(TIPOS_GOLPE, 4);
   const d = { id, nome: r.um(nomes), sprite, familia, papel, hp: FORCA.hp(andar) * P.hp * parte * r.real(0.94, 1.08), dano: FORCA.dano(andar) * P.dano * Math.pow(parte, 0.62), ataques: P.ataques, janela: P.janela, ritmo: r.entre(960, 1120), golpes: [...golpes],
     finta: P.finta || 0.12, area: P.area || 0, fraco: sem.slice(0, 2), resiste: sem[2], forca: elite ? 3 : andar >= 6 ? 2 : 1, nivel: 18 + andar * 2, tam: elite ? 104 : 90, xp: Math.round((24 + 5 * andar) * parte * (elite ? 1.6 : 1)), contos: 0, folhas: (3 + andar * 0.8) * parte * (elite ? 2.2 : 1), torre: true };
@@ -209,8 +215,8 @@ export function gerarChefe(r, andar, { id } = {}) {
 // Filipo: sempre o mesmo dono da torre, mas com dois decretos diferentes a cada subida.
 export function gerarFilipo(r, andar, { id } = {}) {
   const sem = r.varios(TIPOS_GOLPE, 3), d = { id, nome: 'Filipo, o Rei da Verde', sprite: 'filipo', familia: 'planta', papel: 'chefe', hp: FORCA.hp(andar) * 4.6, dano: FORCA.dano(andar) * 1.02, ataques: 2, janela: 500, ritmo: 960, finta: 0.3, area: 0.25,
-    golpes: ['EU SOU O CAOS!', 'Ajoelhe-se diante da Verde!', 'Isso é desafio? Isso é SALADA!', 'Vou matar GERAL!'], fraco: sem.slice(0, 2), resiste: sem[2], forca: 4, chefe: true, nivel: 22 + andar * 2, tam: 132, xp: 600, contos: 0, folhas: 90 + andar * 4, torre: true, mods: [],
-    especiais: { fase1: ['t_jardim', 't_decreto', 't_poda'], fase2: ['t_caos', 't_muda', 't_raizes', 't_caos', 't_estufa'] },
+    golpes: ['EU SOU O C— cof! CAOS!', 'Bolsada alternativa!', 'Vocês não iam entender!', 'Pochetada!', 'O que eu ia falar mesmo?'], fraco: sem.slice(0, 2), resiste: sem[2], forca: 4, chefe: true, nivel: 22 + andar * 2, tam: 132, xp: 600, contos: 0, folhas: 90 + andar * 4, torre: true, mods: [],
+    especiais: { fase1: ['t_tosse', 't_jardim', 't_bonde', 't_decreto'], fase2: ['t_bonde', 't_caos', 't_muda', 't_tosse', 't_raizes', 't_estufa'] },
     furia: { limite: 0.55, dano: 1.2, janela: 0.9, area: 0.5, golpe: 'A VERDE É ETERNA!', aviso: 'Filipo arranca a coroa, planta no chão, e nasce uma coroa MAIOR.' } };
   for (const k of r.varios(['capacete', 'cacto', 'daninha', 'mofo', 'mira', 'brota'], 2)) { MODIFICADORES[k].f(d, r); d.mods.push(k); }
   if (d.regenera) d.regenera = 0.02;
@@ -324,13 +330,13 @@ export function gerarAndar(semente, andar, noite = false) {
 }
 // Quem está atrás de uma porta de briga. A mesma porta mostra e entrega os mesmos inimigos.
 // `andar` é o que está escrito na porta; `nv`, a força dele (de noite, NOITE a mais).
-export function gerarGrupo(porta, andar, regra = 'jardim', noite = false) {
+export function gerarGrupo(porta, andar, regra = 'jardim', noite = false, lugar = null) {
   const piso = andar; if (noite) andar += NOITE; const r = sorteador(porta.semente), id = i => `t_${porta.semente.toString(36)}_${i}`, especial = !!REGRAS_ANDAR[regra]?.especial;
   if (porta.tipo === 'chefe' && piso % 10 && r.chance(piso === 5 ? 0.75 : 0.5)) return gerarColosso(r, andar, id);
   if (porta.tipo === 'chefe') return [piso % 10 === 0 ? (noite ? gerarFilipoNoturno : gerarFilipo)(r, andar, { id: id(0) }) : { ...gerarChefe(r, andar, { id: id(0) }), ...(noite ? { skin: 'sombra', aura: '#8f6cff' } : {}) }];
-  if (porta.tipo === 'guardiao' || porta.tipo === 'forte') { const g = gerarInimigo(r, andar, { id: id(0), elite: true, noite, parte: porta.tipo === 'guardiao' ? 1.15 : 1 }), ajuda = r.chance(noite ? 0.75 : 0.5) ? [gerarInimigo(r, andar, { id: id(1), parte: noite ? 0.5 : 0.42, mods: 0, noite, evitar: [g.sprite] })] : []; if (ajuda.length) g.hp = Math.round(g.hp * 0.86); return [g, ...ajuda]; }
+  if (porta.tipo === 'guardiao' || porta.tipo === 'forte') { const g = gerarInimigo(r, andar, { id: id(0), elite: true, noite, lugar, parte: porta.tipo === 'guardiao' ? 1.15 : 1 }), ajuda = r.chance(noite ? 0.75 : 0.5) ? [gerarInimigo(r, andar, { id: id(1), parte: noite ? 0.5 : 0.42, mods: 0, noite, lugar, evitar: [g.sprite] })] : []; if (ajuda.length) g.hp = Math.round(g.hp * 0.86); return [g, ...ajuda]; }
   const q = r.peso([[1, 2], [2, 4], [3, 3]]), parte = { 1: 1.45, 2: 0.86, 3: 0.64 }[q], grupo = [];
-  for (let i = 0; i < q; i++) grupo.push(gerarInimigo(r, andar, { id: id(i), parte, noite, evitar: grupo.map(g => g.sprite), especial: especial && i === 0 }));
+  for (let i = 0; i < q; i++) grupo.push(gerarInimigo(r, andar, { id: id(i), parte, noite, lugar, evitar: grupo.map(g => g.sprite), especial: especial && i === 0 }));
   return grupo;
 }
 export { BICHOS };

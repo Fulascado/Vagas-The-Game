@@ -1,9 +1,11 @@
 // Telas do RPG: batalha, menu do grupo, loja, casa (hub), resultado de luta e escolhas.
-import { MEMBROS, GOLPES, ITENS, HABILIDADES, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS, DIFICULDADE, ESTADOS } from './dados.js?v=35';
-import { SKINS } from './skins.js?v=35';
-import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=35';
-import { FREQUENCIAS } from './eventos.js?v=35';
-import { FAMILIAS, RARIDADES, LACRES } from './gerador.js?v=35';
+import { etiquetas } from './clima.js?v=39';
+import { MEMBROS, GOLPES, ITENS, HABILIDADES, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS, DIFICULDADE, ESTADOS } from './dados.js?v=39';
+import { SKINS } from './skins.js?v=39';
+import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=39';
+import { FREQUENCIAS } from './eventos.js?v=39';
+import { FAMILIAS, RARIDADES, LACRES } from './gerador.js?v=39';
+import { desenharFaca, desenharMarreta } from './golpes_tela.js?v=39';
 
 export const ehToque = () => matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && innerWidth < 1100);
 export function esc(t) { return String(t).replace(/[&<>"']/g, l => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[l])); }
@@ -30,7 +32,7 @@ export class TelaBatalha {
   constructor(root, s, controles, jogo) {
     this.root = root; this.c = controles; this.jogo = jogo; this.modo = 'golpes'; this.chave = '';
     root.innerHTML = `<section class="luta ${s.boss ? 'luta-boss' : ''}">
-      <div class="luta-palco"><canvas data-palco></canvas><div class="luta-topo"><b>${esc(s.titulo)}</b><span data-rodada></span>${s.cfg.treino ? '' : avisoForca([...s.inimigos].map(e => e.def).sort((a, b) => (b.forca || 1) - (a.forca || 1) || (a.ajudante ? 1 : 0) - (b.ajudante ? 1 : 0))[0], jogo)}</div><div class="luta-rec">REC ●</div><div class="luta-ordem" data-ordem aria-label="Ordem da rodada"></div></div>
+      <div class="luta-palco"><canvas data-palco></canvas><div class="luta-topo"><b>${esc(s.titulo)}</b><span data-rodada></span>${s.cfg.treino ? '' : avisoForca([...s.inimigos].map(e => e.def).sort((a, b) => (b.forca || 1) - (a.forca || 1) || (a.ajudante ? 1 : 0) - (b.ajudante ? 1 : 0))[0], jogo)}${s.cfg.eventos ? etiquetas(s.cfg.eventos.filter(e => e !== 'jardim')) : ''}</div><div class="luta-rec">REC ●</div><div class="luta-ordem" data-ordem aria-label="Ordem da rodada"></div></div>
       <div class="luta-lado">
         <div class="luta-zoom"><b>🎬 ZOOM</b><i><em data-zoom></em></i><small data-zoomtxt></small>${s.aliados.some(a => a.apoio) ? '<button type="button" class="luta-cam" data-cam><canvas width="64" height="64"></canvas><span></span></button>' : ''}</div>
         <div class="luta-grupo">${s.aliados.filter(a => !a.apoio).map((a, i) => `<button type="button" class="luta-card" data-vez="${i}"><canvas width="96" height="96"></canvas><span><b>${esc(a.nome)}</b><i><em></em></i><small></small></span></button>`).join('')}</div>
@@ -133,13 +135,14 @@ export class TelaBatalha {
       case 'mastigar':
         A.innerHTML = `<div class="luta-comando mastigar"><span class="burger" data-burger>🍔</span><div class="luta-fome"><em data-fome></em><i style="left:${60}%"></i></div><b class="luta-dica"><span data-conta>0</span>/${c.meta} mordidas • ${toque} sem parar!</b>${tempo}</div>`; break;
       case 'corte':
-        A.innerHTML = `<div class="luta-comando"><div class="luta-barra">${c.zonas.map(zz => `<i class="boa" style="left:${zz * 100 - boa}%;width:${boa * 2}%"></i><i class="ouro" style="left:${zz * 100 - ouro}%;width:${ouro * 2}%"></i>`).join('')}<b data-marca></b><span data-cortes></span></div><b class="luta-dica">${toque} em cada faixa: corte 1, corte 2!</b></div>`; break;
+        A.innerHTML = `<div class="luta-comando arte"><canvas data-arte></canvas><b class="luta-dica">${toque} em cima de cada linha!</b></div>`; break;
       case 'sintonia':
         A.innerHTML = `<div class="luta-comando"><div class="luta-dial"><i class="sinal" data-sinal style="width:${c.larg * 200}%"></i><b data-agulha></b></div>${tempo}${setas(['esquerda', 'direita'])}<b class="luta-dica">Segure as setas ou arraste no visor</b></div>`; ligarSetas(true);
         { const v = A.querySelector('.luta-dial'), leva = e => { e.preventDefault(); e.stopPropagation(); const r = v.getBoundingClientRect(); this.c.arrastar(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))); }; v.onpointerdown = e => { try { v.setPointerCapture(e.pointerId); } catch { /* sem captura, segue igual */ } leva(e); }; v.onpointermove = e => { if (e.buttons || e.pointerType === 'touch') leva(e); }; } break;
       case 'bote':
         A.innerHTML = `<div class="luta-comando bote"><div class="luta-toca"><span data-rato>🐭</span><b data-sinal>...</b></div><b class="luta-dica">Só depois do “!”. ${toque}!</b></div>`; break;
       default:
+        if (c.tipo === 'barra' && this.s.aliados[this.s.vez]?.id === 'rodrigo' && !this.s.cfg.treino) { A.innerHTML = `<div class="luta-comando arte"><canvas data-arte></canvas><b class="luta-dica">${toque} no dourado para tocar o sino!</b></div>`; break; }
         A.innerHTML = `<div class="luta-comando"><div class="luta-barra"><i class="boa" style="left:${z - boa}%;width:${boa * 2}%"></i><i class="ouro" style="left:${z - ouro}%;width:${ouro * 2}%"></i><b data-marca></b></div><b class="luta-dica">${toque} na faixa dourada!</b></div>`;
     }
   }
@@ -147,8 +150,9 @@ export class TelaBatalha {
   seq(c, agora) { const some = c.tipo === 'memoria' && agora - c.inicio >= c.mostra; return c.seq.map((d, i) => `<i class="${i < c.feitas ? 'ok' : i === c.feitas ? 'agora' : ''}">${some && i >= c.feitas ? '?' : SETA[d]}</i>`).join(''); }
   animarComando(s, agora = performance.now()) {
     const c = s.comando, q = k => this.acoes.querySelector(k), t = agora - c.inicio, tempo = q('[data-tempo]');
+    const arte = q('[data-arte]'); if (arte) { (c.tipo === 'corte' ? desenharFaca : desenharMarreta)(arte, c, agora); return; }
     switch (c.tipo) {
-      case 'barra': case 'corte': { const m = q('[data-marca]'); if (m) m.style.left = `${c.pos * 100}%`; const k = q('[data-cortes]'); if (k && k.dataset.n !== String(c.cortes.length)) { k.dataset.n = c.cortes.length; k.textContent = c.cortes.map(x => ['✗', '✓', '★'][x]).join(' '); } break; }
+      case 'barra': { const m = q('[data-marca]'); if (m) m.style.left = `${c.pos * 100}%`; break; }
       case 'foco': { const a = q('[data-anel]'); if (a) a.style.setProperty('--r', `${(1 - c.pos) * 100}%`); break; }
       case 'setas': if (tempo) tempo.style.width = `${(1 - c.pos) * 100}%`; break;
       case 'memoria': {
@@ -280,7 +284,7 @@ export class MenuGrupo {
 }
 // Com ARTES_OPCIONAIS.itens preenchido (grade 6x6, na ordem de ITENS), a folha substitui os emojis.
 let folhaItens = null;
-if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=35').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
+if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=39').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
 export function iconeItem(id) {
   if (!ITENS[id]) return '❔'; if (ITENS[id].torre) return ITENS[id].icone;
   const i = Object.keys(ITENS).indexOf(id); if (!folhaItens || i > 32) return ITENS[id].icone; // a folha tem 33 desenhos; os itens novos usam emoji

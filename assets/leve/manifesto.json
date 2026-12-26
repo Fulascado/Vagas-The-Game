@@ -273,19 +273,35 @@
  },
  "torre_bichos1.png": {
   "arquivo": "torre_bichos1.webp",
-  "bytes": 58664
+  "bytes": 2779341
  },
  "torre_bichos2.png": {
   "arquivo": "torre_bichos2.webp",
-  "bytes": 60312
+  "bytes": 3148106
  },
- "torre_dono.png": {
-  "arquivo": "torre_dono.webp",
-  "bytes": 308140
+ "torre_masmorra1.png": {
+  "arquivo": "torre_masmorra1.webp",
+  "bytes": 2973217
+ },
+ "torre_masmorra2.png": {
+  "arquivo": "torre_masmorra2.webp",
+  "bytes": 2450837
+ },
+ "torre_mimico.png": {
+  "arquivo": "torre_mimico.webp",
+  "bytes": 334603
+ },
+ "torre_refugio1.png": {
+  "arquivo": "torre_refugio1.webp",
+  "bytes": 2942819
+ },
+ "torre_refugio2.png": {
+  "arquivo": "torre_refugio2.webp",
+  "bytes": 2911245
  },
  "torre_turma.png": {
   "arquivo": "torre_turma.webp",
-  "bytes": 849618
+  "bytes": 2954837
  },
  "zelington.png": {
   "arquivo": "zelington.webp",

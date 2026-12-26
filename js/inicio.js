@@ -1,6 +1,6 @@
 // Entrar e sair do jogo: tela de título viva, carregamento com resumo, claquete e pausa.
-import { carregarFundo, VERSAO, LEVE } from './imagens.js?v=35';
-import { ehToque, MEMBROS } from './telas.js?v=35';
+import { carregarFundo, VERSAO, LEVE } from './imagens.js?v=39';
+import { ehToque, MEMBROS } from './telas.js?v=39';
 
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const semCena = t => String(t || '').replace(/^Cena \S+ — /, '');

@@ -1,7 +1,8 @@
 // Só as ruas modulares usam unidades absolutas no projeto de arte. A física do Jogo
 // continua recebendo frações, inclusive nas portas, no histórico da fila e no save.
-import { prepararFolhaSprites } from './sprites.js?v=35';
-import { VERSAO } from './imagens.js?v=35';
+import { prepararFolhaSprites } from './sprites.js?v=39';
+import { VERSAO } from './imagens.js?v=39';
+import { pintarPeca } from './masmorra_arte.js?v=39';
 const B = 512,
   ar = Math.round,
   lim = (v, a, b) => Math.max(a, Math.min(v, b));
@@ -147,16 +148,21 @@ export function bairro(w, h, ruas, avenidas) {
   return { m, pos, por, saida, bloco };
 }
 let revisao = 0;
+// O chão mudou (parede secreta aberta): os pedaços guardados são pintados de novo.
+export const repintarChao = () => { revisao++; };
 export function entrarRua(j) {
   const m = j.mapa;
   if (j.rua) for (const p of j.rua.cache) p.a.width = p.a.height = 0;
   j.rua = null;
   if (!m.grande) return;
   const es = new Set(['calcada', 'praca', 'asfalto']);
-  for (const o of m.objetos) es.add(o.id);
+  if (m.interior) es.clear(); // o chão da masmorra é desenhado pelo próprio mapa
+  for (const o of m.objetos) if (!o.pinta) es.add(o.id);
   for(const id of es){if(artes[id]===null)delete pendentes[id];imagem(id)}
   j.rua = { cache: [], tick: 0, vista: [], capas: [], dx: 0, dy: 0, total: 0 };
 }
+// Ladeira: a rua continua plana na conta (colisão, saves, missões). Só o desenho desce `m.ladeira` pixels por pixel andado.
+export const desnivel = (j, x) => (j.mapa?.ladeira || 0) * (x - j.camera.x);
 export function cameraRua(j, dt) {
   const a = j.rua,
     p = j.jogador,
@@ -209,24 +215,27 @@ function piso(c, id, x, y, w, h) {
 function pintarPiso(m, a, x, y) {
   const c = a.getContext('2d');
   c.setTransform(1, 0, 0, 1, -x, -y);
+  if (m.piso) { m.piso(c, x, y, B); return; }
   piso(c, 'calcada', x, y, B, B);
   for (const [u, v, w, h] of m.pracas)
     if (u < x + B && v < y + B && u + w > x && v + h > y) piso(c, 'praca', u, v, w, h);
+  const M = m.meia || 110;
   for (let k = 0; k < 2; k++)
     for (const t of k ? m.avenidas : m.ruas) {
       c.save();
       if (k) c.transform(0, 1, 1, 0, 0, 0);
       const u = k ? y : x,
         v = k ? x : y;
-      if (t + 121 >= v && t - 121 < v + B) {
-        rect(c, u, t - 120, B, 240, '#9c8976');
-        rect(c, u, t - 115, B, 230, '#172031');
-        piso(c, 'asfalto', u, t - 110, B, 220);
+      if (t + M + 11 >= v && t - M - 11 < v + B) {
+        rect(c, u, t - M - 10, B, M * 2 + 20, '#9c8976');
+        rect(c, u, t - M - 5, B, M * 2 + 10, '#172031');
+        piso(c, 'asfalto', u, t - M, B, M * 2);
         for (let i = u; i < u + B; i += 64) {
           rect(c, i, t - 1, 34, 3, '#c59e54');
-          rect(c, i, t - 121, 2, 7, '#343446');
-          rect(c, i, t + 114, 2, 7, '#343446');
+          rect(c, i, t - M - 11, 2, 7, '#343446');
+          rect(c, i, t + M + 4, 2, 7, '#343446');
         }
+        if (!k) for (const q of m.faixas || []) for (let z = -M + 10; z <= M - 16; z += 24) rect(c, q - 28, t + z, 56, 13, '#d4cdb2a0');
         for (const q of k ? m.ruas : m.avenidas) {
           if (k) piso(c, 'asfalto', q - 118, t - 110, 236, 220);
           for (let z = -90; z <= 90; z += 24)
@@ -289,7 +298,8 @@ function chao(j, x, y, w, h) {
         p.rev = revisao;
       }
       p.uso = a.tick;
-      j.ctx.drawImage(p.a, u * B, v * B);
+      // Inclinado, um fio de sobra esconde a emenda entre os pedaços.
+      if (m.ladeira) j.ctx.drawImage(p.a, u * B, v * B, B + 1, B + 1); else j.ctx.drawImage(p.a, u * B, v * B);
     }
 }
 function reserva(c, o) {
@@ -334,15 +344,22 @@ function reserva(c, o) {
     texto(c, 'X', w / 2, 49, 32, w);
   }
 }
+// Na ladeira o prédio fica reto: embaixo dele entra um pé de pedra que cresce para o lado da descida, com degrau na porta.
+function degrau(c, o, S) {
+  const w = o.l - 8, x = o.x - w / 2, y = o.y - 4, cai = S * w / 2; c.fillStyle = '#1b2130'; c.beginPath(); c.moveTo(x, y - 2); c.lineTo(x + w, y - 2); c.lineTo(x + w, y + cai + 6); c.lineTo(x, y - cai + 6); c.fill();
+  c.save(); c.clip(); for (let v = 0; v < 6; v++) for (let u = 0; u < w / 34 + 1; u++) rect(c, x + u * 34 - (v % 2) * 17 + 1, y + v * 11, 32, 9, (u + v) % 3 ? '#39435a' : '#465069'); c.restore();
+  rect(c, x, y - 3, w, 4, '#5d6981'); for (let i = 0; i < 2; i++) { rect(c, o.x - 30 - i * 5, y + i * 6, 60 + i * 10, 6, i ? '#5a657c' : '#6c778f'); rect(c, o.x - 30 - i * 5, y + i * 6, 60 + i * 10, 1.5, '#8b96ac'); }
+}
 function pintar(j, o, t, fx) {
   const c = j.ctx,
     { id, x, y, l: w, a: h, f, nome } = o;
   let tampa = false;
-  if (f || id === 'arvore' || id === 'ponto' || id === 'marquise' || id === 'poste') {
+  const alto = o.pinta && h > 88 && id !== 'escada' && id !== 'elevador';
+  if (f || alto || id === 'arvore' || id === 'ponto' || id === 'marquise' || id === 'poste') {
     for (let i = -1; i < j.npcs.length; i++) {
       const p = i < 0 ? j.jogador : j.npcs[i],
         v = p.y * j.worldH + 14 - y;
-      if (p.visible !== false && Math.abs(p.x * j.worldW - x) < w * 0.5 + 6 && v >= -h && v < (f ? 0 : 47)) {
+      if (p.visible !== false && Math.abs(p.x * j.worldW - x) < w * 0.5 + 6 && v >= -h && v < (f || alto ? 0 : 47)) {
         tampa = true;
         break;
       }
@@ -358,8 +375,9 @@ function pintar(j, o, t, fx) {
     c.ellipse(w / 2, h - 3, w * 0.47, Math.min(11, h / 7), 0, 0, 7);
     c.fill();
   }
-  const img = artes[id];
-  if (img) c.drawImage(img, 0, 0, w, h);
+  const img = !o.pinta && artes[id];
+  if (o.pinta) pintarPeca(c, o.pinta, w / 2, h);
+  else if (img) c.drawImage(img, 0, 0, w, h);
   else reserva(c, o);
   if (f && nome) {
     const u = w * f[1],
@@ -394,6 +412,7 @@ function pintar(j, o, t, fx) {
   }
 }
 function madrugada(c,m,t,x,y,w,h,fx){
+  if(m.interior)return;
   for(const rua of m.ruas){
     if(rua+138<y||rua-154>y+h)continue;
     for(let i=0;i<5;i++){
@@ -433,15 +452,19 @@ export function desenharRua(j, t) {
     x = j.camera.x - w / 2,
     y = j.camera.y - h / 2,
     fx = efeitos(j);
-  chao(j, x, y, w, h);
-  madrugada(c,m,t,x,y,w,h,fx);
+  const S = m.ladeira || 0, folga = Math.abs(S) * w / 2, desce = (u, fn) => { if (!S) { fn(); return; } c.save(); c.translate(0, S * (u - j.camera.x)); fn(); c.restore(); };
+  if (S) { c.save(); c.transform(1, S, 0, 1, 0, -S * j.camera.x); }
+  chao(j, x, y - folga, w, h + folga * 2);
+  madrugada(c,m,t,x,y - folga,w,h + folga * 2,fx);
   m.noChao?.(c, j, t);
+  if (S) c.restore();
+  m.fundo?.(c, j, t, x, y, w, h, desce);
   let n = 0,
     b = 0;
   for (let i = 0; i < m.objetos.length; i++) {
     const o = m.objetos[i],
       r = o.l / 2 + 48;
-    if (o.x + r < x || o.x - r > x + w || o.y + 50 < y || o.y - o.a > y + h) continue;
+    if (o.x + r < x || o.x - r > x + w || o.y + 50 < y - folga || o.y - o.a > y + h + folga) continue;
     if (o.id === 'marquise' || o.id === 'arvore' || o.id === 'ponto') a.capas[b++] = o;
     else a.vista[n++] = o;
   }
@@ -452,8 +475,8 @@ export function desenharRua(j, t) {
       p.visible === false ||
       p.x * m.w < x - 64 ||
       p.x * m.w > x + w + 64 ||
-      p.y * m.h < y - 20 ||
-      p.y * m.h > y + h + 96
+      p.y * m.h < y - 20 - folga ||
+      p.y * m.h > y + h + 96 + folga
     )
       continue;
     p.base = p.y * m.h + 14;
@@ -472,11 +495,14 @@ export function desenharRua(j, t) {
   for (let i = 0; i < n; i++) {
     const o = a.vista[i];
     // Um clarão fraco nas costas separa roupa e pele escuras do asfalto molhado.
-    if (o.atorRua) { acender(c, ouro, o.x * m.w, o.base - 34, 96, 112, 0.34); j.desenharPessoa(o, t); }
-    else pintar(j, o, t, fx);
+    desce(o.atorRua ? o.x * m.w : o.x, () => {
+      if (o.atorRua) { acender(c, ouro, o.x * m.w, o.base - 34, 96, 112, m.interior ? 0.16 : 0.34); j.desenharPessoa(o, t); }
+      else { if (S && o.f) degrau(c, o, S); if (S && (o.id === 'perua' || o.id.startsWith('carro') && o.id !== 'carrinho')) { c.translate(o.x, o.y); c.rotate(Math.atan(S)); c.translate(-o.x, -o.y); } pintar(j, o, t, fx); }
+    });
   }
-  for (let i = 0; i < b; i++) pintar(j, a.capas[i], t, fx);
-  m.porCima?.(c, j, t);
+  for (let i = 0; i < b; i++) desce(a.capas[i].x, () => pintar(j, a.capas[i], t, fx));
+  m.frente?.(c, j, t, x, y, w, h, desce);
+  m.porCima?.(c, j, t, desce);
   a.total = n + b;
   if (j.debug) {
     j.desenharDebugMundo();
@@ -488,7 +514,7 @@ export function desenharRua(j, t) {
       const p = j.props[i];
       if (!p.interactable || p.escondido || p === alvo) continue;
       const u = p.x * m.w,
-        v = p.y * m.h;
+        v = p.y * m.h + S * (p.x * m.w - j.camera.x);
       if (u < x - 30 || u > x + w + 30 || v < y || v > y + h + 110) continue;
       // Começo de missão: a mesma bolinha dourada das outras ruas.
       if (p.missao) {
@@ -501,7 +527,7 @@ export function desenharRua(j, t) {
     }
     if (alvo) {
       const u = alvo.x * m.w,
-        v = alvo.y * m.h - (alvo.altura || 58) - 15;
+        v = alvo.y * m.h - (alvo.altura || 58) - 15 + S * (alvo.x * m.w - j.camera.x);
       let dx = u - j.camera.x,
         dy = v - j.camera.y;
       const z = Math.min(

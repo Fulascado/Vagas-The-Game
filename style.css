@@ -460,3 +460,23 @@ em.medio { background: linear-gradient(90deg, #d08a2c, #f2c14e) !important; } em
 .carta-item.unico { box-shadow: 0 0 34px #ff8ad855; } .prova-roupa { width: 195px; height: 180px; margin: 4px auto; display: block; border-radius: 14px; background: radial-gradient(#6b5a9a, #1b1836); }
 .torre-portas.de-noite .porta { background: linear-gradient(180deg, #2c2463, #171238); } .torre-portas.de-noite .porta:hover:not(:disabled) { background: #3a2f7c; }
 @media (max-width: 480px) { .menu-caixa nav { gap: 2px; padding: 6px 4px 0; } .menu-caixa nav button { flex: 1 1 auto; min-width: 0; padding: 7px 1px; } .menu-caixa nav span { font-size: 9px; letter-spacing: -.2px; } }
+
+/* Evento do andar, na luta da torre */
+.luta-topo .luta-evento { display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 8px; border: 1px solid var(--c); border-radius: 6px; color: var(--c); background: #0b1018; font: 700 12px system-ui; } .luta-topo .luta-evento b { color: var(--c); font: 800 12px system-ui; } .luta-topo .luta-evento small { color: #fff; font-size: 11px; }
+@media (max-width: 560px), (max-height: 520px) { .luta-topo .luta-evento { padding: 1px 6px; font-size: 11px; } .luta-topo .luta-evento small { font-size: 10px; } }
+/* Golpes com desenho próprio: faca do Pradoca e marreta do Gordão. */
+.luta-comando.arte { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 6px 8px; } .luta-comando.arte canvas { width: 100%; height: 116px; display: block; }
+.toque .luta-comando.arte canvas { height: 132px; } @media (max-height: 520px) { .toque .luta-comando.arte canvas, .luta-comando.arte canvas { height: 104px; } }
+/* Como subir e o dado do Cleitovisque */
+.portas.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dado { position: relative; width: 132px; height: 143px; margin: 6px auto 2px; }
+.dado svg { width: 100%; height: 100%; } .dado polygon { fill: #2c5a4a; stroke: #ffdf91; stroke-width: 4; stroke-linejoin: round; } .dado path { fill: none; stroke: #ffdf9166; stroke-width: 2; }
+.dado b { position: absolute; inset: 6px 0 0; display: grid; place-items: center; color: #fff6d6; font: 800 38px 'DM Mono', monospace; text-shadow: 0 2px 0 #0b1a14; }
+.dado-tela.gira .dado { animation: dado-gira .34s linear infinite; } .dado-tela.fim .dado { animation: dado-cai .4s ease-out; }
+.dado-tela.passou .dado polygon { fill: #3f8a4c; } .dado-tela.falhou .dado polygon { fill: #8a3340; stroke: #ffb3a6; }
+.dado-conta { margin: 4px 0; text-align: center; color: #ffe2a6; font-size: 17px; }
+@keyframes dado-gira { 0% { transform: rotate(0) translateY(0); } 50% { transform: rotate(180deg) translateY(-12px); } 100% { transform: rotate(360deg) translateY(0); } }
+@keyframes dado-cai { 0% { transform: translateY(-26px) scale(1.18); } 60% { transform: translateY(4px) scale(.96); } 100% { transform: none; } }
+@media (max-width: 620px) { .portas.n2 { grid-template-columns: 1fr; } }
+@media (max-height: 520px) { .dado { width: 84px; height: 91px; } .dado b { font-size: 26px; } .dado-tela .torre-rosto { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .dado-tela .dado { animation: none !important; } }

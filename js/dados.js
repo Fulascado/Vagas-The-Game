@@ -2,7 +2,7 @@
 // Tudo que é balanceamento mora aqui. Mexeu num número, salvou, recarregou: já vale.
 
 // Golpes especiais, estados e dificuldade moram em especiais.js (as ferramentas de equilíbrio refazem partes deste arquivo).
-export { ESPECIAIS, ESTADOS, DIFICULDADE } from './especiais.js?v=35';
+export { ESPECIAIS, ESTADOS, DIFICULDADE } from './especiais.js?v=39';
 
 export const MAX_GRUPO = 4;
 export const MOEDA = 'contos';
@@ -23,7 +23,7 @@ export const TIPOS = {
 // hp e atk são do nível 1. `fixo`: não sai do grupo de jeito nenhum.
 export const MEMBROS = {
   rodrigo: {
-    nome: 'Gordão', papel: 'Protagonista • segura a bronca', tipo: 'marra', comando: 'barra', jeito: 'Marretada: aperte na faixa dourada.', hp: 110, atk: 10, fixo: true,
+    nome: 'Gordão', papel: 'Protagonista • segura a bronca', tipo: 'marra', comando: 'barra', jeito: 'Marretada: solte quando o peso passar no dourado e toque o sino.', hp: 110, atk: 10, fixo: true,
     golpes: ['direto', 'paisagem', 'nargas'],
     bio: 'Percepção -10, barriga +10. Chama a atenção do adversário e aguenta o tranco. Se ele cai, acabou o filme.',
     recusa: ['Poh, mermão, eu sou o protagonista! Vai trocar o nome do jogo também?', 'Poh, mermão... a casa é MINHA. Quem sai é você.', 'Poh, mermão, sem mim isso aqui vira documentário.']
@@ -59,7 +59,7 @@ export const MEMBROS = {
     entra: 'Bora! Tem lugar pra comer no caminho? Se não tiver, eu levo.', sai: 'Beleza, eu fico. Cozinha tá liberada, né? Já tô nela.'
   },
   pradola: {
-    nome: 'Pradoca', papel: 'Galanteador • crítico e canivete', tipo: 'charme', comando: 'corte', jeito: 'Dois cortes: pare a lâmina nas duas faixas, uma depois da outra.', hp: 88, atk: 10,
+    nome: 'Pradoca', papel: 'Galanteador • crítico e canivete', tipo: 'charme', comando: 'corte', jeito: 'A faca corre pelas duas laranjas: corte em cima de cada linha pontilhada.', hp: 88, atk: 10,
     golpes: ['canivete', 'piscada', 'conselho'],
     bio: 'O mais namorador e, contra todas as provas, o mais ajuizado do grupo. Abre e fecha o canivete o dia inteiro. Só usa para descascar laranja. Coração remendado em crochê.',
     entra: '(clic) Bora. Mas se tocar sertanejo triste, eu espero lá fora. (clic)', sai: '(clic) De boa. Vou descascar uma laranja e responder umas mensagens. Umas quarenta.'

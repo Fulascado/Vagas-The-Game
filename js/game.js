@@ -1,20 +1,21 @@
-import { cameraRua, desenharRua, entrarRua, prepararMoradores, morador, efeitos } from './ruas.js?v=35';
-import { interagirVila, objetivoVila } from './vila.js?v=35';
-import { interagirAugusta, objetivoAugusta } from './augusta.js?v=35';
-import { interagirArena, objetivoArena } from './arena.js?v=35';
-import { musicaDaLuta } from './musicas.js?v=35';
-import { ExecutorCutscene } from './cutscenes.js?v=35';
-import { salvarSave } from './storage.js?v=35';
-import { CombateRua } from './battle.js?v=35';
-import { Grupo } from './rpg.js?v=35';
-import { MEMBROS, ITENS, LOJAS, INIMIGOS } from './dados.js?v=35';
-import { MINIGAMES } from './minigames.js?v=35';
-import { MINIGAMES_NOITE } from './minigames_noite.js?v=35';
-import { ehToque } from './telas.js?v=35';
-import { Eventos } from './eventos.js?v=35';
-import { reduzir } from './imagens.js?v=35';
-import { Torre } from './torre.js?v=35';
-import { GUIA, NOME_CURTO, tipoDe, explicar } from './guia.js?v=35';
+import { montarMasmorra, entrouMasmorra, interagirMasmorra, objetivoMasmorra } from './masmorra.js?v=39';
+import { cameraRua, desnivel, desenharRua, entrarRua, prepararMoradores, morador, efeitos } from './ruas.js?v=39';
+import { interagirVila, objetivoVila } from './vila.js?v=39';
+import { interagirAugusta, objetivoAugusta } from './augusta.js?v=39';
+import { interagirArena, objetivoArena } from './arena.js?v=39';
+import { musicaDaLuta } from './musicas.js?v=39';
+import { ExecutorCutscene } from './cutscenes.js?v=39';
+import { salvarSave } from './storage.js?v=39';
+import { CombateRua } from './battle.js?v=39';
+import { Grupo } from './rpg.js?v=39';
+import { MEMBROS, ITENS, LOJAS, INIMIGOS } from './dados.js?v=39';
+import { MINIGAMES } from './minigames.js?v=39';
+import { MINIGAMES_NOITE } from './minigames_noite.js?v=39';
+import { ehToque } from './telas.js?v=39';
+import { Eventos } from './eventos.js?v=39';
+import { reduzir } from './imagens.js?v=39';
+import { Torre } from './torre.js?v=39';
+import { GUIA, NOME_CURTO, tipoDe, explicar } from './guia.js?v=39';
 
 const DIRECOES = {
   arrowup: [0, -1], w: [0, -1],
@@ -190,6 +191,7 @@ export class Jogo {
   vibrar(ms) { try { if (this.toque) navigator.vibrate?.(ms); } catch { /* sem suporte */ } }
 
   trocarCena(id, pontoEntrada = null) {
+    if (id === 'masmorra' && !montarMasmorra(this)) { id = 'biblioteca'; pontoEntrada = null; }
     const cena = this.dados.cenas[id];
     if (!cena) return;
     if (this.fundos.garantir && (!this.fundos[id] || (cena.palcoBatalha && !this.fundos[`palcoBatalha:${id}`]))) {
@@ -210,6 +212,7 @@ export class Jogo {
     this.fotoAte=0;
     entrarRua(this);
     if (this.mapa.grande) prepararMoradores(this.mapa);
+    if (this.mapa.solido && pontoEntrada && this.mapa.solido(pontoEntrada.x * this.mapa.w, pontoEntrada.y * this.mapa.h + 14)) pontoEntrada = null; // o andar mudou de forma
     this.worldW = this.mapa.grande ? this.mapa.w : 960;
     this.worldH = this.mapa.grande ? this.mapa.h : fundo ? Math.round(this.worldW * (fundo.height / fundo.width)) : 540;
     this.zoomBase = cena.fitMap ? 1 : 1.65;
@@ -264,11 +267,12 @@ export class Jogo {
     this.atualizarHUD();
     this.clareandoDesde = performance.now();
     this.estoques = {}; this.eventos.entrou(id);
-    if (id === 'augusta') this.progresso.augustaGrande = !!cena.mapa.grande;
+    if (id === 'augusta') this.progresso.augustaGrande = cena.mapa.grande ? 'ladeira' : false;
     if (id === 'avenida_arena') this.progresso.arenaGrande = !!cena.mapa.grande;
     this.progresso.cena = id; this.progresso.entrada = pontoEntrada; this.salvarProgresso();
     // Fechou o jogo no meio de um andar da torre: as portas abrem de novo.
     if (id === 'biblioteca' && this.torre?.noMeio && this.flags[`vista_${id}`]) { this.cutscene.executar([{ acao: 'torre', tela: 'escada' }]); return; }
+    if (id === 'masmorra') { entrouMasmorra(this); return; }
     const vista = `vista_${id}`;
     const abertura = `abertura_${this.capitulo}`;
     if (this.dados.abertura && !this.flags[abertura]) this.cutscene.executar(this.dados.abertura, () => { this.flags[abertura] = true; this.salvarProgresso(); });
@@ -363,6 +367,7 @@ export class Jogo {
     const mini = this.mapa.miniObjetivo;
     if (mini && !this.flags.rotaDefinida) objetivo = this.miniObjetivoDisparado ? mini.objetivoCompleto || 'Octaviano chegou. Saia pela porta da frente para procurar os amigos.' : this.flags.nargasFeito ? 'Agora vá até a porta do banheiro. Com urgência.' : 'Use a maleta do narguilé e depois vá ao banheiro.';
     if (this.cenaId === 'vila') objetivo = objetivoVila(this);
+    if (this.cenaId === 'masmorra') objetivo = objetivoMasmorra(this);
     if (this.cenaId === 'augusta') objetivo = objetivoAugusta(this) || objetivo;
     if (this.cenaId === 'avenida_arena') objetivo = objetivoArena(this) || objetivo;
     const r = this.rpg, d = r.d, mudou = objetivo !== this.objetivoAtual; this.objetivoAtual = objetivo;
@@ -545,6 +550,7 @@ export class Jogo {
     }
 
     if (!this.emCutscene) this.atualizarSeguidor(dt);
+    this.mapa.tick?.(this, dt, agora);
 
     for (const pessoa of [this.jogador, ...this.npcs]) {
       const deslocamento = Math.hypot((pessoa.x - pessoa.prevX) * this.worldW, (pessoa.y - pessoa.prevY) * this.worldH);
@@ -674,6 +680,7 @@ export class Jogo {
     if (this.rua) {
       const w=this.worldW,h=this.worldH,u=x*w,v=y*h+14;
       if (u<16||u>w-16||v<48||v>h-14) return true;
+      if (this.mapa.solido?.(u, v)) return true;
       for (const b of this.mapa.colliders) {
         if(u+12>b.x*w && u-12<(b.x+b.w)*w && v>b.y*h && v-10<(b.y+b.h)*h) return true;
       }
@@ -742,6 +749,7 @@ export class Jogo {
     const n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 6));
     for (let i = 1; i <= n; i++) {
       const c = this.caixaPes(a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n);
+      if (this.mapa.solido?.((c.x0 + c.x1) / 2, c.y1)) return false;
       if (this.foraDoPiso(c) > 1 || (this.mapa.colliders || []).some(o => this.penetracao(c, o) > 1)) return false;
     }
     return true;
@@ -791,6 +799,7 @@ export class Jogo {
 
   interagirCom(pessoa, semMissao = false) {
     if (!pessoa) return;
+    if (this.cenaId === 'masmorra') { interagirMasmorra(this, pessoa); return; }
     if (pessoa.porta) { this.usarPorta(pessoa); return; }
     if (this.cenaId === 'augusta' && semMissao !== true && interagirAugusta(this, pessoa)) return;
     if (this.cenaId === 'avenida_arena' && semMissao !== true && interagirArena(this, pessoa)) return;
@@ -995,7 +1004,7 @@ export class Jogo {
   cliqueMapa(evento) {
     if (!this.livre || this.debugSprites) return;
     const zoom = (this.zoomAtual || this.zoomBase) / this.dpr;
-    const wx = (evento.offsetX - window.innerWidth / 2) / zoom + this.camera.x, wy = (evento.offsetY - window.innerHeight / 2) / zoom + this.camera.y;
+    const wx = (evento.offsetX - window.innerWidth / 2) / zoom + this.camera.x, wy = (evento.offsetY - window.innerHeight / 2) / zoom + this.camera.y - desnivel(this, wx);
     const alvo = this.alvoProximo();
     if (alvo) { const b = alvo.porta ? this.jogador : alvo; if (Math.hypot(b.x * this.worldW - wx, (b.y * this.worldH - 30) - wy) < 52) { evento.preventDefault(); this.interagirCom(alvo); return; } }
     if (this.mapa.modo !== 'overworld') return;
@@ -1283,7 +1292,7 @@ export class Jogo {
     if (!alvo || this.dialogoAtivo || this.cutsceneAtiva || this.combate.ativo || this.fotoAte > performance.now()) return;
     // Nas portas e nos objetos no chão, o aviso aparece em cima do Rodrigo.
     const base = alvo.porta ? this.jogador : alvo;
-    const y = base.y * this.worldH - 4 - this.alturaDe(base) - (alvo.porta ? 8 : 0);
+    const y = base.y * this.worldH - 4 - this.alturaDe(base) - (alvo.porta ? 8 : 0) + desnivel(this, base.x * this.worldW);
     const c = this.ctx;
     const texto = this.toque ? `👆 ${nome}` : `[E] ${nome}`, sobre = explicar(alvo, this);
     c.font = 'bold 10px system-ui'; const largura2 = c.measureText(sobre).width;
@@ -1335,7 +1344,7 @@ export class Jogo {
     // Perto da borda, o texto encosta no limite da tela em vez de ser cortado.
     const meia = c.measureText(this.textoFlutuante.texto).width / 2 + 6, vw = this.canvas.width / (this.zoomAtual || 1) / 2;
     const x = Math.max(this.camera.x - vw + meia, Math.min(this.camera.x + vw - meia, this.jogador.x * this.worldW));
-    const y = this.jogador.y * this.worldH - 66 - Math.min(sobe, 26);
+    const y = this.jogador.y * this.worldH - 66 - Math.min(sobe, 26) + desnivel(this, this.jogador.x * this.worldW);
     c.textAlign = 'center';
     c.lineWidth = 3;
     c.strokeStyle = '#301f04';

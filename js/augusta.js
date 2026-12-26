@@ -1,9 +1,12 @@
 // Rua Augusta grande. A cena antiga continua nos dados: aqui ela é só reprojetada
 // no piso novo, então a opção "Clássica" do menu volta para ela sem perder nada.
-import { bairro, retratoRua, brilho } from './ruas.js?v=35';
-import { MISSOES } from './dados.js?v=35';
+import { bairro, retratoRua, brilho } from './ruas.js?v=39';
+import { MISSOES } from './dados.js?v=39';
 
-const L = 2880, A = 1620, CALCADA = 512;
+const L = 2540, A = 1060, CALCADA = 512, RUA = 685;
+// A versão antiga tinha uma avenida no meio e outra rua embaixo. As medidas abaixo ainda são as dela:
+// N() tira a avenida (300 para a esquerda) e estreita o asfalto (45 para cima).
+const N = (x, y) => [x > 1130 ? x - 300 : x, y > 700 ? y - 45 : y];
 const FIM = 'aug107', passo = i => `aug107_${i}`;
 const fala = (personagem, texto, expressao) => ({ acao: 'fala', personagem, texto, expressao });
 const conta = texto => ({ acao: 'fala', personagem: 'narrador', texto, nome: 'Rua Augusta' });
@@ -57,11 +60,12 @@ export function objetivoAugusta(j) {
 export function augusta(d, save) {
   const c = d.cenas.augusta, antiga = c.mapa, grande = save.opcoes.augustaGrande !== false, salvo = save.caps[d.capitulo];
   // A posição exata só vale na rua em que foi gravada.
-  if (salvo?.cena === 'augusta' && !!salvo.augustaGrande !== grande) salvo.entrada = null;
+  if (salvo?.cena === 'augusta' && (salvo.augustaGrande || false) !== (grande ? 'ladeira' : false)) salvo.entrada = null;
   if (!grande) return;
-  const { m, pos, por, saida, bloco } = bairro(L, A, [700, 1400], [1130]);
+  const base = bairro(L, A, [RUA], []), { m, bloco } = base, pos = (x, y) => base.pos(...N(x, y)), por = (id, x, y, ...r) => base.por(id, ...N(x, y), ...r), saida = (id, label, x, y, ...r) => base.saida(id, label, ...N(x, y), ...r);
+  Object.assign(m, { meia: 78, ladeira: 0.17, faixas: [1010, 1720], fundo, frente });
   Object.assign(c, { mapa: m, fitMap: false }); delete c.zoomMinimo;
-  m.cutscene = antiga.cutscene; m.playerStart = pos(210, 640); m.passeio = [[760, 520], [2360, 520]]; m.pracas.push([1250, 820, 900, 190]);
+  m.cutscene = antiga.cutscene; m.playerStart = pos(210, 640); m.passeio = [[560, 520], [2060, 520]]; m.pracas.push([930, 772, 1010, 200]);
   for (const n of antiga.npcs) { const [x, y] = ONDE[n.id]; m.npcs.push({ ...n, ...pos(x, y), raioVisao: n.raioVisao && n.raioVisao + 16 }); }
   for (const p of antiga.props) { const [x, y, alcance] = ONDE[p.id]; m.props.push({ ...p, ...pos(x, y), alcance, altura: p.id === 'dogao' ? 104 : p.id === 'orelhao_aug' ? 88 : 66 }); }
   const prop = (id, x, y, label, alcance = 60, mais = {}) => m.props.push({ id, ...pos(x, y), label, interactable: true, alcance, altura: 62, ...mais });
@@ -69,11 +73,10 @@ export function augusta(d, save) {
   // calçada de cima: a descida até o letreiro verde
   por('tattoo', 330, 500, 'TATUAGEM', 326); por('inferninho', 800, 500, 'INFERNINHO', 352); por('karaoke', 1480, 500, 'KARAOKÊ 24H', 372);
   por('sobrado', 1850, 500, '', 282); por('comum3', 2190, 500, 'DISCO RISCADO', 300); por('calcadao', 2590, 500, 'CALÇADÃO', 368);
-  // fundos: o beco atrás da Tattoo só tem entrada pela lateral
-  ['PÃO DE ONTEM', 'LAVA & VOLTA', 'SÓ LADO B', 'FLOR DA FIRMA'].forEach((t, i) => por(`comum${i + 1}`, [300, 860, 1440, 1790][i], 196, t, 290)); por('comum2', 2190, 196, 'SABÃO EM PÓ', 290); por('comum1', 2580, 196, 'CAFÉ REQUENTADO', 300);
-  por('perua', 322, 300); por('arvore', 96, 318); por('lixeira', 206, 296); bloco(150, 330, 40, 130);
+  // atrás dos prédios agora é muro; embaixo, o parapeito
+  bloco(L / 2, 486, L, 470); bloco(L / 2, 1070, L, 90);
   // rua
-  por('carroAzul', 1410, 640); por('carro', 930, 806); por('carro', 2020, 806); por('perua', 2420, 808); por('carroAzul', 420, 806);
+  por('carroAzul', 1410, 640); por('carro', 930, 800); por('perua', 2420, 802); por('carroAzul', 420, 800);
   // calçadão de baixo
   por('orelhao', 900, 922); por('carrinho', 1560, 940); por('ponto', 1850, 914, 'PONTO DO 107'); por('balas', 2236, 534);
   por('mesa', 1450, 980); por('mesa', 1672, 994); por('banco', 1130 + 900, 940); por('banco', 640, 916); por('lixeira', 760, 920); por('lixeira', 2330, 924); por('banco', 2560, 930); por('marquise', 2190, 534);
@@ -81,16 +84,12 @@ export function augusta(d, save) {
   for (const x of [540, 1282, 2020, 2394]) por('poste', x, 576);
   for (const x of [300, 460, 2260, 2660, 2790]) por('arvore', x, 960);
   por('chuva', 1212, 960);
-  // quarteirão e rua de baixo
-  ['comum4', 'comum1', 'comum3', 'comum2', 'comum4', 'comum3', 'comum1'].forEach((t, i) => por(t, [200, 540, 850, 1420, 1770, 2130, 2560][i], 1236, ['FLOR DE PLANTÃO', 'PADOCA DO SONO', 'VINIL & CIA', 'LAVA E NÃO SECA', 'BUQUÊ DE DESCULPA', 'RAPA DO DISCO', 'BAR DO ADEUS'][i], 296));
-  for (const x of [120, 700, 1290, 1960, 2360, 2740]) { por('poste', x, 1566); por('arvore', x + 130, 1600); }
-  por('carro', 420, 1506); por('perua', 1640, 1508); por('carroAzul', 2240, 1506); por('carro', 2620, 1306);
-  por('banco', 940, 1572); por('mesa', 1480, 1576); por('mesa', 1560, 1570); por('lixeira', 1000, 1572); por('caixa', 2340, 1250); por('placa', 1010, 1262, 'VENDO');
+  por('mesa', 2196, 1000); por('mesa', 2270, 994); por('caixa', 2450, 950); por('placa', 505, 980, 'VENDO');
 
   // saídas
   por('placa', 62, 566, 'MAPA'); por('placa', 2812, 560, 'MAPA');
   const mapa = antiga.doors.find(p => p.id === 'sobe_mapa'), porta = antiga.doors.find(p => p.id === 'porta_calcadao');
-  m.doors.push({ ...mapa, ...pos(0, 500), w: 74 / L, h: 480 / A }, { ...porta, ...pos(2590 - 52, 470), w: 104 / L, h: 78 / A });
+  m.doors.push({ ...mapa, ...pos(0, 500), w: 74 / L, h: 460 / A }, { ...porta, ...pos(2590 - 52, 470), w: 104 / L, h: 78 / A });
   saida('mapa_baixo', 'Voltar para o mapa', 2790, 588, 'overworld', mapa.spawn);
   const volta = d.cenas.calcadao.mapa.doors.find(p => p.id === 'volta_augusta'); if (volta) volta.spawn = pos(2590, 572);
 
@@ -100,12 +99,12 @@ export function augusta(d, save) {
   prop('microfone', 1432, 548, 'Pegar o microfone', 58, { requerFlag: passo(5), ateFlag: passo(6), altura: 58 });
   prop('verso_tabuleiro', 2290, 560, 'Ler o verso do tabuleiro', 48, { requerFlag: passo(3), ateFlag: passo(4), escondido: true });
   // segredos
-  prop('perua_fundos', 402, 312, 'Olhar a traseira da perua', 58, { escondido: true });
+  prop('perua_fundos', 2322, 818, 'Olhar a traseira da perua', 58, { escondido: true });
   prop('decalque', 452, CALCADA, 'Ver o decalque no vidro', 40, { escondido: true });
   prop('aviso_balcao', 2500, CALCADA, 'Ler o aviso no rodapé', 40, { escondido: true });
   prop('campainha', 1937, CALCADA, 'Tocar a campainha', 46, { escondido: true });
   // só para quem passeia
-  prop('vende_ponto', 1010, 1268, 'Ler a placa', 54); prop('achados', 2340, 1262, 'Abrir o armário', 54); prop('mesa_presa', 1520, 1584, 'Olhar as mesas', 60);
+  prop('vende_ponto', 505, 986, 'Ler a placa', 54); prop('achados', 2450, 962, 'Abrir o armário', 54); prop('mesa_presa', 2232, 1008, 'Olhar as mesas', 60);
   // moradores
   for (const [id, name] of Object.entries(POVO)) { d.personagens[id] = { id, name, spriteId: id, faceId: id, morador: true, palette: id }; d.dialogoPaleta[id] = d.dialogoPaleta.shirley || d.dialogoPaleta.rodrigo; }
   const gente = (id, x, y) => m.npcs.push({ ...d.personagens[id], ...pos(x, y), interactable: true, label: `Falar com ${POVO[id]}`, alcance: 66 });
@@ -134,7 +133,7 @@ function acordo(j) { return [marcar(passo(4)), fala('rodrigo', 'Fechou. Agora s�
 
 export function interagirAugusta(j, p) {
   if (!j.mapa.grande) return false;
-  const f = j.flags, id = p.id, e = etapa(f), aberta = e > 0 && !f[FIM], px = (x, y) => ({ x: x / L, y: y / A });
+  const f = j.flags, id = p.id, e = etapa(f), aberta = e > 0 && !f[FIM], px = (x, y) => { [x, y] = N(x, y); return { x: x / L, y: y / A }; };
   const roda = (a, fn) => { rodar(j, a, fn); return true; };
 
   if (id === 'alto_falante') {
@@ -223,19 +222,44 @@ export function interagirAugusta(j, p) {
 
 // O cabo sai da porta do karaokê e acompanha o Gordão até o ponto.
 function noChao(c, j, t) {
+  // Na ladeira, o que cai do carrinho desce sozinho: de tempos em tempos passa uma laranja rolando.
+  const rola = (t % 19000) / 5200; if (rola < 1) { const x = 120 + rola * rola * (L - 160), y = RUA + 66; c.save(); c.translate(x, y - Math.abs(Math.sin(rola * 40)) * 9 * (1 - rola)); c.rotate(rola * 46); c.fillStyle = '#b4520e'; c.beginPath(); c.arc(0, 0, 8, 0, 7); c.fill(); c.fillStyle = '#f59a2a'; c.beginPath(); c.arc(-1, -1, 6.4, 0, 7); c.fill(); c.fillStyle = '#5d9a35'; c.fillRect(3, -7, 5, 3); c.restore(); }
   const f = j.flags;
-  if (f[passo(5)] && !f[passo(6)]) { c.fillStyle = '#10131d'; c.fillRect(1424, 556, 18, 4); c.fillStyle = '#9aa4b5'; c.fillRect(1431, 516, 3, 42); c.fillStyle = '#23283a'; c.fillRect(1428, 506, 10, 12); c.fillStyle = '#ffcf5c'; c.fillRect(1430, 508, 3, 4); }
+  if (f[passo(5)] && !f[passo(6)]) { c.save(); c.translate(-300, 0); c.fillStyle = '#10131d'; c.fillRect(1424, 556, 18, 4); c.fillStyle = '#9aa4b5'; c.fillRect(1431, 516, 3, 42); c.fillStyle = '#23283a'; c.fillRect(1428, 506, 10, 12); c.fillStyle = '#ffcf5c'; c.fillRect(1430, 508, 3, 4); c.restore(); }
   if (!f[passo(6)]) return;
-  const alvoCabo = f[FIM] || f.augJanelaAcesa ? { x: 1838, y: 938 } : { x: j.jogador.x * L, y: j.jogador.y * A + 6 }, d = Math.hypot(alvoCabo.x - 1470, alvoCabo.y - 506), folga = Math.max(0, 560 - d) * 0.35 + 8;
+  const alvoCabo = f[FIM] || f.augJanelaAcesa ? { x: 1538, y: 893 } : { x: j.jogador.x * L, y: j.jogador.y * A + 6 }, d = Math.hypot(alvoCabo.x - 1170, alvoCabo.y - 506), folga = Math.max(0, 560 - d) * 0.35 + 8;
   // Passou do tamanho do cabo: o microfone volta sozinho para o pedestal.
   if (d > 640 && !f[FIM] && j.livre) { delete f[passo(6)]; f._cabo = true; j.sincronizarCena(); j.atualizarHUD(); j.salvarProgresso(); j.mostrarAviso('🎤 O cabo esticou e o microfone voltou sozinho para o pedestal.', 3600); return; }
-  c.save(); c.lineCap = 'round'; for (const [cor, w] of [['#05070fcc', 6], ['#3a4258', 3]]) { c.strokeStyle = cor; c.lineWidth = w; c.beginPath(); c.moveTo(1470, 506); c.bezierCurveTo(1470 + folga, 640, alvoCabo.x - 160, alvoCabo.y + folga * 0.4 - 60, alvoCabo.x, alvoCabo.y); c.stroke(); } c.restore();
+  c.save(); c.lineCap = 'round'; for (const [cor, w] of [['#05070fcc', 6], ['#3a4258', 3]]) { c.strokeStyle = cor; c.lineWidth = w; c.beginPath(); c.moveTo(1170, 506); c.bezierCurveTo(1170 + folga, 640, alvoCabo.x - 160, alvoCabo.y + folga * 0.4 - 60, alvoCabo.x, alvoCabo.y); c.stroke(); } c.restore();
 }
-function porCima(c, j, t) {
-  const f = j.flags, x = 1850, y = 500 - 256; j.mapa.painel.nome = f[FIM] ? 'SENHA 108' : 'SENHA 107'; // canto de cima do sobrado
+function porCima(c, j, t, desce) { desce(1550, () => janela(c, j, t)); }
+function janela(c, j, t) {
+  const f = j.flags, x = 1550, y = 500 - 256; j.mapa.painel.nome = f[FIM] ? 'SENHA 108' : 'SENHA 107'; // canto de cima do sobrado
   if (f[FIM] || f.augJanelaAcesa) {
     brilho(c, x, y + 86, 120, 110, 0.45); c.save(); c.beginPath(); c.rect(x - 15, y + 68, 29, 31); c.clip(); retratoRua(c, 'elza', x - 1, y + 101, 36); c.restore();
   }
   const palma = j.aplausoAte > t || (f[FIM] && f.augCampainha && t % 14000 < 1500);
   if (palma) { c.save(); c.textAlign = 'center'; c.font = '20px sans-serif'; const s = Math.sin(t / 70) * 3; c.fillText('👏', x - 26 + s, y + 60); c.fillText('👏', x + 27 - s, y + 56); c.restore(); }
+}
+
+// Céu e prédios lá longe, e o muro entre um sobrado e outro. A linha do horizonte fica reta: é a rua que desce.
+const azar = n => { const v = Math.sin(n * 91.7 + 4.1) * 43758.5; return v - Math.floor(v); };
+function fundo(c, j, t, x, y, w, h, desce) {
+  const S = j.mapa.ladeira, chao = u => 500 + S * (u - j.camera.x); c.save(); c.beginPath(); c.moveTo(x - 4, y - 4); c.lineTo(x + w + 4, y - 4); c.lineTo(x + w + 4, chao(x + w + 4)); c.lineTo(x - 4, chao(x - 4)); c.closePath(); c.clip();
+  const g = c.createLinearGradient(0, y, 0, y + h * 0.75); g.addColorStop(0, '#0a0f24'); g.addColorStop(0.55, '#1d2146'); g.addColorStop(1, '#5a3560'); c.fillStyle = g; c.fillRect(x - 4, y - 4, w + 8, h + 8);
+  // Três fileiras: quanto mais longe, mais devagar passa. Do lado de baixo da ladeira a cidade aparece mais.
+  for (const [k, cor, luz, larg, alto] of [[0.25, '#1a2042', '#7f78a055', 86, 250], [0.45, '#141a36', '#ffcf7a66', 112, 205], [0.7, '#0e1429', '#ffd88a99', 138, 150]]) {
+    const d = x * (1 - k), i0 = Math.floor((x - d) / larg) - 1; for (let i = i0; i < i0 + w / larg + 3; i++) {
+      const bx = i * larg + d, a = alto * (0.55 + azar(i + larg) * 0.75), topo = chao(bx + larg / 2) - 96 - a; c.fillStyle = cor; c.fillRect(bx, topo, larg - 8, a + 400); if (azar(i * 3) > 0.6) { c.fillRect(bx + larg * 0.4, topo - 34, 3, 34); if (Math.floor(t / 900 + i) % 2) { c.fillStyle = '#ff5a5a'; c.fillRect(bx + larg * 0.4 - 1, topo - 37, 5, 4); } }
+      c.fillStyle = luz; for (let v = 0; v < 9; v++) for (let u = 0; u < 4; u++) if (azar(i * 41 + v * 7 + u * 3 + larg) > 0.6) c.fillRect(bx + 10 + u * (larg - 24) / 4, topo + 12 + v * 20, 8, 10);
+    }
+  }
+  c.restore();
+  // Muro em patamares, com grafite sem letra.
+  for (let i = Math.floor(x / 120) - 1; i * 120 < x + w + 120; i++) desce(i * 120 + 60, () => { const bx = i * 120, cai = S * 60; c.fillStyle = '#2a3046'; c.beginPath(); c.moveTo(bx, 392); c.lineTo(bx + 121, 392); c.lineTo(bx + 121, 502 + cai); c.lineTo(bx, 502 - cai); c.fill(); c.fillStyle = '#46506c'; c.fillRect(bx - 2, 386, 125, 8); c.fillStyle = '#1f2436'; for (let v = 0; v < 6; v++) c.fillRect(bx, 408 + v * 17, 121, 1.5); const q = azar(i + 5); c.globalAlpha = 0.55; c.lineWidth = 7; c.lineCap = 'round'; c.strokeStyle = ['#ff6fa3', '#59d6c4', '#ffc83a', '#8f7bff'][Math.floor(q * 4)]; c.beginPath(); c.moveTo(bx + 18, 470); c.bezierCurveTo(bx + 34, 400 + q * 30, bx + 60, 500 - q * 30, bx + 98, 428); c.stroke(); c.globalAlpha = 1; });
+}
+// Do outro lado do parapeito, os telhados descem junto: laje, caixa-d'água e antena.
+function frente(c, j, t, x, y, w, h, desce) {
+  const S = j.mapa.ladeira; c.save(); c.transform(1, S, 0, 1, 0, -S * j.camera.x); c.fillStyle = '#0b0f1e'; c.fillRect(x - 4, 1012, w + 8, 700); c.fillStyle = '#39435a'; c.fillRect(x - 4, 990, w + 8, 24); c.fillStyle = '#5d6981'; c.fillRect(x - 4, 986, w + 8, 6); c.fillStyle = '#232a3e'; for (let u = Math.floor(x / 40) * 40; u < x + w; u += 40) c.fillRect(u, 994, 2, 20); c.restore();
+  for (let i = Math.floor(x / 210) - 1; i * 210 < x + w + 210; i++) desce(i * 210 + 105, () => { const bx = i * 210, topo = 1040 + azar(i) * 16; c.fillStyle = ['#1c2338', '#231f36', '#1a2a38'][((i % 3) + 3) % 3]; c.fillRect(bx, topo, 204, 600); c.fillStyle = '#3a445e'; c.fillRect(bx - 3, topo - 6, 210, 8); if (azar(i * 7) > 0.45) { c.fillStyle = '#1b4f86'; c.fillRect(bx + 36, topo - 30, 44, 26); c.fillStyle = '#2f78bf'; c.fillRect(bx + 38, topo - 30, 40, 22); c.fillStyle = '#5aa2e0'; c.fillRect(bx + 34, topo - 34, 48, 6); } if (azar(i * 5) > 0.4) { c.strokeStyle = '#66718a'; c.lineWidth = 2; c.beginPath(); c.moveTo(bx + 150, topo); c.lineTo(bx + 150, topo - 34); for (let k = 0; k < 3; k++) { c.moveTo(bx + 136 + k * 3, topo - 32 + k * 8); c.lineTo(bx + 164 - k * 3, topo - 32 + k * 8); } c.stroke(); } c.fillStyle = '#ffd88a77'; for (let k = 0; k < 4; k++) if (azar(i * 13 + k) > 0.5) c.fillRect(bx + 20 + k * 44, topo + 22, 18, 22); });
 }

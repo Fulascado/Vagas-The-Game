@@ -1,9 +1,14 @@
 // Combate por turnos em grupo. Cada membro ativo age uma vez por rodada; depois os adversários atacam e o jogador desvia.
 // Números de golpes, itens e adversários ficam em dados.js.
-import { musicaDaLuta } from './musicas.js?v=35';
-import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO, ESPECIAIS, ESTADOS, DIFICULDADE, MAX_GRUPO } from './dados.js?v=35';
-import { avisoForca } from './guia.js?v=35';
-import { MODIFICADORES } from './gerador.js?v=35';
+import * as clima from './clima.js?v=39';
+import * as mov from './movimento.js?v=39';
+import { musicaDaLuta } from './musicas.js?v=39';
+import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO, ESPECIAIS, ESTADOS, DIFICULDADE, MAX_GRUPO } from './dados.js?v=39';
+import { avisoForca } from './guia.js?v=39';
+import { MODIFICADORES } from './gerador.js?v=39';
+
+// Cara de cada um na faixa de golpe forte.
+const EXPRESSAO = { rodrigo: 'convencido', octaviano: 'octaviano_manipulador', danilo: 'danilo_meme', lusga: 'lusga_esperto', muriludo: 'murilo_rindo', pradola: 'pradoca_galante', zelington: 'zel_rindo', cinegrafista: 'camera_focado' };
 
 const REGRAS = {
   faixas: { ouro: 0.048, boa: 0.15 },
@@ -211,7 +216,7 @@ export class CombateRua {
     const dif = cfg.treino || cfg.torre ? modo : { ...modo, hp: modo.hp * quantos[0], dano: modo.dano * quantos[1] };
     const s = this.estado = {
       cfg, regra: cfg.regra || {}, titulo: cfg.titulo || 'Encontro de Rua', boss: !!cfg.boss, rodada: 1, fase: 'abertura', fim: null, combo: 0, comboMax: 0, perfeitas: 0,
-      zoom: 0, furtado: 0, flutuantes: [], animacao: null, planos: [], camera: null, parada: null, flashAte: 0, faixas: REGRAS.faixas, teimosiaUsada: false,
+      zoom: 0, furtado: 0, flutuantes: [], animacao: null, planos: [], camera: null, parada: null, clarao: null, faixa: null, contatoEm: 0, segura: 0, faixas: REGRAS.faixas, teimosiaUsada: false,
       mensagem: cfg.mensagem || (turma.ids.length > 1 && !cfg.boss && cfg.inimigos.length === 1 ? TURMAS[cfg.inimigos[0]].fala : '') || INIMIGOS[cfg.inimigos[0]]?.abertura || 'O grupo entra em formação. Mais ou menos.',
       aliados: ids.map((id, i) => {
         const st = rpg.stats(id), hp = Math.round(st.hp * rpg.vida(id) * (cfg.regra?.entra || 1) * (cfg.penalidade ? 1 - REGRAS.penalidadeDesvio : 1)), fx = cfg.treino ? efeitosDe(null) : efeitosDe(rpg, id);
@@ -250,9 +255,13 @@ export class CombateRua {
   agendar(fn, ms, exato = false) {
     const luta = this.estado;
     if (!exato && !luta.boss && !luta.cfg.treino) ms *= REGRAS.pressa;
+    ms += luta.segura || 0; luta.segura = 0; // tempo da faixa de abertura do golpe
     clearTimeout(this.timer);
     this.timer = setTimeout(() => { if (this.estado === luta && !luta.fim) fn(); }, ms);
   }
+  // Hora em que o golpe encosta: número, clarão e tombo esperam a corrida terminar.
+  hora() { return Math.max(performance.now(), this.estado.contatoEm || 0); }
+  noImpacto(fn) { const s = this.estado, ms = this.hora() - performance.now(); if (ms < 8) fn(); else setTimeout(() => { if (this.estado === s) fn(); }, ms); }
   get vivos() { return this.estado.aliados.filter(a => a.hp > 0 && !a.apoio); }
   get camera() { return this.estado.aliados.find(a => a.apoio); }
   get deRe() { return this.estado.inimigos.filter(e => e.hp > 0); }
@@ -315,9 +324,9 @@ export class CombateRua {
     else if (tipo === 'sintonia') { c.agulha = Math.random() < 0.5 ? 0.15 : 0.85; c.vel = 0; c.zona = 0.5; c.larg = Math.min(0.3, 0.15 * f); c.ima = a.fx?.ima ? 4 : 2.4; c.dir = 0; c.dirAte = 0; c.dentro = 0; c.visto = 0; c.ritmo = 2700; c.fase = Math.random() * 6; }
     else if (tipo === 'bote') { c.sinal = 650 + Math.random() * 1300; c.janela = 420 * f; c.ritmo = c.sinal + c.janela; }
     s.mensagem = {
-      barra: 'Aperte na faixa DOURADA para o crítico.', foco: 'Aperte quando o anel encaixar no alvo.', setas: 'Repita as setas antes que a conversa esfrie!',
+      barra: a.id === 'rodrigo' ? 'Solte a marreta quando o peso passar no DOURADO.' : 'Aperte na faixa DOURADA para o crítico.', foco: 'Aperte quando o anel encaixar no alvo.', setas: 'Repita as setas antes que a conversa esfrie!',
       memoria: 'Decore as setas! Elas vão sumir.', colarinho: 'Toque para servir. Toque de novo para parar no colarinho.', ritmo: 'Toque quando cada nota passar pela linha.',
-      mastigar: 'MASTIGA! Toque o mais rápido que der.', corte: 'Dois cortes: pare nas duas faixas.', sintonia: 'Leve o ponteiro até o sinal: segure ◀ ▶ ou arraste o dedo no visor.', bote: 'Espere o “!”... e dê o bote.'
+      mastigar: 'MASTIGA! Toque o mais rápido que der.', corte: 'A faca corre pelas duas laranjas: corte em cima de cada linha.', sintonia: 'Leve o ponteiro até o sinal: segure ◀ ▶ ou arraste o dedo no visor.', bote: 'Espere o “!”... e dê o bote.'
     }[tipo];
     this.desenharTela();
   }
@@ -342,7 +351,8 @@ export class CombateRua {
       }
       case 'mastigar': c.toques++; if (c.toques % 2) au?.beep(220 + Math.min(c.toques, 14) * 25, 0.03, 'square', 0.05); break;
       case 'corte': {
-        const k = c.cortes.length, erro = Math.abs(c.pos - c.zonas[k]); c.cortes.push(erro <= c.faixas.ouro ? 2 : erro <= c.faixas.boa ? 1 : 0); au?.beep(c.cortes.at(-1) ? 900 : 200, 0.04, 'square', 0.07);
+        const k = c.cortes.length, erro = Math.abs(c.pos - c.zonas[k]); c.cortes.push(erro <= c.faixas.ouro ? 2 : erro <= c.faixas.boa ? 1 : 0); (c.riscos ||= []).push({ pos: c.pos, em: performance.now() });
+        if (c.cortes.at(-1)) { au?.ruido?.(0.08, 6500, 0.2); au?.deslize?.(c.cortes.at(-1) === 2 ? 3400 : 2300, 1200, 0.1, 'square', 0.05); } else au?.beep(180, 0.07, 'square', 0.08);
         if (c.cortes.length === 2) this.resolverComando(false);
         break;
       }
@@ -374,6 +384,11 @@ export class CombateRua {
       case 'bote': q = falhou || c.cedo ? 'fraco' : t - c.sinal <= c.janela * 0.45 ? 'critico' : 'bom'; break;
       default: { const erro = falhou ? 1 : Math.abs(c.pos - c.zona); q = erro <= c.faixas.ouro ? 'critico' : erro <= c.faixas.boa ? 'bom' : 'fraco'; }
     }
+    // Faca e marreta mostram o resultado antes do golpe sair.
+    if (c.tipo === 'corte' || (c.tipo === 'barra' && this.atual.id === 'rodrigo')) {
+      c.fim = { q, em: performance.now(), pos: c.pos }; s.fase = 'resolvendo'; const luta = s; if (c.tipo === 'barra') { this.jogo.audio?.impacto?.(); if (q === 'critico') setTimeout(() => this.jogo.audio?.campainha?.(), 210); }
+      setTimeout(() => { if (this.estado === luta && !luta.fim) this.executar(c.golpe, q); }, 430); return;
+    }
     this.executar(c.golpe, q);
   }
 
@@ -387,19 +402,22 @@ export class CombateRua {
     if (g.comando !== 'nenhum') { s.combo = qualidade === 'fraco' ? 0 : Math.min(REGRAS.comboMax, s.combo + 1); s.comboMax = Math.max(s.comboMax, s.combo); }
     if (g.custoZoom) s.zoom = 0; else s.zoom = Math.min(100, s.zoom + Math.round(((g.zoom || 0) * (qualidade === 'fraco' ? 0.5 : 1) + (g.pot ? REGRAS.zoom[qualidade] + (crit ? a.fx?.zoomCrit || 0 : 0) : 0)) * a.st.zoom * (s.regra.zoom || 1)));
     s.mensagem = (crit && g.pot ? 'CRÍTICO! ' : qualidade === 'fraco' ? 'Saiu sem convicção... ' : '') + (g.texto || '');
-    s.animacao = { de: a, inicio: performance.now() };
+    const estilo = mov.estiloDo(id, g), alvos = g.pot ? (g.alvo === 'todos' ? this.deRe : [this.alvoAtual()]) : g.alvo === 'grupo' ? this.vivos : g.alvo === 'si' ? [a] : [[...this.vivos].sort((x, y) => x.hp / x.max - y.hp / y.max)[0]];
+    const forte = !s.cfg.treino && g.pot && (g.recarga >= 3 || g.custoZoom) && qualidade !== 'fraco', au = this.jogo.audio;
+    const espera = mov.golpear(s, a, estilo, alvos, { golpe: id, crit, fraco: qualidade === 'fraco', vezes: g.vezes, ...(forte ? { nome: g.nome, icone: g.icone } : {}) });
+    s.contatoEm = performance.now() + espera; s.segura = s.animacao.inicio - performance.now(); if (s.segura > 1) mov.somFaixa(au); setTimeout(() => mov.somCorrida(au, estilo), s.segura);
 
     if (g.pot) {
-      const alvos = g.alvo === 'todos' ? this.deRe : [this.alvoAtual()];
       for (const e of alvos) this.ferir(a, e, g, qualidade);
       // Eco (torre): às vezes o golpe acontece de novo, com metade da força.
       if (a.fx?.eco && !g.custoZoom && Math.random() < a.fx.eco) for (const e of alvos) if (e.hp > 0) { this.flutuar(e, 'ECO!', '#ffd84a', true); this.ferir(a, e, { ...g, pot: g.pot * 0.5, sorte: null }, 'bom'); }
       if (a.fx?.folego && crit && a.agiu && Math.random() < a.fx.folego) { a.agiu = false; this.flutuar(a, 'FÔLEGO!', '#ffd84a', true); }
-      this.jogo.audio?.[crit ? 'critico' : 'ataqueHit']();
-      if (crit || id === 'zoom') { this.jogo.audio?.impacto?.(); this.jogo.vibrar?.(id === 'zoom' ? 90 : 35); }
-      if (crit) { s.flashAte = performance.now() + 120; this.focar(alvos.length > 1 ? null : alvos[0], 1.16, 620); }
-      if (id === 'zoom') { s.flashAte = performance.now() + 300; this.focar(null, 1.3, 950); }
-      if (id === 'randandan') this.jogo.audio?.motor?.();
+      this.noImpacto(() => {
+        mov.som(au, estilo, crit); if (crit || forte) { this.jogo.vibrar?.(id === 'zoom' ? 90 : 35); this.jogo.tremerAte = performance.now() + (forte ? 420 : 200); }
+        if (id === 'randandan') au?.motor?.(); if (id === 'arranhao' || id === 'julgar') au?.miado();
+      });
+      if (crit || forte) { mov.clarao(s, id === 'zoom' ? '#ffffff' : estilo.cor, id === 'zoom' ? 520 : forte ? 380 : 240, this.hora()); s.clarao.riscos = crit; s.clarao.forca = id === 'zoom' ? 0.9 : forte ? 0.6 : 0.42; }
+      if (id === 'zoom') this.focar(null, 1.3, 950); else if (crit) this.focar(alvos.length > 1 ? null : alvos[0], 1.16, 620);
     }
     const forca = qualidade === 'fraco' ? 0.6 : crit ? 1.35 : 1;
     if (g.cura) {
@@ -412,7 +430,6 @@ export class CombateRua {
     if (g.coragem) for (const x of this.vivos) x.status.coragem = g.coragem + (x.agiu ? 1 : 0);
     if (g.escudo) for (const x of this.vivos) x.status.escudo = 1;
     if (g.zera) for (const x of this.vivos) if (x !== a) x.recarga = {};
-    if (id === 'arranhao' || id === 'julgar') this.jogo.audio?.miado();
 
     if (this.conferirFim()) return;
     if (s.mico) { this.pagarMico(s.mico); s.mico = null; }
@@ -524,14 +541,14 @@ export class CombateRua {
   // Aproxima a câmera e congela o quadro por um instante. Só efeito: não mexe no relógio da luta.
   focar(q, forca, dura) {
     if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const agora = performance.now(); this.estado.camera = { x: q?.x ?? 0.72, y: q ? q.y - 0.15 : 0.6, forca, inicio: agora, dura }; this.estado.parada = [agora + 190, agora + 280];
+    const agora = this.hora(); this.estado.camera = { x: q?.x ?? 0.72, y: q ? q.y - 0.15 : 0.6, forca, inicio: agora, dura }; this.estado.parada = [agora + 190, agora + 280];
   }
 
   ferir(a, e, g, qualidade) {
     const s = this.estado, d = e.def, golpeBase = g.sorte ? sortear(g.sorte) : g.pot;
     let mult = REGRAS.multiplicador[qualidade] * (1 + REGRAS.combo * Math.max(0, s.combo - 1));
     const enjoado = e.enjoo?.tipo === g.tipo, naFraqueza = !enjoado && [].concat(d.fraco).includes(g.tipo), resistiu = enjoado || [].concat(d.resiste).includes(g.tipo);
-    if (naFraqueza) mult *= REGRAS.afinidade.fraco * (s.regra.fraco || 1);
+    if (naFraqueza) { mult *= REGRAS.afinidade.fraco * (s.regra.fraco || 1); clima.pulsar(s, 'espelho'); }
     if (resistiu) mult *= REGRAS.afinidade.resiste * (s.regra.resiste || 1);
     if (e.status.aberto > 0) mult *= e.status.abertoForte ? REGRAS.abertaForte : REGRAS.aberta;
     if (s.regra.forca) mult *= s.regra.forca;
@@ -561,16 +578,16 @@ export class CombateRua {
       e.escudo -= gasto; total = Math.max(0, Math.round(total - gasto / forca)); this.flutuar(e, e.escudo > 0 ? `🛡️ ${Math.ceil(e.escudo)}` : 'ESCUDO RASGOU!', '#cfe3ff', e.escudo <= 0);
     }
     e.hp = Math.max(0, e.hp - total);
-    if (e.hp <= 0 && s.regra.renasce && !e.voltou && !d.chefe && !d.parte && !d.invasor && !d.ajudante) { e.voltou = true; e.hp = Math.max(1, Math.round(e.max * s.regra.renasce)); this.flutuar(e, '🌕 LEVANTOU!', '#ffe9a8', true); }
+    if (e.hp <= 0 && s.regra.renasce && !e.voltou && !d.chefe && !d.parte && !d.invasor && !d.ajudante) { e.voltou = true; clima.pulsar(s, 'luaCheia'); e.hp = Math.max(1, Math.round(e.max * s.regra.renasce)); this.flutuar(e, '🌕 LEVANTOU!', '#ffe9a8', true); }
     const suga = (a.fx?.roubaVida || 0) + (g.suga || 0); if (suga && total > 0 && a.hp > 0) this.recuperar(a, Math.round(total * suga));
     if (d.espinhos && total > 0 && a.hp > 1) { const v = Math.min(a.hp - 1, Math.max(1, Math.round(total * d.espinhos))); a.hp -= v; s.danoRecebido += v; this.flutuar(a, `🌵-${v}`, '#9be07a'); }
     // Corrente (torre): o crítico respinga no vizinho.
-    if (a.fx?.corrente && qualidade === 'critico' && total > 0) { const o = this.deRe.find(x => x !== e); if (o) { const v = Math.round(total * a.fx.corrente); o.hp = Math.max(0, o.hp - v); o.apanhouEm = performance.now(); this.flutuar(o, `-${v} DOMINÓ!`, '#ffd84a', true); if (o.hp <= 0) { o.caiuEm = performance.now(); if (o.def.parte) this.quebrarParte(o); } } }
+    if (a.fx?.corrente && qualidade === 'critico' && total > 0) { const o = this.deRe.find(x => x !== e); if (o) { const v = Math.round(total * a.fx.corrente); o.hp = Math.max(0, o.hp - v); o.apanhouEm = this.hora(); this.flutuar(o, `-${v} DOMINÓ!`, '#ffd84a', true); if (o.hp <= 0) { o.caiuEm = this.hora(); if (o.def.parte) this.quebrarParte(o); } } }
     // Concentração do golpe especial: apanhar forte corta. Chinelo e Laço atrapalham mais.
     if (e.carga && e.hp > 0) { e.carga.falta -= total * (1 + (a.fx?.interrompe || 0)) * (naFraqueza ? 1.25 : 1); if (e.carga.falta <= 0) this.interromper(e, `${a.nome} cortou a concentração!`); }
     const marca = naFraqueza ? ' FRACO!' : enjoado ? ' enjoou' : resistiu ? ' resistiu' : protegido ? ' 🛡️' : contra ? (d.torre ? ' VINGANÇA!' : ' 🧄') : '';
     this.flutuar(e, `-${total}${marca}`, qualidade === 'critico' ? '#ffe05a' : resistiu ? '#aab4c1' : '#fff', qualidade === 'critico', g.fala);
-    e.apanhouEm = performance.now();
+    e.apanhouEm = this.hora();
     if ([].concat(d.fraco).includes(g.tipo) || [].concat(d.resiste).includes(g.tipo)) this.rpg.d.feitos[`tipo_${e.id}_${g.tipo}`] = 1;
     if (!s.cfg.treino) {
       if (naFraqueza && qualidade === 'critico' && !s.moralUsada && !g.custoZoom) { s.moralUsada = s.ganhouMoral = true; s.mensagem = 'CRÍTICO na fraqueza! DEU MORAL!'; }
@@ -599,8 +616,8 @@ export class CombateRua {
     if (g.sono && Math.random() < g.sono * pega * chefe && !e.status.imune) e.status.atordoado = 1;
     if (g.confunde && Math.random() < g.confunde * pega * chefe) e.status.confuso = 2;
     if (g.furta && qualidade !== 'fraco') { const v = g.furta[0] + Math.floor(Math.random() * (g.furta[1] - g.furta[0] + 1)); s.furtado += v; s.mensagem += ` +${v} contos!`; }
-    if (e.hp <= 0) { e.caiuEm = performance.now(); if (d.parte) this.quebrarParte(e);
-      if (d.pavio && !e.explodiu) { e.explodiu = true; for (const x of this.vivos) { const v = Math.min(x.hp - 1, Math.round(x.max * d.pavio * (1 - x.st.def))); if (v > 0) { x.hp -= v; s.danoRecebido += v; x.apanhouEm = performance.now(); this.flutuar(x, `🧨-${v}`, '#ff9d8f'); } } s.mensagem += ` ${e.nome} EXPLODIU!`; this.jogo.tremerAte = performance.now() + 500; }
+    if (e.hp <= 0) { e.caiuEm = this.hora(); if (d.parte) this.quebrarParte(e);
+      if (d.pavio && !e.explodiu) { e.explodiu = true; for (const x of this.vivos) { const v = Math.min(x.hp - 1, Math.round(x.max * d.pavio * (1 - x.st.def))); if (v > 0) { x.hp -= v; s.danoRecebido += v; x.apanhouEm = this.hora(); this.flutuar(x, `🧨-${v}`, '#ff9d8f'); } } s.mensagem += ` ${e.nome} EXPLODIU!`; this.jogo.tremerAte = performance.now() + 500; }
       // Na dupla, quem fica sozinha se revolta.
       if (s.cfg.boss === 'todos') for (const x of this.deRe) if (x.def.furia && !x.furia) { x.furia = true; s.avisoFuria = x.def.furia.aviso; this.jogo.tremerAte = performance.now() + 900; } if (!s.fim && this.deRe.length && !d.parte) s.mensagem += ` ${e.nome} caiu fora da roda!`; }
     // Atordoar, cegar ou enfraquecer uma parte vale para o bicho inteiro.
@@ -645,8 +662,8 @@ export class CombateRua {
     this.flutuar(a, `${ESTADOS[k].icone} ${ESTADOS[k].nome.toUpperCase()}!`, '#ffb36b', true); return true;
   }
 
-  recuperar(x, valor) { valor = Math.round(valor * (this.estado.regra.cura || 1) * (x.status.mofo > 0 ? REGRAS.mofo : 1)); const antes = x.hp; x.hp = Math.min(x.max, x.hp + valor); this.flutuar(x, `+${x.hp - antes}`, '#8dffb0'); }
-  flutuar(onde, texto, cor, grande = false, balao = '') { const fl = this.estado.flutuantes; fl.push({ onde, texto, cor, grande, balao, inicio: performance.now() + fl.filter(f => f.onde === onde && performance.now() - f.inicio < 300).length * 160 }); if (fl.length > 14) fl.shift(); }
+  recuperar(x, valor) { valor = Math.round(valor * (this.estado.regra.cura || 1) * (x.status.mofo > 0 ? REGRAS.mofo : 1)); const antes = x.hp; x.hp = Math.min(x.max, x.hp + valor); const k = this.estado.regra.cura || 1; this.flutuar(x, `+${x.hp - antes}${k < 1 ? ' (metade)' : ''}`, k < 1 ? '#e8c890' : '#8dffb0'); }
+  flutuar(onde, texto, cor, grande = false, balao = '') { const fl = this.estado.flutuantes; fl.push({ onde, texto, cor, grande, balao, inicio: this.hora() + fl.filter(f => f.onde === onde && performance.now() - f.inicio < 300).length * 160 }); if (fl.length > 14) fl.shift(); }
 
   // Mochila: o primeiro item da rodada é de graça (não gasta a vez). Do segundo em diante, gasta.
   usarItem(id, idAlvo) {
@@ -666,7 +683,7 @@ export class CombateRua {
     if (it.zera) { alvo.recarga = {}; this.flutuar(alvo, 'PRONTO!', '#8dffb0', true); }
     if (inimigo) {
       if (it.interrompe && inimigo.carga) this.interromper(inimigo, 'Água benta na cara!'); else if (it.interrompe) s.mensagem += ' Ele não estava preparando nada, mas ficou molhado.';
-      if (it.arremesso.familia && inimigo.def.familia === it.arremesso.familia) { const v = Math.round(inimigo.max * it.arremesso.dano * (inimigo.def.chefe ? 0.4 : 1)); inimigo.hp = Math.max(0, inimigo.hp - v); inimigo.apanhouEm = performance.now(); this.flutuar(inimigo, `-${v} SSSS!`, '#cfe3ff', true); if (inimigo.hp <= 0) inimigo.caiuEm = performance.now(); }
+      if (it.arremesso.familia && inimigo.def.familia === it.arremesso.familia) { const v = Math.round(inimigo.max * it.arremesso.dano * (inimigo.def.chefe ? 0.4 : 1)); inimigo.hp = Math.max(0, inimigo.hp - v); inimigo.apanhouEm = this.hora(); this.flutuar(inimigo, `-${v} SSSS!`, '#cfe3ff', true); if (inimigo.hp <= 0) inimigo.caiuEm = this.hora(); }
       if (this.conferirFim()) return;
     }
     s.mensagem += gratis ? ' (Mochila: não gastou a vez.)' : '';
@@ -713,7 +730,7 @@ export class CombateRua {
 
   // Golpe especial. Os que machucam passam pelo desvio (que só tira uma parte); os outros acontecem direto.
   soltarEspecial(e, plano) {
-    const s = this.estado, esp = ESPECIAIS[plano.especial]; e.carga = null;
+    const s = this.estado, esp = ESPECIAIS[plano.especial]; e.carga = null; clima.lancar(s, plano.especial); mov.anunciar(s, e, esp); mov.somFaixa(this.jogo.audio); mov.clarao(s, '#b276ff', 420); s.clarao.forca = 0.4;
     this.jogo.tremerAte = performance.now() + 500; this.jogo.audio?.impacto?.();
     if (!esp.dano) {
       const msg = [`${esp.icone} ${esp.nome.toUpperCase()}!`, esp.texto];
@@ -721,7 +738,7 @@ export class CombateRua {
       if (esp.cura) for (const o of this.deRe) { const v = Math.round(o.max * esp.cura); o.hp = Math.min(o.max, o.hp + v); this.flutuar(o, `+${v}`, '#ff6a7a'); }
       if (esp.escudo) { e.escudo = Math.round(e.max * esp.escudo); e.quebradoPor = esp.quebradoPor; this.flutuar(e, `🛡️ ${e.escudo}`, '#cfe3ff', true); }
       if (esp.recarga) this.travarGolpes(esp.recarga);
-      s.fase = 'resolvendo'; s.animacao = { de: e, inicio: performance.now() }; s.mensagem = msg.join(' ');
+      s.fase = 'resolvendo'; mov.golpear(s, e, { modo: 'apoio', icone: esp.icone }, esp.cura ? this.deRe : [e]); s.mensagem = msg.join(' ');
       this.desenharTela(); this.agendar(() => this.proximoAtaque(), 1500); return;
     }
     const alvos = this.alvosDoEspecial(esp, plano);
@@ -772,7 +789,11 @@ export class CombateRua {
     if (resultado === 'perfeito' && alvos.some(a => a.status.raiz > 0)) { resultado = 'bom'; this.flutuar(alvos.find(a => a.status.raiz > 0), '🌱 PRESO!', '#c9a06a'); }
     // No especial, a esquiva perfeita só tira uma parte; a boa, metade disso.
     const parcial = esp ? (resultado === 'perfeito' ? 1 - esp.esquiva : resultado === 'bom' ? 1 - esp.esquiva / 2 : 1) : resultado === 'perfeito' ? 0 : resultado === 'bom' ? REGRAS.esquivaParcial : 1;
-    s.fase = 'resolvendo'; s.animacao = { de: e, inicio: performance.now() };
+    s.fase = 'resolvendo';
+    const largo = area || esp?.area || alvos.length > 1, estilo = { modo: e.def.colosso || largo ? 'onda' : 'corpo', marca: e.def.familia === 'vampiro' ? 'dente' : 'estrela', cor: esp ? '#c98bff' : '#ff8a5c', tipo: esp?.som ? 'chiado' : 'marra', grito: null };
+    if (esp && !clima.temGolpe(s) && largo) Object.assign(estilo, { modo: 'chuva', icone: esp.icone });
+    mov.golpear(s, e, estilo, alvos, { crit: !!esp }); s.animacao.inicio -= 110; s.contatoEm = performance.now() + s.animacao.contato - 110; // já vinha correndo durante o sinal
+    if (parcial === 0) s.animacao.poupou = alvos; if (parcial < 1) for (const a of alvos) a.desviouEm = s.contatoEm - 130;
     let maior = 0;
     for (const a of alvos) {
       let dano = e.dano * (s.regra.forcaDeles || 1) * (0.87 + Math.random() * 0.26) * parcial * (esp ? esp.dano : area ? 0.62 : 1) * (1 - a.st.def);
@@ -786,7 +807,7 @@ export class CombateRua {
       dano = parcial ? Math.max(1, Math.round(dano)) : 0; maior = Math.max(maior, dano);
       if (dano >= a.hp && a.id === 'rodrigo' && !s.teimosiaUsada && (s.cfg.treino || this.rpg.tem('rodrigo', 'teimoso'))) { dano = a.hp - 1; s.teimosiaUsada = true; this.flutuar(a, 'PROTAGONISMO!', '#ffd84a', true); }
       if (dano >= a.hp && a.fx?.fenix && !a.renasceu) { a.renasceu = true; s.danoRecebido += a.hp; a.hp = Math.round(a.max * 0.3); a.status = {}; this.flutuar(a, 'GALINHA IMORTAL!', '#ffb36b', true); continue; }
-      a.hp = Math.max(0, a.hp - dano); if (dano) a.apanhouEm = performance.now(); s.danoRecebido += dano;
+      a.hp = Math.max(0, a.hp - dano); if (dano) a.apanhouEm = this.hora(); s.danoRecebido += dano;
       if (a.fx?.espinhos && dano > 1 && e.hp > 0) { const v = Math.max(1, Math.round(dano * a.fx.espinhos)); e.hp = Math.max(1, e.hp - v); this.flutuar(e, `-${v}`, '#ffd0b8'); }
       // Estado do especial: a esquiva perfeita escapa; nos de encanto, só quem levou em cheio pega.
       if (esp?.status && a.hp > 0 && (esp.esquiva >= 1 ? parcial === 1 : resultado !== 'perfeito')) for (const [k, n] of Object.entries(esp.status)) this.marcar(a, k, n);
@@ -799,8 +820,10 @@ export class CombateRua {
       if (suga && dano > 1 && e.hp > 0 && e.hp < e.max) { if (a.fx?.antiSuga) this.flutuar(a, '🧄 NÃO SUGA!', '#e8f0c8', true); else { const v = Math.min(e.max - e.hp, Math.round(dano * suga)); e.hp += v; this.flutuar(e, `+${v}`, '#ff6a7a'); } }
       if (a.hp <= 0) { a.status = {}; a.recarga = {}; s.caidos++; }
     }
+    // Gastou o fôlego no golpe (Tosse Real): fica de guarda aberta na rodada seguinte.
+    if (esp?.abreSi && e.hp > 0) { e.status.aberto = Math.max(e.status.aberto || 0, esp.abreSi + 1); this.flutuar(e, '💥 SEM FÔLEGO!', '#ffd84a', true); }
     // Prova do reflexo: a esquiva perfeita devolve o golpe.
-    if (s.regra.contra && resultado === 'perfeito' && e.hp > 0) { const a = alvos.find(x => x.hp > 0), v = a && Math.round(a.st.atk * s.regra.contra); if (v) { e.hp = Math.max(1, e.hp - v); e.apanhouEm = performance.now(); this.flutuar(e, `-${v} DEVOLVEU!`, '#ffe05a', true); if (e.carga) { e.carga.falta -= v; if (e.carga.falta <= 0) this.interromper(e, `${a.nome} cortou no reflexo!`); } } }
+    if (s.regra.contra && resultado === 'perfeito' && e.hp > 0) { const a = alvos.find(x => x.hp > 0), v = a && Math.round(a.st.atk * s.regra.contra); if (v) { e.hp = Math.max(1, e.hp - v); e.apanhouEm = this.hora(); this.flutuar(e, `-${v} DEVOLVEU!`, '#ffe05a', true); if (e.carga) { e.carga.falta -= v; if (e.carga.falta <= 0) this.interromper(e, `${a.nome} cortou no reflexo!`); } } }
     const caiu = alvos.filter(a => a.hp <= 0 && a.id !== 'rodrigo').map(a => a.nome);
     s.mensagem = {
       perfeito: `Esquiva PERFEITA! ${sortear(['A câmera pegou tudo.', 'Nem despenteou.', 'Parecia até ensaiado.', 'Octaviano quer repetir a cena.'])}`,
@@ -810,7 +833,8 @@ export class CombateRua {
     if (esp && resultado === 'perfeito') s.mensagem = `Esquiva PERFEITA! Mas ${esp.nome} ainda pegou de raspão. ${esp.texto}`;
     if (resultado === 'perfeito') { s.perfeitas++; this.focar(alvos[0], 1.08, 420); s.zoom = Math.min(100, s.zoom + Math.round(REGRAS.zoom.perfeito * alvos[0].st.zoom)); }
     if (resultado === 'bom') s.zoom = Math.min(100, s.zoom + REGRAS.zoom.desviou);
-    this.jogo.audio?.[parcial < 1 ? 'esquiva' : 'ataqueHit'](); if (parcial === 1) this.jogo.vibrar?.(60);
+    this.noImpacto(() => { if (parcial < 1) this.jogo.audio?.esquiva(); else { mov.som(this.jogo.audio, estilo, false); this.jogo.vibrar?.(60); } if (esp) { this.jogo.audio?.impacto?.(); this.jogo.tremerAte = performance.now() + 380; } });
+    if (parcial === 1 || esp) { mov.clarao(s, esp ? '#c98bff' : '#ff5a4a', 260, this.hora()); s.clarao.forca = esp ? 0.5 : 0.26; }
     if (this.conferirFim()) return;
     this.desenharTela(); this.agendar(() => this.proximoAtaque(), 820);
   }
@@ -825,6 +849,7 @@ export class CombateRua {
       if (e.status.erva > 0) { const v = Math.min(e.hp - 1, Math.round(e.max * REGRAS.ervaInimigo * (4 - e.status.erva) * (e.def.chefe ? 0.45 : 1))); if (v > 0) { e.hp -= v; this.flutuar(e, `🌿-${v}`, '#9be07a'); } e.status.erva--; }
       if (e.def.regenera && !(e.status.queimado > 0) && e.hp < e.max) { const v = Math.min(e.max - e.hp, Math.round(e.max * e.def.regenera)); e.hp += v; this.flutuar(e, `🍀+${v}`, '#ff6a7a'); }
     }
+    if (s.regra.chuva) { clima.pulsar(s, 'chuva'); this.jogo.audio?.impacto?.(); }
     if (s.regra.chuva) for (const x of [...this.vivos, ...this.deRe]) { const v = Math.min(x.hp - 1, Math.round(x.max * s.regra.chuva * (x.def?.chefe ? 0.4 : 1))); if (v > 0) { x.hp -= v; if (!x.def) s.danoRecebido += v; this.flutuar(x, `🌧️-${v}`, '#a9d08a'); } }
     for (const a of this.vivos) if (a.fx?.regen) this.recuperar(a, a.max * a.fx.regen);
     for (const a of s.aliados) { a.agiu = a.hp <= 0; a.extra = 0; a.status.guarda = 0; for (const k of ['coragem', 'queimado', 'zonzo', 'chorando', 'erva', 'raiz', 'mofo', 'marcado']) if (a.status[k] > 0) a.status[k]--; for (const k in a.recarga) if (a.recarga[k] > 0) a.recarga[k]--; }
@@ -832,6 +857,7 @@ export class CombateRua {
     for (const e of s.inimigos) if (e.enjoo && --e.enjoo.rodadas <= 0) e.enjoo = null;
     s.moralUsada = s.micoUsado = false;
     if (s.regra.limite && s.rodada > s.regra.limite) { s.semTempo = true; this.decidir('derrota'); return; }
+    if (s.regra.eclipse && s.rodada % s.regra.eclipse === 1) clima.pulsar(s, 'eclipse');
     if (s.regra.eclipse && s.rodada % s.regra.eclipse === 1) for (const e of this.deRe) if (!e.def.parte) { const t = Object.keys(TIPOS).sort(() => Math.random() - 0.5); e.def = { ...e.def, fraco: t.slice(0, 2), resiste: t[2] }; for (const k of Object.keys(this.rpg.d.feitos)) if (k.startsWith(`tipo_${e.id}_`)) delete this.rpg.d.feitos[k]; this.flutuar(e, '🌘 MUDOU!', '#c9b6ff'); }
     let aviso = ''; const dono = this.deRe.find(e => e.def.invasor);
     if (dono && s.rodada >= dono.sai) { this.tirarInvasor(dono); aviso = 'O Dono olha o relógio, suspira e sai pela parede. Ele volta.'; }
@@ -857,7 +883,7 @@ export class CombateRua {
     const s = this.estado, f = e.def.forma2; e.segunda = true; e.def = { ...e.def, ...f, forma2: null }; e.nome = f.nome; e.max = Math.round(e.max * f.vida); e.hp = e.max; e.dano *= f.dano; e.tam = f.tam || e.tam;
     Object.assign(e, { status: {}, furia: false, carga: null, enjoo: null, vezes: {}, escudo: 0, espIdx: 0, proxEsp: s.rodada + 1, caiuEm: 0, pessoa: { ...e.pessoa, skin: f.skin } });
     for (const k of Object.keys(this.rpg.d.feitos)) if (k.startsWith(`tipo_${e.id}_`)) delete this.rpg.d.feitos[k];
-    s.fase = 'resolvendo'; s.titulo = f.nome.toUpperCase(); s.mensagem = f.aviso; s.planos = s.planos.filter(p => p.e !== e); s.flashAte = performance.now() + 500; this.jogo.tremerAte = performance.now() + 900; this.focar(e, 1.3, 1800);
+    s.fase = 'resolvendo'; s.titulo = f.nome.toUpperCase(); s.mensagem = f.aviso; s.planos = s.planos.filter(p => p.e !== e); mov.clarao(s, '#fff6d8', 700); this.jogo.tremerAte = performance.now() + 900; this.focar(e, 1.3, 1800);
     this.jogo.audio?.impacto?.(); for (const x of this.vivos) this.recuperar(x, x.max * 0.25); this.flutuar(e, 'CLÁUSULA 9!', '#ffd84a', true); this.desenharTela(); clearTimeout(this.timer); this.agendar(() => this.novaVez(), 3400, true);
   }
 
@@ -875,7 +901,7 @@ export class CombateRua {
     }
     j.salvarProgresso(); this.desenharTela();
     const luta = s;
-    setTimeout(() => { if (this.estado === luta) this.mostrarResultado(fim, premio); }, 1150);
+    setTimeout(() => { if (this.estado === luta) this.mostrarResultado(fim, premio); }, 1150 + Math.max(0, (s.contatoEm || 0) - performance.now()));
   }
 
   // Nota da luta, de C a S: dano levado, gente caída, esquivas perfeitas, especiais cortados e rapidez.
@@ -974,6 +1000,7 @@ export class CombateRua {
       const fim = t >= 1 || (c.tipo === 'colarinho' && c.nivel >= 1) || (c.tipo === 'corte' && t >= 1);
       if (fim) this.resolverComando(!['ritmo', 'mastigar', 'sintonia', 'corte'].includes(c.tipo)); else this.tela?.animarComando(s, agora);
     }
+    if (s.comando?.fim) this.tela?.animarComando(s, agora);
     if (!(s.parada && agora > s.parada[0] && agora < s.parada[1])) this.desenharPalco(agora);
     this.raf = requestAnimationFrame(() => this.loop());
   }
@@ -981,7 +1008,9 @@ export class CombateRua {
   desenharPalco(agora) {
     const canvas = this.tela?.palco, s = this.estado;
     if (!canvas?.isConnected || !s) return;
-    const c = canvas.getContext('2d'), w = canvas.width, h = canvas.height, u = Math.min(h / 335, w / 500), sp = this.jogo.sprites;
+    const c = canvas.getContext('2d'), w = canvas.width, h = canvas.height, u = Math.min(h / 314, w / 500), sp = this.jogo.sprites;
+    // Tela larga demais deixava os dois lados longe: aproxima todo mundo do meio, sem mexer no celular em pé.
+    const perto = s.inimigos.some(e => e.def.colosso) ? 1 : Math.min(1, 860 * u / w); for (const q of [...s.aliados, ...s.inimigos]) if (!q.def?.parte && !q.def?.colosso) { if (q.x !== q.xTela) q.xBase = q.x; q.xTela = q.x = 0.5 + (q.xBase - 0.5) * perto; }
     c.save(); c.clearRect(0, 0, w, h); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     const furia = s.inimigos.some(e => e.furia && e.hp > 0);
     if (furia || agora < this.jogo.tremerAte) c.translate((Math.random() - 0.5) * 5 * u, (Math.random() - 0.5) * 4 * u);
@@ -993,36 +1022,31 @@ export class CombateRua {
     if (s.cfg.tinta) { c.fillStyle = s.cfg.tinta; c.fillRect(0, 0, w, h); }
     if (s.cfg.noite) this.desenharNoite(c, w, h, u, agora);
     c.fillStyle = 'rgba(7,11,22,.38)'; c.fillRect(0, 0, w, h);
+    clima.desenharFundo(c, s, w, h, u, agora);
 
-    const ida = quem => s.animacao?.de === quem && agora - s.animacao.inicio < 420 ? Math.sin((agora - s.animacao.inicio) / 420 * Math.PI) : 0;
     const gigante = s.inimigos.find(e => e.def.colosso); if (gigante) this.desenharColosso(c, gigante, w, h, u, agora); // antes de tudo: as etiquetas das partes ficam por cima
     const bonecos = [...s.aliados.map(a => ({ q: a, aliado: true })), ...s.inimigos.filter(e => e.hp > 0 || agora - (e.caiuEm || 0) < 700).map(e => ({ q: e }))].sort((a, b) => a.q.y - b.q.y);
+    const corre = bonecos.findIndex(b => b.q === s.animacao?.de && s.animacao.estilo.modo === 'corpo' && agora < s.animacao.inicio + s.animacao.dura); if (corre >= 0) bonecos.push(...bonecos.splice(corre, 1)); // quem ataca passa na frente
     for (const { q, aliado } of bonecos) {
-      const apanhou = q.apanhouEm && agora - q.apanhouEm < 260, avanco = ida(q);
-      const borda = (aliado ? 30 : 46) * u, x = Math.max(borda, Math.min(w - borda, q.x * w)) + avanco * (aliado ? 1 : -1) * 70 * u + (apanhou ? Math.sin(agora * 0.1) * 7 * u : 0), y = q.y * h, tam = (aliado ? (q.id === 'rodrigo' ? 96 : q.id === 'gato' ? 52 : 88) : q.tam) * u;
-      c.globalAlpha = !aliado && q.hp <= 0 ? Math.max(0, 1 - (agora - q.caiuEm) / 700) : 1;
+      const borda = (aliado ? 30 : 46) * u, x0 = Math.max(borda, Math.min(w - borda, q.x * w)), y0 = q.y * h, tam = (aliado ? (q.id === 'rodrigo' ? 96 : q.id === 'gato' ? 52 : 88) : q.tam) * u;
+      const p = mov.pose(s, q, aliado, x0, y0, tam, w, h, u, agora), x = x0 + p.dx, y = y0 + p.chao;
+      c.globalAlpha = 1;
       const grandao = !!(q.def?.colosso || q.def?.parte);
       if (!grandao) {
-      c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.ellipse(x, y + 3 * u, tam * 0.36, 8 * u, 0, 0, 7); c.fill();
+      mov.sombra(c, x, y, tam, p, u);
       if (q.def?.aura && q.hp > 0) { const g = c.createRadialGradient(x, y - tam * 0.35, 2, x, y - tam * 0.35, tam * 0.75); g.addColorStop(0, q.def.aura + '66'); g.addColorStop(1, q.def.aura + '00'); c.globalAlpha *= 0.75 + Math.sin(agora / 350 + q.x * 9) * 0.25; c.fillStyle = g; c.fillRect(x - tam, y - tam * 1.15, tam * 2, tam * 1.4); c.globalAlpha = 1; }
       if (aliado && s.fase === 'escolha' && this.atual === q) { c.strokeStyle = '#ffce66'; c.lineWidth = 3 * u; c.beginPath(); c.ellipse(x, y + 3 * u, tam * 0.42 + Math.sin(agora / 160) * 3 * u, 11 * u, 0, 0, 7); c.stroke(); }
       if (s.ataque && ['aviso', 'finta', 'dodge'].includes(s.fase) && s.ataque.alvos.includes(q)) { c.strokeStyle = s.fase === 'dodge' ? '#6dffa8' : '#ff8a5c'; c.lineWidth = 3 * u; c.beginPath(); c.ellipse(x, y + 3 * u, tam * 0.46, 12 * u, 0, 0, 7); c.stroke(); }
-      if (aliado && q.hp <= 0) {
-        // Caído: deitado e com as estrelinhas.
-        c.save(); c.translate(x, y); c.rotate(-Math.PI / 2); sp.desenhar(c, q.pessoa, 0, tam * 0.28, 'parado', 'direita', 0, tam); c.restore();
-        c.font = `${16 * u}px system-ui`; c.textAlign = 'center'; c.fillText('💫', x + Math.sin(agora / 200) * 12 * u, y - 34 * u);
-      } else {
-        if (apanhou && Math.floor(agora / 45) % 2) { c.globalAlpha *= 0.35; }
-        const atacando = avanco > 0.05, parado = !atacando && !(aliado && q.id === 'cinegrafista');
-        sp.desenhar(c, q.pessoa, x, y + (parado ? Math.sin(agora / 320 + q.x * 20) * 1.2 * u : 0), atacando ? (aliado ? 'andar' : 'atacar') : 'parado', aliado ? 'direita' : 'esquerda', atacando ? Math.floor(agora / 90) % 4 : 0, tam);
+      mov.boneco(c, sp, q, aliado, x, y + p.dy, tam, p, u, agora, s);
+      if (p.caido) { c.font = `${16 * u}px system-ui`; c.textAlign = 'center'; c.fillText('💫', x + Math.sin(agora / 200) * 12 * u, y - 34 * u); }
+      else if (aliado && s.animacao?.de !== q) mov.detalhe(c, q, x, y, tam, u, agora);
       }
-      c.globalAlpha = 1;
-      }
-      c.globalAlpha = 1;
+      if (!grandao) clima.desenharEstados(c, q, x, y, tam, u, agora);
       const alto = grandao ? y - 6 * u : y - tam - 10 * u;
       if (grandao && q.hp > 0) { const alvo = q.uid === s.alvo; c.font = `800 ${10 * u}px system-ui`; c.textAlign = 'center'; const n = q.def.parte ? q.nome : 'Corpo', lw = c.measureText(n).width + 8 * u, nx = Math.max(lw / 2 + 2 * u, Math.min(w - lw / 2 - 2 * u, x)); c.fillStyle = alvo ? '#ffce66' : '#0b1018c0'; c.fillRect(nx - lw / 2, alto + 9 * u + (q.carga ? 9 * u : 0), lw, 13 * u); c.fillStyle = alvo ? '#18202d' : '#fff'; c.fillText(n, nx, alto + 19 * u + (q.carga ? 9 * u : 0)); }
       if (!aliado && q.hp > 0) {
-        const lw = 76 * u; c.fillStyle = '#0b1018d0'; c.fillRect(x - lw / 2 - 2 * u, alto - 2 * u, lw + 4 * u, 9 * u); c.fillStyle = '#5a1f1f'; c.fillRect(x - lw / 2, alto, lw, 5 * u); c.fillStyle = s.regra.escuro ? '#4a4668' : q.furia ? '#ff5a3c' : '#f2a03d'; c.fillRect(x - lw / 2, alto, s.regra.escuro ? lw : lw * q.hp / q.max, 5 * u); // no apagão, a vida fica escondida
+        const lw = 76 * u; c.fillStyle = '#0b1018d0'; c.fillRect(x - lw / 2 - 2 * u, alto - 2 * u, lw + 4 * u, 9 * u); c.fillStyle = '#5a1f1f'; c.fillRect(x - lw / 2, alto, lw, 5 * u); c.fillStyle = s.regra.escuro ? '#4a4668' : q.furia ? '#ff5a3c' : '#f2a03d'; const alvoV = agora < (q.apanhouEm || 0) ? q.hpVisto ?? q.hp : q.hp; q.hpVisto = q.hpVisto == null || alvoV > q.hpVisto ? alvoV : Math.max(alvoV, q.hpVisto - q.max * 0.012); if (!s.regra.escuro) { const cheia = c.fillStyle; c.fillStyle = '#fff2c0'; c.fillRect(x - lw / 2, alto, lw * Math.min(1, q.hpVisto / q.max), 5 * u); c.fillStyle = cheia; }
+        c.fillRect(x - lw / 2, alto, s.regra.escuro ? lw : lw * (agora < (q.apanhouEm || 0) ? q.hpVisto : q.hp) / q.max, 5 * u); // no apagão, a vida fica escondida
         if (q.escudo > 0) { c.fillStyle = '#cfe3ffcc'; c.fillRect(x - lw / 2, alto, Math.min(lw, lw * q.escudo / q.max * 3), 5 * u); }
         if (q.carga) { const k = Math.max(0, q.carga.falta / q.carga.total), pisca = 0.75 + Math.sin(agora / 110) * 0.25; c.fillStyle = '#0b1018d0'; c.fillRect(x - lw / 2 - 2 * u, alto + 8 * u, lw + 4 * u, 8 * u); c.fillStyle = `rgba(178,118,255,${pisca})`; c.fillRect(x - lw / 2, alto + 10 * u, lw * k, 4 * u); }
         if (q.uid === s.alvo && this.deRe.length > 1 && ['escolha', 'comando'].includes(s.fase)) { c.fillStyle = '#ffce66'; const t = alto - 18 * u + Math.sin(agora / 170) * 3 * u; c.beginPath(); c.moveTo(x - 8 * u, t); c.lineTo(x + 8 * u, t); c.lineTo(x, t + 10 * u); c.fill(); }
@@ -1030,6 +1054,7 @@ export class CombateRua {
       const marcas = [q.status.guarda && '🗿', q.status.escudo && '📒', q.status.coragem > 0 && '🥃', q.status.praga && (q.status.praga.icone || '🦇'), q.def?.loop && !q.riscado && '🔁', q.status.aberto > 0 && '💥', q.status.cego > 0 && '🔦', q.status.confuso > 0 && '❓', q.status.atordoado && '💫', q.status.fraquejo > 0 && '📋', q.burocracia > 0 && `📄${q.burocracia}`, q.enjoo && `🥱${TIPOS[q.enjoo.tipo].icone}`, q.furia && '🔥', q.status.queimado > 0 && '♨️', q.status.zonzo > 0 && '😵', q.status.chorando > 0 && '😭', q.status.preso && '🐻', q.escudo > 0 && '🛡️', q.status.erva > 0 && '🌿', q.status.raiz > 0 && '🌱', q.status.mofo > 0 && '🍄', q.status.marcado > 0 && '🎯', ...(q.def?.mods || []).map(k => MODIFICADORES[k].icone)].filter(Boolean).join('');
       if (marcas && q.hp > 0) { c.font = `bold ${14 * u}px system-ui`; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText(marcas, x, alto - (aliado ? 2 : 6) * u); }
     }
+    clima.desenharFrente(c, s, w, h, u, agora); clima.desenharGolpe(c, s, w, h, u, agora); mov.desenharFx(c, s, w, h, u, agora);
     if (['escolha', 'comando', 'resolvendo', 'moral'].includes(s.fase) && !s.vezDeles) for (const e of this.deRe) this.desenharIntencao(c, e, w, h, u);
     if (furia) { c.fillStyle = `rgba(230,35,35,${0.07 + Math.sin(agora / 60) * 0.03})`; c.fillRect(0, 0, w, h); }
 
@@ -1043,8 +1068,9 @@ export class CombateRua {
       c.globalAlpha = 1;
     }
     c.setTransform(1, 0, 0, 1, 0, 0);
+    clima.desenharCartaz(c, s, w, h, u, agora);
     if (s.combo > 1 && ['escolha', 'comando', 'resolvendo'].includes(s.fase)) { c.textAlign = 'right'; c.font = `900 ${17 * u}px 'DM Mono', monospace`; c.lineWidth = 4 * u; c.strokeStyle = '#101722'; const t = `BRODERAGEM x${s.combo}`; c.strokeText(t, w - 14 * u, 26 * u); c.fillStyle = '#ffd84a'; c.fillText(t, w - 14 * u, 26 * u); }
-    if (agora < s.flashAte) { c.fillStyle = 'rgba(255,250,220,.75)'; c.fillRect(0, 0, w, h); }
+    mov.desenharClarao(c, s, w, h, u, agora); mov.desenharFaixa(c, s, w, h, u, agora, this);
     c.restore();
   }
 
@@ -1056,10 +1082,10 @@ export class CombateRua {
     for (const e of [q, ...Object.values(partes)]) { const p = PONTO[e.def.parte || 'corpo']; e.x = (x0 + p[0] * S) / w; e.y = (y0 + p[1] * S) / h; }
     q.balaoX = x0 + S * 0.05; // ao lado da cabeça: em cima, o título da luta tapava no celular
     c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.ellipse(x0 + S / 2, y0 + S * 0.965, S * 0.34, S * 0.05, 0, 0, 7); c.fill(); if (!img) return;
-    const morre = q.hp <= 0 ? Math.min(1, (agora - q.caiuEm) / 700) : 0, ataca = s.animacao?.de === q && agora - s.animacao.inicio < 420 ? Math.sin((agora - s.animacao.inicio) / 420 * Math.PI) : 0;
+    const morre = q.hp <= 0 ? Math.min(1, (agora - q.caiuEm) / 700) : 0, ta = s.animacao?.de === q ? agora - s.animacao.inicio : -1, ataca = ta > 0 && ta < 520 ? Math.sin(ta / 520 * Math.PI) : 0;
     [['bracoE', 2], ['corpo', 0], ['bracoD', 3], ['cabeca', 1]].forEach(([k, i]) => {
       const e = k === 'corpo' ? q : partes[k], some = e.hp <= 0 && k !== 'corpo' ? Math.min(1, (agora - (e.caiuEm || 0)) / 700) : 0; if (some >= 1) return;
-      const doi = e.apanhouEm && agora - e.apanhouEm < 260, f = { corpo: 0, cabeca: 1.1, bracoE: 2.2, bracoD: 3.6 }[k], dy = Math.sin(agora / 520 + f) * (k === 'corpo' ? 1 : 3) * u + some * S * 0.3 + morre * S * 0.2, dx = (doi ? Math.sin(agora * 0.1) * 6 * u : 0) - ataca * 26 * u;
+      const doi = agora >= e.apanhouEm && agora - e.apanhouEm < 260, f = { corpo: 0, cabeca: 1.1, bracoE: 2.2, bracoD: 3.6 }[k], dy = Math.sin(agora / 520 + f) * (k === 'corpo' ? 1 : 3) * u + some * S * 0.3 + morre * S * 0.2, dx = (doi ? Math.sin(agora * 0.1) * 6 * u : 0) - ataca * 26 * u;
       c.save(); c.globalAlpha = (1 - some) * (1 - morre) * (doi && Math.floor(agora / 45) % 2 ? 0.45 : 1);
       if (k === 'bracoD' && ataca) { c.translate(x0 + S * 0.72, y0 + S * 0.42); c.rotate(-ataca * 0.5); c.translate(-x0 - S * 0.72, -y0 - S * 0.42); }
       c.drawImage(img, i * L, 0, L, L, x0 + dx, y0 + dy, S, S); c.restore();
@@ -1068,6 +1094,7 @@ export class CombateRua {
   // Noite na torre: escurece, põe a lua e umas estrelas que piscam.
   desenharNoite(c, w, h, u, agora) {
     const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(18,10,64,.72)'); g.addColorStop(1, 'rgba(24,14,60,.3)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    if (this.estado.cfg.eventos?.some(e => ['luaCheia', 'eclipse', 'insonia', 'silencio'].includes(e))) return; // estes já trazem o próprio céu
     const x = w * 0.5, y = h * 0.24, r = 24 * u, l = c.createRadialGradient(x, y, r * 0.5, x, y, r * 4); l.addColorStop(0, 'rgba(255,240,190,.45)'); l.addColorStop(1, 'rgba(255,240,190,0)'); c.fillStyle = l; c.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
     c.fillStyle = '#fff2c4'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.fillStyle = '#e6cf94'; for (const [a, b, k] of [[-0.3, -0.2, 0.22], [0.35, 0.1, 0.16], [-0.05, 0.42, 0.13]]) { c.beginPath(); c.arc(x + a * r, y + b * r, k * r, 0, 7); c.fill(); }
     for (let i = 0; i < 22; i++) { const q = (i * 0.618) % 1, z = (i * 0.377) % 1; c.fillStyle = `rgba(255,255,255,${0.35 + 0.35 * Math.sin(agora / 500 + i * 2)})`; c.fillRect(q * w, z * h * 0.42, 2 * u, 2 * u); }
@@ -1092,6 +1119,12 @@ export class CombateRua {
     // Nome do golpe especial em cima do balão.
     if (esp && !tonto) { const nome = ESPECIAIS[esp.especial].nome.toUpperCase(); c.font = `900 ${11 * u}px system-ui`; const lw = c.measureText(nome).width + 12 * u, nx = Math.max(lw / 2 + 4 * u, Math.min(w - lw / 2 - 4 * u, x)); c.fillStyle = '#7b3fd6'; c.beginPath(); c.roundRect(nx - lw / 2, y - 17 * u, lw, 15 * u, 4 * u); c.fill(); c.fillStyle = '#fff'; c.fillText(nome, nx, y - 9 * u); }
     c.textBaseline = 'alphabetic';
+  }
+  // Rosto grande da faixa de golpe forte.
+  retratoGrande(q) {
+    const id = q.pessoa?.spriteId || q.id, k = `${id}${this.jogo.sprites.skinDe?.(q.pessoa) || ''}`; this.grandes ||= {}; if (this.grandes[k]) return this.grandes[k];
+    const t = document.createElement('canvas'); t.width = t.height = 256; this.jogo.sprites.retrato(t, q.pessoa || { id }, EXPRESSAO[id] || 'neutro');
+    return t.getContext('2d').getImageData(128, 128, 1, 1).data[3] ? this.grandes[k] = t : null;
   }
   // Rostinho de quem está na luta, desenhado uma vez só.
   rosto(id, pessoa) {

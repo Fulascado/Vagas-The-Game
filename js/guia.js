@@ -1,5 +1,5 @@
 // Explica o que cada coisa da rua faz. Lê as ações da própria cena, então lugar novo já nasce explicado.
-import { MISSOES, INIMIGOS, FORCAS } from './dados.js?v=35';
+import { MISSOES, INIMIGOS, FORCAS } from './dados.js?v=39';
 
 export const GUIA = {
   missao: { nome: 'Missão', icone: '!', cor: '#ffce4a', texto: 'Faz a história ou uma missão andar. Comece por aqui.' },
@@ -63,6 +63,7 @@ function pendentes(j) {
   return r;
 }
 export function tipoDe(p, j) {
+  if (p.guia) return p.guia; // o lugar já diz o que é
   if (p.adversario && j.combate?.aceitaAbordagem(p)) return 'briga';
   // No mapa, o lugar com pista da história também ganha o “!”.
   if (p.node) return p.status === 'liberado' && /^(pista|liberado)/i.test(p.statusLabel || '') ? 'missao' : 'lugar';
@@ -81,6 +82,7 @@ export function tipoDe(p, j) {
 // Uma linha curta para o aviso que aparece ao chegar perto.
 export function explicar(p, j) {
   const t = tipoDe(p, j);
+  if (p.sobre) return p.sobre;
   if (p.porta) return '';
   if (p.node) return (p.statusLabel || '').replace(/^./, c => c.toUpperCase());
   if (p === j.mapa?.guia?.(j)) return '❗ Missão';

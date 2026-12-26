@@ -1,17 +1,18 @@
-import { instalarVila } from './vila.js?v=35';
-import { augusta } from './augusta.js?v=35';
-import { avenidaArena } from './arena.js?v=35';
-import { carregarSave, reiniciarCapitulo, salvarSave, apagarSave, exportarSave, lerSaveExportado, importarSave } from './storage.js?v=35';
-import { InterfaceJogo } from './ui.js?v=35';
-import { Jogo } from './game.js?v=35';
-import { AudioJogo } from './audio.js?v=35';
-import { CatalogoSprites, FOLHAS_CAPITULO } from './sprites.js?v=35';
-import { carregarFundo, carregarArte, LEVE, VERSAO } from './imagens.js?v=35';
-import { ehToque, MEMBROS } from './telas.js?v=35';
-import { DIFICULDADE } from './dados.js?v=35';
-import { Cinema } from './cinema.js?v=35';
-import { TelaInicial, mostrarCarregamento, esperarEntrada, claquete, fraseDeSaida, abrirPausa } from './inicio.js?v=35';
-import { FREQUENCIAS } from './eventos.js?v=35';
+import { instalarVila } from './vila.js?v=39';
+import { augusta } from './augusta.js?v=39';
+import { avenidaArena } from './arena.js?v=39';
+import { instalarMasmorra } from './masmorra.js?v=39';
+import { carregarSave, reiniciarCapitulo, salvarSave, apagarSave, exportarSave, lerSaveExportado, importarSave } from './storage.js?v=39';
+import { InterfaceJogo } from './ui.js?v=39';
+import { Jogo } from './game.js?v=39';
+import { AudioJogo } from './audio.js?v=39';
+import { CatalogoSprites, FOLHAS_CAPITULO } from './sprites.js?v=39';
+import { carregarFundo, carregarArte, LEVE, VERSAO } from './imagens.js?v=39';
+import { ehToque, MEMBROS } from './telas.js?v=39';
+import { DIFICULDADE } from './dados.js?v=39';
+import { Cinema } from './cinema.js?v=39';
+import { TelaInicial, mostrarCarregamento, esperarEntrada, claquete, fraseDeSaida, abrirPausa } from './inicio.js?v=39';
+import { FREQUENCIAS } from './eventos.js?v=39';
 
 const canvas = document.querySelector('#game');
 const app = document.querySelector('#app');
@@ -168,6 +169,7 @@ async function prepararCapitulo(numero) {
     // Trocou de Augusta clássica para grande (ou o contrário): o cenário antigo sai da memória.
     for (const id of ['augusta', 'avenida_arena']) if (dados.cenas[id] && !!dados.cenas[id].mapa.grande !== (fundos[id] === true)) delete fundos[id];
   }
+  if (numero >= 8) instalarMasmorra(dados);
   dados.proximoCapitulo = !!CAPITULOS[numero + 1];
   // São muitos lugares para a memória de um celular: lá, cada cenário só é carregado quando o jogador entra nele.
   const inicial = save.caps[numero]?.cena; if (inicial && !visitas.includes(inicial)) visitas.push(inicial);
