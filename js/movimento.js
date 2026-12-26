@@ -1,7 +1,7 @@
 // Movimento do combate: pés no chão, jeito de cada um ficar parado, corrida até o alvo, impacto, clarão e som.
 // Só desenha e toca som. Nenhuma conta de dano mora aqui; battle.js diz quem bateu em quem.
-import { TIPOS } from './dados.js?v=39';
-import { temPoses, posesDe, quadroDe } from './poses.js?v=39';
+import { TIPOS } from './dados.js?v=41';
+import { temPoses, posesDe, quadroDe } from './poses.js?v=41';
 
 const TAU = Math.PI * 2, K = '#101722';
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), suave = t => t * t * (3 - 2 * t), sorte = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };

@@ -4,16 +4,16 @@
 // save.torre = { folhas, espacos, marmita, carteirinha, recorde, subidas, vitorias, prox, bau: [ids], itens: { id: item }, traje, run }
 // run.modo = 'mapa': andares explorados a pé, em masmorra.js. 'rapida' (ou nada): as portas daqui.
 // run (só durante a subida) = { semente, andar, sala, estado: 'andar' | 'biblioteca', livros: [ids], golpes: { membro: [ids] }, golpesDef, folhas, guardado, compras, banca, chance }
-import { ITENS, GOLPES, INIMIGOS, MEMBROS } from './dados.js?v=39';
-import { salvarSave } from './storage.js?v=39';
-import { sorteador, semear, gerarAndar, gerarGrupo, gerarItem, gerarGolpe, gerarInimigo, gerarMuda, gerarNpc, gerarLacrado, abrirLacrado, gerarDono, LACRES, sortearLivros, melhorar, ehChefe, doNivel, SALAS, RARIDADES, REGRAS_ANDAR, LIVROS, NOITE, REGRAS_NOITE, juntarRegras, FORCA } from './gerador.js?v=39';
-import { PROVAS, RELIQUIAS, GOLPES_UNICOS, itemUnico } from './provas.js?v=39';
-import * as GERADOR from './gerador.js?v=39';
-import { SKINS } from './skins.js?v=39';
-import { carregarArte } from './imagens.js?v=39';
-import * as T from './torre_telas.js?v=39';
-import { retomar, proximoAndar, efeitoDoPrato } from './masmorra.js?v=39';
-import { temaDo } from './masmorra_mapa.js?v=39';
+import { ITENS, GOLPES, INIMIGOS, MEMBROS } from './dados.js?v=41';
+import { salvarSave } from './storage.js?v=41';
+import { sorteador, semear, gerarAndar, gerarGrupo, gerarItem, gerarGolpe, gerarInimigo, gerarMuda, gerarNpc, gerarLacrado, abrirLacrado, gerarDono, LACRES, sortearLivros, melhorar, ehChefe, doNivel, SALAS, RARIDADES, REGRAS_ANDAR, LIVROS, NOITE, REGRAS_NOITE, juntarRegras, FORCA } from './gerador.js?v=41';
+import { PROVAS, RELIQUIAS, GOLPES_UNICOS, itemUnico } from './provas.js?v=41';
+import * as GERADOR from './gerador.js?v=41';
+import { SKINS } from './skins.js?v=41';
+import { carregarArte } from './imagens.js?v=41';
+import * as T from './torre_telas.js?v=41';
+import { retomar, proximoAndar, efeitoDoPrato } from './masmorra.js?v=41';
+import { temaDo } from './masmorra_mapa.js?v=41';
 
 // Espaços do baú: preço em folhas e o andar que o grupo já precisa ter vencido.
 export const ESPACOS_BAU = [[0, 0], [0, 0], [30, 1], [60, 2], [100, 3], [150, 4], [210, 5], [280, 6], [360, 7], [450, 8], [550, 9], [700, 10]];
@@ -23,6 +23,8 @@ export const CARTEIRINHA = [[0, 0], [1, 120], [2, 300]];
 export const ESTUDO = { max: 12, passo: 0.04, preco: n => 25 + 20 * n };
 const CONSUMO = [['coxinha', 5], ['cafe', 4], ['pomada', 3], ['chiclete', 3], ['guarana', 3], ['energetico', 1.5], ['rei_burger', 2], ['amendoim', 2], ['agua_benta', 1.5], ['sopa', 1], ['pf', 1]];
 const MUSICAS = ['luta_torre', 'luta_oz', 'luta_torre', 'luta_casarao', 'luta_torre', 'luta_hotline'], TINTAS = ['#2c5a2422', '#1f4a5a33', '#5a3a1f33', '#4a1f5a33', '#5a1f2a33'];
+// O elevador da sala leva de volta quem já está no meio de uma subida. Sem subida, ele só faz charme.
+const ELEVADOR = ['Ele só leva quem já subiu a pé. A primeira vez é pela escada verde.', 'O elevador busca quem cai e devolve quem descansa. Vocês não fizeram nem uma coisa nem outra.', 'Apertar o botão mais vezes não adianta. Eu já tentei. Por trinta anos.'];
 const LEMBRETES = ['Shhh. Isto é uma biblioteca. Também é um elevador, mas principalmente uma biblioteca.', 'Devolução em quinze dias. Ou em quinze andares.', 'O Filipo nunca devolveu um livro. É daí que vem o caos.', 'Eu leio o final antes. O de vocês está com a página colada.', 'Se ouvirem barulho nas estantes, são só as estantes.'];
 
 export const torreNova = () => ({ folhas: 0, espacos: 2, marmita: 0, carteirinha: 0, estudo: 0, dono: { vida: 1, quedas: 0, vistos: 0 }, recorde: 0, subidas: 0, vitorias: 0, prox: 1, bau: [], itens: {}, traje: {}, run: null, noite: { recorde: 0, vitorias: 0 }, provas: {}, unicos: [], golpesU: [], unicoEm: {} });
@@ -211,6 +213,7 @@ export class Torre {
       else if (tela === 'banca') { if (this.run) await T.telaBanca(this); else await this.contar('cleitovisque', 'A estante só abre durante a subida. Regra da casa. Eu que fiz.'); }
       else if (tela === 'mesa') { if (this.run) await this.contar('cleitovisque', 'No meio da subida, não. Quem começou o livro termina o livro.'); else await j.abrirHub(); }
       else if (tela === 'escada') await this.escada();
+      else if (tela === 'elevador') { if (this.run) await this.escada(); else await this.contar('cleitovisque', ELEVADOR[Math.floor(Math.random() * ELEVADOR.length)]); }
       else if (tela === 'provas') { if (this.run) await this.contar('cleitovisque', 'Prova é para quem está descansado. Terminem a subida ou desçam.'); else await this.quadro(); }
       else if (tela === 'rua') await this.sairParaRua();
     } finally { if (j.estado === 'jogando') { j.ui.limpar(); j.dialogoAtivo = false; j.controlesVisiveis(true); this.salvar(); j.atualizarHUD(); } }
@@ -227,7 +230,7 @@ export class Torre {
   async escada() {
     if (!this.run) {
       const p = await T.telaPartida(this); if (!p) return;
-      const modo = await T.telaModo(this); if (!modo) return; const ganhos = this.comecar(p); this.run.modo = modo; this.run.pendentes = this.livrosIniciais(); this.salvar();
+      const modo = this.jogo.save?.opcoes?.torreRapida ? 'rapida' : 'mapa', ganhos = this.comecar(p); this.run.modo = modo; this.run.pendentes = this.livrosIniciais(); this.salvar();
       if (p.andar === 1 && this.d.subidas === 1) await this.cenas(modo === 'mapa' ? 'primeiraMapa' : 'primeira');
       if (this.deNoite && !this.jogo.flags.viuNoite) { this.jogo.flags.viuNoite = true; await this.cenas('noite'); }
       if (modo === 'mapa') { this.d.achados = ganhos.map(g => g.id); proximoAndar(this); return; }

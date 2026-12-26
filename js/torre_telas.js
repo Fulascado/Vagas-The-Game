@@ -1,9 +1,9 @@
 // Telas da torre. Cada função devolve uma promessa com a escolha do jogador. As regras ficam em torre.js.
-import { ITENS, MEMBROS, ESPACOS, TIPOS, GOLPES } from './dados.js?v=39';
-import { esc, efeitosTexto, iconeItem, ehToque } from './telas.js?v=39';
-import { RARIDADES, MODIFICADORES, FAMILIAS, PORTAS, REGRAS_ANDAR, LIVROS, LACRES, SALAS, NOITE, REGRAS_NOITE, ehChefe } from './gerador.js?v=39';
-import { RELIQUIAS, GOLPES_UNICOS } from './provas.js?v=39';
-import { SKINS } from './skins.js?v=39';
+import { ITENS, MEMBROS, ESPACOS, TIPOS, GOLPES } from './dados.js?v=41';
+import { esc, efeitosTexto, iconeItem, ehToque } from './telas.js?v=41';
+import { RARIDADES, MODIFICADORES, FAMILIAS, PORTAS, REGRAS_ANDAR, LIVROS, LACRES, SALAS, NOITE, REGRAS_NOITE, ehChefe } from './gerador.js?v=41';
+import { RELIQUIAS, GOLPES_UNICOS } from './provas.js?v=41';
+import { SKINS } from './skins.js?v=41';
 
 const folhas = n => `<span class="folhas">🍃 ${n}</span>`;
 const cor = it => RARIDADES[it.raro]?.cor || LACRES[it.lacre]?.cor || '#c9d1dc';
@@ -54,13 +54,6 @@ export function telaPartida(torre) {
   });
 }
 
-// ---------------- como subir ----------------
-export function telaModo(torre) {
-  const op = (id, ic, nome, desc, em) => `<button type="button" class="porta" data-m="${id}"><span class="porta-ic">${ic}</span><b>${nome}</b><small>${desc}</small><em>${em}</em></button>`;
-  return abrir(torre, () => caixa(torre, '🗺️ Como vocês vão subir?', 'vale para esta subida inteira',
-    `<div class="portas n2">${op('mapa', '🧭', 'Explorar os andares', 'Cada andar é um lugar grande, com missão, segredo, gente e bicho andando. Tem refúgio com fogueira no caminho.', 'caiu? o dado pode levar vocês de volta à fogueira')}${op('rapida', '🚪', 'Subida rápida', 'Só as portas: três salas por andar, uma atrás da outra.', 'do jeito antigo, para partidas curtas')}</div>`, '<button type="button" data-volta>Agora não</button>'),
-  (fim, _, $) => { $('[data-m]').forEach(b => { b.onclick = () => fim(b.dataset.m); }); $('[data-volta]')[0].onclick = () => fim(null); });
-}
 // ---------------- o dado do Cleitovisque ----------------
 // O número já vem sorteado de masmorra.js. Aqui é só o suspense.
 export function telaDado(torre, { alvo, bonus, soma, n, passou, refugio, chama, fala }) {

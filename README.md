@@ -40,7 +40,7 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 
 **Trocou ou criou arte?** Rode `python3 ferramentas/gerar_leve.py`. Ele refaz `assets/leve`, as versões que o celular baixa (26 MB em vez de 166 MB).
 
-**Vai publicar?** Suba o número de `?v=39` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
+**Vai publicar?** Suba o número de `?v=41` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
 
 Roteiro, mapas, personagens, falas, cutscenes e paletas ficam nos arquivos de `data/`. Os sprites do mapa são recortados automaticamente de `assets/personagens.png`; os retratos vêm de `assets/expressoes.png`. O áudio chiptune e os efeitos são sintetizados pela Web Audio API. Para conferir o recorte transparente dos sprites, abra `http://localhost:8000/?debug=sprites`; `?debug=1` mostra colisões (vermelho, com o nome do objeto), piso (azul), porta (amarelo), pés dos personagens (rosa) e áreas de interação (verde). Com `?direto=1` o jogo pula a capa, a claquete e a espera do resumo; `?cenas=todas` libera a galeria de cutscenes inteira.
 
@@ -221,6 +221,17 @@ Cada cena de `data/cinema.json` tem `titulo`, `capitulo`, `icone`, `musica`, `fi
 
 Crie `data/cap8.json` e acrescente o 8 em `CAPITULOS`, em `js/main.js`, e em `FOLHAS_CAPITULO`, em `js/sprites.js`. Do 2 em diante, o capítulo herda a cidade: `cap2.json` é a base, `mundo.json` é o comum e cada capítulo seguinte só acrescenta ou troca (NPC ou objeto com o mesmo `id` é atualizado). Veja `cap3.json`: `abertura`, `fimFlag`, `conclusao` e `cenas`.
 
+## Versão 41: biblioteca nova e mentira com memória
+
+- **Biblioteca nova.** `assets/biblioteca.png` (2688x1512) com placas ANDARES, PROVAS, ACHADOS e RUA pintadas na própria imagem. Paredes, móveis e recortes de profundidade ficam em `cenas.biblioteca.mapa` do `data/cap8.json`.
+- **Elevador na sala.** Leva de volta quem está no meio de uma subida, igual à escada. Sem subida, o Cleitovisque explica (`ELEVADOR` em `js/torre.js`).
+- **Enrolação do Octaviano.** Cada seta conta um pedaço de uma mentira (`js/mentira.js`). Depois da última, o adversário pergunta sobre um dos pedaços e dá três respostas. Acertar é crítico; errar ou travar ainda é um golpe bom; errar uma seta continua sendo golpe fraco. Para uma mentira nova, basta somar uma linha em `TEMAS`.
+
+## Versão 40: subir é explorar
+
+- **Sem pergunta antes de subir.** Toda subida nova abre os andares grandes. Quem prefere a torre de portas liga "Torre do Filipo: subida rápida" em Opções, no menu do jogo ou no menu inicial. A opção é `save.opcoes.torreRapida` e só vale para a próxima subida; uma subida em andamento termina do jeito que começou.
+- **Contorno limpo.** `prepararFolhaSprites` tira o roxo que sobrava na beira do Gordão, do cinegrafista e do resto da folha `personagens.png`. A imagem original não mudou.
+
 ## Versão 39: objetos que faltavam
 
 - Estantes, colunas, estátuas, arbustos, cone, lampião e elevador com a arte final, em `assets/masmorra/objetos2.webp`. O elevador do refúgio abre a porta quando alguém chega perto.
@@ -234,7 +245,7 @@ Crie `data/cap8.json` e acrescente o 8 em `CAPITULOS`, em `js/main.js`, e em `FO
 
 ## Versão 37: torre explorável, combate animado e a ladeira da Augusta
 
-- **Dois jeitos de subir a torre.** "Explorar os andares" abre andares grandes para andar; "Subida rápida" é a torre de portas de antes. A escolha fica em `run.modo` (`mapa` ou `rapida`). Subida salva sem esse campo continua nas portas.
+- **Dois jeitos de subir a torre.** O padrão abre andares grandes para explorar; a "subida rápida", a torre de portas de antes, fica em Opções (desde a versão 40). O jeito da subida fica em `run.modo` (`mapa` ou `rapida`). Subida salva sem esse campo continua nas portas.
 - **Arquivos da masmorra:** `js/masmorra.js` (regras, missões, refúgio, fogueira, dado), `js/masmorra_mapa.js` (sorteio do mapa), `js/masmorra_falas.js` (todas as falas, missões, acontecimentos, segredos e receitas) e `js/masmorra_arte.js` (arte provisória, desenhada pelo código). Para mudar uma piada, mexa só em `masmorra_falas.js`.
 - **Conversa nova da turma:** um item a mais em `PAPOS`. `quem` lista quem precisa estar no grupo.
 - **Refúgios** depois dos andares 2, 5, 7 e 10 (e assim por diante). Acender a fogueira marca o ponto de volta.

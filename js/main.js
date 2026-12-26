@@ -1,18 +1,18 @@
-import { instalarVila } from './vila.js?v=39';
-import { augusta } from './augusta.js?v=39';
-import { avenidaArena } from './arena.js?v=39';
-import { instalarMasmorra } from './masmorra.js?v=39';
-import { carregarSave, reiniciarCapitulo, salvarSave, apagarSave, exportarSave, lerSaveExportado, importarSave } from './storage.js?v=39';
-import { InterfaceJogo } from './ui.js?v=39';
-import { Jogo } from './game.js?v=39';
-import { AudioJogo } from './audio.js?v=39';
-import { CatalogoSprites, FOLHAS_CAPITULO } from './sprites.js?v=39';
-import { carregarFundo, carregarArte, LEVE, VERSAO } from './imagens.js?v=39';
-import { ehToque, MEMBROS } from './telas.js?v=39';
-import { DIFICULDADE } from './dados.js?v=39';
-import { Cinema } from './cinema.js?v=39';
-import { TelaInicial, mostrarCarregamento, esperarEntrada, claquete, fraseDeSaida, abrirPausa } from './inicio.js?v=39';
-import { FREQUENCIAS } from './eventos.js?v=39';
+import { instalarVila } from './vila.js?v=41';
+import { augusta } from './augusta.js?v=41';
+import { avenidaArena } from './arena.js?v=41';
+import { instalarMasmorra } from './masmorra.js?v=41';
+import { carregarSave, reiniciarCapitulo, salvarSave, apagarSave, exportarSave, lerSaveExportado, importarSave } from './storage.js?v=41';
+import { InterfaceJogo } from './ui.js?v=41';
+import { Jogo } from './game.js?v=41';
+import { AudioJogo } from './audio.js?v=41';
+import { CatalogoSprites, FOLHAS_CAPITULO } from './sprites.js?v=41';
+import { carregarFundo, carregarArte, LEVE, VERSAO } from './imagens.js?v=41';
+import { ehToque, MEMBROS } from './telas.js?v=41';
+import { DIFICULDADE } from './dados.js?v=41';
+import { Cinema } from './cinema.js?v=41';
+import { TelaInicial, mostrarCarregamento, esperarEntrada, claquete, fraseDeSaida, abrirPausa } from './inicio.js?v=41';
+import { FREQUENCIAS } from './eventos.js?v=41';
 
 const canvas = document.querySelector('#game');
 const app = document.querySelector('#app');
@@ -94,7 +94,7 @@ function pausar() {
   if (!jogoAtual || jogoAtual.estado !== 'jogando' || cinema.ativo || app.querySelector('.pausa')) return;
   // No meio de um golpe a pausa espera a sua vez, para não fazer ninguém errar o tempo.
   const luta = jogoAtual.combate; if (luta.ativo && luta.estado && !luta.estado.fim && luta.estado.fase !== 'escolha') { clearTimeout(esperaPausa); esperaPausa = setTimeout(pausar, 250); return; }
-  abrirPausa(app, jogoAtual, { mudo: () => audio.mutado, alternarSom, continuar: () => {}, grupo: () => jogoAtual?.abrirMenu(), sair: () => sair() });
+  abrirPausa(app, jogoAtual, { torreRapida: () => !!save.opcoes.torreRapida, trocarTorre: () => { save.opcoes.torreRapida = !save.opcoes.torreRapida; salvarSave(save); }, mudo: () => audio.mutado, alternarSom, continuar: () => {}, grupo: () => jogoAtual?.abrirMenu(), sair: () => sair() });
 }
 async function sair() {
   const j = jogoAtual; if (!j) return;
@@ -242,7 +242,7 @@ async function mostrarMenu(opcoes = {}) {
     chamada: primeiraVez ? '' : faltam === 5 ? 'Faltam cinco amigos para o churrasco.' : faltam > 1 ? `Faltam ${faltam} amigos para o churrasco.` : faltam === 1 ? 'Falta um amigo para o churrasco.' : feito(8) ? 'A torre não tem fim. O Gordão está adorando o filme.' : feito(7) ? 'O filme acabou. E nasceu uma torre no Sul da cidade.' : 'Turma completa. Sábado tem churrasco.',
     capitulos: numeros.map(k => ({ numero: k, titulo: CAPITULOS[k], sinopse: SINOPSES[k], concluido: feito(k), liberado: liberado(k), jogar: () => carregarCapitulo(k, true), continuar: liberado(k) && comecado(k) && (k > 1 || !feito(1)) ? () => carregarCapitulo(k) : null })),
     verCena: async id => { const c = dadosCinema.cenas[id]; await passar(c); audio.setCena('titulo'); },
-    opcoes: { augustaGrande: () => save.opcoes.augustaGrande !== false, trocarAugusta: () => { save.opcoes.augustaGrande = save.opcoes.augustaGrande === false; salvarSave(save); }, arenaGrande: () => save.opcoes.arenaGrande !== false, trocarArena: () => { save.opcoes.arenaGrande = save.opcoes.arenaGrande === false; salvarSave(save); }, mudo: () => audio.mutado, alternarSom, eventos: () => FREQUENCIAS[freq()].nome, trocarEventos: () => { const l = ['normal', 'raros', 'muitos']; save.opcoes.eventos = l[(l.indexOf(freq()) + 1) % 3]; salvarSave(save); }, dificuldade: () => DIFICULDADE[save.opcoes.dificuldade || 'normal'], trocarDificuldade: () => { const l = ['facil', 'normal', 'dificil']; save.opcoes.dificuldade = l[(l.indexOf(save.opcoes.dificuldade || 'normal') + 1) % 3]; salvarSave(save); }, apagar: () => { apagarSave(save); mostrarMenu(); },
+    opcoes: { augustaGrande: () => save.opcoes.augustaGrande !== false, trocarAugusta: () => { save.opcoes.augustaGrande = save.opcoes.augustaGrande === false; salvarSave(save); }, arenaGrande: () => save.opcoes.arenaGrande !== false, trocarArena: () => { save.opcoes.arenaGrande = save.opcoes.arenaGrande === false; salvarSave(save); }, torreRapida: () => !!save.opcoes.torreRapida, trocarTorre: () => { save.opcoes.torreRapida = !save.opcoes.torreRapida; salvarSave(save); }, mudo: () => audio.mutado, alternarSom, eventos: () => FREQUENCIAS[freq()].nome, trocarEventos: () => { const l = ['normal', 'raros', 'muitos']; save.opcoes.eventos = l[(l.indexOf(freq()) + 1) % 3]; salvarSave(save); }, dificuldade: () => DIFICULDADE[save.opcoes.dificuldade || 'normal'], trocarDificuldade: () => { const l = ['facil', 'normal', 'dificil']; save.opcoes.dificuldade = l[(l.indexOf(save.opcoes.dificuldade || 'normal') + 1) % 3]; salvarSave(save); }, apagar: () => { apagarSave(save); mostrarMenu(); },
       levar: async () => { const texto = await exportarSave(save), d = new Date(), nome = `braulios-progresso-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.txt`, url = URL.createObjectURL(new Blob([texto], { type: 'text/plain' })), a = Object.assign(document.createElement('a'), { href: url, download: nome }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); },
       trazer: async texto => { const dados = await lerSaveExportado(texto), caps = (dados.capitulosConcluidos || []).join(', ') || 'nenhum'; if (!window.confirm(`Trocar o progresso deste aparelho pelo do arquivo?\n\nCapítulos concluídos no arquivo: ${caps}.\n\nO progresso que está neste aparelho agora será substituído.`)) return false; importarSave(save, dados); mostrarMenu(); return true; } }
   };

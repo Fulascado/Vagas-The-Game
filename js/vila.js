@@ -1,5 +1,5 @@
-import { bairro, efeitos } from './ruas.js?v=39';
-import { MISSOES } from './dados.js?v=39';
+import { bairro, efeitos } from './ruas.js?v=41';
+import { MISSOES } from './dados.js?v=41';
 
 const flag = (i) => 'vilaFoto' + i;
 const final = 'vilaRevelada';

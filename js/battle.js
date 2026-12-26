@@ -1,11 +1,12 @@
 // Combate por turnos em grupo. Cada membro ativo age uma vez por rodada; depois os adversários atacam e o jogador desvia.
 // Números de golpes, itens e adversários ficam em dados.js.
-import * as clima from './clima.js?v=39';
-import * as mov from './movimento.js?v=39';
-import { musicaDaLuta } from './musicas.js?v=39';
-import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO, ESPECIAIS, ESTADOS, DIFICULDADE, MAX_GRUPO } from './dados.js?v=39';
-import { avisoForca } from './guia.js?v=39';
-import { MODIFICADORES } from './gerador.js?v=39';
+import * as clima from './clima.js?v=41';
+import * as mov from './movimento.js?v=41';
+import { musicaDaLuta } from './musicas.js?v=41';
+import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO, ESPECIAIS, ESTADOS, DIFICULDADE, MAX_GRUPO } from './dados.js?v=41';
+import { avisoForca } from './guia.js?v=41';
+import { MODIFICADORES } from './gerador.js?v=41';
+import { inventar, desconfiar, reacao } from './mentira.js?v=41';
 
 // Cara de cada um na faixa de golpe forte.
 const EXPRESSAO = { rodrigo: 'convencido', octaviano: 'octaviano_manipulador', danilo: 'danilo_meme', lusga: 'lusga_esperto', muriludo: 'murilo_rindo', pradola: 'pradoca_galante', zelington: 'zel_rindo', cinegrafista: 'camera_focado' };
@@ -316,7 +317,7 @@ export class CombateRua {
     const c = s.comando = { golpe: id, tipo, inicio: agora, pos: 0, zona: 0.24 + Math.random() * 0.52, ritmo, f, faixas: { ouro: REGRAS.faixas.ouro * f, boa: REGRAS.faixas.boa * Math.sqrt(f) } };
     if (tipo === 'foco') { c.zona = 0.62 + Math.random() * 0.2; c.ritmo = ritmo * 1.1; }
     else if (tipo === 'setas') { c.seq = Array.from({ length: longo ? 4 : 3 }, () => sortear(DIRS)); c.feitas = 0; c.ritmo = 2300; }
-    else if (tipo === 'memoria') { c.seq = Array.from({ length: longo ? 4 : 3 }, () => sortear(DIRS)); c.feitas = 0; c.mostra = (650 + 230 * c.seq.length) * f; c.ritmo = c.mostra + 2600; }
+    else if (tipo === 'memoria') { c.seq = Array.from({ length: longo ? 4 : 3 }, () => sortear(DIRS)); c.feitas = 0; c.mostra = (650 + 230 * c.seq.length) * f; c.ritmo = c.mostra + 2600; if (a.id === 'octaviano') { c.mentira = inventar(id, c.seq.length); c.mostra += 350 * f; c.ritmo += 550 * f; } }
     else if (tipo === 'colarinho') { c.zona = 0.66 + Math.random() * 0.16; c.larg = 0.13 * f; c.nivel = 0; c.servindo = 0; c.ritmo = 4200; }
     else if (tipo === 'ritmo') { const passo = 430 + Math.random() * 90; c.notas = Array.from({ length: longo ? 4 : 3 }, (_, i) => ({ t: 900 + i * passo, nota: null })); c.janela = 150 * f; c.ritmo = c.notas.at(-1).t + 450; }
     else if (tipo === 'mastigar') { c.meta = Math.round((longo ? 12 : 10) / f); c.toques = 0; c.ritmo = 1700; }
@@ -326,6 +327,7 @@ export class CombateRua {
     s.mensagem = {
       barra: a.id === 'rodrigo' ? 'Solte a marreta quando o peso passar no DOURADO.' : 'Aperte na faixa DOURADA para o crítico.', foco: 'Aperte quando o anel encaixar no alvo.', setas: 'Repita as setas antes que a conversa esfrie!',
       memoria: 'Decore as setas! Elas vão sumir.', colarinho: 'Toque para servir. Toque de novo para parar no colarinho.', ritmo: 'Toque quando cada nota passar pela linha.',
+      ...(c.mentira ? { memoria: 'Decore as setas e a mentira. Vão perguntar depois!' } : {}),
       mastigar: 'MASTIGA! Toque o mais rápido que der.', corte: 'A faca corre pelas duas laranjas: corte em cima de cada linha.', sintonia: 'Leve o ponteiro até o sinal: segure ◀ ▶ ou arraste o dedo no visor.', bote: 'Espere o “!”... e dê o bote.'
     }[tipo];
     this.desenharTela();
@@ -363,11 +365,19 @@ export class CombateRua {
     const s = this.estado, c = s?.comando;
     if (!s || s.fase !== 'comando') return;
     if (c.tipo === 'sintonia') { const k = { esquerda: -1, direita: 1 }[d]; if (k) { c.dir = k; c.dirAte = Infinity; c.dedo = null; } return; }
+    if (c.tipo === 'pergunta') { if (d !== 'baixo' && performance.now() - c.inicio >= c.espera) { c.resposta = d; this.resolverComando(false); } return; }
     if (c.tipo !== 'setas' && c.tipo !== 'memoria') return;
     if (c.tipo === 'memoria' && performance.now() - c.inicio < c.mostra) return; // ainda decorando
     if (c.seq[c.feitas] !== d) { this.resolverComando(true); return; }
     c.feitas++; this.jogo.audio?.beep(520 + c.feitas * 120, 0.06, 'square', 0.07);
-    if (c.feitas === c.seq.length) this.resolverComando(false); else this.desenharTela();
+    if (c.mentira) { const e = this.alvoAtual(); if (e) this.flutuar(e, ['🤨', '🤔', '😯', '😮'][c.feitas - 1] || '😮', '#ffffff', true); }
+    if (c.feitas < c.seq.length) this.desenharTela(); else if (c.mentira) this.perguntar(c); else this.resolverComando(false);
+  }
+  // Octaviano terminou a mentira. O adversário pensa um instante e pergunta sobre um pedaço dela.
+  perguntar(c) {
+    const s = this.estado, e = this.alvoAtual();
+    s.comando = { ...c, tipo: 'pergunta', inicio: performance.now(), espera: 650, ritmo: 650 + 2700 * Math.sqrt(c.f), pos: 0, ...desconfiar(c.mentira), quem: e?.nome || 'Alguém' };
+    s.mensagem = `${s.comando.quem} está pensando...`; this.desenharTela();
   }
   resolverComando(falhou) {
     const s = this.estado; if (s.fase !== 'comando') return;
@@ -376,6 +386,7 @@ export class CombateRua {
     switch (c.tipo) {
       case 'setas': q = c.feitas < c.seq.length ? 'fraco' : t < c.ritmo * 0.62 ? 'critico' : 'bom'; break;
       case 'memoria': q = c.feitas < c.seq.length ? 'fraco' : t - c.mostra < (c.ritmo - c.mostra) * 0.55 ? 'critico' : 'bom'; break;
+      case 'pergunta': q = c.resposta === c.certa ? 'critico' : 'bom'; break;
       case 'colarinho': { const meio = c.zona + c.larg / 2, erro = c.servindo ? Math.abs(c.nivel - meio) : 1; q = falhou || c.nivel >= 1 ? 'fraco' : erro <= c.larg * 0.2 ? 'critico' : erro <= c.larg / 2 ? 'bom' : 'fraco'; break; }
       case 'ritmo': q = nota((c.notas.reduce((x, n) => x + (n.nota || 0), 0) - (c.erros || 0)) / (2 * c.notas.length), 0.8, 0.45); break;
       case 'mastigar': q = nota(c.toques / c.meta, 1, 0.6); break;
@@ -383,6 +394,13 @@ export class CombateRua {
       case 'sintonia': q = nota(c.dentro / Math.max(1, c.visto), 0.68, 0.36); break;
       case 'bote': q = falhou || c.cedo ? 'fraco' : t - c.sinal <= c.janela * 0.45 ? 'critico' : 'bom'; break;
       default: { const erro = falhou ? 1 : Math.abs(c.pos - c.zona); q = erro <= c.faixas.ouro ? 'critico' : erro <= c.faixas.boa ? 'bom' : 'fraco'; }
+    }
+    // A resposta do Octaviano fica na tela um instante, com a reação de quem ouviu.
+    if (c.tipo === 'pergunta') {
+      const luta = s, e = this.alvoAtual(), certo = q === 'critico', au = this.jogo.audio; c.fim = { q, em: performance.now() }; c.reacao = reacao(certo, falhou); s.fase = 'resolvendo';
+      s.mensagem = `${c.quem}: “${c.reacao}”`; if (e) this.flutuar(e, certo ? '🤯 CAIU!' : '🙄 SEI...', certo ? '#ffd84a' : '#cfe3ff', true);
+      if (certo) [660, 880, 1175].forEach((n, i) => setTimeout(() => au?.beep(n, 0.07, 'square', 0.07), i * 70)); else au?.beep(200, 0.14, 'triangle', 0.08);
+      this.desenharTela(); setTimeout(() => { if (this.estado === luta && !luta.fim) this.executar(c.golpe, q); }, 800); return;
     }
     // Faca e marreta mostram o resultado antes do golpe sair.
     if (c.tipo === 'corte' || (c.tipo === 'barra' && this.atual.id === 'rodrigo')) {
@@ -964,7 +982,7 @@ export class CombateRua {
     if (this.opcoes) { const op = /^[1-9]$/.test(tecla) && this.opcoes[Number(tecla) - 1]; if (op) this.escolher(op.acao); return true; }
     const s = this.estado; if (!s) return false;
     if (s.fim) { if (['e', ' ', 'enter'].includes(tecla)) j_avancar(this.jogo); return true; }
-    if (s.fase === 'comando' && ['setas', 'memoria', 'sintonia'].includes(s.comando.tipo) && SETAS[tecla]) { this.seta(SETAS[tecla]); return true; }
+    if (s.fase === 'comando' && ['setas', 'memoria', 'sintonia', 'pergunta'].includes(s.comando.tipo) && SETAS[tecla]) { this.seta(SETAS[tecla]); return true; }
     if (['e', ' ', 'enter'].includes(tecla)) { if (['escolha', 'moral'].includes(s.fase)) this.tela?.confirmar(); else this.apertar(); return true; }
     if (s.fase === 'moral') { if (/^[1-9]$/.test(tecla)) this.tela?.atalho(Number(tecla)); return true; }
     if (s.fase === 'escolha') {

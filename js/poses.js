@@ -1,7 +1,7 @@
 // Poses de luta da turma: assets/luta/<id>.webp, uma tira com oito quadros, todos olhando para a DIREITA.
 // 0 parado • 1 respirando • 2 e 3 manias • 4 preparando • 5 golpe • 6 apanhou • 7 vitória
 // Cada quadro: [x, largura, altura, pé na horizontal, chão, onde fica a cabeça (só quando tem algo mais alto que ela)].
-import { VERSAO } from './imagens.js?v=39';
+import { VERSAO } from './imagens.js?v=41';
 const TIRAS = {
   rodrigo: { altura: 318, q: [[0,212,318,88.3,317.5],[214,199,308,83.3,307.5],[415,199,318,86.8,318.0],[616,192,318,97.0,317.5],[810,262,320,164.5,320.5,[0.5,0.9]],[1074,303,293,132.4,293.0],[1379,248,310,124.0,310.5],[1629,310,321,157.2,321.0]] },
   octaviano: { altura: 298, q: [[0,150,298,65.6,298.5],[152,150,298,65.4,298.0],[304,142,296,49.9,296.5],[448,154,294,57.0,294.5],[604,202,292,79.9,292.5],[808,252,288,109.0,288.5],[1062,158,276,79.0,276.5],[1222,140,301,54.1,301.0]] },

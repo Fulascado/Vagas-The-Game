@@ -480,3 +480,13 @@ em.medio { background: linear-gradient(90deg, #d08a2c, #f2c14e) !important; } em
 @media (max-width: 620px) { .portas.n2 { grid-template-columns: 1fr; } }
 @media (max-height: 520px) { .dado { width: 84px; height: 91px; } .dado b { font-size: 26px; } .dado-tela .torre-rosto { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .dado-tela .dado { animation: none !important; } }
+
+/* A mentira do Octaviano: balão, setas com figura e as três respostas */
+.luta-comando.mentira { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.luta-fala { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; max-width: 100%; } .luta-fala > span { font-size: 24px; }
+.luta-fala q { padding: 7px 12px; border-radius: 10px; background: #fffbe8; color: #2a2113; font: 800 14px/1.25 system-ui; text-align: left; } .luta-fala q.dele { background: #ffd34e; font-size: 16px; }
+.luta-comando.mentira .luta-seq i { grid-auto-flow: column; gap: 5px; width: auto; min-width: 62px; padding: 0 8px; font-style: normal; } .luta-seq u { font-size: 20px; text-decoration: none; } .luta-seq u:empty { display: none; }
+.luta-respostas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 620px; }
+.luta-respostas button { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 2px 7px; min-height: 62px; padding: 6px 4px; background: #3b4b66; text-align: center; touch-action: none; opacity: 1; }
+.luta-respostas i { font: 900 18px system-ui; color: #ffd34e; } .luta-respostas span { font-size: 22px; } .luta-respostas b { grid-column: 1 / -1; font-size: 13px; line-height: 1.15; }
+.luta-respostas .certa { background: #2c8f5b; } .luta-respostas .errada { background: #a33b3b; } .luta-respostas .fora { opacity: .4; }

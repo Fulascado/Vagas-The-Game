@@ -1,11 +1,12 @@
 // Telas do RPG: batalha, menu do grupo, loja, casa (hub), resultado de luta e escolhas.
-import { etiquetas } from './clima.js?v=39';
-import { MEMBROS, GOLPES, ITENS, HABILIDADES, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS, DIFICULDADE, ESTADOS } from './dados.js?v=39';
-import { SKINS } from './skins.js?v=39';
-import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=39';
-import { FREQUENCIAS } from './eventos.js?v=39';
-import { FAMILIAS, RARIDADES, LACRES } from './gerador.js?v=39';
-import { desenharFaca, desenharMarreta } from './golpes_tela.js?v=39';
+import { etiquetas } from './clima.js?v=41';
+import { MEMBROS, GOLPES, ITENS, HABILIDADES, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS, DIFICULDADE, ESTADOS } from './dados.js?v=41';
+import { SKINS } from './skins.js?v=41';
+import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=41';
+import { FREQUENCIAS } from './eventos.js?v=41';
+import { FAMILIAS, RARIDADES, LACRES } from './gerador.js?v=41';
+import { desenharFaca, desenharMarreta } from './golpes_tela.js?v=41';
+import { contada } from './mentira.js?v=41';
 
 export const ehToque = () => matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && innerWidth < 1100);
 export function esc(t) { return String(t).replace(/[&<>"']/g, l => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[l])); }
@@ -49,7 +50,7 @@ export class TelaBatalha {
     // A tela inteira serve de botão na hora de desviar ou travar o golpe. Responde ao encostar, não ao soltar.
     this.el.addEventListener('pointerdown', e => {
       const f = s.fase; if (s.fim) return;
-      if (['aviso', 'finta', 'dodge'].includes(f) || (f === 'comando' && !['setas', 'memoria', 'sintonia'].includes(s.comando.tipo))) { e.preventDefault(); controles.apertar(); return; }
+      if (['aviso', 'finta', 'dodge'].includes(f) || (f === 'comando' && !['setas', 'memoria', 'sintonia', 'pergunta'].includes(s.comando.tipo))) { e.preventDefault(); controles.apertar(); return; }
       if (f === 'escolha' && e.target === this.palco) { const r = this.palco.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; const alvo = s.inimigos.filter(i => i.hp > 0).map(i => ({ i, d: Math.hypot(i.x - x, i.y - (i.def.parte || i.def.colosso ? 0 : 0.15) - y) })).sort((a, b) => a.d - b.d)[0]; if (alvo?.d < 0.28) controles.alvo(alvo.i.uid); }
     });
   }
@@ -86,7 +87,7 @@ export class TelaBatalha {
       c.innerHTML = `<div class="luta-golpes moral">${s.aliados.map((a, i) => a.hp > 0 && !a.apoio ? `<button type="button" data-moral="${i}">${tecla(s.aliados.slice(0, i + 1).filter(x => x.hp > 0).length)}<span class="ic">📣</span><span><b>Vai lá, ${esc(a.nome)}!</b><small>${a.agiu ? 'age de novo agora' : 'age duas vezes nesta rodada'} • ${a.hp}/${a.max}</small></span></button>` : '').join('')}</div>`;
       c.querySelectorAll('[data-moral]').forEach(b => { b.onclick = () => this.c.moral(+b.dataset.moral); }); return;
     }
-    if (f === 'comando') { this.desenharComando(s.comando); return; }
+    if (f === 'comando' || (s.comando?.tipo === 'pergunta' && s.comando.fim)) { this.desenharComando(s.comando); return; }
     if (f !== 'escolha') { c.innerHTML = '<div class="luta-espera">. . .</div>'; return; }
     const a = s.aliados[s.vez];
     if (this.modo === 'mochila') return this.desenharMochila(a);
@@ -124,8 +125,13 @@ export class TelaBatalha {
     });
     const tempo = '<div class="luta-tempo"><em data-tempo></em></div>';
     switch (c.tipo) {
+      case 'pergunta': {
+        const pensa = !c.fim && performance.now() - c.inicio < c.espera, cor = o => !c.fim ? '' : o.lado === c.certa ? 'certa' : o.lado === c.resposta ? 'errada' : 'fora';
+        A.innerHTML = `<div class="luta-comando mentira"><div class="luta-fala" data-fala="${pensa ? 'pensa' : 'pergunta'}">${pensa ? `<span>🗣️</span><q>${esc(contada(c.mentira, c.seq.length))}</q>` : `<span>${c.fim ? c.resposta === c.certa ? '🤯' : '🙄' : '🤨'}</span><q class="dele">${esc(c.fim ? c.reacao : c.pergunta)}</q>`}</div>${tempo}
+          <div class="luta-respostas">${c.opcoes.map(o => `<button type="button" data-seta="${o.lado}" class="${cor(o)}" ${pensa || c.fim ? 'disabled' : ''}>${pensa ? '<b>...</b>' : `<i>${SETA[o.lado]}</i><span>${o.icone}</span><b>${esc(o.texto)}</b>`}</button>`).join('')}</div></div>`; ligarSetas(); break;
+      }
       case 'setas': case 'memoria':
-        A.innerHTML = `<div class="luta-comando"><div class="luta-seq" data-seq>${this.seq(c, performance.now())}</div>${tempo}${setas()}</div>`; ligarSetas(); break;
+        A.innerHTML = `<div class="luta-comando ${c.mentira ? 'mentira' : ''}">${c.mentira ? `<div class="luta-fala"><span>🗣️</span><q data-mentira></q></div>` : ''}<div class="luta-seq" data-seq>${this.seq(c, performance.now())}</div>${tempo}${setas()}</div>`; ligarSetas(); break;
       case 'foco':
         A.innerHTML = `<div class="luta-comando foco"><div class="luta-foco"><i class="alvo" style="--r:${(1 - c.zona) * 100}%"></i><i class="anel" data-anel></i></div><b class="luta-dica">${toque} quando o anel encaixar!</b></div>`; break;
       case 'colarinho':
@@ -147,7 +153,7 @@ export class TelaBatalha {
     }
   }
   // Setas da vez. Na decoreba, depois do tempo de decorar, viram interrogação.
-  seq(c, agora) { const some = c.tipo === 'memoria' && agora - c.inicio >= c.mostra; return c.seq.map((d, i) => `<i class="${i < c.feitas ? 'ok' : i === c.feitas ? 'agora' : ''}">${some && i >= c.feitas ? '?' : SETA[d]}</i>`).join(''); }
+  seq(c, agora) { const some = c.tipo === 'memoria' && agora - c.inicio >= c.mostra; return c.seq.map((d, i) => { const oculto = some && i >= c.feitas; return `<i class="${i < c.feitas ? 'ok' : i === c.feitas ? 'agora' : ''}">${oculto ? '?' : SETA[d]}${c.mentira ? `<u>${oculto ? '' : c.mentira.icones[i]}</u>` : ''}</i>`; }).join(''); }
   animarComando(s, agora = performance.now()) {
     const c = s.comando, q = k => this.acoes.querySelector(k), t = agora - c.inicio, tempo = q('[data-tempo]');
     const arte = q('[data-arte]'); if (arte) { (c.tipo === 'corte' ? desenharFaca : desenharMarreta)(arte, c, agora); return; }
@@ -155,7 +161,9 @@ export class TelaBatalha {
       case 'barra': { const m = q('[data-marca]'); if (m) m.style.left = `${c.pos * 100}%`; break; }
       case 'foco': { const a = q('[data-anel]'); if (a) a.style.setProperty('--r', `${(1 - c.pos) * 100}%`); break; }
       case 'setas': if (tempo) tempo.style.width = `${(1 - c.pos) * 100}%`; break;
+      case 'pergunta': { const f = q('[data-fala]'); if (f?.dataset.fala === 'pensa' && t >= c.espera) { s.mensagem = `${c.quem}: “${c.pergunta}”`; this.log.textContent = s.mensagem; this.jogo.audio?.beep(330, 0.09, 'triangle', 0.08); this.desenharComando(c); } const barra = q('[data-tempo]'); if (barra) barra.style.width = `${Math.min(1, Math.max(0, 1 - (t - c.espera) / (c.ritmo - c.espera))) * 100}%`; break; }
       case 'memoria': {
+        const conta = c.mentira && q('[data-mentira]'); if (conta) { const x = contada(c.mentira, t < c.mostra ? c.seq.length : c.feitas) || 'Então, foi assim...'; if (conta.textContent !== x) conta.textContent = x; }
         const some = t >= c.mostra, seq = q('[data-seq]'); if (seq && seq.dataset.k !== `${some}${c.feitas}`) { seq.dataset.k = `${some}${c.feitas}`; seq.innerHTML = this.seq(c, agora); }
         if (tempo) tempo.style.width = some ? `${Math.max(0, 1 - (t - c.mostra) / (c.ritmo - c.mostra)) * 100}%` : '100%'; if (tempo) tempo.classList.toggle('decorando', !some); break;
       }
@@ -261,7 +269,7 @@ export class MenuGrupo {
   }
   opcoes() {
     const ev = this.jogo.save?.opcoes?.eventos || 'normal', dif = DIFICULDADE[this.jogo.save?.opcoes?.dificuldade] || DIFICULDADE.normal;
-    return `<div class="lista-itens"><button type="button" data-dif><span class="ic">⚔️</span><span><b>Dificuldade: ${dif.nome}</b><small>${esc(dif.desc)}. Toque para mudar: Tranquila, Normal ou Pesada</small></span></button><button type="button" data-eventos><span class="ic">🎲</span><span><b>Eventos aleatórios: ${FREQUENCIAS[ev].nome}</b><small>Toque para mudar: De vez em quando, Raros ou Toda hora</small></span></button><button type="button" data-audio><span class="ic">♪</span><span><b>Áudio: ${this.jogo.audio?.mutado ? 'mudo' : 'ligado'}</b><small>Toque para alternar${ehToque() ? '' : ' (tecla M)'}</small></span></button>
+    return `<div class="lista-itens"><button type="button" data-dif><span class="ic">⚔️</span><span><b>Dificuldade: ${dif.nome}</b><small>${esc(dif.desc)}. Toque para mudar: Tranquila, Normal ou Pesada</small></span></button><button type="button" data-eventos><span class="ic">🎲</span><span><b>Eventos aleatórios: ${FREQUENCIAS[ev].nome}</b><small>Toque para mudar: De vez em quando, Raros ou Toda hora</small></span></button>${this.jogo.torre?.d?.subidas || this.jogo.flags.vista_biblioteca ? `<button type="button" data-torre-modo><span class="ic">🗼</span><span><b>Torre do Filipo: ${this.jogo.save?.opcoes?.torreRapida ? 'subida rápida' : 'explorar os andares'}</b><small>${this.jogo.save?.opcoes?.torreRapida ? 'Só portas, três salas por andar. Toque para voltar a explorar' : 'Toque para trocar pela subida rápida, só de portas'}. Vale na próxima subida</small></span></button>` : ''}<button type="button" data-audio><span class="ic">♪</span><span><b>Áudio: ${this.jogo.audio?.mutado ? 'mudo' : 'ligado'}</b><small>Toque para alternar${ehToque() ? '' : ' (tecla M)'}</small></span></button>
       <button type="button" data-sair><span class="ic">🚪</span><span><b>Voltar ao menu inicial</b><small>O progresso já está salvo.</small></span></button></div>
       <div class="ajuda"><b>Como jogar</b><p>${ehToque() ? 'Arraste o direcional para andar. O botão dourado interage e muda de nome conforme o que estiver perto.' : 'WASD ou setas: andar • E ou Espaço: interagir • I: este menu • Esc: pular cena'}</p><p>Na luta, cada um do grupo age uma vez por rodada e cada um tem o próprio jeito de acertar o golpe. Teste tipos diferentes: cada adversário tem um ponto fraco e um ponto forte. O primeiro item da mochila em cada rodada não gasta a vez. Chefe avisa o golpe especial com ⚠️: bata forte nele, atordoe ou use Água Benta para cortar.</p></div>`;
   }
@@ -278,13 +286,14 @@ export class MenuGrupo {
     todos('[data-cancelar]', () => { this.usando = null; this.desenhar(); });
     todos('[data-dif]', () => { const l = ['facil', 'normal', 'dificil'], o = (j.save.opcoes ||= {}); o.dificuldade = l[(l.indexOf(o.dificuldade || 'normal') + 1) % 3]; j.salvarProgresso(); this.desenhar(); });
     todos('[data-eventos]', () => { const l = ['normal', 'raros', 'muitos'], o = (j.save.opcoes ||= {}); o.eventos = l[(l.indexOf(o.eventos || 'normal') + 1) % 3]; j.eventos.limite = j.eventos.andado + j.eventos.sorteio(); j.salvarProgresso(); this.desenhar(); });
+    todos('[data-torre-modo]', () => { const o = (j.save.opcoes ||= {}); o.torreRapida = !o.torreRapida; j.salvarProgresso(); this.desenhar(); });
     todos('[data-audio]', () => { document.querySelector('#audio-toggle')?.click(); this.desenhar(); });
     todos('[data-sair]', () => j.sairParaMenu());
   }
 }
 // Com ARTES_OPCIONAIS.itens preenchido (grade 6x6, na ordem de ITENS), a folha substitui os emojis.
 let folhaItens = null;
-if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=39').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
+if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=41').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
 export function iconeItem(id) {
   if (!ITENS[id]) return '❔'; if (ITENS[id].torre) return ITENS[id].icone;
   const i = Object.keys(ITENS).indexOf(id); if (!folhaItens || i > 32) return ITENS[id].icone; // a folha tem 33 desenhos; os itens novos usam emoji

@@ -1,5 +1,5 @@
-import { carregarArte, reduzir } from './imagens.js?v=39';
-import { vestir, vestirRetrato } from './skins.js?v=39';
+import { carregarArte, reduzir } from './imagens.js?v=41';
+import { vestir, vestirRetrato } from './skins.js?v=41';
 
 // Detecta silhuetas e quadros de retrato diretamente das artes do projeto.
 const EXPRESSOES = {
@@ -92,8 +92,8 @@ const PERFIS = {
   }
 };
 
-import { morador } from './ruas.js?v=39';
-import { posesDe } from './poses.js?v=39';
+import { morador } from './ruas.js?v=41';
+import { posesDe } from './poses.js?v=41';
 export class CatalogoSprites {
   constructor() {
     this.folhaAndar = null;
@@ -408,8 +408,17 @@ export function prepararFolhaSprites(imagem, preservarAlfa = false) {
       data[i + 3] = 0;
     }
   }
+  tirarRosaDaBeira(data, canvas.width);
   ctx.putImageData(pixels, 0, 0);
   return canvas;
+}
+// O contorno pega um pouco do fundo magenta. Nos dois pontos mais perto do recorte, o que sobra de roxo sai.
+function tirarRosaDaBeira(data, w) {
+  const n = data.length, viz = [4, -4, w * 4, -w * 4, 8, -8, w * 8, -w * 8];
+  for (let i = 0; i < n; i += 4) {
+    if (!data[i + 3]) continue; const sobra = Math.min(data[i], data[i + 2]) - data[i + 1]; if (sobra < 10) continue;
+    if (viz.some(v => i + v >= 0 && i + v < n && !data[i + v + 3])) { data[i] -= sobra; data[i + 2] -= sobra; }
+  }
 }
 
 // Octaviano tem uma folha própria: oito poses magenta em cima e quatro retratos embaixo.

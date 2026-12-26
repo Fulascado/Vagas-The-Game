@@ -2,7 +2,7 @@
 // Tudo que é balanceamento mora aqui. Mexeu num número, salvou, recarregou: já vale.
 
 // Golpes especiais, estados e dificuldade moram em especiais.js (as ferramentas de equilíbrio refazem partes deste arquivo).
-export { ESPECIAIS, ESTADOS, DIFICULDADE } from './especiais.js?v=39';
+export { ESPECIAIS, ESTADOS, DIFICULDADE } from './especiais.js?v=41';
 
 export const MAX_GRUPO = 4;
 export const MOEDA = 'contos';
@@ -35,7 +35,7 @@ export const MEMBROS = {
     entra: 'Alguém segura a câmera? Ninguém? Tá, eu bato com ela na mão.', sai: 'Volto pra trás da lente. Lá ninguém me acerta.'
   },
   octaviano: {
-    nome: 'Octaviano', papel: 'Enrolador • abre a guarda', tipo: 'labia', comando: 'memoria', jeito: 'Decoreba: as setas aparecem e somem. Repita de cabeça.', hp: 75, atk: 7,
+    nome: 'Octaviano', papel: 'Enrolador • abre a guarda', tipo: 'labia', comando: 'memoria', jeito: 'Enrolação: decore as setas e a mentira que vem com elas. No fim, alguém desconfia e pergunta.', hp: 75, atk: 7,
     golpes: ['historia', 'documentario', 'laudo'],
     bio: 'Médico nas horas vagas, ator nas horas erradas. Enrola o adversário para o resto do grupo bater mais forte.',
     entra: 'Voltei, mermão! O plano continua de pé. Que plano? Nenhum, esquece.', sai: 'Tá bom, eu fico. Mas vou ficar mandando mensagem no grupo.'
@@ -148,7 +148,7 @@ export const HABILIDADES = {
   octaviano: [
     { id: 'o1', nome: 'Cara de Pau', icone: '🪵', desc: '+15% de ataque.', ef: { atk: 0.15 } },
     { id: 'o2', nome: 'Peruca Voadora', icone: '💇', desc: 'Libera o golpe mais forte (e mais calvo) dele.', req: 'o1', ef: { libera: 'peruca' } },
-    { id: 'o3', nome: 'Decoreba', icone: '💬', desc: 'As setas ficam 60% mais tempo na tela, e +10% de chance de desviar das abordagens na rua.', ef: { desvio: 0.1, facil: 0.6 } },
+    { id: 'o3', nome: 'Decoreba', icone: '💬', desc: 'As setas ficam 60% mais tempo na tela, sobra mais tempo para responder, e +10% de chance de desviar das abordagens na rua.', ef: { desvio: 0.1, facil: 0.6 } },
     { id: 'o4', nome: 'Receita Controlada', icone: '💊', desc: '+20% de paciência máxima.', req: 'o3', ef: { hp: 0.2 } },
     { id: 'o5', nome: 'Plano Infalível', icone: '🧠', desc: 'A guarda aberta por ele faz sofrer +50% em vez de +35%.', final: true, ef: { abreForte: true } }
   ],

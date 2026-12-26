@@ -4,13 +4,13 @@
 // run.modo = 'mapa' | 'rapida'. No modo mapa:
 // run.mapa = { tipo: 'andar' | 'refugio', qual, volta, feitos: {}, vistos: [], salas: [], papos, ordem: [], aceita, achados, n, dono }
 // run.fogo = { andar, mapa } • run.voltas • run.dado • run.comida = { familia: n } • run.prato
-import { ITENS, MEMBROS } from './dados.js?v=39';
-import { sorteador, semear, gerarItem, gerarNpc, melhorar, SALAS, REGRAS_ANDAR, REGRAS_NOITE, FAMILIAS } from './gerador.js?v=39';
-import { sortearMapa, mapaRefugio, temaDo, T as LADO } from './masmorra_mapa.js?v=39';
-import { LUGARES, medidaDe, carregarArteMasmorra } from './masmorra_arte.js?v=39';
-import { repintarChao, brilho } from './ruas.js?v=39';
-import { GENTE, PAPOS, MISSOES_ANDAR, ACONTECIMENTOS, SEGREDOS, REFUGIOS, PROSAS, CASOS, INGREDIENTES, PRATOS, DO_COZINHEIRO, DADO } from './masmorra_falas.js?v=39';
-import * as T from './torre_telas.js?v=39';
+import { ITENS, MEMBROS } from './dados.js?v=41';
+import { sorteador, semear, gerarItem, gerarNpc, melhorar, SALAS, REGRAS_ANDAR, REGRAS_NOITE, FAMILIAS } from './gerador.js?v=41';
+import { sortearMapa, mapaRefugio, temaDo, T as LADO } from './masmorra_mapa.js?v=41';
+import { LUGARES, medidaDe, carregarArteMasmorra } from './masmorra_arte.js?v=41';
+import { repintarChao, brilho } from './ruas.js?v=41';
+import { GENTE, PAPOS, MISSOES_ANDAR, ACONTECIMENTOS, SEGREDOS, REFUGIOS, PROSAS, CASOS, INGREDIENTES, PRATOS, DO_COZINHEIRO, DADO } from './masmorra_falas.js?v=41';
+import * as T from './torre_telas.js?v=41';
 
 const PARADAS = { 2: 'boteco', 5: 'feira', 7: 'acampamento', 0: 'boteco' };
 const refugioDepois = a => PARADAS[a % 10];
