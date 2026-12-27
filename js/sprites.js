@@ -1,5 +1,5 @@
-import { carregarArte, reduzir } from './imagens.js?v=44';
-import { vestir, vestirRetrato } from './skins.js?v=44';
+import { carregarArte, reduzir } from './imagens.js?v=49';
+import { vestir, vestirRetrato } from './skins.js?v=49';
 
 // Detecta silhuetas e quadros de retrato diretamente das artes do projeto.
 const EXPRESSOES = {
@@ -92,8 +92,8 @@ const PERFIS = {
   }
 };
 
-import { morador } from './ruas.js?v=44';
-import { posesDe } from './poses.js?v=44';
+import { morador } from './ruas.js?v=49';
+import { posesDe } from './poses.js?v=49';
 export class CatalogoSprites {
   constructor() {
     this.folhaAndar = null;

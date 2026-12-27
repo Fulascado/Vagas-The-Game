@@ -45,6 +45,16 @@ def coro(f,dur,v=1):
     n=tempo(dur,1); x=serra(f,dur,1,2600,.25,.3,1,5,.95,3)[:n]; return (bp(x,380,760)*1.2+bp(x,900,1300)*.8+bp(x,2300,2900)*.25)*v
 def orgao(f,dur,v=1):
     n=tempo(dur,.2); t=np.arange(n)/SR; return sum(g*np.sin(2*np.pi*f*h*t+.05*np.sin(2*np.pi*6.2*t)) for h,g in((.5,.5),(1,1),(2,.7),(3,.4),(4,.35),(6,.18)))*env(n,.012,1,.95,.05,dur)*v*.4
+VOGAL={'a':((730,1,110),(1090,.55,130),(2550,.22,220)),'o':((480,1,90),(860,.5,110),(2500,.12,200)),'u':((330,1,80),(760,.28,100),(2300,.06,200))}
+def voz(f,dur,v=1,vogal='a',gente=5,ataque=.16):   # naipe de coral: várias pessoas na mesma nota, cada uma com seu vibrato e seu atraso
+    n=tempo(dur,.7); t=np.arange(n)/SR; x=np.zeros(n); F=VOGAL[vogal]
+    for k in range(gente):
+        ff=f*2**(R.normal(0,6)/1200); vib=2*np.pi*R.random(); w=2*np.pi*R.uniform(4.6,5.6); ph=2*np.pi*ff*t-.9*(ff*.006)*2*np.pi/w*np.cos(w*t+vib)*np.minimum(1,t*1.6); y=np.zeros(n)
+        for h in range(1,min(26,int(4200/ff))+1): y+=np.sin(h*ph+R.random()*6.28)*(sum(g*np.exp(-((ff*h-c)/(l*1.5))**2) for c,g,l in F)+.05/h)
+        y+=bp(R.normal(0,1,n),900,3200)*.012; d=int(R.uniform(0,.05)*SR); x+=np.roll(y,d)*(np.arange(n)>=d)
+    e=np.minimum(1,t/ataque)**1.4*np.where(t>dur,np.exp(-(t-dur)/.16),1)*np.minimum(1,(n-np.arange(n))/400); return x/np.sqrt(gente)*e*v*.8
+def cravo(f,dur,v=1):
+    x=corda(f,dur*.8,v,1,.35,.994); y=corda(f*2,dur*.6,v*.35,1,.3,.99); x[:len(y)]+=y[:len(x)]; return x
 # ---- bateria ----
 def bumbo(v=1,f=48,d=.22): n=int(.45*SR); t=np.arange(n)/SR; return (np.sin(2*np.pi*(f*t+ (150-f)*.028*(1-np.exp(-t/.028))))*np.exp(-t/d)+.25*lp(R.normal(0,1,n),3500)*np.exp(-t/.004))*v
 def caixa(v=1): n=int(.3*SR); t=np.arange(n)/SR; return (hp(R.normal(0,1,n),1400)*.45*np.exp(-t/.07)+np.sin(2*np.pi*190*t)*.6*np.exp(-t/.05))*v

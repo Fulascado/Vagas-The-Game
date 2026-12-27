@@ -83,15 +83,18 @@ export const PODERES = {
   eco: { nome: 'Eco', v: 0.3, titulo: 'que Fala Duas Vezes' }, fenix: { nome: 'Fênix', v: true, titulo: 'da Galinha Imortal' },
   corrente: { nome: 'Corrente', v: 0.5, titulo: 'do Dominó' }, brota: { nome: 'Brota', v: true, titulo: 'da Casca Grossa' }, folego: { nome: 'Fôlego', v: 0.25, titulo: 'do Domingo à Tarde' }
 };
-export function gerarItem(r, andar, { sorte = 0, raro = null, espaco = null, id } = {}) {
+export function gerarItem(r, andar, { sorte = 0, raro = null, espaco = null, gosto = null, id } = {}) {
   const rar = raro || sortearRaridade(r, andar, sorte), R = RARIDADES[rar], onde = espaco || r.um(Object.keys(BASES_ITEM)), k = Object.keys(BASES_ITEM).indexOf(onde), p = FORCA.item(andar);
   const [base, icone, desc] = r.um(BASES_ITEM[onde]), ef = {}, escolhidos = [];
   // O primeiro efeito é sempre número puro, para nenhum item sair inútil.
   const principal = r.um({ mao: ['atk', 'atk', 'atk', 'crit'], corpo: ['hp', 'hp', 'def'], trambique: ['hp', 'atk', 'crit', 'janela'] }[onde]);
   const livres = Object.entries(AFIXOS).filter(([n, a]) => n !== principal && a.peso[k]).map(([n, a]) => [n, a.peso[k]]);
   escolhidos.push(principal);
+  // `gosto` = item sob medida: o segundo efeito combina com alguém do grupo ({ efeitos: [...] } ou { tipo: tipo de golpe }).
+  if (gosto && R.efeitos > 1) escolhidos.push(gosto.tipo ? 'doTipo' : r.um(gosto.efeitos.filter(n => n !== principal && AFIXOS[n].peso[k])));
   while (escolhidos.length < R.efeitos) { const n = r.peso(livres.filter(([x]) => !escolhidos.includes(x))); escolhidos.push(n); }
   for (const n of escolhidos) ef[n] = AFIXOS[n].v(r, p, R.mult * (n === principal ? 1.25 : 1));
+  if (gosto?.tipo && ef.doTipo) ef.doTipo = { [gosto.tipo]: Object.values(ef.doTipo)[0] };
   let titulo = AFIXOS[escolhidos.length > 1 ? escolhidos[1] : principal].nome;
   if (R.poder) { const q = r.um(Object.keys(PODERES)); ef[q] = PODERES[q].v; titulo = PODERES[q].titulo; }
   return { id, nome: `${base} ${titulo}`, icone, tipo: 'equip', espaco: onde, ef, raro: rar, nivel: andar, torre: true, preco: R.folhas * 3, desc };
@@ -161,7 +164,12 @@ const BASES_INIMIGO = [
   ['fantasma', 'assombracao', 'truqueiro', ['Fantasma do Síndico', 'Síndico Vitalício'], ['Barulho depois das dez!', 'Isso vai para a ata!', 'Quem deixou o portão aberto?!'], 2.2], ['slime', 'papelada', 'tanque', ['Slime de Chorume', 'Slime da Lixeira Errada'], ['Blub!', 'Recicla ISTO!', '(cheira a segunda-feira)'], 2.2]
 ];
 // Que bicho gosta de que lugar. No andar dele, a chance triplica.
-const CASA = { biblioteca: ['livro', 'fantasma', 'duende'], horta: ['tomate', 'cogumelo', 'espantalho', 'capivara', 'muda_brava'], ciclofaixa: ['slime', 'orc', 'minotauro', 'esqueleto'], jardim: ['fantasma', 'cogumelo', 'slime', 'elfo', 'mula'] };
+const CASA = { biblioteca: ['livro', 'fantasma', 'duende'], horta: ['tomate', 'cogumelo', 'espantalho', 'capivara', 'muda_brava'], ciclofaixa: ['slime', 'orc', 'minotauro', 'esqueleto'], jardim: ['fantasma', 'cogumelo', 'slime', 'elfo', 'mula'], templo: ['fantasma', 'estatua_viva', 'pombo', 'profeta', 'livro'], cemiterio: ['esqueleto', 'fantasma', 'vampiro', 'morcego', 'mula'] };
+// No templo e no cemitério, os bichos da casa têm nome e fala próprios: [nomes, golpes].
+const NA_CASA = {
+  templo: { fantasma: [['Fantasma do Coral', 'Tenor Transparente', 'Contralto do Além'], ['LÁÁÁ! (na orelha)', 'Quem desafinou?!', 'Agudo sem aviso!']], estatua_viva: [['Anjo de Gesso', 'Querubim Aposentado'], ['Asada!', '... (mexeu a auréola!)']], pombo: [['Pombo da Torre do Sino', 'Pombo Sacristão'], ['PRRRU! (em latim)', 'Bicada na hora do silêncio!']], profeta: [['Pregador do Boldo', 'Sacerdote da Folha Amarga'], ['Beba o chá e aceite!', 'O amargo purifica!']], livro: [['Hinário Mordedor', 'Missal de Bolso Raivoso'], ['Página 38! DE NOVO!', 'Todos de pé! Menos você!']] },
+  cemiterio: { esqueleto: [['Esqueleto Veterano', 'Esqueleto do Turno da Noite', 'Finado Aparecido'], ['Descansei demais!', 'Osso duro!', 'Levantei por SUA causa!']], fantasma: [['Fantasma Inquilino', 'Alma Penada de Aluguel'], ['Aqui já tem gente!', 'Buu. E bom dia.', 'Pisou no meu canteiro!']], vampiro: [['Vampiro Coveiro', 'Conde da Quadra Sete'], ['Vai uma vaga aí?', 'Medida do pescoço, por favor!']], morcego: [['Morcego da Cripta', 'Morcego Zelador'], ['IIIIK! (eco)', 'Rasante na flor!']], mula: [['Mula do Cortejo', 'Mula de Luto'], ['Respeita o cortejo!', 'Coice de pêsames!']] }
+};
 const BICHOS = ['orc', 'elfo', 'mula', 'capivara', 'duende', 'minotauro', 'esqueleto', 'dragao', 'livro', 'tomate', 'cogumelo', 'espantalho', 'fantasma', 'slime'];
 const PAPEIS = { // hp e dano multiplicam a referência do andar
   bruto: { hp: 1.1, dano: 1.12, ataques: 1, janela: 540, icone: '💪' }, rapido: { hp: 0.8, dano: 0.62, ataques: 2, janela: 490, icone: '💨' }, truqueiro: { hp: 0.9, dano: 0.95, ataques: 1, janela: 520, finta: 0.5, icone: '🎭' },
@@ -189,9 +197,9 @@ const LISTA_MOD = Object.keys(MODIFICADORES);
 const ESPECIAIS_POR = { planta: ['t_jardim', 't_raizes', 't_poda'], papelada: ['reuniao', 't_mofo', 'patada'], assombracao: ['visualizou', 'praga_meia_noite', 't_alvo'], vampiro: ['mordidinha', 'grave_alem', 't_poda'], maquina: ['corneta', 'randandan_ensurdecedor', 't_alvo'] };
 
 export function gerarInimigo(r, andar, { id, parte = 1, mods = null, elite = false, evitar = [], especial = false, sprite: qual = null, noite = false, lugar = null } = {}) {
-  const livres = BASES_INIMIGO.filter(b => qual ? b[0] === qual : !evitar.includes(b[0])), [sprite, familia, papel, nomes, golpes] = r.peso((livres.length ? livres : BASES_INIMIGO).map(b => [b, (b[5] || 1) * (noite && b[5] ? 2 : 1) * (CASA[lugar]?.includes(b[0]) ? 3 : 1)])), P = PAPEIS[papel];
+  const livres = BASES_INIMIGO.filter(b => qual ? b[0] === qual : !evitar.includes(b[0])), [sprite, familia, papel, nomes, golpes] = r.peso((livres.length ? livres : BASES_INIMIGO).map(b => [b, (b[5] || 1) * (noite && b[5] ? 2 : 1) * (CASA[lugar]?.includes(b[0]) ? 3 : 1)])), P = PAPEIS[papel], casa = NA_CASA[lugar]?.[sprite];
   const quantos = mods ?? (r.chance(Math.min(0.95, 0.15 + andar * 0.13)) ? 1 : 0) + (r.chance(Math.max(0, (andar - 4) * 0.12)) ? 1 : 0) + (elite ? 1 : 0), sem = r.varios(TIPOS_GOLPE, 4);
-  const d = { id, nome: r.um(nomes), sprite, familia, papel, hp: FORCA.hp(andar) * P.hp * parte * r.real(0.94, 1.08), dano: FORCA.dano(andar) * P.dano * Math.pow(parte, 0.62), ataques: P.ataques, janela: P.janela, ritmo: r.entre(960, 1120), golpes: [...golpes],
+  const d = { id, nome: r.um(casa?.[0] || nomes), sprite, familia, papel, hp: FORCA.hp(andar) * P.hp * parte * r.real(0.94, 1.08), dano: FORCA.dano(andar) * P.dano * Math.pow(parte, 0.62), ataques: P.ataques, janela: P.janela, ritmo: r.entre(960, 1120), golpes: [...(casa?.[1] || golpes)],
     finta: P.finta || 0.12, area: P.area || 0, fraco: sem.slice(0, 2), resiste: sem[2], forca: elite ? 3 : andar >= 6 ? 2 : 1, nivel: 18 + andar * 2, tam: elite ? 104 : 90, xp: Math.round((24 + 5 * andar) * parte * (elite ? 1.6 : 1)), contos: 0, folhas: (3 + andar * 0.8) * parte * (elite ? 2.2 : 1), torre: true };
   if (elite) { d.hp *= 1.5; d.dano *= 1.12; }
   d.mods = []; for (const k of r.varios(LISTA_MOD.filter(k => k !== 'ouro' || r.chance(0.35)), quantos)) { MODIFICADORES[k].f(d, r); d.mods.push(k); }

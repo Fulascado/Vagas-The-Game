@@ -1,6 +1,6 @@
 // Arte da masmorra. Os desenhos definitivos ficam em assets/masmorra: `objetos.webp` (uma prancha com todos) e um quadro de chão e parede por lugar.
 // As peças pintadas em pixels daqui aparecem enquanto as imagens não chegam.
-import { VERSAO } from './imagens.js?v=44';
+import { VERSAO } from './imagens.js?v=49';
 // Tudo é feito em meia resolução e ampliado sem suavizar, para combinar com os bonecos.
 const K = '#101722', cache = {}, azar = n => { const v = Math.sin(n * 78.233 + 3.7) * 43758.5453; return v - Math.floor(v); };
 const novo = (w, h) => { const a = document.createElement('canvas'); a.width = w; a.height = h; return a; };
@@ -63,6 +63,7 @@ const PECAS = {
   sofa: [128, 66, 118, 30, (q, w, h) => { q.r(3, 6, w - 6, 16, '#8a3d57'); q.r(3, 6, w - 6, 3, '#b0597a'); q.r(2, 14, 8, 14, '#a34a68'); q.r(w - 10, 14, 8, 14, '#a34a68'); q.r(10, 18, w - 20, 9, '#c06a88'); q.r(w / 2 - 1, 18, 1, 9, '#8a3d57'); q.r(4, 28, 4, 3, '#3a2418'); q.r(w - 8, 28, 4, 3, '#3a2418'); q.r(18, 9, 7, 6, '#ffd76a'); }],
   tambor: [54, 82, 40, 16, (q, w, h) => { q.r(6, 18, w - 12, h - 20, '#6b3a2a'); q.r(6, 18, 4, h - 20, '#8f5138'); for (const y of [24, 33]) q.r(6, y, w - 12, 1, '#4a2619'); q.r(12, 28, 3, 3, '#ffa53a'); chama(q, w / 2, 11, 1); }],
   elevador: [120, 136, 112, 24, (q, w, h) => { q.r(2, 2, w - 4, h - 3, '#59607a'); q.r(2, 2, w - 4, 4, '#8a92a6'); q.r(8, 14, w - 16, h - 16, '#a4542e'); for (let i = 0; i < 6; i++) { q.r(9 + i * 7.4, 14, 2, h - 16, '#d9a441'); q.l(9 + i * 7.4, 24, 16 + i * 5, 34, 1, '#d9a441'); } q.r(w / 2 - 1, 14, 2, h - 16, K); q.r(w / 2 - 9, 6, 18, 6, '#12241c'); q.r(w / 2 - 7, 8, 3, 2, '#7ee29a'); q.r(w / 2 - 1, 8, 3, 2, '#7ee29a'); q.r(w / 2 + 5, 8, 2, 2, '#ff8a5c'); }],
+  porta_sala: [62, 88, 0, 0, (q, w, h) => { q.r(1, 5, w - 2, h - 5, '#5d6981'); q.r(4, 1, w - 8, 5, '#5d6981'); q.r(4, 1, w - 8, 2, '#8b96ac'); q.r(1, 5, 2, h - 5, '#8b96ac'); q.r(4, 6, w - 8, h - 7, '#6b4126'); for (let i = 0; i < 4; i++) { q.r(4 + i * 6, 6, 1, h - 7, '#3d2416'); q.r(5 + i * 6, 6, 1, h - 7, '#93613a'); } for (const y of [11, h - 11]) { q.r(4, y, w - 8, 4, '#39435a'); q.r(4, y, w - 8, 1, '#7f8aa0'); for (let i = 0; i < 4; i++) q.r(6 + i * 6, y + 1, 1, 1, '#c8d0dc'); } q.r(w - 13, 19, 7, 11, '#d9a441'); q.r(w - 13, 19, 7, 2, '#ffe08a'); q.r(w - 10, 23, 1, 4, K); q.r(w - 11, 23, 3, 2, K); q.r(7, 18, 9, 5, '#e8dcc0'); q.r(8, 19, 7, 1, '#b4483e'); q.r(8, 21, 5, 1, '#8a7c60'); }],
   altar: [84, 112, 76, 40, (q, w, h) => PECAS.cama[4](q, w, h)],
   item: [34, 40, 0, 0, (q, w, h) => { q.b(w / 2, 9, 6, 6, '#ffe08a'); q.b(w / 2 - 1, 8, 3, 3, '#fff7d8'); q.r(w / 2 - 1, 0, 2, 3, '#fff'); q.r(w / 2 - 1, 15, 2, 3, '#fff'); }]
 };
@@ -122,18 +123,41 @@ for (const [id, r] of Object.entries({
   arbusto: [448, 256, 186, 166, 84, 75],
   cone: [636, 256, 128, 163, 42, 53]
 })) PRANCHA[id] = [...r, 1];
+// Terceira imagem, assets/masmorra/objetos3.webp: templo e cemitério, desenhados em código (ferramentas/arte/objetos3.js).
+Object.assign(PRANCHA, {
+  cripta: [0, 0, 300, 300, 150, 150, 2],
+  arvore_seca: [302, 0, 248, 300, 124, 150, 2],
+  orgao: [552, 0, 260, 276, 130, 138, 2],
+  estatua_anjo: [814, 0, 168, 244, 84, 122, 2],
+  altar_boldo: [0, 302, 240, 240, 120, 120, 2],
+  sino: [242, 302, 184, 228, 92, 114, 2],
+  candelabro: [428, 302, 108, 208, 54, 104, 2],
+  caixao: [538, 302, 156, 184, 78, 92, 2],
+  vaso_boldo: [696, 302, 116, 176, 58, 88, 2],
+  partitura: [814, 302, 108, 168, 54, 84, 2],
+  grade: [0, 544, 232, 148, 116, 74, 2],
+  lapide: [234, 544, 116, 140, 58, 70, 2],
+  lapide3: [352, 544, 140, 132, 70, 66, 2],
+  cova: [494, 544, 224, 132, 112, 66, 2],
+  banco: [720, 544, 216, 124, 108, 62, 2],
+  lapide2: [0, 694, 128, 120, 64, 60, 2],
+  abobora: [130, 694, 108, 100, 54, 50, 2],
+  velas_chao: [240, 694, 100, 80, 50, 40, 2]
+});
 const FILTRO = { bicicleta2: 'hue-rotate(115deg)' };
 // Peças que só existem na prancha: colisão [largura, altura]. Enquanto a imagem não chega, usam o desenho de outra.
 for (const [id, l, a, igual] of [['mimico', 54, 18, 'bau'], ['estante_caida', 84, 24, 'pilha'], ['carrinho', 70, 22, 'regador'], ['bicicletario', 86, 16, 'rodas'], ['placa', 26, 14, 'lanterna_apagada'], ['gaiola', 42, 16, 'barril'], ['tapete', 0, 0, 'mala'], ['varal', 0, 0, 'lanterna'],
-  ['lampiao', 18, 12, 'lanterna_apagada'], ['coluna2', 66, 20, 'coluna'], ['estatua2', 50, 22, 'estatua'], ['coelho', 46, 18, 'arbusto'], ['elevador_aberto', 112, 24, 'elevador']]) PECAS[id] = [0, 0, l, a, PECAS[igual][4]];
+  ['lampiao', 18, 12, 'lanterna_apagada'], ['coluna2', 66, 20, 'coluna'], ['estatua2', 50, 22, 'estatua'], ['coelho', 46, 18, 'arbusto'], ['elevador_aberto', 112, 24, 'elevador'],
+  ['orgao', 116, 30, 'estante'], ['banco', 98, 20, 'mesa'], ['candelabro', 26, 12, 'lanterna'], ['altar_boldo', 108, 30, 'mesa'], ['sino', 80, 18, 'coluna'], ['estatua_anjo', 52, 22, 'estatua'], ['partitura', 28, 12, 'pedestal'], ['vaso_boldo', 34, 14, 'arbusto'],
+  ['lapide', 44, 14, 'coluna'], ['lapide2', 48, 14, 'coluna'], ['lapide3', 50, 14, 'coluna'], ['cripta', 128, 34, 'estante'], ['arvore_seca', 40, 18, 'tomateiro'], ['caixao', 52, 34, 'cama'], ['abobora', 40, 14, 'cogumelo'], ['grade', 104, 12, 'cavalete'], ['cova', 96, 26, 'canteiro'], ['velas_chao', 0, 0, 'lanterna']]) PECAS[id] = [0, 0, l, a, PECAS[igual][4]];
 for (const [id, r] of Object.entries(PRANCHA)) { const p = PECAS[id]; [p[0], p[1]] = [r[4], r[5]]; if (p[2]) p[2] = Math.min(p[2], r[4] - 6); }
-const pranchas = [null, null], quadros = {}, prontos = [];
+const pranchas = [null, null, null], quadros = {}, prontos = [];
 const abrir = nome => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = `./assets/masmorra/${nome}.webp?v=${VERSAO}`; });
 let carga = null;
 // Abre as imagens uma vez. `ao` roda quando tudo chegou, para repintar o chão.
 export function carregarArteMasmorra(ao) {
   if (ao) prontos.push(ao);
-  carga ||= Promise.all([...['objetos', 'objetos2'].map((n, k) => abrir(n).then(i => { pranchas[k] = i; })), ...['biblioteca', 'horta', 'ciclofaixa', 'jardim'].map(n => abrir(n).then(i => { quadros[n] = i; }))]).then(() => { for (const k of Object.keys(cache)) delete cache[k]; });
+  carga ||= Promise.all([...['objetos', 'objetos2', 'objetos3'].map((n, k) => abrir(n).then(i => { pranchas[k] = i; })), ...['biblioteca', 'horta', 'ciclofaixa', 'jardim', 'templo', 'cemiterio'].map(n => abrir(n).then(i => { quadros[n] = i; }))]).then(() => { for (const k of Object.keys(cache)) delete cache[k]; });
   return carga.then(() => { for (const f of prontos.splice(0)) f(); });
 }
 export const medidaDe = id => PECAS[id];
@@ -165,11 +189,18 @@ export const LUGARES = {
 };
 LUGARES.refugio = { nome: 'Refúgio', musica: 'refugio', escuro: 0.22, luz: '#ffc97a', decor: [], solto: [], chao: LUGARES.biblioteca.chao, topo: '#1a120c', borda: '#8a5a33',
   parede(q, s) { q.r(0, 0, 24, 36, '#5a3a20'); q.r(0, 0, 24, 2, '#a8713c'); for (let i = 0; i < 4; i++) q.l(3 + i * 6, 0, 5 + i * 6 + (azar(s + i) - 0.5) * 8, 36, 3, i % 2 ? '#7a5230' : '#6b4526'); if (s % 2) { q.b(12, 14, 3, 3, '#ffd76a'); q.b(12, 14, 1.5, 1.5, '#fff6cf'); } q.b(azar(s) * 24, 8, 4, 2, '#4d8f3f'); q.r(0, 35, 24, 1, '#1a100a'); } };
+// `luzes`: peças que iluminam em volta. `fila`: peça que chama outra igual para o lado (dx, dy).
+LUGARES.templo = { nome: 'Templo do Grande Boldo', musica: 'templo', escuro: 0.36, luz: '#ffdf9a', decor: ['candelabro', 'orgao', 'estatua_anjo', 'vaso_boldo', 'altar_boldo', 'candelabro', 'coluna'], solto: ['banco', 'banco', 'candelabro', 'partitura', 'sino'], unicas: ['orgao', 'altar_boldo', 'sino'], fila: { banco: [[0, 62], [0, 124]] }, poeira: true, vitral: true,
+  chao: LUGARES.jardim.chao, parede: LUGARES.biblioteca.parede, topo: '#120e20', borda: '#b98f45' };
+LUGARES.cemiterio = { nome: 'Cemitério dos Que Já Vão', musica: 'cemiterio', escuro: 0.56, luz: '#b8d4ff', decor: ['lapide', 'cripta', 'arvore_seca', 'grade', 'velas_chao', 'caixao', 'lapide2'], solto: ['lapide', 'lapide2', 'lapide3', 'cova', 'abobora', 'arvore_seca'], unicas: ['cripta', 'caixao'], fila: { lapide: [[72, 0, 'lapide2'], [-72, 0, 'lapide3']], lapide2: [[72, 0, 'lapide'], [0, 84, 'lapide']], lapide3: [[-76, 0, 'lapide']] }, nevoa: true,
+  chao: LUGARES.jardim.chao, parede: LUGARES.jardim.parede, topo: '#0d1016', borda: '#5a596a' };
+const CLAREIA = { lanterna: [150, 40], cogumelo_azul: [110, 40], candelabro: [165, 70], altar_boldo: [170, 60], velas_chao: [130, 24], abobora: [135, 24] };
+export const luzDe = id => CLAREIA[id];
 export function ladrilho(lugar, tipo, s) { const k = `${lugar}_${tipo}_${s}`; if (cache[k]) return cache[k]; const a = novo(24, tipo === 'parede' ? 36 : 24); LUGARES[lugar][tipo](caneta(a.getContext('2d')), s); return cache[k] = a; }
 
 // Chão e parede desenhados: cada quadro tem 1024 e quatro partes de 512 que se repetem sem emenda (chão, caminho, parede, topo).
 // `lado`: quantos ladrilhos o desenho ocupa. `alto`: de onde sai a faixa da parede.
-const QUADRO = { biblioteca: { img: 'biblioteca', lado: 6, parede: 4, alto: 0 }, horta: { img: 'horta', lado: 6, parede: 4, alto: 150 }, ciclofaixa: { img: 'ciclofaixa', lado: 6, parede: 3, alto: 128, faixa: true }, jardim: { img: 'jardim', lado: 5, parede: 4, alto: 60 }, refugio: { img: 'biblioteca', lado: 6, parede: 4, alto: 0 } };
+const QUADRO = { biblioteca: { img: 'biblioteca', lado: 6, parede: 4, alto: 0 }, horta: { img: 'horta', lado: 6, parede: 4, alto: 150 }, ciclofaixa: { img: 'ciclofaixa', lado: 6, parede: 3, alto: 128, faixa: true }, jardim: { img: 'jardim', lado: 5, parede: 4, alto: 60 }, templo: { img: 'templo', lado: 6, parede: 4, alto: 0 }, cemiterio: { img: 'cemiterio', lado: 6, parede: 4, alto: 0 }, refugio: { img: 'biblioteca', lado: 6, parede: 4, alto: 0 } };
 const resto = (a, b) => ((a % b) + b) % b;
 // Devolve [imagem, x, y, largura, altura] do pedaço que cobre o ladrilho (u, v); null enquanto a imagem não chegou.
 export function pedaco(lugar, tipo, u, v, deitado = false) {

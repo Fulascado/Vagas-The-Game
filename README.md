@@ -24,6 +24,15 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 | Quero mudar... | Arquivo |
 |---|---|
 | Golpes, itens, preços, habilidades, adversários, lojas, missões | `js/dados.js` |
+| Fechaduras: dificuldade, falas e desenho | `js/fechadura.js` (`FECHADURAS`, `MAOS`, `FALAS`) |
+| O que está trancado na torre e o que tem nas salas | `js/trancas.js` |
+| Prêmio com escolha da torre: o que aparece, chances e textos | `js/premios.js` (`OUTROS`, `GOSTO`, `ABRE`) |
+| Desenho dos itens da torre | `ferramentas/arte/itens.js` (abra `itens.html` num servidor local); a ordem fica em `js/itens_torre.js` |
+| Chão, paredes e objetos do templo e do cemitério | `ferramentas/arte/quadros.py` e `ferramentas/arte/objetos3.js` |
+| Quais lugares a torre sorteia | `temaDo` e `sortearLugares` em `js/masmorra_mapa.js`, `LUGARES` em `js/masmorra_arte.js` |
+| Compor ou refazer as músicas próprias | `ferramentas/musicas/faixas.py` |
+| Desenho dos ingredientes | `js/ingredientes.js` |
+| Desenho dos pratos | `js/comida_arte.js` (21 primeiros) e `js/pratos_arte.js` (os outros 57) |
 | Caminhos (builds), golpes que eles liberam e prateleiras da torre | `js/builds.js` |
 | Golpes especiais dos chefes, estados e dificuldade | `js/especiais.js` |
 | Falas, escolhas e cenas de um capítulo | `data/cap1.json` a `data/cap7.json` |
@@ -41,7 +50,7 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 
 **Trocou ou criou arte?** Rode `python3 ferramentas/gerar_leve.py`. Ele refaz `assets/leve`, as versões que o celular baixa (26 MB em vez de 166 MB).
 
-**Vai publicar?** Suba o número de `?v=44` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
+**Vai publicar?** Suba o número de `?v=49` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
 
 Roteiro, mapas, personagens, falas, cutscenes e paletas ficam nos arquivos de `data/`. Os sprites do mapa são recortados automaticamente de `assets/personagens.png`; os retratos vêm de `assets/expressoes.png`. O áudio chiptune e os efeitos são sintetizados pela Web Audio API. Para conferir o recorte transparente dos sprites, abra `http://localhost:8000/?debug=sprites`; `?debug=1` mostra colisões (vermelho, com o nome do objeto), piso (azul), porta (amarelo), pés dos personagens (rosa) e áreas de interação (verde). Com `?direto=1` o jogo pula a capa, a claquete e a espera do resumo; `?cenas=todas` libera a galeria de cutscenes inteira.
 
@@ -221,6 +230,55 @@ Cada cena de `data/cinema.json` tem `titulo`, `capitulo`, `icone`, `musica`, `fi
 ## Novo capítulo
 
 Crie `data/cap8.json` e acrescente o 8 em `CAPITULOS`, em `js/main.js`, e em `FOLHAS_CAPITULO`, em `js/sprites.js`. Do 2 em diante, o capítulo herda a cidade: `cap2.json` é a base, `mundo.json` é o comum e cada capítulo seguinte só acrescenta ou troca (NPC ou objeto com o mesmo `id` é atualizado). Veja `cap3.json`: `abertura`, `fimFlag`, `conclusao` e `cenas`.
+
+## Versão 49
+
+- **Andar de templo:** vitral que joga luz colorida no chão, órgão, altar do Grande Boldo, candelabros e um coral de fantasmas ensaiando. A música é um coral próprio.
+- **Andar de cemitério:** cripta, lápides com recado, árvore seca, névoa e caixão com calculadora. A música é uma valsa macabra.
+- Cada um tem bichos com nome e grito próprios, 2 missões, 2 acontecimentos, 2 salas secretas e gente nova: a Maestrina Odete e o Seu Fundo, o coveiro.
+- Na torre, os andares 3 a 5 e 6 e 7 sorteiam entre horta, ciclofaixa, templo e cemitério. Quem ainda não viu um lugar novo tem preferência. Subida que já estava em andamento continua com os andares antigos.
+- **Os 37 itens da torre têm desenho e movimento próprios** no lugar do emoji: o ovo pula da frigideira, o sino balança, a ficha gira. Raro brilha, épico solta faíscas, lendário e relíquia ganham raios. Os itens de saves antigos também mudam.
+- Com “reduzir movimento” ligado no aparelho, os itens ficam parados.
+
+## Versão 48
+
+- **Prêmio com escolha na torre** (`js/premios.js`). Depois de luta forte, guardião, baú que morde e chefe, aparecem três prêmios e a turma leva um. Luta comum continua com prêmio direto.
+- **Um dos três sempre combina com alguém do grupo:** com o caminho (build) da pessoa ou, sem caminho, com o tipo de golpe dela. A carta diz com quem e o que a pessoa usa hoje naquele espaço.
+- O terceiro costuma ser uma ajuda: cura, lanches, ingredientes, garrafa, golpe novo, pacote lacrado ou +2 no dado. A cura aparece mais quando o grupo está mal. Chefe solta três itens, do raro para cima.
+- Dá para pagar folhas e ver outros três, uma vez por prêmio, ou recusar tudo e levar folhas. A escolha fica no save.
+- **Sete músicas novas:** casa, clínica, bar country, Centro, topo da torre, Feira do Rolo e Acampamento. Antes esses lugares repetiam a música de outro.
+- **A música do lugar continua de onde parou** depois de uma luta. Na torre, ela segue tocando quando o andar seguinte tem o mesmo tema.
+
+## Versão 47
+
+- **Fechaduras.** Minigame novo, no estilo Skyrim: um grampo procura o ponto certo e o canivete gira o tambor. Perto do ponto ele gira mais; forçar no lugar errado gasta e quebra o grampo. São três desenhos: cadeado, porta e tetra (`js/fechadura.js`).
+- **Pradoca é o especialista.** Com ele no grupo são 5 grampos em vez de 3, a área certa é maior e ele sente um clique ao passar devagar pelo ponto. Cada fechadura aberta treina a mão dele, em 5 níveis (`MAOS`).
+- **Baús e salas trancadas nos andares da torre** (`js/trancas.js`). Cinco salas novas atrás da porta: Achados e Perdidos, Camarim, Despensa, Adega e Sala das Chaves. Errar nunca fecha o caminho: dá para abrir na força, com prêmio pior.
+- **Treino** nas gavetas da estante da biblioteca, sem risco.
+
+## Versão 46 — mais ingredientes, com desenho mais detalhado
+
+- **Ingredientes redesenhados** (`js/ingredientes.js`): os 12 antigos e 10 novos, cada um inteiro e já cortado, com volume, textura, rosto e humor próprios. Eles são pintados em pixel mais fino que o cenário (`Cozinha.fino`), e a folha de cada um fica guardada no tamanho da tela.
+- **Seis ingredientes comuns novos:** Batata Desconfiada, Cebola Dramática, Linguiça de Corda, Tilápia Encadernada, Queijo Rancoroso e Ovo de Gárgula. Cada família de bicho agora deixa cair um de dois ingredientes (`TAMBEM_CAI`, em `js/masmorra_falas.js`).
+- **Quatro raros novos:** Massa Folheada (Livro Mordedor), Milho do Espantalho, Asinha de Morcego e Ossobuco Fitness (esqueleto).
+- **57 receitas novas**, 78 no total, cada uma com desenho próprio (`js/pratos_arte.js`), efeito, lado ruim, jeito de fazer e cerveja.
+- **Mais faca:** 6 dos 12 ingredientes comuns são cortados na tábua. Cortar cebola faz a turma chorar.
+- **Bancada:** a grade se ajusta à quantidade de ingredientes e à tela. Depois do primeiro ingrediente, cada caixa mostra se a combinação é nova ou quantas estrelas ela já tem.
+- **Gostos:** cada pessoa ama dois ingredientes e tem falas próprias para eles. O segundo ingrediente da família também alimenta os caminhos.
+- **Confraria:** novo degrau com 40 receitas, que rende um ingrediente a mais por luta.
+
+## Versão 45
+
+A comida e a cerveja viraram o coração da torre. Regras em `js/comida.js`, desenhos em `js/comida_arte.js`, cozinha em `js/cozinha.js`, mesa, taverna e caderno em `js/banquete.js`.
+
+- **Fome e sede**: dois medidores no canto da tela, só na torre explorada a pé (a subida rápida não tem). Lutar e subir esvazia a barriga; lutas longas dão sede. Com fome ou sede a turma bate e desvia pior. Comer resolve a barriga. A sede só passa na taverna.
+- **Quatro jeitos de cozinhar**: panela, grelha (virar cada pedaço no ponto, dos dois lados), frigideira (aparar a comida no ar, com direito a flambar) e gelado. Também dá para cozinhar na cozinha de um andar.
+- **Ingredientes raros** (`RAROS`): seis, soltos por tomates, cogumelos, slimes, mímicos, minotauro e dragão. Entram como tempero.
+- **Cartão da receita**: nível do prato, o que ajuda, o que atrapalha, quem gosta, qual build ele alimenta e qual cerveja combina. Cada estrela conta para o nível (`DEGRAUS`, até o 5). A cerveja certa rende 25% a mais.
+- **A janta**: a turma come junta, comenta, dá nota e tira uma foto, que fica no caderno.
+- **Taverna**: rodada de chope com cinco cervejas no Boteco da Raiz e na Feira do Rolo. Tirar o chope e brindar são na hora certa. Garrafas para viagem acompanham a janta.
+- **Caderno da Confraria**: receitas, fotos e gostos de cada um. Com 7, 14 e 21 receitas a turma ganha uma vantagem fixa.
+- O prato feito logo antes de um refúgio agora atravessa o refúgio. Saves antigos continuam valendo.
 
 ## Versão 44
 

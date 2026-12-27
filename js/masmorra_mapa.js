@@ -1,8 +1,9 @@
 // O sorteio do mapa de cada andar explorável. Aqui só tem forma: salas, corredores, móveis e onde cada coisa fica.
 // O que acontece quando alguém mexe nas coisas está em masmorra.js. Mesma semente, mesmo mapa.
-import { bairro } from './ruas.js?v=44';
-import { semear, sorteador } from './gerador.js?v=44';
-import { medidaDe, ladrilho, pedaco, LUGARES } from './masmorra_arte.js?v=44';
+import { salaDoAndar, trancaDaSala, trancaDoBau } from './trancas.js?v=49';
+import { bairro } from './ruas.js?v=49';
+import { semear, sorteador } from './gerador.js?v=49';
+import { medidaDe, ladrilho, luzDe, pedaco, LUGARES } from './masmorra_arte.js?v=49';
 
 export const T = 48; // lado do ladrilho, em pixels do mundo
 const CW = 15, CH = 11, COL = 4, LIN = 3, TOPO = 6, G = 24;
@@ -11,9 +12,21 @@ const NOMES = {
   biblioteca: ['Corredor dos Atrasados', 'Ala dos Livros Famintos', 'Seção Que Não Existe', 'Sala de Leitura em Pé', 'Arquivo do Cochilo', 'Prateleira Sem Fim'],
   horta: ['Canteiro dos Tomates Ofendidos', 'Estufa do Bafo Quente', 'Horta da Vizinha de Cima', 'Pomar que Escuta', 'Terraço da Minhoca', 'Composteira Imperial'],
   ciclofaixa: ['Ciclovia para Lugar Nenhum', 'Bicicletário dos Perdidos', 'Rotatória Eterna', 'Oficina do Pedal Frouxo', 'Faixa Exclusiva de Fantasma', 'Descida que Sobe'],
-  jardim: ['Bosque do Pigarro', 'Praça da Neblina Doce', 'Jardim das Estátuas Cansadas', 'Alameda do Último Trago', 'Quintal da Lua', 'Canteiro do Rei']
+  jardim: ['Bosque do Pigarro', 'Praça da Neblina Doce', 'Jardim das Estátuas Cansadas', 'Alameda do Último Trago', 'Quintal da Lua', 'Canteiro do Rei'],
+  templo: ['Nave do Grande Boldo', 'Capela do Cochilo', 'Coro dos Desafinados', 'Sacristia do Lanche', 'Corredor da Penitência Leve', 'Claustro do Silêncio Falado'],
+  cemiterio: ['Quadra dos Apressados', 'Alameda do Já Vai Tarde', 'Jazigo da Soneca', 'Rua dos Vizinhos Quietos', 'Morada do Último Boleto', 'Setor dos Que Só Foram Ver']
 };
-export const temaDo = (andar, semente) => TEMAS[andar - 1] || sorteador(semear(semente, 'tema', andar)).um(Object.keys(NOMES));
+// Cada subida sorteia dois lugares para os andares 3 a 5 e 6 a 7 (run.lugares). Subida começada antes da v49 não tem isso e segue com os de sempre.
+const ANTIGOS = ['biblioteca', 'horta', 'ciclofaixa', 'jardim'];
+export function temaDo(andar, semente, lugares = null) {
+  if (!lugares) return TEMAS[andar - 1] || sorteador(semear(semente, 'tema', andar)).um(ANTIGOS);
+  if (andar <= 2) return 'biblioteca'; if (andar <= 5) return lugares[0]; if (andar <= 7) return lugares[1]; if (andar <= 10) return 'jardim';
+  return sorteador(semear(semente, 'temaAlto', Math.floor((andar - 11) / 2))).um(Object.keys(NOMES)); // do 11 em diante, o lugar troca de dois em dois
+}
+// Lugar que a turma ainda não conhece passa na frente.
+export function sortearLugares(r, vistos = {}) {
+  const escolhe = l => { const novos = l.filter(x => !ANTIGOS.includes(x) && !vistos[x]); return r.um(novos.length ? novos : l); }, a = escolhe(['horta', 'cemiterio', 'templo']); return [a, escolhe(['ciclofaixa', 'cemiterio', 'templo'].filter(x => x !== a))];
+}
 
 // ---- a planta: uma grade de ladrilhos. 0 = parede, 1 = chão, 2 = passagem secreta (parece parede até abrirem) ----
 class Planta {
@@ -40,6 +53,8 @@ class Montagem {
   }
   comecarEm(x, y) { this.inicio = [Math.floor(x / G), Math.floor(y / G)]; this.livres = this.alcance(); }
   // Põe a peça. Se ela isolar qualquer pedaço do andar, tira de novo.
+  // Peça larga encostada na escada some atrás do cipó.
+  tapaEscada(id, x, y) { const e = this.escada; return !!e && Math.abs(x - e[0]) < medidaDe(id)[0] / 2 + 92 && Math.abs(y - e[1]) < 90; }
   peca(id, x, y, extra = {}) {
     const [l, a, cl, ca] = medidaDe(id), o = { id: `m_${id}`, pinta: id, x, y, l, a, nome: '', base: y, alpha: 1, ...extra }, novos = [];
     if (cl && !extra.semCorpo) {
@@ -58,14 +73,24 @@ class Montagem {
   // Um trecho encostado na parede de cima da sala, com `larg` ladrilhos de largura.
   naParede(s, larg = 1, folga = 60) { const l = []; for (let x = s.x0; x + larg - 1 <= s.x1; x++) { let ok = true; for (let i = 0; i < larg && ok; i++) for (let k = 1; k <= 2; k++) if (this.p.em(x + i, s.y0 - k) || this.p.em(x + i, s.y0) !== 1) ok = false; const px = (x + larg / 2) * T; if (ok && this.longe(px, s.y0 * T + 18, folga)) l.push(px); } return l.length ? [this.r.um(l), s.y0 * T + 18] : null; }
   luz(x, y, raio, cor) { this.luzes.push([x, y, raio, cor]); }
+  acender(id, x, y, desce = 0) { const l = luzDe(id); if (l && (desce === 0 || id !== 'cogumelo_azul')) this.luz(x, y + desce - l[1], l[0]); }
+  // Fileira de bancos ou de lápides, só onde sobra chão.
+  enfileirar(L, id, x, y) {
+    for (const [dx, dy, outra = id] of L.fila?.[id] || []) { const X = x + dx, Y = y + dy, meia = medidaDe(outra)[0] / 2, chao = [[-meia, 0], [meia, 0], [-meia, -30], [meia, -30], [0, 24]].every(([a, b]) => this.p.em(Math.floor((X + a) / T), Math.floor((Y + b) / T)) === 1); if (chao && this.m.objetos.every(o => Math.abs(o.x - X) > (o.l + meia * 2) / 2 - 6 || Math.abs(o.y - Y) > 46) && this.reservas.every(([a, b]) => (a === x && b === y) || Math.hypot(a - X, b - Y) > 62)) this.peca(outra, X, Y); }
+  }
   enfeitar(s, n) {
     const L = LUGARES[this.tema]; if (!L.decor.length) return;
-    let lamp = 0; const sorteia = l => { let id = this.r.um(l); if (id === 'lanterna' && lamp++) id = this.r.um(l.filter(x => x !== 'lanterna')); return id; };
-    for (let i = 0; i < n; i++) { const id = sorteia(L.decor), larg = Math.ceil(medidaDe(id)[0] / T), q = this.naParede(s, Math.min(3, larg), medidaDe(id)[0] * 0.62); if (q && this.peca(id, q[0], q[1] + (id === 'lanterna' ? 14 : 8)) && id === 'lanterna') this.luz(q[0], q[1] - 40, 150); }
-    for (let i = 0; i < 4; i++) { const id = sorteia(i < 2 ? L.solto : [...L.solto, ...L.decor.filter(x => !/estante|canteiro/.test(x))]), q = this.ponto(s, 92, true); if (!q) continue; if (this.peca(id, ...q)) { if (id === 'lanterna') this.luz(q[0], q[1] - 40, 150); if (id === 'cogumelo_azul') this.luz(q[0], q[1] - 40, 110); } }
+    let lamp = 0; const postos = new Set(), cabe = (id, x) => !L.unicas || (!this.tapaEscada(id, ...x) && this.p.em(Math.floor((x[0] - medidaDe(id)[0] / 2) / T), Math.floor(x[1] / T)) === 1 && this.p.em(Math.floor((x[0] + medidaDe(id)[0] / 2) / T), Math.floor(x[1] / T)) === 1), sorteia = l => { let id = this.r.um(l); if (L.unicas) { const ja = this.unicas ||= {}; for (let i = 0; i < 6 && ((L.unicas.includes(id) && ja[id]) || (id === 'candelabro' && lamp >= 2)); i++) id = this.r.um(l); if (L.unicas.includes(id)) ja[id] = 1; if (id === 'candelabro') lamp++; if (postos.has(id) && !/candelabro|lapide|velas|banco/.test(id)) id = this.r.um(l); postos.add(id); } if (id === 'lanterna' && lamp++) id = this.r.um(l.filter(x => x !== 'lanterna')); return id; };
+    for (let i = 0; i < n; i++) { const id = sorteia(L.decor), larg = Math.ceil(medidaDe(id)[0] / T), q = this.naParede(s, Math.min(3, larg), medidaDe(id)[0] * 0.62); if (q && this.peca(id, q[0], q[1] + (id === 'lanterna' ? 14 : 8)) ) this.acender(id, q[0], q[1], id === 'lanterna' ? 0 : 8); }
+    for (let i = 0; i < 4; i++) { const id = sorteia(i < 2 ? L.solto : [...L.solto, ...L.decor.filter(x => !/estante|canteiro|orgao|cripta|altar/.test(x))]), q = this.ponto(s, 92, true); if (!q || !cabe(id, q)) continue; if (this.peca(id, ...q)) { this.acender(id, ...q); this.enfileirar(L, id, ...q); } }
   }
 }
 
+// A luz colorida que entra pelos vitrais do templo e deita no chão. O vitral fica nos ladrilhos ímpares da parede.
+function facho(c, p, u, v) {
+  if (!(u & 1)) return; const n = p.em(u, v - 1) !== 1 ? 0 : p.em(u, v - 2) !== 1 ? 1 : -1; if (n < 0) return;
+  const X = u * T, Y = v * T; c.save(); c.beginPath(); c.rect(X, Y, T, T); c.clip(); ['#ff7a6a', '#ffd06a', '#7ee29a', '#6ab8ff', '#c08aff'].forEach((cor, i) => { for (let k = 0; k < 4; k++) { const y = n * T + k * 12; c.globalAlpha = 0.2 * (1 - y / 100); c.fillStyle = cor; c.fillRect(X + 8 + i * 6.4 + y * 0.06, Y + k * 12, 6.4, 12); } }); c.restore();
+}
 // Pinta um pedaço do chão. Quem guarda a imagem pronta é ruas.js.
 function pintor(p, tema) {
   const L = LUGARES[tema], s = (x, y) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453, f = v - Math.floor(v); return f < 0.52 ? 0 : f < 0.9 ? 1 : f < 0.95 ? 2 : 3; };
@@ -81,6 +106,7 @@ function pintor(p, tema) {
       const chao = p.em(u, v) === 1, X = u * T, Y = v * T;
       if (chao) { // sombra no pé da parede e nas laterais
         if (p.em(u, v - 1) !== 1) for (let i = 0; i < 4; i++) { c.fillStyle = '#05081430'; c.fillRect(X, Y, T, 6 + i * 6); }
+        if (L.vitral) facho(c, p, u, v);
         if (p.em(u - 1, v) !== 1) { c.fillStyle = '#05081438'; c.fillRect(X, Y, 8, T); c.fillRect(X, Y, 4, T); } if (p.em(u + 1, v) !== 1) { c.fillStyle = '#05081438'; c.fillRect(X + T - 8, Y, 8, T); c.fillRect(X + T - 4, Y, 4, T); }
         continue;
       }
@@ -102,8 +128,8 @@ export function sortearMapa(semente, andar, volta, ajustes) {
   for (let t = 0; t < 40; t++) { const r = tentar(semear(semente, 'mapa', andar, volta, t), andar, semente, ajustes); if (r) return r; }
   throw new Error(`andar ${andar} sem mapa`);
 }
-function tentar(chave, andar, semente, { portas, chefe, dono, noite, missao }) {
-  const r = sorteador(chave), tema = temaDo(andar, semente), p = new Planta(COL * CW + 2, LIN * CH + TOPO + 2), cels = new Set(Array.from({ length: COL * LIN }, (_, i) => i));
+function tentar(chave, andar, semente, { portas, chefe, dono, noite, missao, lugares }) {
+  const r = sorteador(chave), tema = temaDo(andar, semente, lugares), p = new Planta(COL * CW + 2, LIN * CH + TOPO + 2), cels = new Set(Array.from({ length: COL * LIN }, (_, i) => i));
   const vizinhos = c => [c % COL ? c - 1 : -1, c % COL < COL - 1 ? c + 1 : -1, c - COL, c + COL].filter(x => cels.has(x));
   const inteiro = () => { const v = new Set(), f = [[...cels][0]]; while (f.length) { const c = f.pop(); if (v.has(c)) continue; v.add(c); f.push(...vizinhos(c)); } return v.size === cels.size; };
   for (let tira = r.entre(2, 3), i = 0; tira && i < 20; i++) { const c = r.um([...cels]); cels.delete(c); if (inteiro()) tira--; else cels.add(c); }
@@ -129,7 +155,7 @@ function tentar(chave, andar, semente, { portas, chefe, dono, noite, missao }) {
   if (fim === null || D[fim] < 3 || D[fim] < Math.max(...Object.values(D)) - 1) return null;
   const { m } = M, prop = (id, tipo, label, x, y, extra = {}) => { const o = { id, tipo, label, ...M.pos(x, y + (extra.dy || 0)), interactable: true, alcance: 74, altura: 64, ...extra }; m.props.push(o); return o; };
   const gente = (id, x, y, extra = {}) => m.npcs.push({ id, ...M.pos(x, y), interactable: true, label: 'Falar', ...extra });
-  M.peca('portao', lugarEscada[0], lugarEscada[1] - 6, { id: 'escada', semCorpo: true }); prop('escada', 'escada', 'Subir', lugarEscada[0], lugarEscada[1], { guia: 'lugar', sobre: '🪜 Próximo andar', dy: 24, alcance: 84, altura: 120 }); M.luz(lugarEscada[0], lugarEscada[1] - 30, 190, '#9dffb0'); M.reservas.push([lugarEscada[0], lugarEscada[1] + 40]);
+  M.escada = lugarEscada; M.peca('portao', lugarEscada[0], lugarEscada[1] - 6, { id: 'escada', semCorpo: true }); prop('escada', 'escada', 'Subir', lugarEscada[0], lugarEscada[1], { guia: 'lugar', sobre: '🪜 Próximo andar', dy: 24, alcance: 84, altura: 120 }); M.luz(lugarEscada[0], lugarEscada[1] - 30, 190, '#9dffb0'); M.reservas.push([lugarEscada[0], lugarEscada[1] + 40]);
   const semSaida = [...cels].filter(c => c !== ini && c !== fim).sort((a, b) => salas[a].liga.length - salas[b].liga.length || D[b] - D[a]), tesouro = semSaida[0], resto = r.varios(semSaida.slice(1), 12), prox = () => { const c = resto.shift(); resto.push(c); return salas[c]; };
   const mobs = [], mob = (s, x, y, tipo, porta, extra = {}) => mobs.push({ id: `mob_${mobs.length}`, x, y, sala: s.c, tipo, porta: { ...porta, tipo }, ...extra });
   mob(salas[fim], lugarEscada[0], lugarEscada[1] + 92, chefe ? 'chefe' : 'guardiao', portas[2][0], { parado: true }); M.reservas.push([lugarEscada[0], lugarEscada[1] + 92]);
@@ -154,11 +180,27 @@ function tentar(chave, andar, semente, { portas, chefe, dono, noite, missao }) {
     m.segredo = { x: x * T + 24, y: y * T + 12, fundo: [x * T + 24, (y - 4) * T + 40] }; M.reservas.push([m.segredo.x, m.segredo.y + 14]);
     prop('segredo', 'segredo', 'Tem um vento aqui', m.segredo.x, m.segredo.y, { sobre: '❔ A parede está meio torta', dy: 18, escondido: true, alcance: 46, altura: 70 });
   }
+  // Peça grande, uma por andar: entra antes, senão não sobra parede.
+  for (const id of LUGARES[tema].unicas || []) for (const s of r.varios(Object.values(salas), 12)) { const [l, , , ca] = medidaDe(id), solta = LUGARES[tema].solto.includes(id), q = solta ? M.ponto(s, 96, true) : M.naParede(s, Math.min(3, Math.ceil(l / T)), l * 0.6); if (q && !M.tapaEscada(id, ...q) && M.peca(id, q[0], q[1] + (solta ? 0 : ca - 14))) { (M.unicas ||= {})[id] = 1; M.acender(id, ...q); break; } }
   for (const s of Object.values(salas)) M.enfeitar(s, r.entre(3, 5));
   // Última conferência: dá para chegar em tudo e nenhum bicho nasceu dentro da parede. Senão, sorteia outra planta.
   M.alcance(); const chega = (x, y, d) => { for (let v = 0; v < M.ny; v++) for (let u = 0; u < M.nx; u++) if (M.visto[v * M.nx + u] && Math.hypot(u * G + 12 - x, v * G - 2 - y) < d) return true; return false; };
   if ([...m.props, ...m.npcs].some(o => o.id !== 'segredo' && !chega(o.x * M.w, o.y * M.h, (o.alcance || 78) - 14)) || (m.evento && !chega(m.evento.x, m.evento.y, 60)) || mobs.some(b => !chega(b.x, b.y, 26))) return null;
+  trancar(M, r => chega(...r, 62), salas, chave, andar);
   const rr = sorteador(semear(chave, 'nome')); fechar(M, tema, [S0.cx * T + 24, S0.cy * T + 24]); Object.assign(m, { salas: Object.values(salas), mobs, nomeDoAndar: rr.um(NOMES[tema]), inicioSala: ini }); return m;
+}
+
+// Trancas: um cadeado no baú e uma sala atrás de uma porta, onde couber. Sorteio à parte e por último: a planta de um andar já começado continua a mesma.
+function trancar(M, chega, salas, chave, andar) {
+  const { m, p } = M, r = sorteador(semear(chave, 'trancas')), bau = m.props.find(o => o.id === 'bau'), tipo = trancaDoBau(chave, andar); if (bau && tipo) Object.assign(bau, { tranca: tipo, sobre: '🔒 Tem cadeado. Alguns baús mordem' });
+  const cheio = (x0, x1, y0, y1) => { if (y0 < 1 || x0 < 1 || x1 >= p.W - 1) return false; for (let v = y0; v <= y1; v++) for (let u = x0; u <= x1; u++) if (p.em(u, v)) return false; return true; };
+  for (const [meia, fundo] of [[2, 3], [1, 2]]) for (const s of r.varios(Object.values(salas), 12)) for (const x of r.varios(Array.from({ length: Math.max(0, s.x1 - s.x0 - 1) }, (_, i) => s.x0 + 1 + i), 12)) {
+    const X = x * T + 24, Y = s.y0 * T, alto = s.y0 - 2 - fundo; if (p.em(x, s.y0) !== 1 || !cheio(x - meia - 1, x + meia + 1, alto - 2, s.y0 - 1)) continue;
+    if (m.objetos.some(o => o.y > Y - 60 && o.y - o.a < Y + 20 && Math.abs(o.x - X) < o.l / 2 + 36) || !chega([X, Y + 16])) continue;
+    for (let u = x - meia; u <= x + meia; u++) for (let v = alto; v < alto + fundo; v++) p.por(u, v, 3); p.por(x, s.y0 - 2, 3); p.por(x, s.y0 - 1, 3);
+    m.sala = { x: X, y: Y, meia, fundo: [X, alto * T + 18], qual: salaDoAndar(chave) }; m.objetos.push({ id: 'sala', pinta: 'porta_sala', x: X, y: Y + 1, l: 62, a: 88, nome: '', base: Y + 1, alpha: 1 }); M.luz(X, Y - 30, 110);
+    m.props.push({ id: 'sala', tipo: 'trancada', label: 'Mexer na fechadura', ...M.pos(X, Y + 18), interactable: true, alcance: 66, altura: 92, guia: 'lugar', sobre: '🔒 Trancada', tranca: trancaDaSala(chave, andar) }); return;
+  }
 }
 
 // ---- refúgio: um salão só, feito à mão ----

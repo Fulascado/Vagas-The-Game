@@ -10,12 +10,21 @@ const titulo = { arquivo: 'titulo.mp3', entrada: 5.20955, volta: 40.0, ganho: 0.
 const oz = { arquivo: 'luta_oz.mp3', entrada: 7.86857, volta: 32.72728, ganho: 0.5, reserva: 'batalha' };
 const casarao = { arquivo: 'luta_casarao.mp3', entrada: 6.39925, volta: 20.21054, ganho: 0.5, reserva: 'batalha' };
 const hotline = { arquivo: 'luta_hotline.mp3', entrada: 15.57556, volta: 24.54544, ganho: 0.5, reserva: 'batalha' };
-// As sete da masmorra foram compostas em código (ferramentas/musicas/). Para trocar por uma gravada, ponha o arquivo e a `volta` novos aqui.
+// Estas e as da v48 (casa, clinica, country, feira, acampamento, topo, templo, cemiterio, centro) foram compostas em código (ferramentas/musicas/). Para trocar por uma gravada, ponha o arquivo e a `volta` novos aqui.
 const biblioteca = { arquivo: 'biblioteca.mp3', volta: 41.73914, ganho: 0.55, reserva: 'memoria' };
 const horta = { arquivo: 'horta.mp3', volta: 36.22642, ganho: 0.48, reserva: 'country' };
 const jardim = { arquivo: 'jardim.mp3', volta: 41.14286, ganho: 0.6, reserva: 'memoria' };
 const refugio = { arquivo: 'refugio.mp3', volta: 45.71429, ganho: 0.58, reserva: 'bar_oz' };
 const chefe = { arquivo: 'luta_chefe.mp3', volta: 41.73914, ganho: 0.46, reserva: 'boss' };
+const casa = { arquivo: 'casa.mp3', volta: 40.85107, ganho: 0.52, reserva: 'bar_oz' };
+const clinica = { arquivo: 'clinica.mp3', volta: 35.55556, ganho: 0.54, reserva: 'memoria' };
+const country = { arquivo: 'country.mp3', volta: 30.96773, ganho: 0.44 };
+const feira = { arquivo: 'feira.mp3', volta: 38.4, ganho: 0.52, reserva: 'galeria' };
+const acampamento = { arquivo: 'acampamento.mp3', volta: 36.92308, ganho: 0.58, reserva: 'memoria' };
+const topo = { arquivo: 'topo.mp3', volta: 40.0, ganho: 0.54, reserva: 'boss' };
+const templo = { arquivo: 'templo.mp3', volta: 55.65218, ganho: 0.6, reserva: 'memoria' };
+const cemiterio = { arquivo: 'cemiterio.mp3', volta: 45.71429, ganho: 0.54, reserva: 'memoria' };
+const centro = { arquivo: 'centro.mp3', volta: 37.64705, ganho: 0.46, reserva: 'batalha' };
 export const MUSICAS = {
   titulo, cidade, calcadao, augusta: calcadao,
   avenida_arena: rua, luta_rua: rua, arena: { ...rua, abafada: 750, ganho: 0.62 },
@@ -25,10 +34,9 @@ export const MUSICAS = {
   luta_oz: oz, bar_oz: { ...oz, abafada: 900, ganho: 0.5 },
   luta_casarao: casarao, casarao: { ...casarao, abafada: 620, ganho: 0.62 },
   luta_hotline: hotline, hotline: { ...hotline, abafada: 1100, ganho: 0.52 }, galeria: { ...hotline, abafada: 480, ganho: 0.6 },
-  centro: cidade, laje: { ...titulo, abafada: 1600, ganho: 0.44 },
-  // Casa, clínica, bar country e chefes ganham as novas também.
-  casa: refugio, clinica: biblioteca, country: horta, boss: chefe,
-  biblioteca, horta, jardim, refugio,
+  centro, laje: { ...titulo, abafada: 1600, ganho: 0.44 },
+  casa, clinica, country, boss: chefe,
+  biblioteca, horta, jardim, refugio, feira, acampamento, topo, templo, cemiterio,
   ciclofaixa: { arquivo: 'ciclofaixa.mp3', volta: 33.10345, ganho: 0.48, reserva: 'galeria' },
   luta_torre: { arquivo: 'luta_torre.mp3', volta: 38.4, ganho: 0.46, reserva: 'batalha' }
 };

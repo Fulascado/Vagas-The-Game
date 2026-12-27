@@ -1,6 +1,6 @@
 // Executor de eventos roteirizados em JSON, sem cenas codificadas no motor.
-import { conhecer } from './nomes.js?v=44';
-import { ITENS, MEMBROS, MAX_GRUPO } from './dados.js?v=44';
+import { conhecer } from './nomes.js?v=49';
+import { ITENS, MEMBROS, MAX_GRUPO } from './dados.js?v=49';
 
 const SONS = { gole_cafe: 'goleCafe', campainha: 'campainha', nargas: 'nargas', miado: 'miado', chave: 'chaveBanheiro', descarga: 'descarga', latido: 'latido', telefone: 'telefone', moeda: 'moeda', equipar: 'tocarSomEquipar', motor: 'motor', vitoria: 'vitoriaBatalha', violao: 'violao', pum: 'pum', mugido: 'mugido', corneta: 'corneta' };
 

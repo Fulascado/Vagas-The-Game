@@ -1,6 +1,6 @@
 // Minigames dos capítulos 5 e 6: Máquina de Cantadas, Canivete no Cofre, Duelo de DJ e Antena.
-import { ehToque } from './telas.js?v=44';
-import { Base, DIR, CONFIRMA, limita, arred } from './minigames.js?v=44';
+import { ehToque } from './telas.js?v=49';
+import { Base, DIR, CONFIRMA, limita, arred } from './minigames.js?v=49';
 
 const sortear = l => l[Math.floor(Math.random() * l.length)];
 const MONO = "'DM Mono', monospace";

@@ -1,19 +1,20 @@
 // Telas da torre. Cada função devolve uma promessa com a escolha do jogador. As regras ficam em torre.js.
-import { ITENS, MEMBROS, ESPACOS, TIPOS, GOLPES } from './dados.js?v=44';
-import { esc, efeitosTexto, iconeItem, ehToque } from './telas.js?v=44';
-import { RARIDADES, MODIFICADORES, FAMILIAS, PORTAS, REGRAS_ANDAR, LIVROS, LACRES, SALAS, NOITE, REGRAS_NOITE, ehChefe } from './gerador.js?v=44';
-import { RELIQUIAS, GOLPES_UNICOS } from './provas.js?v=44';
-import { SKINS } from './skins.js?v=44';
-import { CAMINHOS, PRATELEIRAS, PARA_PODER, prateleiraDe, contarPrateleira, poderesDe } from './builds.js?v=44';
+import { ITENS, MEMBROS, ESPACOS, TIPOS, GOLPES } from './dados.js?v=49';
+import { esc, efeitosTexto, iconeItem, ehToque } from './telas.js?v=49';
+import { iconeTorre, carregarItensTorre } from './itens_torre.js?v=49';
+import { RARIDADES, MODIFICADORES, FAMILIAS, PORTAS, REGRAS_ANDAR, LIVROS, LACRES, SALAS, NOITE, REGRAS_NOITE, ehChefe } from './gerador.js?v=49';
+import { RELIQUIAS, GOLPES_UNICOS } from './provas.js?v=49';
+import { SKINS } from './skins.js?v=49';
+import { CAMINHOS, PRATELEIRAS, PARA_PODER, prateleiraDe, contarPrateleira, poderesDe } from './builds.js?v=49';
 
 const folhas = n => `<span class="folhas">🍃 ${n}</span>`;
 const cor = it => RARIDADES[it.raro]?.cor || LACRES[it.lacre]?.cor || '#c9d1dc';
 const raro = it => it.raro ? `<i class="raro" style="color:${cor(it)}">${RARIDADES[it.raro].nome}${it.unico ? ' • cresce com o andar' : it.nivel ? ` • andar ${it.nivel}` : ''}</i>` : '';
-const linhaItem = it => `<span class="ic">${it.torre ? it.icone : iconeItem(it.id)}</span><span><b style="color:${cor(it)}">${esc(it.nome)}</b>${raro(it)}<small>${esc(efeitosTexto(it) || it.desc)}</small></span>`;
+const linhaItem = it => `<span class="ic">${iconeItem(it.id)}</span><span><b style="color:${cor(it)}">${esc(it.nome)}</b>${raro(it)}<small>${esc(efeitosTexto(it) || it.desc)}</small></span>`;
 
 // Monta uma tela e espera um clique. `ligar(resolver, redesenhar)` prende os botões.
 function abrir(torre, html, ligar) {
-  const root = torre.jogo.ui.root;
+  carregarItensTorre(); const root = torre.jogo.ui.root;
   document.querySelector('#avisos')?.replaceChildren(); // aviso antigo não fica por cima da tela
   return new Promise(resolve => {
     let feito = false; const fim = v => { if (feito) return; feito = true; resolve(v); };
@@ -89,13 +90,28 @@ export function menuGrupo(torre, aba = 'equip') { const j = torre.jogo; return n
 // ---------------- item achado: vestir na hora ----------------
 export function telaAchado(torre, id) {
   const it = ITENS[id], r = torre.rpg; if (!it) return Promise.resolve();
-  if (it.lacre) return recado(torre, { icone: it.icone, titulo: it.nome, texto: `${it.desc} Só o Cleitovisque sabe abrir: custa ${LACRES[it.lacre].preco} folhas na biblioteca. Se vocês caírem antes, já era.`, botao: 'Levar fechado' });
-  return abrir(torre, () => `<section class="panel resultado torre"><div class="card carta-item" style="--raro:${cor(it)}"><div class="eyebrow">${RARIDADES[it.raro].nome} • ${ESPACOS[it.espaco].toLowerCase()} • andar ${it.nivel}</div><div class="torre-icone">${it.icone}</div><h1>${esc(it.nome)}</h1><p class="efeitos">${efeitosTexto(it).split(' • ').map(e => `<span>${esc(e)}</span>`).join('')}</p><p class="subtitle">${esc(it.desc)}</p>
+  if (it.lacre) return recado(torre, { icone: iconeTorre(it, true), titulo: it.nome, texto: `${it.desc} Só o Cleitovisque sabe abrir: custa ${LACRES[it.lacre].preco} folhas na biblioteca. Se vocês caírem antes, já era.`, botao: 'Levar fechado' });
+  return abrir(torre, () => `<section class="panel resultado torre"><div class="card carta-item" style="--raro:${cor(it)}"><div class="eyebrow">${RARIDADES[it.raro].nome} • ${ESPACOS[it.espaco].toLowerCase()} • andar ${it.nivel}</div><div class="torre-icone">${iconeTorre(it, true)}</div><h1>${esc(it.nome)}</h1><p class="efeitos">${efeitosTexto(it).split(' • ').map(e => `<span>${esc(e)}</span>`).join('')}</p><p class="subtitle">${esc(it.desc)}</p>
     <div class="opcoes">${r.d.ativos.map(m => { const atual = ITENS[r.equipDe(m)[it.espaco]]; return `<button type="button" data-veste="${m}">Vestir: ${esc(MEMBROS[m].nome)}<small>${atual ? `no lugar de ${esc(atual.nome)}: ${esc(efeitosTexto(atual))}` : 'espaço vazio'}</small></button>`; }).join('')}
     <button type="button" class="primary" data-guarda>Levar na mochila</button><button type="button" data-recicla>Reciclar por ${torre.valor(id)} 🍃</button></div></div></section>`,
   (fim, _, $) => {
     $('[data-veste]').forEach(b => { b.onclick = () => { r.equipar(b.dataset.veste, id); torre.jogo.audio?.tocarSomEquipar(); fim(); }; });
     $('[data-guarda]')[0].onclick = () => fim(); $('[data-recicla]')[0].onclick = () => { torre.reciclar(id); torre.jogo.audio?.moeda?.(); fim(); };
+  });
+}
+// ---------------- prêmio com escolha: três na mesa, um vai embora com a turma ----------------
+export function telaPremio(torre, { fala, chefe, ops, troca, nada }) {
+  const r = torre.rpg; let virou = false; // só a primeira vez tem a virada das cartas
+  const carta = (d, i) => {
+    const it = d.k === 'item' ? d.def : null, c = it || d.def?.raro || d.def?.lacre ? cor(d.def) : '#d9b66a', forca = Object.keys(RARIDADES).indexOf(it?.raro || d.def?.raro), hoje = d.quem && ITENS[r.equipDe(d.quem)[it.espaco]];
+    return `<button type="button" class="porta premio ${forca >= 2 ? 'brilha' : ''} ${forca >= 4 ? 'lenda' : ''}" style="--raro:${c};--vez:${i}" data-op="${i}" data-premio="${i}"><span class="porta-ic">${it || d.k === 'lacre' ? iconeTorre(d.def, true) : d.icone}</span><b>${esc(it ? it.nome : d.nome)}</b><small class="tipo">${it ? `${RARIDADES[it.raro].nome} • ${ESPACOS[it.espaco].toLowerCase()}` : 'Ajuda'}</small>
+      ${it ? `<ul>${efeitosTexto(it).split(' • ').map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : `<small>${esc(d.desc)}</small>`}${d.quem ? `<em>${d.caminho ? CAMINHOS[d.quem][r.caminho(d.quem)]?.icone || '⭐' : TIPOS[MEMBROS[d.quem].tipo].icone} Combina com ${esc(d.caminho || MEMBROS[d.quem].nome)}</em><small class="hoje">${hoje ? `hoje usa ${esc(hoje.nome)} (${esc(efeitosTexto(hoje))})` : 'hoje não usa nada aqui'}</small>` : ''}</button>`;
+  };
+  return abrir(torre, () => { const novo = !virou; virou = true; return caixa(torre, chefe ? '👑 Prêmio de chefe' : '🎁 Escolham um prêmio', 'vocês levam um, os outros dois ficam', `<p class="menu-nota">${esc(fala)}</p><div class="portas n3 premios-mesa ${novo ? 'vira' : ''}">${ops.map(carta).join('')}</div>`,
+    `${troca ? `<button type="button" data-op="3" data-troca ${torre.d.folhas < troca ? 'disabled' : ''}>🔄 Ver outros três • ${troca} 🍃</button>` : ''}<button type="button" data-op="4" data-nada>Nenhum: levar ${nada} 🍃</button>`, 'torre-premio'); },
+  (fim, _, $) => {
+    $('[data-premio]').forEach(b => { b.onclick = () => { torre.jogo.audio?.beep?.(620, 0.12, 'triangle', 0.08); fim(+b.dataset.premio); }; });
+    if ($('[data-troca]')[0]) $('[data-troca]')[0].onclick = () => fim('troca'); $('[data-nada]')[0].onclick = () => fim('nada');
   });
 }
 export function escolherItem(torre, itens, titulo) {
@@ -169,7 +185,7 @@ export function telaBalcao(torre, fala) {
 export async function telaLacres(torre) {
   for (;;) {
     const l = torre.lacrados(); if (!l.length) return;
-    const id = await abrir(torre, () => caixa(torre, '📦 Itens lacrados', 'o selo é do Filipo; a tesoura é do Cleitovisque', `<div class="lista-itens">${l.map(i => { const it = ITENS[i], L = LACRES[it.lacre]; return `<button type="button" data-id="${i}" ${torre.d.folhas < L.preco ? 'disabled' : ''}><span class="ic">${it.icone}</span><span><b style="color:${L.cor}">${esc(it.nome)}</b><small>andar ${it.nivel} • sai ${RARIDADES[L.min].nome} ou melhor</small><small class="bio">${esc(it.desc)}</small></span><em>${L.preco} 🍃</em></button>`; }).join('')}</div>`, '<button type="button" class="primary" data-ok>Voltar</button>'), (fim, _, $) => { $('[data-id]').forEach(b => { b.onclick = () => fim(b.dataset.id); }); $('[data-ok]')[0].onclick = () => fim(null); });
+    const id = await abrir(torre, () => caixa(torre, '📦 Itens lacrados', 'o selo é do Filipo; a tesoura é do Cleitovisque', `<div class="lista-itens">${l.map(i => { const it = ITENS[i], L = LACRES[it.lacre]; return `<button type="button" data-id="${i}" ${torre.d.folhas < L.preco ? 'disabled' : ''}><span class="ic">${iconeTorre(it)}</span><span><b style="color:${L.cor}">${esc(it.nome)}</b><small>andar ${it.nivel} • sai ${RARIDADES[L.min].nome} ou melhor</small><small class="bio">${esc(it.desc)}</small></span><em>${L.preco} 🍃</em></button>`; }).join('')}</div>`, '<button type="button" class="primary" data-ok>Voltar</button>'), (fim, _, $) => { $('[data-id]').forEach(b => { b.onclick = () => fim(b.dataset.id); }); $('[data-ok]')[0].onclick = () => fim(null); });
     if (!id) return;
     const quem = await abrir(torre, () => caixa(torre, 'Quem encosta no pacote?', 'metade das vezes o item sai feito para o tipo dessa pessoa', `<div class="lista-itens">${torre.rpg.d.ativos.map(m => `<button type="button" data-m="${m}"><canvas data-rosto="${m}" width="96" height="96"></canvas><span><b>${esc(MEMBROS[m].nome)}</b><small>${TIPOS[MEMBROS[m].tipo].icone} ${TIPOS[MEMBROS[m].tipo].nome}</small></span></button>`).join('')}</div>`, '<button type="button" data-volta>Escolher outro pacote</button>'), (fim, _, $) => { $('[data-m]').forEach(b => { b.onclick = () => fim(b.dataset.m); }); $('[data-volta]')[0].onclick = () => fim(null); });
     if (!quem) continue; const it = torre.abrirLacre(id, quem); if (it) { torre.jogo.audio?.vitoriaBatalha?.(); torre.salvar(); await telaAchado(torre, it.id); torre.salvar(); }
@@ -181,7 +197,7 @@ export function telaBanca(torre) {
 }
 
 // ---------------- provas ----------------
-const premioTexto = p => [p.skin && `${SKINS[p.skin].icone} visual ${SKINS[p.skin].nome}`, p.golpe && `${GOLPES_UNICOS[p.golpe].icone} golpe ${GOLPES_UNICOS[p.golpe].nome} (${MEMBROS[GOLPES_UNICOS[p.golpe].de].nome})`, p.item && `${RELIQUIAS[p.item].icone} ${RELIQUIAS[p.item].nome}`].filter(Boolean);
+const premioTexto = p => [p.skin && `${SKINS[p.skin].icone} visual ${SKINS[p.skin].nome}`, p.golpe && `${GOLPES_UNICOS[p.golpe].icone} golpe ${GOLPES_UNICOS[p.golpe].nome} (${MEMBROS[GOLPES_UNICOS[p.golpe].de].nome})`, p.item && `${iconeTorre({ ...RELIQUIAS[p.item], raro: 'unico' })} ${RELIQUIAS[p.item].nome}`].filter(Boolean);
 export function telaProvas(torre, provas) {
   const feitas = provas.filter(p => torre.d.provas[p.id]).length;
   return abrir(torre, () => caixa(torre, '📋 Quadro de provas', `${feitas}/${provas.length} vencidas • o que se ganha aqui nunca se perde`, `<p class="menu-nota">Cada prova tem uma condição e um prêmio que só existe nela. Tentar é de graça. Vencer de novo rende folhas e um item lacrado.</p>
@@ -196,7 +212,7 @@ export function escolherPessoa(torre, titulo, ids) {
 export function telaUnico(torre, n) {
   const j = torre.jogo, onde = { visual: 'Visual novo', golpe: 'Golpe único', item: 'Relíquia' }[n.classe], quem = MEMBROS[n.classe === 'visual' ? n.quem : n.de]?.nome;
   j.audio?.vitoriaBatalha?.();
-  return abrir(torre, () => `<section class="panel resultado torre"><div class="card carta-item unico" style="--raro:${RARIDADES.unico.cor}"><div class="eyebrow">${onde}${quem ? ` • ${esc(quem)}` : ''}</div>${n.classe === 'visual' ? '<canvas class="prova-roupa" width="260" height="240"></canvas>' : `<div class="torre-icone">${n.icone}</div>`}<h1>${esc(n.nome)}</h1>${n.classe === 'item' ? `<p class="efeitos">${efeitosTexto(n).split(' • ').map(e => `<span>${esc(e)}</span>`).join('')}</p>` : ''}<p class="subtitle">${esc(n.desc)}</p><p class="subiu">${{ visual: 'Vista na aba 👕 Visual do menu, em qualquer capítulo.', golpe: 'Vale em toda subida e em toda prova, para sempre.', item: 'Entra com vocês em toda subida, cresce com o andar e nunca se perde.' }[n.classe]}</p>
+  return abrir(torre, () => `<section class="panel resultado torre"><div class="card carta-item unico" style="--raro:${RARIDADES.unico.cor}"><div class="eyebrow">${onde}${quem ? ` • ${esc(quem)}` : ''}</div>${n.classe === 'visual' ? '<canvas class="prova-roupa" width="260" height="240"></canvas>' : `<div class="torre-icone">${n.classe === 'item' ? iconeTorre({ ...n, raro: 'unico' }, true) : n.icone}</div>`}<h1>${esc(n.nome)}</h1>${n.classe === 'item' ? `<p class="efeitos">${efeitosTexto(n).split(' • ').map(e => `<span>${esc(e)}</span>`).join('')}</p>` : ''}<p class="subtitle">${esc(n.desc)}</p><p class="subiu">${{ visual: 'Vista na aba 👕 Visual do menu, em qualquer capítulo.', golpe: 'Vale em toda subida e em toda prova, para sempre.', item: 'Entra com vocês em toda subida, cresce com o andar e nunca se perde.' }[n.classe]}</p>
     <div class="opcoes">${n.classe === 'visual' ? '<button type="button" data-veste>Vestir agora</button>' : ''}<button type="button" class="primary" data-ok>Guardar</button></div></div></section>`,
   (fim, _, $) => { const c = $('.prova-roupa')[0]; if (c) j.sprites.desenhar(c.getContext('2d'), { id: n.quem, skin: n.skin }, 130, 226, 'parado', 'baixo', 0, n.quem === 'gato' ? 120 : 172); $('[data-ok]')[0].onclick = () => fim(); const v = $('[data-veste]')[0]; if (v) v.onclick = () => { j.save.visual.usa[n.quem] = n.skin; j.audio?.tocarSomEquipar(); fim(); }; });
 }

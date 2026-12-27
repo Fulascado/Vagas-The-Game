@@ -1,6 +1,6 @@
 // Estado do grupo: nível, XP, contos, itens, equipamentos, habilidades e quem está ativo.
-import { MEMBROS, ITENS, MAX_GRUPO, ESPACOS } from './dados.js?v=44';
-import { HABILIDADES, CAMINHOS, ESCOLHE, CUSTO_REFAZER } from './builds.js?v=44';
+import { MEMBROS, ITENS, MAX_GRUPO, ESPACOS } from './dados.js?v=49';
+import { HABILIDADES, CAMINHOS, ESCOLHE, CUSTO_REFAZER } from './builds.js?v=49';
 
 export function rpgInicial() {
   return {
@@ -95,7 +95,7 @@ export class Grupo {
   // ---- equipamentos e itens ----
   equipDe(id) { return this.d.equip[id] ||= {}; }
   // `extra` vem da torre: livros valem como itens do grupo inteiro, e golpes aprendidos entram na lista de quem aprendeu.
-  itensEquipados(id) { return [...Object.values(this.equipDe(id)).map(i => ITENS[i]).filter(Boolean), ...(this.extra?.livros() || [])]; }
+  itensEquipados(id) { return [...Object.values(this.equipDe(id)).map(i => ITENS[i]).filter(Boolean), ...(this.extra?.livros(id) || [])]; }
   somaEquip(chave) { return this.emCena.flatMap(id => this.itensEquipados(id)).reduce((t, i) => t + (i.ef?.[chave] || 0), 0) + (['moedas'].includes(chave) ? this.efeitoGrupo(chave) : 0); }
   qtd(item) { return this.d.itens[item] || 0; }
   dar(item, n = 1) { if (ITENS[item]) this.d.itens[item] = Math.max(0, this.qtd(item) + n); if (!this.d.itens[item]) delete this.d.itens[item]; }

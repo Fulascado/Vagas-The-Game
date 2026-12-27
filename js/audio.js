@@ -1,6 +1,6 @@
 // Sons e chiptune gerados na hora. As músicas gravadas ficam em musicas.js.
-import { MUSICAS } from './musicas.js?v=44';
-import { VERSAO } from './imagens.js?v=44';
+import { MUSICAS } from './musicas.js?v=49';
+import { VERSAO } from './imagens.js?v=49';
 
 export class AudioJogo {
   constructor() {
@@ -58,8 +58,8 @@ export class AudioJogo {
     if (!m) { this.tocarLoop(); return; }
     try {
       const som = await this.carregarMusica(m.arquivo); if (this.cena !== cena || this.fonte) return;
-      const t = this.ctx.currentTime, f = this.ctx.createBufferSource(), g = this.ctx.createGain(); f.buffer = som; f.loop = true; const de = m.entrada ?? 0.5; f.loopStart = de; f.loopEnd = de + m.volta;
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(m.ganho ?? 0.75, t + 0.35); const p = this.ctx.createBiquadFilter(); p.type = 'lowpass'; p.Q.value = 0.4; p.frequency.value = m.abafada || 20000; f.connect(p); p.connect(g); g.connect(this.gravada); f.start(t, m.entrada ? 0 : 0.5); this.fonte = { f, g, p }; if (this.tenso) f.playbackRate.value = 1.07;
+      const t = this.ctx.currentTime, f = this.ctx.createBufferSource(), g = this.ctx.createGain(); f.buffer = som; f.loop = true; const de = m.entrada ?? 0.5; f.loopStart = de; f.loopEnd = de + m.volta; const volta = this.paradas?.get(m.arquivo) ?? (m.entrada ? 0 : 0.5);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(m.ganho ?? 0.75, t + 0.35); const p = this.ctx.createBiquadFilter(); p.type = 'lowpass'; p.Q.value = 0.4; p.frequency.value = m.abafada || 20000; f.connect(p); p.connect(g); g.connect(this.gravada); f.start(t, volta); this.fonte = { f, g, p, arquivo: m.arquivo, de, volta: m.volta, t0: t - volta }; if (this.tenso) f.playbackRate.value = 1.07;
     } catch (e) { console.warn('música', m.arquivo, e); if (this.cena === cena && !this.timer) this.tocarLoop(); }
   }
   // Abre (ou abafa) a faixa que já está tocando: é a porta do bar abrindo quando a briga começa.
@@ -72,6 +72,8 @@ export class AudioJogo {
   tensao(sim) { this.tenso = sim; const f = this.fonte?.f; if (f) f.playbackRate.setTargetAtTime(sim ? 1.07 : 1, this.ctx.currentTime, 0.4); }
   soltarGravacao() {
     const x = this.fonte; this.fonte = null; if (!x) return; const t = this.ctx.currentTime;
+    // Guarda onde parou: depois da briga, a música do lugar continua dali. As de luta sempre começam do começo.
+    if (!/luta|chefe/.test(x.arquivo)) { const s = t - x.t0; (this.paradas ||= new Map()).set(x.arquivo, s < x.de + x.volta ? s : x.de + (s - x.de) % x.volta); }
     x.g.gain.cancelScheduledValues(t); x.g.gain.setTargetAtTime(0, t, 0.18); x.f.stop(t + 1);
   }
   // Guarda as duas últimas músicas: cada uma ocupa uns 16 MB de memória depois de aberta.

@@ -4,7 +4,7 @@
 // O terceiro escolhe o caminho: fecha os degraus 3 e 4 dos outros, cobra um preço e muda a roupa (skins.js, `b_<membro>_<caminho>`).
 // Efeitos: hp/atk/cura/moedas em fração; def, crit, janela somam; `libera` = golpe novo; `troca` = golpe de sempre que sai no lugar dele.
 // O resto (`ef`) usa os mesmos nomes dos equipamentos e livros. Novos daqui: embalo, provoca, regenGrupo, contraPerfeito, tela, zoomVolta, critGrupo, zoomGanho, meiaCura.
-import { GOLPES } from './dados.js?v=44';
+import { GOLPES } from './dados.js?v=49';
 
 const degrau = (icone, nome, desc, ef) => ({ icone, nome, desc, ef });
 export const CAMINHOS = {

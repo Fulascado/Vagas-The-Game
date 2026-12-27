@@ -2286,6 +2286,22 @@
         "tela": "rua"
        }
       ]
+     },
+     {
+      "id": "gavetas_t",
+      "name": "Gavetas com cadeado",
+      "x": 0.215,
+      "y": 0.392,
+      "interactable": true,
+      "label": "Treinar fechaduras",
+      "alcance": 78,
+      "curioso": "🔒",
+      "acaoCutscene": [
+       {
+        "acao": "torre",
+        "tela": "gavetas"
+       }
+      ]
      }
     ],
     "cutscene": [
@@ -2384,7 +2400,7 @@
   },
   "torre_topo": {
    "titulo": "Trono Verde",
-   "musica": "jardim",
+   "musica": "topo",
    "fundo": "./assets/palco_batalha_trono_verde.png",
    "palcoBatalha": "./assets/palco_batalha_trono_verde.png",
    "objetivos": [

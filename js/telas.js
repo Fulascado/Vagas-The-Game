@@ -1,13 +1,14 @@
 // Telas do RPG: batalha, menu do grupo, loja, casa (hub), resultado de luta e escolhas.
-import { etiquetas } from './clima.js?v=44';
-import { HABILIDADES, CAMINHOS, ESCOLHE } from './builds.js?v=44';
-import { MEMBROS, GOLPES, ITENS, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS, DIFICULDADE, ESTADOS } from './dados.js?v=44';
-import { SKINS } from './skins.js?v=44';
-import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=44';
-import { FREQUENCIAS } from './eventos.js?v=44';
-import { FAMILIAS, RARIDADES, LACRES } from './gerador.js?v=44';
-import { desenharFaca, desenharMarreta } from './golpes_tela.js?v=44';
-import { contada } from './mentira.js?v=44';
+import { etiquetas } from './clima.js?v=49';
+import { HABILIDADES, CAMINHOS, ESCOLHE } from './builds.js?v=49';
+import { MEMBROS, GOLPES, ITENS, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS, DIFICULDADE, ESTADOS } from './dados.js?v=49';
+import { SKINS } from './skins.js?v=49';
+import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=49';
+import { FREQUENCIAS } from './eventos.js?v=49';
+import { FAMILIAS, RARIDADES, LACRES } from './gerador.js?v=49';
+import { desenharFaca, desenharMarreta } from './golpes_tela.js?v=49';
+import { contada } from './mentira.js?v=49';
+import { iconeTorre } from './itens_torre.js?v=49';
 
 export const ehToque = () => matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && innerWidth < 1100);
 export function esc(t) { return String(t).replace(/[&<>"']/g, l => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[l])); }
@@ -189,7 +190,7 @@ export function telaVitoria(root, s, p, continuar) {
     <div class="premios"><div><small>XP de Rolê</small><b>+${p.xp}</b></div><div><small>Contos</small><b>+${p.contos}</b></div><div><small>Esquivas perfeitas</small><b>${p.perfeitas}</b></div></div>
     ${(p.trofeus || []).map(id => `<div class="trofeu"><span>${ITENS[id].icone}</span><div><small>Troféu de chefe</small><b>${esc(ITENS[id].nome)}</b><p>${esc(ITENS[id].desc)}</p></div></div>`).join('')}
     ${p.ponto ? '<p class="subiu">🏆 Primeira vez vencendo este chefe: +1 ponto de malandragem!</p>' : ''}
-    ${p.torre ? `<p class="achados">🍃 +${p.torre.folhas} folhas${p.torre.lanches.length ? ` • ${p.torre.lanches.map(i => `${ITENS[i].icone} ${esc(ITENS[i].nome)}`).join(', ')}` : ''}</p>${p.torre.extra ? `<p class="subiu">${esc(p.torre.extra)}</p>` : ''}${p.torre.itens.map(i => { const it = ITENS[i], c = RARIDADES[it.raro] || LACRES[it.lacre]; return `<p class="achados" style="color:${c.cor}">${it.icone} ${esc(it.nome)}${it.raro ? ` (${c.nome})` : ''}</p>`; }).join('')}` : ''}
+    ${p.torre ? `<p class="achados">🍃 +${p.torre.folhas} folhas${p.torre.lanches.length ? ` • ${p.torre.lanches.map(i => `${ITENS[i].icone} ${esc(ITENS[i].nome)}`).join(', ')}` : ''}</p>${p.torre.extra ? `<p class="subiu">${esc(p.torre.extra)}</p>` : ''}${p.torre.itens.map(i => { const it = ITENS[i], c = RARIDADES[it.raro] || LACRES[it.lacre]; return `<p class="achados" style="color:${c.cor}">${iconeTorre(it)} ${esc(it.nome)}${it.raro ? ` (${c.nome})` : ''}</p>`; }).join('')}` : ''}
     ${p.itens.length ? `<p class="achados">Ganhou: ${p.itens.map(esc).join(', ')}</p>` : ''}
     ${p.subiu ? `<p class="subiu">⬆ NÍVEL ${p.nivel}! +${p.subiu} ponto${p.subiu > 1 ? 's' : ''} de malandragem no menu Habilidades.</p>` : ''}
     <button class="primary" data-ok>Continuar</button></div></section>`;
@@ -315,9 +316,9 @@ export class MenuGrupo {
 }
 // Com ARTES_OPCIONAIS.itens preenchido (grade 6x6, na ordem de ITENS), a folha substitui os emojis.
 let folhaItens = null;
-if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=44').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
+if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=49').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
 export function iconeItem(id) {
-  if (!ITENS[id]) return '❔'; if (ITENS[id].torre) return ITENS[id].icone;
+  if (!ITENS[id]) return '❔'; if (ITENS[id].torre) return iconeTorre(ITENS[id]);
   const i = Object.keys(ITENS).indexOf(id); if (!folhaItens || i > 32) return ITENS[id].icone; // a folha tem 33 desenhos; os itens novos usam emoji
   const col = i % 6, lin = Math.floor(i / 6);
   return `<i class="sprite-item" style="background-image:url('${folhaItens}');background-position:${col * 20}% ${lin * 20}%"></i>`;

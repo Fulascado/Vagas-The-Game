@@ -2,7 +2,7 @@
 // Tudo que é balanceamento mora aqui. Mexeu num número, salvou, recarregou: já vale.
 
 // Golpes especiais, estados e dificuldade moram em especiais.js (as ferramentas de equilíbrio refazem partes deste arquivo).
-export { ESPECIAIS, ESTADOS, DIFICULDADE } from './especiais.js?v=44';
+export { ESPECIAIS, ESTADOS, DIFICULDADE } from './especiais.js?v=49';
 
 export const MAX_GRUPO = 4;
 export const MOEDA = 'contos';

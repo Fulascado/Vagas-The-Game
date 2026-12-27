@@ -1,16 +1,16 @@
 // Combate por turnos em grupo. Cada membro ativo age uma vez por rodada; depois os adversários atacam e o jogador desvia.
 // Números de golpes, itens e adversários ficam em dados.js.
-import { conhecer } from './nomes.js?v=44';
-import './manhas.js?v=44';
-import * as clima from './clima.js?v=44';
-import * as mov from './movimento.js?v=44';
-import { musicaDaLuta } from './musicas.js?v=44';
-import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO, ESPECIAIS, ESTADOS, DIFICULDADE, MAX_GRUPO } from './dados.js?v=44';
-import { avisoForca } from './guia.js?v=44';
-import { MODIFICADORES } from './gerador.js?v=44';
-import { SKINS } from './skins.js?v=44';
-import { CANAIS } from './builds.js?v=44';
-import { inventar, desconfiar, reacao } from './mentira.js?v=44';
+import { conhecer } from './nomes.js?v=49';
+import './manhas.js?v=49';
+import * as clima from './clima.js?v=49';
+import * as mov from './movimento.js?v=49';
+import { musicaDaLuta } from './musicas.js?v=49';
+import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO, ESPECIAIS, ESTADOS, DIFICULDADE, MAX_GRUPO } from './dados.js?v=49';
+import { avisoForca } from './guia.js?v=49';
+import { MODIFICADORES } from './gerador.js?v=49';
+import { SKINS } from './skins.js?v=49';
+import { CANAIS } from './builds.js?v=49';
+import { inventar, desconfiar, reacao } from './mentira.js?v=49';
 
 // Cara de cada um na faixa de golpe forte.
 const EXPRESSAO = { rodrigo: 'convencido', octaviano: 'octaviano_manipulador', danilo: 'danilo_meme', lusga: 'lusga_esperto', muriludo: 'murilo_rindo', pradola: 'pradoca_galante', zelington: 'zel_rindo', cinegrafista: 'camera_focado' };
@@ -999,7 +999,7 @@ export class CombateRua {
     clearTimeout(this.timer); cancelAnimationFrame(this.raf);
     if (resultado === 'fuga') this.guardarInvasor();
     if (resultado === 'fuga') for (const a of s.aliados) if (!a.apoio) this.rpg.d.hp[a.id] = Math.max(0.1, a.hp / a.max);
-    this.estado = null; this.tela = null; this.alvo = null; j.aguardarAvanco = null; j.ui.limpar();
+    this.ultimaRodada = this.estado?.rodada; this.estado = null; this.tela = null; this.alvo = null; j.aguardarAvanco = null; j.ui.limpar();
     j.controlesVisiveis(true); this.liberar();
     if (resultado !== 'revanche') { j.audio?.setCena(j.cena.musica); j.salvarProgresso(); j.atualizarHUD(); }
     if (resultado === 'derrota' && !s.cfg.torre) j.acordarEmCasa();

@@ -4,18 +4,21 @@
 // save.torre = { folhas, espacos, marmita, carteirinha, recorde, subidas, vitorias, prox, bau: [ids], itens: { id: item }, traje, run }
 // run.modo = 'mapa': andares explorados a pé, em masmorra.js. 'rapida' (ou nada): as portas daqui.
 // run (só durante a subida) = { semente, andar, sala, estado: 'andar' | 'biblioteca', livros: [ids], golpes: { membro: [ids] }, golpesDef, folhas, guardado, compras, banca, chance }
-import { ITENS, GOLPES, INIMIGOS, MEMBROS } from './dados.js?v=44';
-import { salvarSave } from './storage.js?v=44';
-import { sorteador, semear, gerarAndar, gerarGrupo, gerarItem, gerarGolpe, gerarInimigo, gerarMuda, gerarNpc, gerarLacrado, abrirLacrado, gerarDono, LACRES, sortearLivros, melhorar, ehChefe, doNivel, SALAS, RARIDADES, REGRAS_ANDAR, LIVROS, NOITE, REGRAS_NOITE, juntarRegras, FORCA } from './gerador.js?v=44';
-import { PROVAS, RELIQUIAS, GOLPES_UNICOS, itemUnico } from './provas.js?v=44';
-import * as GERADOR from './gerador.js?v=44';
-import { SKINS } from './skins.js?v=44';
-import { CAMINHOS, PRATELEIRAS, prateleiraDe, poderesDe } from './builds.js?v=44';
-import { carregarArte } from './imagens.js?v=44';
-import * as T from './torre_telas.js?v=44';
-import { retomar, proximoAndar, efeitoDoPrato } from './masmorra.js?v=44';
-import { temaDo } from './masmorra_mapa.js?v=44';
-import { pagarParcela } from './filipo.js?v=44';
+import { ITENS, GOLPES, INIMIGOS, MEMBROS } from './dados.js?v=49';
+import { salvarSave } from './storage.js?v=49';
+import { sorteador, semear, gerarAndar, gerarGrupo, gerarItem, gerarGolpe, gerarInimigo, gerarMuda, gerarNpc, gerarLacrado, abrirLacrado, gerarDono, LACRES, sortearLivros, melhorar, ehChefe, doNivel, SALAS, RARIDADES, REGRAS_ANDAR, LIVROS, NOITE, REGRAS_NOITE, juntarRegras, FORCA } from './gerador.js?v=49';
+import { PROVAS, RELIQUIAS, GOLPES_UNICOS, itemUnico } from './provas.js?v=49';
+import * as GERADOR from './gerador.js?v=49';
+import { SKINS } from './skins.js?v=49';
+import { escolherPremios, prepararEscolha } from './premios.js?v=49';
+import { CAMINHOS, PRATELEIRAS, prateleiraDe, poderesDe } from './builds.js?v=49';
+import { carregarArte } from './imagens.js?v=49';
+import { treinar } from './trancas.js?v=49';
+import * as T from './torre_telas.js?v=49';
+import { retomar, proximoAndar } from './masmorra.js?v=49';
+import { depoisDeLutar, efeitosDaMesa, encher } from './comida.js?v=49';
+import { sortearLugares, temaDo } from './masmorra_mapa.js?v=49';
+import { pagarParcela } from './filipo.js?v=49';
 
 // Espaços do baú: preço em folhas e o andar que o grupo já precisa ter vencido.
 export const ESPACOS_BAU = [[0, 0], [0, 0], [30, 1], [60, 2], [100, 3], [150, 4], [210, 5], [280, 6], [360, 7], [450, 8], [550, 9], [700, 10]];
@@ -53,7 +56,7 @@ export class Torre {
   get noMeio() { return this.d.run?.estado === 'andar'; }
 
   // ---- o que o Grupo consulta (rpg.js) ----
-  livros() { return !this.subindo ? [] : [...(this.d.estudo ? [{ ef: { atkPct: this.d.estudo * ESTUDO.passo, hpPct: this.d.estudo * ESTUDO.passo } }] : []), ...(this.run?.livros || []).map(k => LIVROS[k]).filter(l => l?.ef), ...poderesDe(this.run?.livros).map(p => ({ ef: p.poder.ef })), ...(efeitoDoPrato(this.run) ? [{ ef: efeitoDoPrato(this.run) }] : [])]; }
+  livros(membro) { return !this.subindo ? [] : [...(this.d.estudo ? [{ ef: { atkPct: this.d.estudo * ESTUDO.passo, hpPct: this.d.estudo * ESTUDO.passo } }] : []), ...(this.run?.livros || []).map(k => LIVROS[k]).filter(l => l?.ef), ...poderesDe(this.run?.livros).map(p => ({ ef: p.poder.ef })), ...(this.provando ? [] : efeitosDaMesa(this, membro))]; }
   golpesDaSubida(id) { return this.run?.golpes?.[id] || []; }
   golpes(id) { return this.subindo ? [...this.golpesDaSubida(id), ...this.d.golpesU.filter(g => GOLPES_UNICOS[g]?.de === id)] : []; }
   // Vestiu item da torre por cima de um da cidade: guarda qual era, para devolver quando a subida acabar.
@@ -131,7 +134,7 @@ export class Torre {
   comecar({ andar = 1, noite = false, marmita = {}, semente = Math.floor(Math.random() * 4294967296) } = {}) {
     const r = this.rpg.d, guardado = {}, cabe = this.cabeNaMarmita(andar); let levou = 0;
     for (const id of Object.keys(r.itens)) if (ITENS[id]?.tipo === 'uso') { const leva = Math.min(r.itens[id], marmita[id] || 0, cabe - levou); levou += leva; if (r.itens[id] - leva) guardado[id] = r.itens[id] - leva; if (leva) r.itens[id] = leva; else delete r.itens[id]; }
-    this.d.subidas++; this.d.run = { semente, noite: noite && this.temNoite, inicio: andar, andar, sala: 0, estado: 'andar', livros: [], golpes: {}, golpesDef: {}, folhas: 0, guardado, vencidos: 0 };
+    this.d.subidas++; this.d.run = { semente, noite: noite && this.temNoite, inicio: andar, andar, sala: 0, estado: 'andar', livros: [], golpes: {}, golpesDef: {}, folhas: 0, guardado, vencidos: 0, barriga: 80, sede: 10, garrafas: { pilsen: 1 } }; this.run.lugares = sortearLugares(this.sorteio('lugares'), this.d.lugares);
     // Quem chega de mãos vazias ganha o lanche do bibliotecário. No alto, ele só manda uma coxinha.
     if (andar >= 6) { if (!levou) this.rpg.dar('coxinha', 1); } else if (levou < 3) { this.rpg.dar('coxinha', 2); this.rpg.dar('guarana', 1); }
     // Começou no alto: recebe itens da altura, senão seria só uma queda mais rápida.
@@ -150,7 +153,7 @@ export class Torre {
   }
   lerLivro(k) { if (LIVROS[k]) this.run.livros.push(k); }
 
-  grupoDaPorta(porta) { return ['luta', 'forte', 'guardiao', 'chefe'].includes(porta.tipo) ? gerarGrupo(porta, this.run.andar, this.andar().regra, this.deNoite, this.run.mapa ? temaDo(this.run.andar, this.run.semente) : null) : []; }
+  grupoDaPorta(porta) { return ['luta', 'forte', 'guardiao', 'chefe'].includes(porta.tipo) ? gerarGrupo(porta, this.run.andar, this.andar().regra, this.deNoite, this.run.mapa ? temaDo(this.run.andar, this.run.semente, this.run.lugares) : null) : []; }
   prepararLuta(grupo, tipo) {
     const vemDono = ['luta', 'forte'].includes(tipo) && (this.run.modo === 'mapa' ? !!this.run.mapa?.dono : this.andar().dono === this.run.sala);
     if (vemDono) grupo = [...grupo, gerarDono(this.nivel, this.d.dono.quedas)];
@@ -172,10 +175,12 @@ export class Torre {
     const partes = s.inimigos.filter(e => e.def.parte && e.hp <= 0).length, avisos = [];
     const folhas = this.ganhar(grupo.reduce((t, e) => t + e.folhas, 0) * nota.mult * (1 + partes * 0.2) * (s.invadiu ? 1.5 : 1) * (r.modo === 'mapa' ? 0.75 : 1) * (this.regra().folhas || 1)); r.vencidos += grupo.length;
     const item = (sorte, raro) => achou.push(this.criarItem(gerarItem(rr, a, { sorte: sorte + this.sorte() + (this.deNoite ? 0.8 : 0), raro })).id), lacre = n => achou.push(this.criarItem(gerarLacrado(rr, a, n)).id), lanche = () => { const id = rr.peso(CONSUMO); this.rpg.dar(id, 1); lanches.push(id); };
-    if (tipo === 'chefe') { const min = grupo[0].sprite === 'filipo' ? 'epico' : 'raro'; item(3, rr.chance(0.3) ? melhorar(min) : min); lacre(grupo[0].sprite === 'filipo' ? 3 : 2); for (let i = 0; i < partes; i++) if (rr.chance(0.4)) lacre(rr.chance(0.35) ? 3 : 2); if (partes) avisos.push(`Partes quebradas: ${partes}/3`); lanche(); lanche(); }
-    else if (tipo === 'guardiao') { if (rr.chance(0.35)) lacre(a >= 6 ? 2 : 1); else item(1); lanche(); if (rr.chance(0.4 + extra)) lanche(); }
-    else if (tipo === 'forte') { if (rr.chance(0.4)) lacre(a >= 4 ? 2 : 1); else item(1.5); if (rr.chance(0.5 + extra)) lanche(); }
-    else if (tipo === 'mimico') item(3);
+    // Três prêmios na mesa, um só vai embora com a turma (premios.js). Nota boa melhora os três.
+    const escolha = (min = null) => { prepararEscolha(this, tipo, { min, chave: rr.entre(1, 2147483647), sorte: extra * 2 + this.sorte() + (this.deNoite ? 0.8 : 0) }); avisos.push('🎁 Três prêmios na mesa: vocês levam um'); };
+    if (tipo === 'chefe') { const min = grupo[0].sprite === 'filipo' ? 'epico' : 'raro'; escolha(min); lacre(grupo[0].sprite === 'filipo' ? 3 : 2); for (let i = 0; i < partes; i++) if (rr.chance(0.4)) lacre(rr.chance(0.35) ? 3 : 2); if (partes) avisos.push(`Partes quebradas: ${partes}/3`); lanche(); lanche(); }
+    else if (tipo === 'guardiao') { escolha(); lanche(); if (rr.chance(0.4 + extra)) lanche(); }
+    else if (tipo === 'forte') { escolha(); if (rr.chance(0.5 + extra)) lanche(); }
+    else if (tipo === 'mimico') escolha();
     else { if (rr.chance(0.38 + extra)) { if (rr.chance(0.3)) lacre(1); else item(0); } if (rr.chance(0.42 + extra)) lanche(); }
     if (this.d.dono.caiu) { this.d.dono.caiu = false; item(5, 'lendario'); this.ganhar(150); this.rpg.d.pontos++; avisos.push('O DONO DA TORRE CAIU! Lendário, 150 folhas e 1 ponto de malandragem'); } else if (s.invadiu) avisos.push('Sobreviveram ao Dono: +50% de folhas');
     r.ultima = { rodadas: s.rodada, caidos: s.caidos || 0, nota: nota.letra }; // o Filipo confere as apostas por aqui
@@ -198,6 +203,7 @@ export class Torre {
     for (const id of Object.keys(r.golpesDef)) delete GOLPES[id];
     this.d.run = null; this._andar = null; this.d.achados = []; this.vestirTraje(); this.limparFeitos(); this.rpg.descansar(); this.salvar(); return resumo;
   }
+  sortearLanche(rr) { return rr.peso(CONSUMO); }
   salvar() { if (this.jogo.cena) this.jogo.salvarProgresso(); else salvarSave(this.jogo.save); }
 
   // ---- golpes novos, banca e NPCs ----
@@ -211,7 +217,7 @@ export class Torre {
   }
   comprarDaBanca(i) { const o = this.bancaDoAndar()[i]; if (!o || o.vendido || !this.pagar(o.preco)) return null; o.vendido = true; if (o.uso) { this.rpg.dar(o.uso, 1); return { uso: o.uso }; } return { item: this.criarItem(o.def) }; }
   precoCha() { return 10 + 2 * this.nivel; }
-  tomarCha() { if (this.run.cha || !this.pagar(this.precoCha())) return false; this.run.cha = true; this.rpg.curarGrupo(1); return true; }
+  tomarCha() { if (this.run.cha || !this.pagar(this.precoCha())) return false; this.run.cha = true; encher(this.run, 50); this.rpg.curarGrupo(1); return true; }
 
   // ================= telas e história =================
   async abrir(tela) {
@@ -225,6 +231,7 @@ export class Torre {
       else if (tela === 'lacres') await T.telaLacres(this);
       else if (tela === 'banca') { if (this.run) await T.telaBanca(this); else await this.contar('cleitovisque', 'A estante só abre durante a subida. Regra da casa. Eu que fiz.'); }
       else if (tela === 'mesa') { if (this.run) await this.contar('cleitovisque', 'No meio da subida, não. Quem começou o livro termina o livro.'); else await j.abrirHub(); }
+      else if (tela === 'gavetas') await treinar(this);
       else if (tela === 'escada') await this.escada();
       else if (tela === 'elevador') { if (this.run) await this.escada(); else await this.contar('cleitovisque', ELEVADOR[Math.floor(Math.random() * ELEVADOR.length)]); }
       else if (tela === 'provas') { if (this.run) await this.contar('cleitovisque', 'Prova é para quem está descansado. Terminem a subida ou desçam.'); else await this.quadro(); }
@@ -256,7 +263,7 @@ export class Torre {
     const j = this.jogo;
     while (this.run?.estado === 'andar' && j.estado === 'jogando') {
       while (this.run.pendentes > 0) { const k = await T.telaLivros(this, this.opcoesLivro(this.run.pendentes), this.run.pendentes); this.lerLivro(k); this.run.pendentes--; this.salvar(); }
-      for (const id of [...(this.d.achados || [])]) { if (this.d.itens[id]) await T.telaAchado(this, id); this.d.achados = this.d.achados.filter(x => x !== id); this.salvar(); }
+      await escolherPremios(this); for (const id of [...(this.d.achados || [])]) { if (this.d.itens[id]) await T.telaAchado(this, id); this.d.achados = this.d.achados.filter(x => x !== id); this.salvar(); }
       const { regra, portas, regraNoite } = this.andar(), opcoes = portas[this.run.sala];
       const i = await T.telaPortas(this, opcoes, [REGRAS_ANDAR[regra], REGRAS_NOITE[regraNoite]].filter(Boolean), this.andar().dono !== null && this.run.sala <= this.andar().dono);
       if (i === 'menu') { await T.menuGrupo(this); continue; }
@@ -265,7 +272,7 @@ export class Torre {
       if (res === 'derrota') { const fim = this.terminar('queda'); await T.telaFim(this, fim); if (this.d.subidas <= 3) await this.cenas(`queda_${this.d.subidas}`); break; }
       this.terminarSala(); if (this.run?.viuDono && !this.jogo.flags.falouDono) { this.jogo.flags.falouDono = true; await this.cenas('dono'); }
     }
-    for (const id of [...(this.d.achados || [])]) if (this.d.itens[id]) await T.telaAchado(this, id); this.d.achados = [];
+    await escolherPremios(this); for (const id of [...(this.d.achados || [])]) if (this.d.itens[id]) await T.telaAchado(this, id); this.d.achados = [];
     if (this.run?.estado === 'biblioteca') await this.chegada();
     j.cutscene.proxima = 'biblioteca';
   }
@@ -283,16 +290,16 @@ export class Torre {
   async lutar(grupo, tipo) {
     const j = this.jogo; if (tipo === 'chefe' && grupo[0].sprite === 'filipo') { await j.fundos.garantir?.('torre_topo')?.catch?.(() => {}); await this.cenas(this.deNoite ? 'filipoNoite' : this.d.vitorias ? 'filipoDeNovo' : 'filipo'); }
     for (const e of grupo) if (e.arte && !j.fundos[e.arte]) j.fundos[e.arte] = await carregarArte(`./assets/${e.arte}.png`).catch(() => null);
-    const res = await j.combate.lutar(this.prepararLuta(grupo, tipo)); j.controlesVisiveis(false); j.dialogoAtivo = j.bloqueado = j.bloqueadoEntrada = true; j.cutscene.pulada = false; return res;
+    const res = await j.combate.lutar(this.prepararLuta(grupo, tipo)); if (this.run && !this.provando && res !== 'derrota') depoisDeLutar(this, tipo, j.combate.ultimaRodada); j.controlesVisiveis(false); j.dialogoAtivo = j.bloqueado = j.bloqueadoEntrada = true; j.cutscene.pulada = false; return res;
   }
   async entrar(porta) {
     const rr = sorteador(porta.semente + 1), a = this.nivel;
     switch (porta.tipo) {
       case 'luta': case 'forte': case 'guardiao': case 'chefe': return this.lutar(this.grupoDaPorta(porta), porta.tipo);
-      case 'cozinha': this.rpg.curarGrupo(0.35); this.jogo.audio?.goleCafe(); await T.recado(this, { icone: '🍲', titulo: 'Cozinha do andar', texto: `${rr.um(['A panela está no fogo e não tem ninguém. Vocês não perguntam.', 'Um bilhete: “podem comer, eu desisti”.', 'Sopa verde. Quem perguntou o que era não comeu.'])} O grupo recupera 35% da paciência.` }); return 'ok';
+      case 'cozinha': this.rpg.curarGrupo(0.35); encher(this.run, 20); this.jogo.audio?.goleCafe(); await T.recado(this, { icone: '🍲', titulo: 'Cozinha do andar', texto: `${rr.um(['A panela está no fogo e não tem ninguém. Vocês não perguntam.', 'Um bilhete: “podem comer, eu desisti”.', 'Sopa verde. Quem perguntou o que era não comeu.'])} O grupo recupera 35% da paciência.` }); return 'ok';
       case 'tesouro':
         if (rr.chance(0.2)) { const m = gerarInimigo(rr, a, { id: `t_mimico_${porta.semente}`, elite: true, mods: 1 }); Object.assign(m, { nome: 'Baú que Morde', sprite: 'mimico', familia: 'planta', golpes: ['NHAC!', 'Tampada!'] }); await T.recado(this, { icone: '🎁', titulo: 'O baú tem dentes', texto: 'A tampa abre sozinha. A língua também.', botao: 'Encarar' }); return this.lutar([m], 'mimico'); }
-        this.d.achados = [this.criarItem(gerarItem(rr, a, { sorte: 0.8 + this.sorte() })).id]; this.salvar(); return 'ok';
+        this.d.achados = [this.criarItem(gerarItem(rr, a, { sorte: Math.max(0, 0.8 + (porta.sorte || 0) + this.sorte()) })).id]; this.salvar(); return 'ok';
       case 'livro': { const def = gerarGolpe(rr, a, {}); const quem = await T.telaGolpe(this, def); if (quem) { this.aprender(quem, def); this.salvar(); } else this.ganhar(8); return 'ok'; }
       case 'altar': {
         const ok = await T.perguntar(this, { icone: '🛏️', titulo: 'Altar do Travesseiro', texto: 'Uma cama arrumada no meio do corredor. O travesseiro sussurra: “um lendário, por um pouquinho do seu descanso”. Cada um perde 10% da paciência máxima até o fim da subida.', sim: 'Deitar', nao: 'Não estou com sono' });

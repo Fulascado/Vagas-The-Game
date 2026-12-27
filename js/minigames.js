@@ -1,7 +1,7 @@
 // Minigames em tela cheia. Todos devolvem { nota: 0..1, venceu, ... } e funcionam com teclado, mouse e toque.
-import { ehToque, esc } from './telas.js?v=44';
-import { ARTES_OPCIONAIS } from './dados.js?v=44';
-import { carregarArte } from './imagens.js?v=44';
+import { ehToque, esc } from './telas.js?v=49';
+import { ARTES_OPCIONAIS } from './dados.js?v=49';
+import { carregarArte } from './imagens.js?v=49';
 
 const DIR = { arrowleft: 0, a: 0, arrowdown: 1, s: 1, arrowup: 2, w: 2, arrowright: 3, d: 3 };
 const CONFIRMA = ['e', ' ', 'enter'];
@@ -18,7 +18,7 @@ export class Base {
     root.innerHTML = `<section class="mini"><header><b>${esc(this.titulo)}</b><span data-info></span></header><div class="mini-tela"><canvas></canvas><div class="mini-inicio"><h2>${esc(this.titulo)}</h2><p>${this.ajuda}</p><button type="button" class="primary" data-comecar>Começar${ehToque() ? '' : ' <kbd>E</kbd>'}</button></div></div><div class="mini-controles" data-controles></div></section>`;
     this.el = root.querySelector('.mini'); this.canvas = root.querySelector('canvas'); this.ctx = this.canvas.getContext('2d'); this.info = root.querySelector('[data-info]'); this.controles = root.querySelector('[data-controles]');
     const caixa = root.querySelector('.mini-tela');
-    const medir = () => { const r = caixa.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), gira = this.girado = !!this.podeGirar && r.height > r.width * 1.15, W = gira ? this.H : this.W, H = gira ? this.W : this.H, e = Math.min(r.width / W, r.height / H) || 0.1; this.canvas.style.width = `${W * e}px`; this.canvas.style.height = `${H * e}px`; this.canvas.width = Math.round(W * e * k); this.canvas.height = Math.round(H * e * k); this.k = e * k; this.e = e; };
+    const medir = () => { const r = caixa.getBoundingClientRect(); this.ajustar?.(r); const k = Math.min(2, devicePixelRatio || 1), gira = this.girado = !!this.podeGirar && r.height > r.width * 1.15, W = gira ? this.H : this.W, H = gira ? this.W : this.H, e = Math.min(r.width / W, r.height / H) || 0.1; this.canvas.style.width = `${W * e}px`; this.canvas.style.height = `${H * e}px`; this.canvas.width = Math.round(W * e * k); this.canvas.height = Math.round(H * e * k); this.k = e * k; this.e = e; };
     medir(); this.obs = new ResizeObserver(medir); this.obs.observe(caixa);
     const arte = ARTES_OPCIONAIS[this.arte]; if (arte) carregarArte(arte).then(i => { this.fundo = i; }).catch(() => {}); // sem a arte, o jogo desenha sozinho
     this.montar?.();
@@ -28,7 +28,7 @@ export class Base {
       let antes = performance.now();
       const quadro = agora => {
         if (this.acabou) return;
-        const dt = Math.min(0.05, (agora - antes) / 1000); antes = agora;
+        const dt = limita((agora - antes) / 1000, 0, 0.05); antes = agora; // o primeiro quadro pode vir com hora anterior à de agora
         if (this.comecou && !this.fim && !this.jogo.pausado) this.passo(dt, agora);
         const c = this.ctx; if (this.girado) c.setTransform(0, this.k, -this.k, 0, this.canvas.width, 0); else c.setTransform(this.k, 0, 0, this.k, 0, 0); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.clearRect(0, 0, this.W, this.H);
         this.pintar(c, agora); this.raf = requestAnimationFrame(quadro);
