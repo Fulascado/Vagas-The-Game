@@ -2,7 +2,7 @@
 // Tudo que é balanceamento mora aqui. Mexeu num número, salvou, recarregou: já vale.
 
 // Golpes especiais, estados e dificuldade moram em especiais.js (as ferramentas de equilíbrio refazem partes deste arquivo).
-export { ESPECIAIS, ESTADOS, DIFICULDADE } from './especiais.js?v=49';
+export { ESPECIAIS, ESTADOS, DIFICULDADE } from './especiais.js?v=51';
 
 export const MAX_GRUPO = 4;
 export const MOEDA = 'contos';
@@ -23,62 +23,62 @@ export const TIPOS = {
 // hp e atk são do nível 1. `fixo`: não sai do grupo de jeito nenhum.
 export const MEMBROS = {
   rodrigo: {
-    nome: 'Gordão', papel: 'Protagonista • segura a bronca', tipo: 'marra', comando: 'barra', jeito: 'Marretada: solte quando o peso passar no dourado e toque o sino.', hp: 110, atk: 10, fixo: true,
+    nome: 'Gordão', papel: 'Protagonista • segura a bronca', tipo: 'marra', comando: 'barra', jeito: 'Peso e fôlego: marreta no sino, barriga no ponto, motor no giro certo.', hp: 110, atk: 10, fixo: true,
     golpes: ['direto', 'paisagem', 'nargas'],
     bio: 'Percepção -10, barriga +10. Chama a atenção do adversário e aguenta o tranco. Se ele cai, acabou o filme.',
     recusa: ['Poh, mermão, eu sou o protagonista! Vai trocar o nome do jogo também?', 'Poh, mermão... a casa é MINHA. Quem sai é você.', 'Poh, mermão, sem mim isso aqui vira documentário.']
   },
   cinegrafista: {
-    nome: 'Cinegrafista', papel: 'Câmera • filma de fora e solta o Zoom Dramático', tipo: 'flash', comando: 'foco', jeito: 'Foco: aperte quando o anel encaixar no alvo.', hp: 82, atk: 8,
+    nome: 'Cinegrafista', papel: 'Câmera • filma de fora e solta o Zoom Dramático', tipo: 'flash', comando: 'foco', jeito: 'Paciência de câmera: foco no anel, zoom no rosto e luz só quando olharem.', hp: 82, atk: 8,
     golpes: ['filmar', 'luz', 'zoom'],
     bio: 'Ninguém sabe o nome dele. Não ocupa vaga e não apanha: filma a briga, enche o Zoom sozinho, cega o adversário e solta o clarão.',
     entra: 'Alguém segura a câmera? Ninguém? Tá, eu bato com ela na mão.', sai: 'Volto pra trás da lente. Lá ninguém me acerta.'
   },
   octaviano: {
-    nome: 'Octaviano', papel: 'Enrolador • abre a guarda', tipo: 'labia', comando: 'memoria', jeito: 'Enrolação: decore as setas e a mentira que vem com elas. No fim, alguém desconfia e pergunta.', hp: 75, atk: 7,
+    nome: 'Octaviano', papel: 'Enrolador • abre a guarda', tipo: 'labia', comando: 'memoria', jeito: 'Lábia: decore a mentira, dê o atestado certo e pegue a peruca na volta.', hp: 75, atk: 7,
     golpes: ['historia', 'documentario', 'laudo'],
     bio: 'Médico nas horas vagas, ator nas horas erradas. Enrola o adversário para o resto do grupo bater mais forte.',
     entra: 'Voltei, mermão! O plano continua de pé. Que plano? Nenhum, esquece.', sai: 'Tá bom, eu fico. Mas vou ficar mandando mensagem no grupo.'
   },
   danilo: {
-    nome: 'Danilo', papel: 'Sommelier • cura o grupo', tipo: 'zoeira', comando: 'colarinho', jeito: 'Colarinho: toque para servir e toque de novo para parar no colarinho.', hp: 85, atk: 8,
+    nome: 'Danilo', papel: 'Sommelier • cura o grupo', tipo: 'zoeira', comando: 'colarinho', jeito: 'Mesa de bar: sirva no colarinho, combine a bebida com a comida e brinde na hora.', hp: 85, atk: 8,
     golpes: ['espuma', 'harmonizar', 'palestra'],
     bio: 'Sobreviveu ao banheiro da Oz. Cura com cerveja artesanal e derruba com palestra sobre lúpulo.',
     entra: 'Tô dentro! Só me avisa se tiver cachorro no caminho.', sai: 'Fechou, eu fico aqui tomando conta da geladeira. Só da geladeira.'
   },
   lusga: {
-    nome: 'Lusga', papel: 'Violeiro sofredor • encanta e adormece', tipo: 'musica', comando: 'ritmo', jeito: 'Ritmo: toque quando cada nota passar pela linha.', hp: 80, atk: 9,
+    nome: 'Lusga', papel: 'Violeiro sofredor • encanta e adormece', tipo: 'musica', comando: 'ritmo', jeito: 'Música: toque na batida, segure a nota e responda na rima.', hp: 80, atk: 9,
     golpes: ['dedilhado', 'acorde', 'serenata'],
     bio: 'Toca violão, sofre por amor e não aprende. Tem um fraco por góticas e malucas, de preferência as duas coisas na mesma pessoa.',
     entra: 'Tô dentro! Só não passa perto de loja de coturno, que eu me apaixono.', sai: 'Beleza, eu fico. Vou terminar uma música sobre isso. Já tem nome: “Vocês Também”.'
   },
   muriludo: {
-    nome: 'Murilo', papel: 'Comilão • bate, alimenta e divide (pouco)', tipo: 'gula', comando: 'mastigar', jeito: 'Mastigada: toque o mais rápido que der até o tempo acabar.', hp: 92, atk: 9,
+    nome: 'Murilo', papel: 'Comilão • bate, alimenta e divide (pouco)', tipo: 'gula', comando: 'mastigar', jeito: 'Fome: mastigue rápido, monte o pedido na ordem e divida o lanche no olho.', hp: 92, atk: 9,
     golpes: ['mordida', 'batata', 'lanche'],
     bio: 'No grupo ele é o Muriludo. Na vida, Murilinho. Ama hambúrguer, foge do Wallacke e do Mitsunga e nunca, jamais, dividiu a batata. Até agora.',
     entra: 'Bora! Tem lugar pra comer no caminho? Se não tiver, eu levo.', sai: 'Beleza, eu fico. Cozinha tá liberada, né? Já tô nela.'
   },
   pradola: {
-    nome: 'Pradoca', papel: 'Galanteador • crítico e canivete', tipo: 'charme', comando: 'corte', jeito: 'A faca corre pelas duas laranjas: corte em cima de cada linha pontilhada.', hp: 88, atk: 10,
+    nome: 'Pradoca', papel: 'Galanteador • crítico e canivete', tipo: 'charme', comando: 'corte', jeito: 'Conversa e lâmina: escolha a cantada, pisque quando olharem e corte em cima da linha.', hp: 88, atk: 10,
     golpes: ['canivete', 'piscada', 'conselho'],
     bio: 'O mais namorador e, contra todas as provas, o mais ajuizado do grupo. Abre e fecha o canivete o dia inteiro. Só usa para descascar laranja. Coração remendado em crochê.',
     entra: '(clic) Bora. Mas se tocar sertanejo triste, eu espero lá fora. (clic)', sai: '(clic) De boa. Vou descascar uma laranja e responder umas mensagens. Umas quarenta.'
   },
   zelington: {
-    nome: 'Zelington', papel: 'DJ das TVs • chiado em todo mundo', tipo: 'chiado', comando: 'sintonia', jeito: 'Sintonia: segure o ponteiro dentro do sinal com ◀ ▶.', hp: 84, atk: 9,
+    nome: 'Zelington', papel: 'DJ das TVs • chiado em todo mundo', tipo: 'chiado', comando: 'sintonia', jeito: 'Aparelhos: segure o sinal, cole as batidas e ligue o fio na cor certa.', hp: 84, atk: 9,
     golpes: ['tubo', 'chiadao', 'faixa'],
     bio: 'Não é gótico: é alternativo. Corrente, bota de couro e uma TV de 1982 nas costas, por precaução. Toca com outra TV na cabeça. Todo trabalho dele é “um trampo difícil”.',
     entra: 'Fechou. Esse aí vai dar trabalho, hein. Adoro.', sai: 'Suave. Sua TV está com a imagem puxando para o verde. Eu resolvo. Vai dar trabalho.'
   },
   gato: {
-    nome: 'Gato do Barril', papel: 'Gato • faz o que quer', tipo: 'fofura', comando: 'bote', jeito: 'Bote: espere o “!” aparecer e toque na hora. Antes disso, o rato foge.', hp: 55, atk: 9,
+    nome: 'Gato do Barril', papel: 'Gato • faz o que quer', tipo: 'fofura', comando: 'bote', jeito: 'Gato: espere o “!”, encare sem pressa e amasse pãozinho no ritmo.', hp: 55, atk: 9,
     golpes: ['arranhao', 'julgar', 'ronrom'],
     bio: 'Ex-olheiro do Clube da Mobilete. Arranha várias vezes, julga em silêncio e cura com ronrom.',
     entra: 'Miau. (tradução: sardinha adiantada.)', sai: 'Miau. (já estava dormindo no sofá antes de você perguntar.)'
   }
 };
 
-// alvo: um | todos | aliado | grupo | si.   comando: 'nenhum' não tem minijogo; os outros usam o minijogo de quem golpeia (MEMBROS.comando).
+// alvo: um | todos | aliado | grupo | si.   comando: 'nenhum' não tem minijogo; os outros usam o minijogo que jogos.js dá para cada golpe.
 // pot multiplica o ataque do membro.   recarga em rodadas.
 export const GOLPES = {
   direto: { nome: 'Já Tenho, Valeu Mermão!', icone: '✋', alvo: 'um', pot: 2.0, tipo: 'marra', comando: 'barra', desc: 'Curto e grosso. Dano forte.', fala: '“Já tenho, valeu mermão!”', texto: 'Gordão encerra o assunto antes de o assunto começar.' },

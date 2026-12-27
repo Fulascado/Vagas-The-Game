@@ -1,6 +1,6 @@
 // Telas próprias dos golpes do Pradoca (faca na laranja) e do Gordão (marreta de parque). A conta do acerto continua em battle.js.
 const TAU = Math.PI * 2, K = '#101722', clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-function preparar(cv) {
+export function preparar(cv) {
   const r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), W = Math.max(2, Math.round(r.width * k)), H = Math.max(2, Math.round(r.height * k)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); const u = Math.min(W / 360, H / 112); c.translate((W - 360 * u) / 2, (H - 112 * u) / 2); c.scale(u, u); c.lineJoin = c.lineCap = 'round'; return c;
 }
@@ -12,7 +12,7 @@ function laranja(c, cx) {
   c.fillStyle = '#5b3a1c'; c.fillRect(cx + 2, CY - R - 3, 4, 7); c.fillStyle = '#5d9a35'; c.beginPath(); c.ellipse(cx + 13, CY - R, 10, 4.5, -0.35, 0, TAU); c.fill();
 }
 function miolo(c, x, h, k) { c.save(); c.translate(x, CY); for (const [r, co] of [[1, '#fff0cf'], [0.86, '#ffb64a']]) { c.fillStyle = co; c.beginPath(); c.ellipse(0, 0, 11 * k * r, h * r, 0, 0, TAU); c.fill(); } c.strokeStyle = '#fff0cf'; c.lineWidth = 1.4; for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 9 * k, Math.sin(a) * h * 0.82); c.stroke(); } c.restore(); }
-function faca(c, x, y, giro) {
+export function faca(c, x, y, giro) {
   c.save(); c.translate(x, y); c.rotate(giro); c.fillStyle = K; c.beginPath(); c.moveTo(-7, 4); c.lineTo(8, 4); c.lineTo(8, -44); c.lineTo(-7, -44); c.fill(); c.fillStyle = '#d8323a'; c.beginPath(); c.roundRect(-5, -43, 11, 30, 4); c.fill(); c.fillStyle = '#ff7b74'; c.fillRect(-3, -40, 2, 23); c.fillStyle = '#fff'; c.fillRect(1, -33, 4, 1.6); c.fillRect(2.2, -34.6, 1.6, 4.8);
   c.fillStyle = K; c.beginPath(); c.moveTo(-6, -14); c.lineTo(7, -14); c.lineTo(7, 14); c.lineTo(0, 29); c.lineTo(-6, 20); c.fill(); c.fillStyle = '#cfd9e6'; c.beginPath(); c.moveTo(-4, -12); c.lineTo(5, -12); c.lineTo(5, 13); c.lineTo(0, 25); c.lineTo(-4, 18); c.fill(); c.fillStyle = '#fff'; c.fillRect(-3, -11, 3, 28); c.restore();
 }
@@ -50,7 +50,7 @@ export function desenharMarreta(cv, c0, agora) {
   // Sino.
   const toca = critico && k >= 1 ? Math.sin((agora - f.em) / 26) * 0.28 : 0; c.save(); c.translate(328, 34); c.rotate(toca); c.fillStyle = K; c.beginPath(); c.arc(0, 22, 21, Math.PI, 0); c.lineTo(24, 36); c.lineTo(-24, 36); c.fill(); c.fillStyle = '#f2b53a'; c.beginPath(); c.arc(0, 22, 18, Math.PI, 0); c.lineTo(20, 33); c.lineTo(-20, 33); c.fill(); c.fillStyle = '#ffe49a'; c.fillRect(-11, 10, 5, 18); c.fillStyle = K; c.beginPath(); c.arc(0, 39, 5, 0, TAU); c.fill(); c.restore();
   // Marreta: levantada enquanto o peso corre, desce quando a pessoa aperta.
-  const a = f ? -1.05 + 1.35 * (k * k) : -1.05 + Math.sin(agora / 130) * 0.06; c.save(); c.translate(14, 92); c.rotate(a); c.fillStyle = K; c.fillRect(-2, -5, 56, 10); c.fillStyle = '#a8713c'; c.fillRect(0, -3, 52, 6); c.fillStyle = K; c.beginPath(); c.roundRect(38, -21, 27, 42, 6); c.fill(); c.fillStyle = '#4a5468'; c.beginPath(); c.roundRect(41, -18, 21, 36, 4); c.fill(); c.fillStyle = '#7a869c'; c.fillRect(44, -15, 5, 30); c.restore();
+  const a = f ? -1.05 + 1.35 * (k * k) : -1.05 + Math.sin(agora / 130) * 0.06; c.save(); c.translate(14, 92); c.rotate(a); if (c0.golpe === 'quebra') { c.rotate(0.8); c.font = '66px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText('🎸', 34, 0); c.textBaseline = 'alphabetic'; c.restore(); } else { c.fillStyle = K; c.fillRect(-2, -5, 56, 10); c.fillStyle = '#a8713c'; c.fillRect(0, -3, 52, 6); c.fillStyle = K; c.beginPath(); c.roundRect(38, -21, 27, 42, 6); c.fill(); c.fillStyle = '#4a5468'; c.beginPath(); c.roundRect(41, -18, 21, 36, 4); c.fill(); c.fillStyle = '#7a869c'; c.fillRect(44, -15, 5, 30); c.restore(); }
   c.fillStyle = K; c.beginPath(); c.roundRect(44, 98, 34, 11, 4); c.fill(); c.fillStyle = '#d8323a'; c.beginPath(); c.roundRect(46, 98 + (f ? 4 * k : 0), 30, 7, 3); c.fill();
   if (f && k >= 1) { const t = clamp((agora - f.em - 180) / 250); c.save(); c.globalAlpha = 1 - t * 0.6; c.strokeStyle = '#ffe49a'; c.lineWidth = 3; for (let i = 0; i < 7; i++) { const g = Math.PI + i / 6 * Math.PI; c.beginPath(); c.moveTo(61 + Math.cos(g) * (10 + t * 12), 97 + Math.sin(g) * (10 + t * 12)); c.lineTo(61 + Math.cos(g) * (18 + t * 20), 97 + Math.sin(g) * (18 + t * 20)); c.stroke(); } c.restore(); c.font = '900 19px "DM Mono", monospace'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = K; const m = { critico: 'DÉÉÉM!', bom: 'TUM!', fraco: 'pof.' }[f.q]; c.strokeText(m, 190, 24); c.fillStyle = { critico: '#ffe05a', bom: '#cfe9ff', fraco: '#ff9d8f' }[f.q]; c.fillText(m, 190, 24); }
 }

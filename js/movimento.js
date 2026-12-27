@@ -1,7 +1,7 @@
 // Movimento do combate: pés no chão, jeito de cada um ficar parado, corrida até o alvo, impacto, clarão e som.
 // Só desenha e toca som. Nenhuma conta de dano mora aqui; battle.js diz quem bateu em quem.
-import { TIPOS } from './dados.js?v=49';
-import { temPoses, posesDe, quadroDe } from './poses.js?v=49';
+import { TIPOS } from './dados.js?v=51';
+import { temPoses, posesDe, quadroDe } from './poses.js?v=51';
 
 const TAU = Math.PI * 2, K = '#101722';
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), suave = t => t * t * (3 - 2 * t), sorte = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
@@ -195,9 +195,3 @@ export function desenharFaixa(c, s, w, h, u, agora, motor) {
   c.globalAlpha = k; c.textAlign = 'center'; c.textBaseline = 'middle'; const tx = (f.aliado ? w * 0.17 + tam / 2 + (w - w * 0.17 - tam / 2) / 2 : (w * 0.83 - tam / 2) / 2) + L * (1 - clamp(t * 5)) * 90 * u; c.lineWidth = 5 * u; c.lineJoin = 'round'; c.strokeStyle = '#000'; c.strokeText(txt, tx, cy); c.fillStyle = '#fff'; c.fillText(txt, tx, cy); c.restore();
 }
 
-// Fumacinha subindo em volta de quem escolheu um caminho que solta fumaça (skins.js).
-export function vapor(c, cor, x, y, tam, agora) {
-  if (!cor) return; c.save(); c.fillStyle = cor;
-  for (let i = 0; i < 5; i++) { const k = (agora / 2600 + i * 0.2) % 1, d = Math.sin(agora / 700 + i * 2.1) * tam * 0.12 + (i - 2) * tam * 0.15; c.globalAlpha = 0.34 * Math.sin(k * Math.PI); c.beginPath(); c.arc(x + d, y - tam * (0.35 + k * 0.85), tam * (0.07 + k * 0.11), 0, 7); c.fill(); }
-  c.restore();
-}

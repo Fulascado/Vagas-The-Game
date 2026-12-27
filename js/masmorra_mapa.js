@@ -1,9 +1,9 @@
 // O sorteio do mapa de cada andar explorável. Aqui só tem forma: salas, corredores, móveis e onde cada coisa fica.
 // O que acontece quando alguém mexe nas coisas está em masmorra.js. Mesma semente, mesmo mapa.
-import { salaDoAndar, trancaDaSala, trancaDoBau } from './trancas.js?v=49';
-import { bairro } from './ruas.js?v=49';
-import { semear, sorteador } from './gerador.js?v=49';
-import { medidaDe, ladrilho, luzDe, pedaco, LUGARES } from './masmorra_arte.js?v=49';
+import { salaDoAndar, trancaDaSala, trancaDoBau } from './trancas.js?v=51';
+import { bairro } from './ruas.js?v=51';
+import { semear, sorteador } from './gerador.js?v=51';
+import { medidaDe, ladrilho, luzDe, pedaco, LUGARES } from './masmorra_arte.js?v=51';
 
 export const T = 48; // lado do ladrilho, em pixels do mundo
 const CW = 15, CH = 11, COL = 4, LIN = 3, TOPO = 6, G = 24;

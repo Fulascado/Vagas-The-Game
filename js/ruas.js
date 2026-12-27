@@ -1,8 +1,8 @@
 // Só as ruas modulares usam unidades absolutas no projeto de arte. A física do Jogo
 // continua recebendo frações, inclusive nas portas, no histórico da fila e no save.
-import { prepararFolhaSprites } from './sprites.js?v=49';
-import { VERSAO } from './imagens.js?v=49';
-import { pintarPeca } from './masmorra_arte.js?v=49';
+import { prepararFolhaSprites } from './sprites.js?v=51';
+import { VERSAO } from './imagens.js?v=51';
+import { pintarPeca } from './masmorra_arte.js?v=51';
 const B = 512,
   ar = Math.round,
   lim = (v, a, b) => Math.max(a, Math.min(v, b));

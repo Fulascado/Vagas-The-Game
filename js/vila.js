@@ -1,5 +1,5 @@
-import { bairro, efeitos } from './ruas.js?v=49';
-import { MISSOES } from './dados.js?v=49';
+import { bairro, efeitos } from './ruas.js?v=51';
+import { MISSOES } from './dados.js?v=51';
 
 // A Vila saiu do caminho do jogador na v42. O cenário e a arte ficam de referência para as outras ruas: com `true`, a entrada e as missões voltam.
 export const VILA_ATIVA = false;

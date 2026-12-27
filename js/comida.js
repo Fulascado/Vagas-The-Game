@@ -2,7 +2,7 @@
 //
 // Durante a subida (run): barriga 0–100 (cheia é bom) • sede 0–100 (cheia é ruim) • prato, pratoEst, pratoNivel, tempero, bebida • chope { tipo, est } • garrafas { tipo: n }
 // Para sempre (torre.d): receitas { prato: melhor estrela } • dominio { prato: estrelas somadas } • notas { prato: melhor nota da mesa }
-import { PRATOS, INGREDIENTES, TEMPEROS, TAMBEM_CAI } from './masmorra_falas.js?v=49';
+import { PRATOS, INGREDIENTES, TEMPEROS, TAMBEM_CAI } from './masmorra_falas.js?v=51';
 
 export const FORCA_ESTRELA = [1, 1, 1.25, 1.5]; // quanto rende o efeito do prato com 0, 1, 2 e 3 estrelas
 export const NOME_EF = { hpPct: 'de paciência', atkPct: 'de ataque', def: 'de defesa', crit: 'de crítico', janela: 'de tempo para desviar', roubaVida: 'do dano volta como paciência', cura: 'de cura feita', regen: 'de paciência por rodada', espinhos: 'da pancada devolvida', zoom: 'de Zoom', sorte: 'de sorte no desvio' };

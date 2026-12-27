@@ -1,6 +1,6 @@
 // Nome só aparece depois que a turma conhece a pessoa. `save.conhecidos` guarda quem já se apresentou, falou ou brigou.
-import { GUIA, tipoDe } from './guia.js?v=49';
-import { salvarSave } from './storage.js?v=49';
+import { GUIA, tipoDe } from './guia.js?v=51';
+import { salvarSave } from './storage.js?v=51';
 
 const DE_CASA = new Set(['rodrigo', 'cinegrafista', 'octaviano', 'esposa', 'caramelo']);
 // A mesma pessoa aparece com outros ids em outros cenários.

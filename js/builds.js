@@ -1,188 +1,75 @@
-// Caminhos (builds) da turma: a árvore de cada pessoa, os golpes novos e as prateleiras da torre. A conta da luta fica em battle.js.
+// Papéis (builds) da turma: versões alternativas de cada um, que só existem dentro da Torre do Filipo.
 //
-// Cada caminho tem 4 degraus, um ponto cada. Os dois primeiros podem ser misturados com os dos outros caminhos.
-// O terceiro escolhe o caminho: fecha os degraus 3 e 4 dos outros, cobra um preço e muda a roupa (skins.js, `b_<membro>_<caminho>`).
-// Efeitos: hp/atk/cura/moedas em fração; def, crit, janela somam; `libera` = golpe novo; `troca` = golpe de sempre que sai no lugar dele.
-// O resto (`ef`) usa os mesmos nomes dos equipamentos e livros. Novos daqui: embalo, provoca, regenGrupo, contraPerfeito, tela, zoomVolta, critGrupo, zoomGanho, meiaCura.
-import { GOLPES } from './dados.js?v=49';
+// Ninguém começa com papel. O caminho até um deles (papeis.js): aprender duas habilidades do mesmo ramo da árvore (habilidades.js),
+// juntar as páginas do roteiro na torre e passar no `ensaio`. Vencer um chefe vestindo o papel abre a segunda parte dele.
+// Cada papel tem `ef` (o que muda na pessoa, com o preço em `perde`), `golpe` (entra no lugar de `troca`) e `final` (golpe ou efeito da segunda parte).
+// Efeitos: hp/atk/cura/moedas em fração; def, crit, janela somam. O resto usa os mesmos nomes dos equipamentos e livros.
+// `ensaio`: [o que contar, quantos, texto]. O que a luta sabe contar está em papeis.js. A roupa de cada um é `b_<membro>_<papel>` em skins.js.
+import { GOLPES } from './dados.js?v=51';
 
-const degrau = (icone, nome, desc, ef) => ({ icone, nome, desc, ef });
 export const CAMINHOS = {
   rodrigo: {
-    fumante: { nome: 'Gordão Fumante', icone: '💨', tema: 'cuidado', resumo: 'A fumaça cura o grupo e atrapalha quem está do outro lado.', perde: 'bate 20% mais fraco', degraus: [
-      degrau('🫁', 'Pulmão de Ferro', 'As curas dele rendem 40% a mais.', { cura: 0.4 }),
-      degrau('🌫️', 'Cortina de Nargas', 'Golpe novo: fumaça que cura o grupo e cega todo mundo.', { libera: 'cortina', troca: 'nargas' }),
-      degrau('💨', 'Vida de Fumaça', 'O grupo recupera 4% no fim de cada rodada. Ele bate 20% mais fraco.', { regenGrupo: 0.04, atk: -0.2 }),
-      degrau('⭕', 'Anel Perfeito', 'Golpe novo: anéis de fumaça que dão sono em todos.', { libera: 'aneis' })] },
-    bombado: { nome: 'Gordão Bombado', icone: '💪', tema: 'porrada', resumo: 'Bate cada vez mais forte enquanto não parar de bater.', perde: '12% de defesa e metade da própria cura', degraus: [
-      degrau('✊', 'Mão Pesada', '+15% de ataque, e a faixa dourada da marretada fica 30% maior.', { atk: 0.15, facil: 0.3 }),
-      degrau('🏋️', 'Supino no Inimigo', 'Golpe novo: levanta o adversário três séries de dez.', { libera: 'supino', troca: 'paisagem' }),
-      degrau('💪', 'Hoje Tem Treino', 'Cada ataque seguido bate 14% mais forte, até 5 vezes. Parou, esfriou. Perde 12% de defesa e metade da cura.', { embalo: 0.14, def: -0.12, cura: -0.5 }),
-      degrau('🥵', 'Série Até a Falha', 'Golpe novo: cinco pancadas. A falha é do outro.', { libera: 'serie' })] },
-    cavaleiro: { nome: 'Gordão Cavaleiro', icone: '🛡️', tema: 'muralha', resumo: 'Puxa todos os ataques para ele e devolve parte da pancada.', perde: '15% de ataque e 10% do tempo para desviar', degraus: [
-      degrau('🍳', 'Couro Grosso', '+20% de paciência máxima.', { hp: 0.2 }),
-      degrau('🥘', 'Escudo de Tampa de Panela', 'Golpe novo: bate com a tampa e fica atrás dela.', { libera: 'tampa', troca: 'direto' }),
-      degrau('🛡️', 'Armadura de Assadeira', 'Todo ataque sozinho vem nele, com +15% de defesa, e 40% do dano volta. Bate 15% mais fraco e tem 10% menos tempo para desviar.', { provoca: true, espinhos: 0.4, def: 0.15, atk: -0.15, janela: -0.1 }),
-      degrau('🛒', 'Investida de Carrinho', 'Golpe novo: justa medieval com carrinho de mercado.', { libera: 'justa' })] },
-    gala: { nome: 'Gordão Galã', icone: '⭐', tema: 'truque', resumo: 'O filme é dele. Com ele em pé, o grupo inteiro brilha.', perde: '15% de paciência máxima', degraus: [
-      degrau('🕶️', 'Lado Bom do Rosto', '+12% de crítico. Os dois lados são o lado bom.', { crit: 0.12 }),
-      degrau('🫃', 'Barrigada Diplomática', 'Golpe novo: dano e boa chance de atordoar.', { libera: 'barrigada', troca: 'paisagem' }),
-      degrau('⭐', 'A Câmera Me Ama', 'O grupo todo ganha 10% de crítico e o Zoom enche 30% mais rápido. Perde 15% de paciência.', { critGrupo: 0.1, zoomGanho: 0.3, hp: -0.15 }),
-      degrau('🎖️', 'Protagonismo', 'Uma vez por luta, aguenta o golpe final com 1 de paciência. E entra em cena já com coragem.', { teimoso: true, coragemInicial: 2 })] }
+    fumante: { nome: 'Gordão Fumante', icone: '💨', tema: 'cuidado', resumo: 'A fumaça cura o grupo e atrapalha quem está do outro lado.', perde: 'bate 20% mais fraco', efeito: 'O grupo recupera 4% no fim de cada rodada.', ef: { regenGrupo: 0.04, atk: -0.2 }, golpe: 'cortina', troca: 'nargas', final: { golpe: 'aneis' }, ensaio: ['perfeito:nargas', 4, 'Puxar 4 nargas perfeitos'] },
+    bombado: { nome: 'Gordão Bombado', icone: '💪', tema: 'porrada', resumo: 'Bate cada vez mais forte enquanto não parar de bater.', perde: '12% de defesa e metade da própria cura', efeito: 'Cada ataque seguido bate 12% mais forte, até 5 vezes. Parou, esfriou.', ef: { embalo: 0.12, def: -0.12, cura: -0.5 }, golpe: 'supino', troca: 'paisagem', final: { golpe: 'serie' }, ensaio: ['critico:rodrigo', 14, 'Acertar 14 críticos com o Gordão'] },
+    cavaleiro: { nome: 'Gordão Cavaleiro', icone: '🛡️', tema: 'muralha', resumo: 'Puxa todos os ataques para ele e devolve parte da pancada.', perde: '15% de ataque e 10% do tempo para desviar', efeito: 'Todo ataque sozinho vem nele, com +15% de defesa, e 40% do dano volta.', ef: { provoca: true, espinhos: 0.4, def: 0.15, atk: -0.15, janela: -0.1 }, golpe: 'tampa', troca: 'direto', final: { golpe: 'justa' }, ensaio: ['guardou:rodrigo', 10, 'Levar 10 pancadas de guarda levantada'] },
+    gala: { nome: 'Gordão Galã', icone: '⭐', tema: 'truque', resumo: 'O filme é dele. Com ele em pé, o grupo inteiro brilha.', perde: '15% de paciência máxima', efeito: 'O grupo todo ganha 10% de crítico, e o Zoom enche 30% mais rápido.', ef: { critGrupo: 0.1, zoomGanho: 0.3, hp: -0.15 }, golpe: 'autografo', troca: 'paisagem', final: { nome: 'Entrada Triunfal', icone: '🎖️', desc: 'Ele entra em cena já com coragem, por 2 rodadas.', ef: { coragemInicial: 2 } }, ensaio: ['nota:S', 3, 'Vencer 3 lutas com nota S'] }
   },
   cinegrafista: {
-    diretor: { nome: 'Diretor de Ação', icone: '🎬', tema: 'porrada', resumo: 'Tudo gira em torno do Zoom Dramático.', perde: '6% do tempo do grupo para desviar', degraus: [
-      degrau('🔋', 'Bateria Extra', 'Começa a luta com 35 de Zoom.', { zoomInicial: 35 }),
-      degrau('⏪', 'Replay', 'Golpe novo: zera a espera do resto do grupo.', { libera: 'replay', troca: 'luz' }),
-      degrau('🎬', 'Corte do Diretor', 'O Zoom Dramático dói 45% a mais. O grupo tem 6% menos tempo para desviar: ele quer realismo.', { zoomForte: 0.45, janelaGrupo: -0.06 }),
-      degrau('2️⃣', 'Take Dois', 'Depois do Zoom Dramático, a barra volta com 40.', { zoomVolta: 40 })] },
-    paparazzi: { nome: 'Paparazzi', icone: '📸', tema: 'truque', resumo: 'Fotografa o vexame e vende. Bate e rende contos.', perde: 'o Zoom enche 25% mais devagar', degraus: [
-      degrau('🎯', 'Foco Manual', '+10% de crítico, e o anel do foco fica 40% mais fácil.', { crit: 0.1, facil: 0.4 }),
-      degrau('📸', 'Flash no Flagra', 'Golpe novo: dano, cega e ainda vende a foto.', { libera: 'flagra', troca: 'luz' }),
-      degrau('🗞️', 'Contato na Revista', '+45% de ataque e +20% de contos nas vitórias. O Zoom enche 25% mais devagar.', { atk: 0.45, moedas: 0.2, zoomGanho: -0.25 }),
-      degrau('📰', 'Capa da Semana', 'Golpe novo: a foto que acaba com uma carreira.', { libera: 'capa' })] },
-    documentarista: { nome: 'Documentarista de Bicho', icone: '🦉', tema: 'cuidado', resumo: 'Observa em silêncio. O grupo desvia melhor e cansa menos.', perde: 'bate 40% mais fraco, Zoom incluído', degraus: [
-      degrau('👁️', 'Olho de Diretor', 'Todo o grupo tem 12% mais tempo para desviar.', { janelaGrupo: 0.12 }),
-      degrau('🐌', 'Câmera Lenta', 'Golpe novo: todos eles batem mais fraco.', { libera: 'lenta', troca: 'luz' }),
-      degrau('🦉', 'Não Interfira na Natureza', 'O grupo ganha mais 10% de tempo para desviar e recupera 2,5% por rodada. Ele bate 40% mais fraco.', { janelaGrupo: 0.1, regenGrupo: 0.025, atk: -0.4 }),
-      degrau('🎙️', 'Narração em Off', 'Golpe novo: coragem e proteção para o grupo.', { libera: 'narracao' })] }
+    diretor: { nome: 'Diretor de Ação', icone: '🎬', tema: 'porrada', resumo: 'Tudo gira em torno do Zoom Dramático.', perde: '6% do tempo do grupo para desviar', efeito: 'O Zoom Dramático dói 35% a mais. Ele quer realismo.', ef: { zoomForte: 0.35, janelaGrupo: -0.06 }, golpe: 'acao', troca: 'luz', final: { nome: 'Take Dois', icone: '2️⃣', desc: 'Depois do Zoom Dramático, a barra volta com 40.', ef: { zoomVolta: 40 } }, ensaio: ['zoom', 4, 'Soltar 4 Zooms Dramáticos'] },
+    paparazzi: { nome: 'Paparazzi', icone: '📸', tema: 'truque', resumo: 'Fotografa o vexame e vende. Bate e rende contos.', perde: 'o Zoom enche 25% mais devagar', efeito: '+45% de ataque e +20% de contos nas vitórias.', ef: { atk: 0.45, moedas: 0.2, zoomGanho: -0.25 }, golpe: 'flagra', troca: 'luz', final: { golpe: 'capa' }, ensaio: ['critico:cinegrafista', 10, 'Acertar 10 críticos com o Cinegrafista'] },
+    documentarista: { nome: 'Documentarista de Bicho', icone: '🦉', tema: 'cuidado', resumo: 'Observa em silêncio. O grupo desvia melhor e cansa menos.', perde: 'bate 40% mais fraco, Zoom incluído', efeito: 'O grupo ganha 10% de tempo para desviar e recupera 2,5% por rodada.', ef: { janelaGrupo: 0.1, regenGrupo: 0.025, atk: -0.4 }, golpe: 'lenta', troca: 'luz', final: { golpe: 'narracao' }, ensaio: ['esquiva', 14, 'Fazer 14 esquivas perfeitas'] }
   },
   octaviano: {
-    medico: { nome: 'Doutor de Mentira', icone: '💊', tema: 'cuidado', resumo: 'Não é médico, mas o remédio funciona porque a pessoa acredita.', perde: 'bate 25% mais fraco', degraus: [
-      degrau('📝', 'Receita Controlada', '+20% de paciência máxima.', { hp: 0.2 }),
-      degrau('💊', 'Placebo Forte', 'Golpe novo: cura muito quem estiver pior. É farinha.', { libera: 'placebo', troca: 'documentario' }),
-      degrau('🩺', 'Plantão Fantasma', 'As curas dele rendem 45% a mais e o grupo recupera 2% por rodada. Bate 25% mais fraco.', { cura: 0.45, regenGrupo: 0.02, atk: -0.25 }),
-      degrau('🔪', 'Cirurgia sem Diploma', 'Golpe novo: dano alto, enfraquece e abre a guarda. Literalmente.', { libera: 'cirurgia' })] },
-    golpista: { nome: 'Rei do Golpe', icone: '🪵', tema: 'porrada', resumo: 'Abre a guarda de todo mundo e lucra em cima.', perde: '15% de paciência máxima', degraus: [
-      degrau('🪵', 'Cara de Pau', '+15% de ataque.', { atk: 0.15 }),
-      degrau('💇', 'Peruca Voadora', 'Golpe novo: o mais forte (e mais calvo) dele.', { libera: 'peruca', troca: 'laudo' }),
-      degrau('🧠', 'Plano Infalível', 'A guarda aberta por ele faz sofrer +50% em vez de +35%, e ele bate 10% mais forte. Perde 15% de paciência.', { abreForte: true, atk: 0.1, hp: -0.15 }),
-      degrau('🔺', 'Pirâmide Financeira', 'Golpe novo: dano em todos, e todos ainda pagam.', { libera: 'piramide' })] },
-    ator: { nome: 'Ator de Novela', icone: '🎭', tema: 'truque', resumo: 'Finge tão bem que nem a morte dele é de verdade.', perde: 'bate 15% mais fraco', degraus: [
-      degrau('💬', 'Decoreba', 'As setas ficam 60% mais tempo na tela, e +10% de chance de desviar das abordagens na rua.', { desvio: 0.1, facil: 0.6 }),
-      degrau('📺', 'Cena das Nove', 'Golpe novo: abre a guarda e pode confundir.', { libera: 'novela', troca: 'historia' }),
-      degrau('🎭', 'Morte Falsa', 'Uma vez por luta ele cai, chora, e levanta com 30%. Também tem 15% de chance de desviar sozinho. Bate 15% mais fraco.', { fenix: true, sorte: 0.15, atk: -0.15 }),
-      degrau('🎬', 'Último Capítulo', 'Golpe novo: dano em todos, com a plateia dormindo ou chorando.', { libera: 'ultimo' })] }
+    medico: { nome: 'Doutor de Mentira', icone: '💊', tema: 'cuidado', resumo: 'Não é médico, mas o remédio funciona porque a pessoa acredita.', perde: 'bate 25% mais fraco', efeito: 'As curas dele rendem 45% a mais, e o grupo recupera 2% por rodada.', ef: { cura: 0.45, regenGrupo: 0.02, atk: -0.25 }, golpe: 'placebo', troca: 'documentario', final: { golpe: 'cirurgia' }, ensaio: ['fraquejo:octaviano', 7, 'Enfraquecer 7 adversários com o Octaviano'] },
+    golpista: { nome: 'Rei do Golpe', icone: '🪵', tema: 'porrada', resumo: 'Abre a guarda de todo mundo e lucra em cima.', perde: '15% de paciência máxima', efeito: 'Bate 20% mais forte, e +6% de crítico.', ef: { atk: 0.2, crit: 0.06, hp: -0.15 }, golpe: 'piramide', troca: 'laudo', final: { nome: 'Primeira Impressão', icone: '🤝', desc: 'Bate 40% mais forte na primeira rodada, antes de alguém desconfiar.', ef: { primeiro: 0.4 } }, ensaio: ['derrubou:octaviano', 5, 'Derrubar 5 adversários com o Octaviano'] },
+    ator: { nome: 'Ator de Novela', icone: '🎭', tema: 'truque', resumo: 'Finge tão bem que nem a morte dele é de verdade.', perde: 'bate 15% mais fraco', efeito: 'Uma vez por luta ele cai, chora e levanta com 30%. E tem 15% de chance de desviar sozinho.', ef: { fenix: true, sorte: 0.15, atk: -0.15 }, golpe: 'novela', troca: 'historia', final: { golpe: 'ultimo' }, ensaio: ['confuso:octaviano', 7, 'Confundir 7 adversários com o Octaviano'] }
   },
   danilo: {
-    mestre: { nome: 'Mestre Cervejeiro', icone: '🍺', tema: 'cuidado', resumo: 'Serve, anima e cura. Ninguém sai com sede.', perde: 'bate 20% mais fraco', degraus: [
-      degrau('👅', 'Paladar Treinado', 'Curas dele rendem 25% a mais.', { cura: 0.25 }),
-      degrau('🥃', 'Litrinho da Coragem', 'Golpe novo: o grupo bate 30% mais forte.', { libera: 'litrinho', troca: 'palestra' }),
-      degrau('🌙', 'Saideira', 'Depois de cada vitória, o grupo recupera 15%. Curas +20%. Ele bate 20% mais fraco.', { saideira: 0.15, cura: 0.2, atk: -0.2 }),
-      degrau('🛢️', 'Abre o Barril', 'Golpe novo: cura grande e coragem para o grupo.', { libera: 'barril' })] },
-    viking: { nome: 'Viking de Boteco', icone: '🪓', tema: 'porrada', resumo: 'Quanto mais apanha, mais bate. E bebe no processo.', perde: '10% de defesa', degraus: [
-      degrau('🍻', 'Colarinho Perfeito', '+18% de ataque.', { atk: 0.18 }),
-      degrau('🍺', 'Canecada', 'Golpe novo: caneca de um litro, de vidro grosso.', { libera: 'canecada', troca: 'espuma' }),
-      degrau('🪓', 'Fúria do Lúpulo', 'Bate 60% mais forte com menos de 35% da paciência, e recupera 12% do dano que causa. Perde 10% de defesa.', { raiva: 0.6, roubaVida: 0.12, def: -0.1 }),
-      degrau('⚔️', 'Saque ao Boteco', 'Golpe novo: dano alto em todos, e leva o caixa.', { libera: 'saque' })] },
-    fugitivo: { nome: 'Corredor de Caramelo', icone: '🐕', tema: 'muralha', resumo: 'Os cachorros correm atrás dele. Ele corre na direção do inimigo.', perde: '15% de paciência máxima', degraus: [
-      degrau('👟', 'Fuga de Cachorro', '+18% de tempo para ele desviar, e o colarinho fica mais largo.', { janela: 0.18, facil: 0.35 }),
-      degrau('🐕', 'Chama o Caramelo', 'Golpe novo: o cachorro morde duas vezes e confunde.', { libera: 'caramelo', troca: 'palestra' }),
-      degrau('💨', 'Sebo nas Canelas', 'Esquiva perfeita dele vira contra-ataque. +12% de tempo para desviar. Perde 15% de paciência.', { contraPerfeito: 1.6, janela: 0.12, hp: -0.15 }),
-      degrau('🐾', 'Matilha Completa', 'Golpe novo: a rua inteira late junto.', { libera: 'matilha' })] }
+    mestre: { nome: 'Mestre Cervejeiro', icone: '🍺', tema: 'cuidado', resumo: 'Serve, anima e cura. Ninguém sai com sede.', perde: 'bate 20% mais fraco', efeito: 'As curas dele rendem 35% a mais, e o grupo recupera 1,5% por rodada.', ef: { cura: 0.35, regenGrupo: 0.015, atk: -0.2 }, golpe: 'barril', troca: 'palestra', final: { nome: 'Conta Aberta', icone: '🧾', desc: 'O grupo recupera mais 10% depois de cada vitória.', ef: { saideira: 0.1 } }, ensaio: ['perfeito:harmonizar', 5, 'Acertar 5 harmonizações na mosca'] },
+    viking: { nome: 'Viking de Boteco', icone: '🪓', tema: 'porrada', resumo: 'Quanto mais apanha, mais bate. E bebe no processo.', perde: '10% de defesa', efeito: 'Bate 55% mais forte com menos de 35% da paciência, e recupera 8% do dano que causa.', ef: { raiva: 0.55, roubaVida: 0.08, def: -0.1 }, golpe: 'canecada', troca: 'espuma', final: { golpe: 'saque' }, ensaio: ['derrubou:danilo', 6, 'Derrubar 6 adversários com o Danilo'] },
+    fugitivo: { nome: 'Corredor de Caramelo', icone: '🐕', tema: 'muralha', resumo: 'Os cachorros correm atrás dele. Ele corre na direção do inimigo.', perde: '15% de paciência máxima', efeito: 'Esquiva perfeita dele vira contra-ataque. +12% de tempo para desviar.', ef: { contraPerfeito: 1.6, janela: 0.12, hp: -0.15 }, golpe: 'caramelo', troca: 'palestra', final: { golpe: 'matilha' }, ensaio: ['esquiva:danilo', 6, 'Fazer 6 esquivas perfeitas quando o alvo é o Danilo'] }
   },
   lusga: {
-    sofrencia: { nome: 'Rei da Sofrência', icone: '💔', tema: 'cuidado', resumo: 'Canta a dor dele até doer nos outros.', perde: '10% de crítico', degraus: [
-      degrau('❤️‍🩹', 'Coração Calejado', '+20% de paciência máxima. Cada ex ajudou um pouco.', { hp: 0.2 }),
-      degrau('🎼', 'Sofrência em Ré Menor', 'Golpe novo: dano em todos, e eles podem chorar.', { libera: 'sofrencia', troca: 'acorde' }),
-      degrau('💔', 'Choro Coletivo', 'Os golpes de música batem 25% mais forte e devolvem 12% do dano como paciência. Perde 10% de crítico.', { doTipo: { musica: 0.25 }, roubaVida: 0.12, crit: -0.1 }),
-      degrau('🎤', 'Karaokê dos Traídos', 'Golpe novo: todo mundo canta junto e ninguém luta.', { libera: 'karaoke' })] },
-    roqueiro: { nome: 'Roqueiro de Garagem', icone: '🎸', tema: 'porrada', resumo: 'Volume no onze. Os golpes às vezes saem duas vezes.', perde: '12% do tempo para desviar', degraus: [
-      degrau('🔺', 'Palheta da Sorte', '+12% de crítico, e as notas têm 35% mais folga.', { crit: 0.12, facil: 0.35 }),
-      degrau('🎸', 'Solo de Guitarra', 'Golpe novo: quatro notas, quatro pancadas.', { libera: 'solo', troca: 'dedilhado' }),
-      degrau('🔊', 'Amplificador no Onze', '35% de chance de o golpe ecoar com metade da força. Tem 12% menos tempo para desviar: não ouve mais nada.', { eco: 0.35, janela: -0.12 }),
-      degrau('💥', 'Quebra o Violão', 'Golpe novo: o mais forte dele. O violão era emprestado.', { libera: 'quebra' })] },
-    artista: { nome: 'Artista de Rua', icone: '🎩', tema: 'truque', resumo: 'Ganha contos, desconto e a simpatia da calçada.', perde: 'bate 10% mais fraco', degraus: [
-      degrau('🎩', 'Couvert Artístico', '+20% de contos nas vitórias.', { moedas: 0.2 }),
-      degrau('🪙', 'Passa o Chapéu', 'Golpe novo: dano leve em todos, e todos contribuem.', { libera: 'chapeu', troca: 'acorde' }),
-      degrau('🏷️', 'Cliente Antigo', '15% de desconto nas lojas e 20% de chance de desviar sozinho. Bate 10% mais fraco.', { desconto: 0.15, sorte: 0.2, atk: -0.1 }),
-      degrau('👏', 'Bis! Bis!', 'Golpe novo: zera a espera do grupo e protege todo mundo.', { libera: 'bis' })] }
+    sofrencia: { nome: 'Rei da Sofrência', icone: '💔', tema: 'cuidado', resumo: 'Canta a dor dele até doer nos outros.', perde: '10% de crítico', efeito: 'Golpe de música bate 20% mais forte e devolve 10% do dano como paciência.', ef: { doTipo: { musica: 0.2 }, roubaVida: 0.1, crit: -0.1 }, golpe: 'karaoke', troca: 'acorde', final: { nome: 'Mais Uma Dose', icone: '🥀', desc: '20% de chance de o golpe ecoar. O refrão volta sempre.', ef: { eco: 0.2 } }, ensaio: ['tonto:lusga', 5, 'Fazer 5 adversários perderem a vez com o Lusga'] },
+    roqueiro: { nome: 'Roqueiro de Garagem', icone: '🎸', tema: 'porrada', resumo: 'Volume no onze. Os golpes às vezes saem duas vezes.', perde: '12% do tempo para desviar', efeito: '30% de chance de o golpe ecoar com metade da força. Não ouve mais nada.', ef: { eco: 0.3, janela: -0.12 }, golpe: 'solo', troca: 'dedilhado', final: { golpe: 'quebra' }, ensaio: ['critico:lusga', 12, 'Acertar 12 críticos com o Lusga'] },
+    artista: { nome: 'Artista de Rua', icone: '🎩', tema: 'truque', resumo: 'Ganha contos, desconto e a simpatia da calçada.', perde: 'bate 10% mais fraco', efeito: '+20% de contos nas vitórias e 20% de chance de desviar sozinho.', ef: { moedas: 0.2, sorte: 0.2, atk: -0.1 }, golpe: 'chapeu', troca: 'acorde', final: { golpe: 'bis' }, ensaio: ['contos', 60, 'Tirar 60 contos dos adversários no meio da luta'] }
   },
   muriludo: {
-    competidor: { nome: 'Campeão de Rodízio', icone: '🏆', tema: 'porrada', resumo: 'Come o adversário aos poucos. Depois, de uma vez.', perde: 'metade da cura que ele faz', degraus: [
-      degrau('🥫', 'Molho Extra', '+18% de ataque, e a mastigada pede 25% menos mordidas.', { atk: 0.18, facil: 0.25 }),
-      degrau('😮', 'Engole Inteiro', 'Golpe novo: dano forte, e um quarto dele vira paciência.', { libera: 'engole', troca: 'mordida' }),
-      degrau('🏆', 'Fome de Ontem', 'Bate 50% mais forte em quem tem menos de 35% da paciência, e recupera 8% do dano que causa. Metade da cura.', { execucao: 0.5, roubaVida: 0.08, cura: -0.5 }),
-      degrau('🍖', 'Rodízio Completo', 'Golpe novo: seis pratos seguidos no mesmo cliente.', { libera: 'rodizio' })] },
-    chef: { nome: 'Chef de Podrão', icone: '👨‍🍳', tema: 'cuidado', resumo: 'A chapa nunca esfria e o grupo nunca passa fome.', perde: 'bate 20% mais fraco', degraus: [
-      degrau('🎟️', 'Cupom Vitalício', '10% de desconto nas lojas, e as curas dele rendem 15% a mais.', { desconto: 0.1, cura: 0.15 }),
-      degrau('👑', 'Combo Gigante', 'Golpe novo: alimenta e anima o grupo.', { libera: 'combo', troca: 'batata' }),
-      degrau('🍦', 'Sobremesa', 'O grupo recupera 3% por rodada e mais 10% depois de cada vitória. Ele bate 20% mais fraco.', { regenGrupo: 0.03, saideira: 0.1, atk: -0.2 }),
-      degrau('🍔', 'Podrão Completo', 'Golpe novo: cura enorme em uma pessoa. Ovo é opcional.', { libera: 'podrao' })] },
-    churrasco: { nome: 'Churrasqueiro', icone: '🔥', tema: 'truque', resumo: 'Tudo pega fogo, de propósito ou não.', perde: '12% do tempo para desviar', degraus: [
-      degrau('🕳️', 'Estômago sem Fundo', '+20% de paciência máxima.', { hp: 0.2 }),
-      degrau('🍢', 'Espeto Corrido', 'Golpe novo: dano em todos, com boa chance de queimar.', { libera: 'espeto', troca: 'batata' }),
-      degrau('🔥', 'Carvão Eterno', 'Todo golpe dele tem 35% de chance de queimar, e os de gula batem 15% mais forte. Tem 12% menos tempo para desviar: é a fumaça.', { queima: 0.35, doTipo: { gula: 0.15 }, janela: -0.12 }),
-      degrau('🧯', 'Álcool na Churrasqueira', 'Golpe novo: ninguém devia fazer isso. Ele fez.', { libera: 'alcool' })] }
+    competidor: { nome: 'Campeão de Rodízio', icone: '🏆', tema: 'porrada', resumo: 'Come o adversário aos poucos. Depois, de uma vez.', perde: 'metade da cura que ele faz', efeito: 'Bate 40% mais forte em quem tem menos de 35% da paciência, e recupera 8% do dano que causa.', ef: { execucao: 0.4, roubaVida: 0.08, cura: -0.5 }, golpe: 'engole', troca: 'mordida', final: { golpe: 'rodizio' }, ensaio: ['derrubou:muriludo', 7, 'Derrubar 7 adversários com o Murilo'] },
+    chef: { nome: 'Chef de Podrão', icone: '👨‍🍳', tema: 'cuidado', resumo: 'A chapa nunca esfria e o grupo nunca passa fome.', perde: 'bate 20% mais fraco', efeito: 'O grupo recupera 3% por rodada.', ef: { regenGrupo: 0.03, atk: -0.2 }, golpe: 'podrao', troca: 'batata', final: { nome: 'Repeteco', icone: '🍦', desc: 'O grupo recupera mais 10% depois de cada vitória, e as curas dele rendem 20% a mais.', ef: { saideira: 0.1, cura: 0.2 } }, ensaio: ['perfeito:lanche', 5, 'Dividir 5 lanches exatamente no meio'] },
+    churrasco: { nome: 'Churrasqueiro', icone: '🔥', tema: 'truque', resumo: 'Tudo pega fogo, de propósito ou não.', perde: '12% do tempo para desviar', efeito: 'Todo golpe dele tem 25% de chance de queimar, e os de gula batem 15% mais forte.', ef: { queima: 0.25, doTipo: { gula: 0.15 }, janela: -0.12 }, golpe: 'espeto', troca: 'batata', final: { golpe: 'alcool' }, ensaio: ['queimado:muriludo', 7, 'Queimar 7 adversários com o Murilo'] }
   },
   pradola: {
-    gala: { nome: 'Galã de Moletom', icone: '😘', tema: 'truque', resumo: 'Encanta sem querer. Principalmente querendo.', perde: '10% de paciência máxima', degraus: [
-      degrau('🧴', 'Perfume Importado', '+12% de crítico, e as faixas do corte ficam 30% maiores. Importado de Osasco.', { crit: 0.12, facil: 0.3 }),
-      degrau('💌', 'Cantada Infalível', 'Golpe novo: confunde quase sempre e abre a guarda.', { libera: 'cantada', troca: 'piscada' }),
-      degrau('😘', 'Irresistível', 'Crítico dele tem 50% de chance de encantar, e ele desvia sozinho 20% das vezes. Perde 10% de paciência.', { encantaCrit: 0.5, sorte: 0.2, hp: -0.1 }),
-      degrau('💋', 'Beijo no Ar', 'Golpe novo: um beijo para todo mundo. Ninguém se defende.', { libera: 'beijo' })] },
-    laminas: { nome: 'Rei do Corte', icone: '🔪', tema: 'porrada', resumo: 'Corta rápido, corta fino e termina o serviço.', perde: '6% de defesa e metade da cura', degraus: [
-      degrau('🪒', 'Fio Novo', '+15% de ataque.', { atk: 0.15 }),
-      degrau('🍊', 'Laranja numa Tira Só', 'Golpe novo: quatro cortes seguidos.', { libera: 'laranja', troca: 'piscada' }),
-      degrau('🔪', 'Corte Limpo', '+12% de crítico, e 45% mais dano em quem tem menos de 35% da paciência. Perde 6% de defesa e metade da cura.', { crit: 0.12, execucao: 0.45, def: -0.06, cura: -0.5 }),
-      degrau('🥗', 'Salada de Frutas', 'Golpe novo: três cortes em cada um deles.', { libera: 'salada' })] },
-    terapeuta: { nome: 'Terapeuta de Bar', icone: '🧘', tema: 'cuidado', resumo: 'O mais ajuizado da turma cuida de todo mundo.', perde: 'bate 25% mais fraco', degraus: [
-      degrau('🧘', 'Cabeça no Lugar', '+20% de paciência máxima. Ele é o mais ajuizado. Ninguém entende.', { hp: 0.2 }),
-      degrau('🪑', 'Sessão em Grupo', 'Golpe novo: cura o grupo e tira tudo de ruim.', { libera: 'sessao', troca: 'conselho' }),
-      degrau('🫂', 'Ombro Amigo', 'As curas dele rendem 40% a mais, e ele ganha 10% de defesa. Bate 25% mais fraco.', { cura: 0.4, def: 0.1, atk: -0.25 }),
-      degrau('🧶', 'Cobertor de Crochê', 'Golpe novo: cura e protege o grupo inteiro. Remendado segura melhor.', { libera: 'cobertor' })] }
+    gala: { nome: 'Galã de Moletom', icone: '😘', tema: 'truque', resumo: 'Encanta sem querer. Principalmente querendo.', perde: '10% de paciência máxima', efeito: 'Crítico dele tem mais 35% de chance de encantar, e ele desvia sozinho 20% das vezes.', ef: { encantaCrit: 0.35, sorte: 0.2, hp: -0.1 }, golpe: 'cantada', troca: 'piscada', final: { golpe: 'beijo' }, ensaio: ['confuso:pradola', 8, 'Encantar 8 adversários com o Pradoca'] },
+    laminas: { nome: 'Rei do Corte', icone: '🔪', tema: 'porrada', resumo: 'Corta rápido, corta fino e termina o serviço.', perde: '6% de defesa e metade da cura', efeito: '+12% de crítico, e 40% mais dano em quem tem menos de 35% da paciência.', ef: { crit: 0.12, execucao: 0.4, def: -0.06, cura: -0.5 }, golpe: 'salada', troca: 'piscada', final: { nome: 'Lâmina Dupla', icone: '⚔️', desc: '20% de chance de o golpe ecoar com metade da força.', ef: { eco: 0.2 } }, ensaio: ['critico:pradola', 15, 'Acertar 15 críticos com o Pradoca'] },
+    terapeuta: { nome: 'Terapeuta de Bar', icone: '🧘', tema: 'cuidado', resumo: 'O mais ajuizado da turma cuida de todo mundo.', perde: 'bate 25% mais fraco', efeito: 'As curas dele rendem 40% a mais, e ele ganha 10% de defesa.', ef: { cura: 0.4, def: 0.1, atk: -0.25 }, golpe: 'sessao', troca: 'conselho', final: { golpe: 'cobertor' }, ensaio: ['perfeito:conselho', 5, 'Dar 5 conselhos realmente bons'] }
   },
   zelington: {
-    tv: { nome: 'Cabeça de TV', icone: '📺', tema: 'truque', resumo: 'Veste a TV e não tira mais. Cada rodada passa um canal, e cada canal faz uma coisa.', perde: 'comida nele cura metade, porque a boca virou tela', degraus: [
-      degrau('📡', 'Palha de Aço na Antena', 'Começa a luta com 30 de Zoom. O sinal da sintonia fica bem mais largo e puxa o ponteiro sozinho.', { zoomInicial: 30, facil: 0.35, ima: true }),
-      degrau('🤖', 'TV na Cabeça', 'Golpe novo: veste a TV e aumenta o volume.', { libera: 'tvcabeca', troca: 'chiadao' }),
-      degrau('📺', 'Nunca Mais Tirou', 'A cada rodada a tela liga num canal, com um efeito para o grupo. Imune a praga, encanto e tontura: não tem rosto. Comida nele cura metade.', { tela: true, imune: ['praga', 'encanto', 'zonzo'], meiaCura: true }),
-      degrau('🎛️', 'Troca de Canal', 'Golpe novo: ninguém sabe o que está passando. Nem ele.', { libera: 'canal' })] },
-    dj: { nome: 'DJ de Laje', icone: '🎧', tema: 'porrada', resumo: 'O grave bate, volta e bate de novo.', perde: '15% de paciência máxima', degraus: [
-      degrau('🔊', 'Grave no Talo', '+18% de ataque.', { atk: 0.18 }),
-      degrau('💿', 'Solta o Drop', 'Golpe novo: dano em todos, com chance de atordoar.', { libera: 'drop', troca: 'chiadao' }),
-      degrau('🎧', 'Baile sem Fim', '30% de chance de o golpe ecoar, e o Zoom enche 25% mais rápido. Perde 15% de paciência.', { eco: 0.3, zoomGanho: 0.25, hp: -0.15 }),
-      degrau('🏙️', 'Baile na Laje', 'Golpe novo: coragem comprida para o grupo e muito Zoom.', { libera: 'baile' })] },
-    tecnico: { nome: 'Técnico de Eletrônica', icone: '🔧', tema: 'muralha', resumo: 'Conserta gente com fita isolante e pausa o que incomoda.', perde: 'bate 15% mais fraco', degraus: [
-      degrau('🥾', 'Bota de Couro', '+20% de paciência máxima.', { hp: 0.2 }),
-      degrau('🩹', 'Gambiarra', 'Golpe novo: conserta quem estiver pior.', { libera: 'gambiarra', troca: 'faixa' }),
-      degrau('⏯️', 'Controle Remoto', 'Todo o grupo tem 14% mais tempo para desviar, e ele corta golpe especial 50% mais rápido. Bate 15% mais fraco.', { janelaGrupo: 0.14, interrompe: 0.5, atk: -0.15 }),
-      degrau('⏸️', 'Pausa a Vida', 'Golpe novo: o adversário para no meio da frase.', { libera: 'pausa' })] }
+    tv: { nome: 'Cabeça de TV', icone: '📺', tema: 'truque', resumo: 'Veste a TV e não tira mais. Cada rodada passa um canal, e cada canal faz uma coisa.', perde: 'comida nele cura metade, porque a boca virou tela', efeito: 'A cada rodada a tela liga num canal, com um efeito para o grupo. Imune a praga, encanto e tontura: não tem rosto.', ef: { tela: true, imune: ['praga', 'encanto', 'zonzo'], meiaCura: true }, golpe: 'canal', troca: 'chiadao', final: { nome: 'TV a Cabo', icone: '🛰️', desc: 'O Zoom enche 25% mais rápido, e +8% de crítico para ele.', ef: { zoomGanho: 0.25, crit: 0.08 } }, ensaio: ['cego:zelington', 10, 'Cegar 10 adversários com o Zelington'] },
+    dj: { nome: 'DJ de Laje', icone: '🎧', tema: 'porrada', resumo: 'O grave bate, volta e bate de novo.', perde: '15% de paciência máxima', efeito: '25% de chance de o golpe ecoar, e o Zoom enche 25% mais rápido.', ef: { eco: 0.25, zoomGanho: 0.25, hp: -0.15 }, golpe: 'drop', troca: 'chiadao', final: { golpe: 'baile' }, ensaio: ['perfeito:faixa', 4, 'Colar 4 batidas perfeitas em Solta a Faixa'] },
+    tecnico: { nome: 'Técnico de Eletrônica', icone: '🔧', tema: 'muralha', resumo: 'Conserta gente com fita isolante e pausa o que incomoda.', perde: 'bate 15% mais fraco', efeito: 'Todo o grupo tem 10% mais tempo para desviar, e ele corta golpe especial 50% mais rápido.', ef: { janelaGrupo: 0.1, interrompe: 0.5, atk: -0.15 }, golpe: 'gambiarra', troca: 'faixa', final: { golpe: 'pausa' }, ensaio: ['corte', 3, 'Cortar 3 golpes especiais'] }
   },
   gato: {
-    ninja: { nome: 'Gato Ninja', icone: '🥷', tema: 'muralha', resumo: 'Ninguém acerta. Quem tenta leva de volta.', perde: '15% de paciência máxima', degraus: [
-      degrau('🗡️', 'Garra Afiada', '+18% de ataque, e o bote tem mais tempo.', { atk: 0.18, facil: 0.35 }),
-      degrau('🧶', 'Bola de Pelo', 'Golpe novo: três de longe, e uma acerta o olho.', { libera: 'bolapelo', troca: 'julgar' }),
-      degrau('⚡', 'Reflexo Felino', 'Esquiva perfeita dele vira contra-ataque. +22% de tempo para desviar. Perde 15% de paciência.', { contraPerfeito: 1.7, janela: 0.22, hp: -0.15 }),
-      degrau('🌙', 'Desceu do Telhado', 'Golpe novo: some, volta por cima e quase sempre é crítico.', { libera: 'telhado' })] },
-    rei: { nome: 'Dono da Casa', icone: '👑', tema: 'truque', resumo: 'Todos trabalham para ele. Trabalham melhor, inclusive.', perde: 'bate 15% mais fraco', degraus: [
-      degrau('🐾', 'Almofadinha', '+20% de paciência máxima.', { hp: 0.2 }),
-      degrau('🥛', 'Derruba o Copo', 'Golpe novo: olhou no olho e empurrou. Enfraquece.', { libera: 'copo', troca: 'arranhao' }),
-      degrau('👑', 'Criadagem', 'O grupo todo ganha 8% de crítico e 8% mais tempo para desviar. Ele bate 15% mais fraco: tem quem faça.', { critGrupo: 0.08, janelaGrupo: 0.08, atk: -0.15 }),
-      degrau('😇', 'Sete Vidas', 'Golpe novo: recupera tudo. E se cair, levanta com 30% uma vez por luta.', { libera: 'setevidas', fenix: true })] },
-    colo: { nome: 'Gato de Colo', icone: '💤', tema: 'cuidado', resumo: 'Um motorzinho ligado que cura quem estiver perto.', perde: 'bate 20% mais fraco', degraus: [
-      degrau('💗', 'Motorzinho', 'As curas dele rendem 25% a mais, e +12% de paciência máxima.', { cura: 0.25, hp: 0.12 }),
-      degrau('🍞', 'Amassa Pãozinho', 'Golpe novo: cura o grupo inteiro, um por um.', { libera: 'paozinho', troca: 'ronrom' }),
-      degrau('💤', 'Cobertor Vivo', 'O grupo recupera 4,5% por rodada, e as curas dele rendem mais 20%. Bate 20% mais fraco.', { regenGrupo: 0.045, cura: 0.2, atk: -0.2 }),
-      degrau('🛌', 'Dormiu em Cima', 'Golpe novo: ninguém se mexe com um gato dormindo no colo.', { libera: 'dormiu' })] }
+    ninja: { nome: 'Gato Ninja', icone: '🥷', tema: 'muralha', resumo: 'Ninguém acerta. Quem tenta leva de volta.', perde: '15% de paciência máxima', efeito: 'A esquiva perfeita dele devolve uma pancada de verdade. +18% de tempo para desviar.', ef: { contraPerfeito: 1.1, janela: 0.18, hp: -0.15 }, golpe: 'bolapelo', troca: 'julgar', final: { golpe: 'telhado' }, ensaio: ['esquiva:gato', 6, 'Fazer 6 esquivas perfeitas quando o alvo é o gato'] },
+    rei: { nome: 'Dono da Casa', icone: '👑', tema: 'truque', resumo: 'Todos trabalham para ele. Trabalham melhor, inclusive.', perde: 'bate 15% mais fraco', efeito: 'O grupo todo ganha 8% de crítico e 8% mais tempo para desviar.', ef: { critGrupo: 0.08, janelaGrupo: 0.08, atk: -0.15 }, golpe: 'copo', troca: 'arranhao', final: { nome: 'Caiu em Pé', icone: '😇', desc: 'Se cair, levanta com 30% uma vez por luta.', ef: { fenix: true } }, ensaio: ['fraquejo:gato', 8, 'Enfraquecer 8 adversários com o gato'] },
+    colo: { nome: 'Gato de Colo', icone: '💤', tema: 'cuidado', resumo: 'Um motorzinho ligado que cura quem estiver perto.', perde: 'bate 20% mais fraco', efeito: 'O grupo recupera 4% por rodada, e as curas dele rendem mais 20%.', ef: { regenGrupo: 0.04, cura: 0.2, atk: -0.2 }, golpe: 'paozinho', troca: 'ronrom', final: { golpe: 'dormiu' }, ensaio: ['perfeito:ronrom', 5, 'Fazer 5 carinhos perfeitos no Ronrom'] }
   }
 };
-// Lista corrida por membro, com id fixo (vai para o save): <membro>_<caminho>_<degrau>.
-export const HABILIDADES = Object.fromEntries(Object.entries(CAMINHOS).map(([m, cs]) => [m, Object.entries(cs).flatMap(([c, x]) => x.degraus.map((d, i) => Object.assign(d, { id: `${m}_${c}_${i + 1}`, caminho: c, n: i + 1 })))]));
-export const ESCOLHE = 3; // degrau que fecha os outros caminhos
-export const CUSTO_REFAZER = 15; // contos por ponto devolvido
 
 // ================= golpes novos =================
-// Regra: cada pessoa precisa ficar com pelo menos um golpe sem espera, em qualquer mistura de caminhos.
-// `jogo`: minijogo próprio, no lugar do de sempre da pessoa. `arte`: o que aparece nele. `dica`: a frase da vez. `estilo`/`pose`: como o corpo se mexe.
+// Regra: cada pessoa precisa ficar com pelo menos um golpe sem espera, com qualquer papel. O minijogo de cada golpe está em jogos.js.
+// `arte`: o que aparece no minijogo, quando ele aceita. `estilo`/`pose`: como o corpo se mexe.
 Object.assign(GOLPES, {
-  cortina: { nome: 'Cortina de Nargas', icone: '🌫️', alvo: 'todos', pot: 0.45, tipo: 'marra', comando: 'barra', jogo: 'colarinho', arte: ['fumaca', 'puxar', 'soltar no ponto'], dica: 'Toque para puxar. Toque de novo para soltar a fumaça no ponto.', cega: 2, curaGrupo: 0.13, recarga: 2, estilo: { modo: 'onda', grito: 'FUUUUU', cor: '#cfe0ea' }, pose: 3, desc: 'Fumaça em todos: cega por 2 rodadas e cura 13% do grupo.', fala: '“Cadê todo mundo?!”', texto: 'Sabor menta com alguma coisa. Ninguém enxerga nada, e o grupo respira aliviado.' },
-  aneis: { nome: 'Anel Perfeito', icone: '⭕', alvo: 'todos', pot: 1.15, tipo: 'marra', comando: 'barra', jogo: 'colarinho', arte: ['fumaca', 'puxar', 'soltar o anel'], dica: 'Toque para puxar. Toque de novo para soltar o anel.', sono: 0.45, recarga: 3, estilo: { modo: 'chuva', icone: '⭕', grito: 'PUF!', cor: '#cfe0ea' }, pose: 3, desc: 'Dano em todos, com 45% de chance de dar sono e perderem a vez.', fala: '“Que coisa... bonita... zzz”', texto: 'Um anel dentro do outro. Gordão nem sabe como fez. Os adversários dormem em paz.' },
-  supino: { nome: 'Supino no Inimigo', icone: '🏋️', alvo: 'um', pot: 2.2, tipo: 'marra', comando: 'barra', jogo: 'mastigar', arte: ['🏋️', 'repetições'], dica: 'BORA! Toque o mais rápido que der!', estilo: { modo: 'corpo', grito: 'BIIIRL!' }, recarga: 1, desc: 'Dano forte. Levanta o adversário como se fosse barra.', fala: '“Me põe no CHÃO!”', texto: '“Três de dez, sem roubar!” O adversário é a barra. E o peso.' },
-  serie: { nome: 'Série Até a Falha', icone: '🥵', alvo: 'um', pot: 0.75, vezes: 5, tipo: 'marra', comando: 'barra', jogo: 'mastigar', arte: ['💪', 'repetições'], dica: 'Só mais uma! E mais uma! Toque sem parar!', estilo: { modo: 'corpo', grito: 'MAIS UMA!' }, recarga: 3, desc: 'Cinco pancadas no mesmo adversário.', fala: '“Quem CONTA até cinco assim?!”', texto: 'Uma, duas, três, três, três... Gordão se perde na conta e recomeça.' },
-  tampa: { nome: 'Escudo de Tampa de Panela', icone: '🥘', alvo: 'um', pot: 1.35, tipo: 'marra', comando: 'barra', jogo: 'bote', arte: ['🥊'], dica: 'Espere o “!”... e meta a tampa na frente.', guarda: true, estilo: { modo: 'corpo', grito: 'TÓIN!' }, desc: 'Dano e guarda: puxa os ataques e leva metade nesta rodada.', fala: '“Isso é de PRESSÃO?!”', texto: 'TÓIN. A tampa é da mãe dele. Se amassar, aí sim ele vai ter um problema.' },
+  cortina: { nome: 'Cortina de Nargas', icone: '🌫️', alvo: 'todos', pot: 0.45, tipo: 'marra', comando: 'barra', arte: ['fumaca', 'puxar', 'soltar no ponto'], cega: 2, curaGrupo: 0.13, recarga: 2, estilo: { modo: 'onda', grito: 'FUUUUU', cor: '#cfe0ea' }, pose: 3, desc: 'Fumaça em todos: cega por 2 rodadas e cura 13% do grupo.', fala: '“Cadê todo mundo?!”', texto: 'Sabor menta com alguma coisa. Ninguém enxerga nada, e o grupo respira aliviado.' },
+  aneis: { nome: 'Anel Perfeito', icone: '⭕', alvo: 'todos', pot: 1.15, tipo: 'marra', comando: 'barra', arte: ['fumaca', 'puxar', 'soltar o anel'], sono: 0.45, recarga: 3, estilo: { modo: 'chuva', icone: '⭕', grito: 'PUF!', cor: '#cfe0ea' }, pose: 3, desc: 'Dano em todos, com 45% de chance de dar sono e perderem a vez.', fala: '“Que coisa... bonita... zzz”', texto: 'Um anel dentro do outro. Gordão nem sabe como fez. Os adversários dormem em paz.' },
+  supino: { nome: 'Supino no Inimigo', icone: '🏋️', alvo: 'um', pot: 2.2, tipo: 'marra', comando: 'barra', arte: ['🏋️', 'repetições'], estilo: { modo: 'corpo', grito: 'BIIIRL!' }, recarga: 1, desc: 'Dano forte. Levanta o adversário como se fosse barra.', fala: '“Me põe no CHÃO!”', texto: '“Três de dez, sem roubar!” O adversário é a barra. E o peso.' },
+  serie: { nome: 'Série Até a Falha', icone: '🥵', alvo: 'um', pot: 0.75, vezes: 5, tipo: 'marra', comando: 'barra', arte: ['💪', 'repetições'], estilo: { modo: 'corpo', grito: 'MAIS UMA!' }, recarga: 3, desc: 'Cinco pancadas no mesmo adversário.', fala: '“Quem CONTA até cinco assim?!”', texto: 'Uma, duas, três, três, três... Gordão se perde na conta e recomeça.' },
+  tampa: { nome: 'Escudo de Tampa de Panela', icone: '🥘', alvo: 'um', pot: 1.35, tipo: 'marra', comando: 'barra', arte: ['🥊'], guarda: true, estilo: { modo: 'corpo', grito: 'TÓIN!' }, desc: 'Dano e guarda: puxa os ataques e leva metade nesta rodada.', fala: '“Isso é de PRESSÃO?!”', texto: 'TÓIN. A tampa é da mãe dele. Se amassar, aí sim ele vai ter um problema.' },
   justa: { nome: 'Investida de Carrinho', icone: '🛒', alvo: 'um', pot: 2.4, tipo: 'marra', comando: 'barra', atordoa: 0.6, abre: 1, recarga: 3, estilo: { modo: 'corpo', grito: 'POR BRAULIOS!', barriga: true }, desc: 'Dano alto, 60% de chance de atordoar e abre a guarda.', fala: '“Isso é do MERCADO!”', texto: 'Uma roda do carrinho não gira. A investida sai torta, e por isso mesmo ninguém desvia.' },
 
+  autografo: { nome: 'Autógrafo sem Pedir', icone: '✍️', alvo: 'todos', pot: 1.0, tipo: 'marra', comando: 'barra', confunde: 0.35, recarga: 2, estilo: { modo: 'chuva', icone: '✍️', grito: 'COM CARINHO!', cor: '#ffd34e' }, desc: 'Dano em todos, com 35% de chance de confundir.', fala: '“Quem é VOCÊ?”', texto: 'Ele assina a camisa, a testa e a prancheta. Ninguém pediu. Todos guardam.' },
+
+  acao: { nome: 'Luz, Câmera, Ação!', icone: '🎬', alvo: 'grupo', coragem: 2, zoom: 20, recarga: 4, comando: 'foco', desc: 'O grupo bate 30% mais forte por 2 rodadas, e +20 de Zoom.', texto: 'Alguém grita AÇÃO. Pela primeira vez no filme, tem ação.' },
   flagra: { nome: 'Flash no Flagra', icone: '📸', alvo: 'um', pot: 1.7, tipo: 'flash', comando: 'foco', cega: 2, furta: [3, 8], recarga: 2, zoom: 10, estilo: { modo: 'flash', grito: 'CLIQUE!' }, desc: 'Dano, cega por 2 rodadas e rende uns contos.', fala: '“Apaga isso AGORA!”', texto: 'A foto já foi vendida. A legenda foi inventada no caminho.' },
   capa: { nome: 'Capa da Semana', icone: '📰', alvo: 'um', pot: 2.8, tipo: 'flash', comando: 'foco', abre: 2, recarga: 3, zoom: 10, estilo: { modo: 'flash', grito: 'EXCLUSIVO!' }, desc: 'Dano alto e abre a guarda por 2 rodadas.', fala: '“Minha MÃE assina essa revista!”', texto: '“VENDEDOR É FLAGRADO SENDO VENDEDOR.” Página dupla, com infográfico.' },
   lenta: { nome: 'Câmera Lenta', icone: '🐌', alvo: 'todos', pot: 0.5, tipo: 'flash', comando: 'foco', fraqueja: 2, recarga: 3, zoom: 15, estilo: { modo: 'flash', grito: 'NÃÃÃOOO...' }, desc: 'Em todos: batem 35% mais fraco por 2 rodadas.', fala: '“Pooor queee eeeuuu...”', texto: 'Tudo fica em câmera lenta. Até o suor do Gordão ganha trilha sonora.' },
@@ -194,11 +81,11 @@ Object.assign(GOLPES, {
   novela: { nome: 'Cena das Nove', icone: '📺', alvo: 'um', pot: 1.25, tipo: 'labia', comando: 'setas', abre: 2, confunde: 0.4, estilo: { modo: 'longe', icone: '🎭', grito: 'VOCÊ?!' }, desc: 'Dano, abre a guarda por 2 rodadas e 40% de chance de confundir.', fala: '“Eu sou seu IRMÃO?!”', texto: '“O exame deu positivo, Ricardo.” Ninguém ali se chama Ricardo.' },
   ultimo: { nome: 'Último Capítulo', icone: '🎬', alvo: 'todos', pot: 1.75, tipo: 'labia', comando: 'setas', sono: 0.4, recarga: 4, estilo: { modo: 'onda', grito: 'FIM!' }, desc: 'Dano alto em todos, com 40% de chance de perderem a vez.', fala: '“Ela ficou com o OUTRO?!”', texto: 'Casamento, tiro, gêmeo e viagem para Paris em nove segundos. A plateia desaba.' },
 
-  barril: { nome: 'Abre o Barril', icone: '🛢️', alvo: 'grupo', cura: 0.26, coragem: 2, recarga: 5, comando: 'setas', dica: 'Toque para servir. Toque de novo para parar no colarinho.', desc: 'Cura 26% do grupo, e todos batem 30% mais forte por 2 rodadas.', texto: 'Trinta litros, gelados, sem copo suficiente. O grupo se organiza em segundos.' },
+  barril: { nome: 'Abre o Barril', icone: '🛢️', alvo: 'grupo', cura: 0.26, coragem: 2, recarga: 5, comando: 'setas', desc: 'Cura 26% do grupo, e todos batem 30% mais forte por 2 rodadas.', texto: 'Trinta litros, gelados, sem copo suficiente. O grupo se organiza em segundos.' },
   canecada: { nome: 'Canecada', icone: '🍺', alvo: 'um', pot: 1.95, tipo: 'zoeira', comando: 'barra', atordoa: 0.15, estilo: { modo: 'corpo', grito: 'CLONC!' }, desc: 'Dano forte, com 15% de chance de atordoar.', fala: '“Isso é VIDRO!”', texto: 'CLONC. A caneca não quebra. Danilo confere a caneca antes de conferir o adversário.' },
   saque: { nome: 'Saque ao Boteco', icone: '⚔️', alvo: 'todos', pot: 1.85, tipo: 'zoeira', comando: 'barra', furta: [3, 8], recarga: 3, estilo: { modo: 'onda', grito: 'POR ODIN! E PELA SAIDEIRA!' }, desc: 'Dano alto em todos, e leva contos de cada um.', fala: '“Ele levou até os PALITOS!”', texto: 'Danilo saqueia o lugar, lava os copos e deixa dez por cento.' },
-  caramelo: { nome: 'Chama o Caramelo', icone: '🐕', alvo: 'um', pot: 0.95, vezes: 2, tipo: 'zoeira', comando: 'barra', jogo: 'bote', arte: ['🐕'], dica: 'Espere o cachorro olhar... e assobie no “!”.', confunde: 0.35, recarga: 1, estilo: { modo: 'longe', icone: '🐕', grito: 'AU!' }, desc: 'Duas mordidas e 35% de chance de confundir.', fala: '“Ele é seu? TIRA ele!”', texto: 'O caramelo não é dele. Não é de ninguém. O caramelo só gosta de confusão.' },
-  matilha: { nome: 'Matilha Completa', icone: '🐾', alvo: 'todos', pot: 0.55, vezes: 3, tipo: 'zoeira', comando: 'barra', jogo: 'bote', arte: ['🐩'], dica: 'Espere a rua inteira latir... e corra no “!”.', fraqueja: 1, recarga: 3, estilo: { modo: 'chuva', icone: '🐕', grito: 'AU AU AU!' }, desc: 'Três mordidas em cada um, e eles batem 35% mais fraco por 1 rodada.', fala: '“São DOZE!”', texto: 'Doze cachorros e um pombo que se empolgou. Danilo passa correndo na frente.' },
+  caramelo: { nome: 'Chama o Caramelo', icone: '🐕', alvo: 'um', pot: 0.95, vezes: 2, tipo: 'zoeira', comando: 'barra', arte: ['🐕'], confunde: 0.35, recarga: 1, estilo: { modo: 'longe', icone: '🐕', grito: 'AU!' }, desc: 'Duas mordidas e 35% de chance de confundir.', fala: '“Ele é seu? TIRA ele!”', texto: 'O caramelo não é dele. Não é de ninguém. O caramelo só gosta de confusão.' },
+  matilha: { nome: 'Matilha Completa', icone: '🐾', alvo: 'todos', pot: 0.55, vezes: 3, tipo: 'zoeira', comando: 'barra', arte: ['🐩'], fraqueja: 1, recarga: 3, estilo: { modo: 'chuva', icone: '🐕', grito: 'AU AU AU!' }, desc: 'Três mordidas em cada um, e eles batem 35% mais fraco por 1 rodada.', fala: '“São DOZE!”', texto: 'Doze cachorros e um pombo que se empolgou. Danilo passa correndo na frente.' },
 
   solo: { nome: 'Solo de Guitarra', icone: '🎸', alvo: 'um', pot: 0.48, vezes: 4, tipo: 'musica', comando: 'foco', crit: 0.1, estilo: { modo: 'longe', icone: '⚡', grito: 'NHÉÉÉM!' }, desc: 'Quatro notas, quatro pancadas, e crítico mais fácil.', fala: '“Isso é VIOLÃO, como ele faz isso?!”', texto: 'É um violão. O som é de guitarra. A ciência não quis comentar.' },
   quebra: { nome: 'Quebra o Violão', icone: '💥', alvo: 'um', pot: 3.3, tipo: 'musica', comando: 'foco', atordoa: 0.45, recarga: 4, estilo: { modo: 'corpo', grito: 'CRÁÁÁSH!' }, desc: 'O golpe mais forte dele, com 45% de chance de atordoar.', fala: '“O violão era BOM!”', texto: 'Muito rock. O dono do violão ainda não sabe. Lusga já compôs uma música sobre isso.' },

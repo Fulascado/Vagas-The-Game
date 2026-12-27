@@ -1,12 +1,13 @@
 // Estado do grupo: nível, XP, contos, itens, equipamentos, habilidades e quem está ativo.
-import { MEMBROS, ITENS, MAX_GRUPO, ESPACOS } from './dados.js?v=49';
-import { HABILIDADES, CAMINHOS, ESCOLHE, CUSTO_REFAZER } from './builds.js?v=49';
+import { MEMBROS, ITENS, MAX_GRUPO, ESPACOS } from './dados.js?v=51';
+import { HABILIDADES, CUSTO_REFAZER } from './habilidades.js?v=51';
+import { CAMINHOS } from './builds.js?v=51';
 
 export function rpgInicial() {
   return {
     nivel: 1, xp: 0, pontos: 0, contos: 0,
     habs: [], hp: {}, equipe: ['rodrigo'], ativos: ['rodrigo'],
-    itens: {}, equip: {}, feitos: {}, buffs: {}, vistos: [], arvore: 2
+    itens: {}, equip: {}, feitos: {}, buffs: {}, vistos: [], arvore: 3
   };
 }
 
@@ -70,14 +71,15 @@ export class Grupo {
   // ---- habilidades ----
   temHab(id) { return this.d.habs.includes(id); }
   podeAprender(membro, h) {
-    return !this.temHab(h.id) && this.d.pontos > 0 && !this.fechada(membro, h) && (h.n === 1 || this.temHab(`${membro}_${h.caminho}_${h.n - 1}`));
+    return !this.temHab(h.id) && this.d.pontos >= h.custo && this.liberada(membro, h);
   }
-  // Caminho escolhido: quem tem o terceiro degrau. Ele fecha os degraus 3 e 4 dos outros.
-  caminho(membro) { return Object.keys(CAMINHOS[membro] || {}).find(c => this.temHab(`${membro}_${c}_${ESCOLHE}`)) || null; }
-  fechada(membro, h) { const c = this.caminho(membro); return !!c && c !== h.caminho && h.n >= ESCOLHE; }
-  // Roupa de cada um conforme o caminho (skins.js).
+  // Dentro de um ramo, uma habilidade abre a seguinte.
+  liberada(membro, h) { return h.n === 1 || this.temHab(`h_${membro}_${h.ramo}_${h.n - 1}`); }
+  // Papel vestido (papeis.js). Só existe na torre: em qualquer outro lugar não há nenhum.
+  caminho(membro) { return this.extra?.papeis?.papelDe(membro) || null; }
+  // Roupa de cada um conforme o papel (skins.js).
   roupas() { return Object.fromEntries(this.turma.map(id => [id, this.caminho(id)]).filter(([, c]) => c).map(([id, c]) => [id, `b_${id}_${c}`])); }
-  pontosEm(membro) { return (HABILIDADES[membro] || []).filter(h => this.temHab(h.id)).length; }
+  pontosEm(membro) { return (HABILIDADES[membro] || []).filter(h => this.temHab(h.id)).reduce((t, h) => t + h.custo, 0); }
   custoRefazer(membro) { return this.pontosEm(membro) * CUSTO_REFAZER; }
   refazer(membro) {
     const n = this.pontosEm(membro), preco = this.custoRefazer(membro); if (!n || this.d.contos < preco) return false;
@@ -86,9 +88,9 @@ export class Grupo {
   aprender(membro, idHab) {
     const h = HABILIDADES[membro]?.find(x => x.id === idHab);
     if (!h || !this.podeAprender(membro, h)) return false;
-    this.d.habs.push(idHab); this.d.pontos--; return true;
+    this.d.habs.push(idHab); this.d.pontos -= h.custo; return true;
   }
-  efeitosHab(id) { return (HABILIDADES[id] || []).filter(h => this.temHab(h.id)).map(h => h.ef); }
+  efeitosHab(id) { return [...(HABILIDADES[id] || []).filter(h => this.temHab(h.id)).map(h => h.ef), ...(this.extra?.papeis?.efeitos(id) || [])]; }
   // Efeito que vale para o grupo inteiro, vindo de qualquer membro ativo.
   efeitoGrupo(chave) { return this.emCena.flatMap(id => this.efeitosHab(id)).reduce((t, ef) => t + (Number(ef[chave]) || 0), 0); }
 
@@ -126,10 +128,8 @@ export class Grupo {
     };
   }
   golpes(id) {
-    // Golpe de caminho entra no lugar de um dos de sempre. Se o lugar já foi tomado por outro caminho, entra no fim.
-    const base = [...MEMBROS[id].golpes], fim = [];
-    for (const e of this.efeitosHab(id)) if (e.libera) { const i = base.indexOf(e.troca); if (e.troca && i >= 0) base[i] = e.libera; else fim.push(e.libera); }
-    return [...base, ...fim, ...this.itensEquipados(id).map(i => i.libera).filter(Boolean), ...(this.extra?.golpes(id) || [])];
+    const sabe = [...MEMBROS[id].golpes, ...this.efeitosHab(id).map(e => e.libera).filter(Boolean)];
+    return [...(this.extra?.papeis?.golpes(id, sabe) || sabe), ...this.itensEquipados(id).map(i => i.libera).filter(Boolean), ...(this.extra?.golpes(id) || [])];
   }
   tem(id, efeito) { return this.efeitosHab(id).some(e => e[efeito]); }
   preco(item) { return Math.max(1, Math.round((ITENS[item]?.preco || 0) * (1 - Math.min(0.3, this.efeitoGrupo('desconto'))))); }
@@ -140,8 +140,11 @@ export class Grupo {
 function completar(d) {
   const base = rpgInicial();
   if (!d || typeof d !== 'object') return base;
-  // Até a versão 42 a árvore era outra: os pontos gastos nela voltam inteiros para escolher um caminho.
-  if (d.arvore !== 2) { const n = Array.isArray(d.habs) ? d.habs.length : 0; d.pontos = (Number(d.pontos) || 0) + n; d.habs = []; d.arvore = 2; if (n) d.devolvidos = n; }
+  // A árvore já mudou duas vezes (versões 43 e 50): os pontos gastos na anterior voltam inteiros. Na da 43 cada degrau custava 1, e o terceiro era a build escolhida.
+  if (d.arvore !== 3) {
+    const habs = Array.isArray(d.habs) ? d.habs : [], n = habs.length; if (d.arvore === 2) d.papeisAntigos = Object.keys(CAMINHOS).flatMap(m => Object.keys(CAMINHOS[m]).filter(c => habs.includes(`${m}_${c}_3`)).map(c => `${m}_${c}`));
+    d.pontos = (Number(d.pontos) || 0) + n; d.habs = []; d.arvore = 3; if (n) d.devolvidos = n;
+  }
   for (const [k, v] of Object.entries(base)) if (d[k] === undefined || d[k] === null || (typeof v === 'number' && !Number.isFinite(d[k]))) d[k] = v;
   const cabe = id => MEMBROS[id] && (id !== 'cinegrafista' || d.camera); // até a versão 31 ele ocupava uma vaga
   d.equipe = [...new Set(['rodrigo', ...d.equipe])].filter(cabe);

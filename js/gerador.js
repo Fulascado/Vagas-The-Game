@@ -18,7 +18,7 @@ export function sorteador(semente) {
 
 // ================= força de cada andar =================
 // Referência: um grupo que acabou o capítulo 7. O andar 1 já aperta; quem não junta itens não passa do 4 ou 5.
-const K = globalThis.__K || { hp: 1000, ghp: 1.26, dano: 226, gdano: 1.16, item: 0.13 };
+const K = globalThis.__K || { hp: 1060, ghp: 1.26, dano: 240, gdano: 1.16, item: 0.13 };
 export const FORCA = { hp: a => K.hp * Math.pow(K.ghp, a - 1), dano: a => K.dano * Math.pow(K.gdano, a - 1), item: a => 1 + K.item * (a - 1) };
 // Subir de nível ajuda, mas a torre acompanha uma parte: nível sozinho não vence andar alto.
 export const doNivel = nivel => 1 + 0.014 * Math.max(0, nivel - 22);

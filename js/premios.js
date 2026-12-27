@@ -1,12 +1,12 @@
 // Prêmio com escolha: depois de luta forte, guardião, baú que morde e chefe, a turma vê três prêmios e leva um.
 // run.escolhas = [{ tipo, sorte, min, andar, chave, trocas, ops }]. A fila fica no save: fechar o jogo no meio não perde nem troca o prêmio.
 // Um dos três sempre combina com alguém do grupo: com o caminho (build) da pessoa ou, sem caminho, com o tipo de golpe dela.
-import { sorteador, semear, gerarItem, gerarGolpe, gerarLacrado, melhorar, sortearRaridade, RARIDADES } from './gerador.js?v=49';
-import { ITENS, MEMBROS } from './dados.js?v=49';
-import { CAMINHOS } from './builds.js?v=49';
-import { CERVEJAS, RAROS, cabeGarrafa, garrafasDe } from './comida.js?v=49';
-import { INGREDIENTES } from './masmorra_falas.js?v=49';
-import * as T from './torre_telas.js?v=49';
+import { sorteador, semear, gerarItem, gerarGolpe, gerarLacrado, melhorar, sortearRaridade, RARIDADES } from './gerador.js?v=51';
+import { ITENS, MEMBROS } from './dados.js?v=51';
+import { CAMINHOS } from './builds.js?v=51';
+import { CERVEJAS, RAROS, cabeGarrafa, garrafasDe } from './comida.js?v=51';
+import { INGREDIENTES } from './masmorra_falas.js?v=51';
+import * as T from './torre_telas.js?v=51';
 
 const TIPOS_COM_ESCOLHA = { forte: 1.2, guardiao: 0.8, mimico: 2.6, chefe: 3 };
 export const temEscolha = tipo => tipo in TIPOS_COM_ESCOLHA;
@@ -62,6 +62,7 @@ const ABRE = {
 };
 const verOutro = (d, O = OUTROS[d.k]) => ({ icone: O.icone(d), nome: O.nome(d), desc: O.desc(d) });
 export async function escolherPremios(t) {
+  await t.papeis.mostrar();
   while (t.run?.escolhas?.length) {
     const E = t.run.escolhas[0], fala = ABRE[E.tipo][E.chave % ABRE[E.tipo].length];
     const e = await T.telaPremio(t, { fala, chefe: E.tipo === 'chefe', ops: E.ops.map(d => d.k === 'item' ? d : { ...d, ...verOutro(d) }), troca: E.trocas ? null : precoTroca(E), nada: valorNada(E) });

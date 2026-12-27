@@ -1,23 +1,24 @@
-import { hudDaMesa } from './comida.js?v=49';
-import { montarMasmorra, entrouMasmorra, interagirMasmorra, objetivoMasmorra } from './masmorra.js?v=49';
-import { cameraRua, desnivel, desenharRua, entrarRua, prepararMoradores, morador, efeitos } from './ruas.js?v=49';
-import { interagirVila, objetivoVila } from './vila.js?v=49';
-import { conhecer, desenharNome, desenharAcao, rotuloDaAcao } from './nomes.js?v=49';
-import { interagirAugusta, objetivoAugusta } from './augusta.js?v=49';
-import { interagirArena, objetivoArena } from './arena.js?v=49';
-import { musicaDaLuta } from './musicas.js?v=49';
-import { ExecutorCutscene } from './cutscenes.js?v=49';
-import { salvarSave } from './storage.js?v=49';
-import { CombateRua } from './battle.js?v=49';
-import { Grupo } from './rpg.js?v=49';
-import { MEMBROS, ITENS, LOJAS, INIMIGOS } from './dados.js?v=49';
-import { MINIGAMES } from './minigames.js?v=49';
-import { MINIGAMES_NOITE } from './minigames_noite.js?v=49';
-import { ehToque } from './telas.js?v=49';
-import { Eventos } from './eventos.js?v=49';
-import { reduzir } from './imagens.js?v=49';
-import { Torre } from './torre.js?v=49';
-import { GUIA, NOME_CURTO, tipoDe, explicar } from './guia.js?v=49';
+import { pedirArte } from './papeis_roupas.js?v=51';
+import { hudDaMesa } from './comida.js?v=51';
+import { montarMasmorra, entrouMasmorra, interagirMasmorra, objetivoMasmorra } from './masmorra.js?v=51';
+import { cameraRua, desnivel, desenharRua, entrarRua, prepararMoradores, morador, efeitos } from './ruas.js?v=51';
+import { interagirVila, objetivoVila } from './vila.js?v=51';
+import { conhecer, desenharNome, desenharAcao, rotuloDaAcao } from './nomes.js?v=51';
+import { interagirAugusta, objetivoAugusta } from './augusta.js?v=51';
+import { interagirArena, objetivoArena } from './arena.js?v=51';
+import { musicaDaLuta } from './musicas.js?v=51';
+import { ExecutorCutscene } from './cutscenes.js?v=51';
+import { salvarSave } from './storage.js?v=51';
+import { CombateRua } from './battle.js?v=51';
+import { Grupo } from './rpg.js?v=51';
+import { MEMBROS, ITENS, LOJAS, INIMIGOS } from './dados.js?v=51';
+import { MINIGAMES } from './minigames.js?v=51';
+import { MINIGAMES_NOITE } from './minigames_noite.js?v=51';
+import { ehToque } from './telas.js?v=51';
+import { Eventos } from './eventos.js?v=51';
+import { reduzir } from './imagens.js?v=51';
+import { Torre } from './torre.js?v=51';
+import { GUIA, NOME_CURTO, tipoDe, explicar } from './guia.js?v=51';
 
 const DIRECOES = {
   arrowup: [0, -1], w: [0, -1],
@@ -206,6 +207,8 @@ export class Jogo {
       return;
     }
     this.cenaId = id;
+    this.vestirCaminhos(); // papel é só na torre
+    if (id === 'biblioteca' && this.torre?.d.subidas && this.torre.papeis.algum && !this.torre.papeis.d.busca && !this.flags.avisoPapeis) { this.flags.avisoPapeis = true; setTimeout(() => { if (this.cenaId === 'biblioteca') this.mostrarAviso('🎬 O Cleitovisque separou uma pasta de roteiros. Escolham um papel para procurar na aba Habilidades.', 6500); }, 1500); }
     this.cena = cena;
     this.mapa = cena.mapa;
     this.miniObjetivoDisparado = !!this.flags[`mini_${id}`];
@@ -900,8 +903,8 @@ export class Jogo {
     this.cutscene.executar(c.etapa.falas[c.n] || c.etapa.encerrar, () => { this.conversas[c.chave] = c.n + 1; this.salvarProgresso(); this.atualizarHUD(); });
   }
 
-  // Quem escolheu um caminho na árvore anda e luta com a roupa dele.
-  vestirCaminhos() { if (this.sprites) this.sprites.roupas = this.save.visual?.semCaminho ? {} : this.rpg.roupas(); }
+  // Quem veste um papel anda e luta com a roupa dele, mas só dentro da torre.
+  vestirCaminhos() { if (this.sprites) this.sprites.roupas = this.save.visual?.semCaminho ? {} : this.rpg.roupas(); for (const r of Object.values(this.sprites?.roupas || {})) pedirArte(r); }
   salvarProgresso() {
     if (this.estado === 'encerrado') return; // luta ou cena que sobrou aberta depois de sair não mexe mais no save
     Object.assign(this.progresso, { flags: { ...this.flags }, conversas: { ...this.conversas }, rpg: this.rpg.d });

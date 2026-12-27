@@ -1,7 +1,7 @@
 // Arte da comida, desenhada em código: ingredientes, pedaços, pratos prontos, cervejas e cenários da cozinha.
 // Tudo passa por `baixa`: o desenho sai num quadro com metade do tamanho e volta ampliado sem suavizar, no mesmo pixel dos bonecos.
-import { alimento } from './ingredientes.js?v=49';
-import { PRATOS_NOVOS } from './pratos_arte.js?v=49';
+import { alimento } from './ingredientes.js?v=51';
+import { PRATOS_NOVOS } from './pratos_arte.js?v=51';
 
 export const TAU = Math.PI * 2, K = '#26161a', K2 = '#3c2622';
 const TELAS = [];

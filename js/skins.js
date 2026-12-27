@@ -15,9 +15,10 @@ export const SKINS = {
   pradola_anjo: { quem: 'pradola', nome: 'Anjo do Moletom', icone: '😇', desc: 'Caiu do céu e a primeira coisa que fez foi pôr o capuz.', cores: [[0, 0.74, CINZA, 46, 0.35, 0.5, 0.48]], cabeca: 'aureola', asas: '#f7f4ff' },
   zelington_cometa: { quem: 'zelington', nome: 'DJ Cometa', icone: '☄️', desc: 'Pega sinal de Saturno. Saturno pede para baixar o volume.', cores: [[0.4, 0.98, PRETO, 228, 0.5, 1.5, 0.16]], cabeca: 'fone', capa: '#1b2f7a' },
   gato_mago: { quem: 'gato', nome: 'Mago de Sachê', icone: '🧙', desc: 'Estudou magia por sete vidas. Reprovou em seis.', cores: [[0, 1, (h, s, l) => h > 18 && h < 60 && s < 0.45 && l < 0.62, 232, 0.2, 1, 0]], cabeca: 'mago', ladoCabeca: true },
-  // Roupas dos caminhos (builds.js). Entram sozinhas quando a pessoa escolhe o caminho. `de` em vez de `quem`: não contam como prêmio.
-  // tronco: alarga o peito. corpo: peça no meio do corpo [desenho, x, y, largura], em fração da altura. rosto: acessório que some de costas. vapor: fumacinha na luta.
-  b_rodrigo_fumante: { de: 'rodrigo', cores: [[0.38, 0.69, ESCURO, 158, 0.4, 1.3, 0.14]], cabeca: 'pescador', vapor: '#dfe9ee' },
+  // Roupas dos caminhos (builds.js). A arte de verdade fica em papeis_roupas.js; estas são a reserva enquanto a imagem baixa.
+  // Entram sozinhas quando a pessoa escolhe o caminho. `de` em vez de `quem`: não contam como prêmio.
+  // tronco: alarga o peito. corpo: peça no meio do corpo [desenho, x, y, largura], em fração da altura. rosto: acessório que some de costas.
+  b_rodrigo_fumante: { de: 'rodrigo', cores: [[0.38, 0.69, ESCURO, 158, 0.4, 1.3, 0.14]], cabeca: 'pescador' },
   b_rodrigo_bombado: { de: 'rodrigo', cores: [[0.38, 0.69, ESCURO, 356, 0.62, 1.35, 0.12]], cabeca: 'testeira', tronco: 0.24 },
   b_rodrigo_cavaleiro: { de: 'rodrigo', cores: [[0.38, 0.95, ESCURO, 212, 0.14, 1.4, 0.24]], cabeca: 'panela', capa: '#8f2430', corpo: ['assadeira', 0, 0.55, 0.3] },
   b_rodrigo_gala: { de: 'rodrigo', cores: [[0.38, 0.95, ESCURO, 44, 0.5, 1.5, 0.5]], cabeca: 'oculosEstrela', rosto: true },
@@ -35,7 +36,7 @@ export const SKINS = {
   b_lusga_artista: { de: 'lusga', cores: [[0.3, 0.76, RUBRO, 168, 0.5, 0.85, 0.04]], cabeca: 'cartolaMoeda' },
   b_muriludo_competidor: { de: 'muriludo', cores: [[0.4, 0.72, MOSTARDA, 8, 0.66, 0.85, 0]], cabeca: 'faixaCampeao', corpo: ['medalha', 0, 0.55, 0.16] },
   b_muriludo_chef: { de: 'muriludo', cores: [[0.4, 0.72, MOSTARDA, 210, 0.1, 1, 0.4]], cabeca: 'toque' },
-  b_muriludo_churrasco: { de: 'muriludo', cores: [[0.4, 0.72, MOSTARDA, 18, 0.5, 0.5, 0]], cabeca: 'boneFogo', corpo: ['avental', 0, 0.6, 0.26], vapor: '#c9c0b8' },
+  b_muriludo_churrasco: { de: 'muriludo', cores: [[0.4, 0.72, MOSTARDA, 18, 0.5, 0.5, 0]], cabeca: 'boneFogo', corpo: ['avental', 0, 0.6, 0.26] },
   b_pradola_gala: { de: 'pradola', cores: [[0, 0.74, CINZA, 338, 0.6, 0.95, 0.2]], cabeca: 'coracoes' },
   b_pradola_laminas: { de: 'pradola', cores: [[0, 0.74, CINZA, 226, 0.3, 0.5, 0.02]], cabeca: 'bandana' },
   b_pradola_terapeuta: { de: 'pradola', cores: [[0, 0.74, CINZA, 128, 0.28, 0.85, 0.14]], cabeca: 'gorro' },
@@ -44,7 +45,7 @@ export const SKINS = {
   b_zelington_tecnico: { de: 'zelington', cores: [[0.4, 0.98, PRETO, 24, 0.6, 1.3, 0.16]], cabeca: 'capacete', corpo: ['ferramentas', 0, 0.64, 0.24] },
   b_gato_ninja: { de: 'gato', cores: [[0, 1, PELO, 236, 0.2, 0.62, 0]], cabeca: 'faixaNinja', ladoCabeca: true },
   b_gato_rei: { de: 'gato', cores: [], cabeca: 'coroa', ladoCabeca: true, capa: '#7a1f8f' },
-  b_gato_colo: { de: 'gato', cores: [[0, 1, PELO, 336, 0.35, 1, 0.12]], cabeca: 'novelo', ladoCabeca: true, vapor: '#ffc2d8' },
+  b_gato_colo: { de: 'gato', cores: [[0, 1, PELO, 336, 0.35, 1, 0.12]], cabeca: 'novelo', ladoCabeca: true },
   // Só para inimigos da noite.
   sombra: { quem: '', nome: '', cores: [[0, 1, (h, s, l) => l > 0.1, 262, 0.42, 0.95, 0.05]] },
   socio: { quem: '', nome: '', cores: [[0, 1, (h, s, l) => h > 80 && h < 170 && s > 0.12, 268, 0.4, 0.8, 0]], cabeca: 'cartola', capa: '#2a1248' }

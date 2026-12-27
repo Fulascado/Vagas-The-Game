@@ -1,7 +1,7 @@
 // O que se vê na luta: o evento do andar (chuva, névoa, teatro...), os estados no corpo de cada um e os golpes especiais da torre.
 // Nada aqui muda conta nenhuma. Tudo é desenhado a partir do relógio, sem guardar partícula, para não pesar no celular.
 // Para um evento novo: uma linha em REGRAS_ANDAR ou REGRAS_NOITE (gerador.js) e uma função com o mesmo nome em FUNDO e/ou FRENTE.
-import { REGRAS_ANDAR, REGRAS_NOITE } from './gerador.js?v=49';
+import { REGRAS_ANDAR, REGRAS_NOITE } from './gerador.js?v=51';
 
 const TAU = Math.PI * 2, K = '#1c1018';
 const desce = (w, h, u) => h > w * 0.8 ? 58 * u : 0; // celular em pé: a faixa do topo ocupa mais linhas

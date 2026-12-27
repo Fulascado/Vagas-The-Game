@@ -4,21 +4,22 @@
 // save.torre = { folhas, espacos, marmita, carteirinha, recorde, subidas, vitorias, prox, bau: [ids], itens: { id: item }, traje, run }
 // run.modo = 'mapa': andares explorados a pé, em masmorra.js. 'rapida' (ou nada): as portas daqui.
 // run (só durante a subida) = { semente, andar, sala, estado: 'andar' | 'biblioteca', livros: [ids], golpes: { membro: [ids] }, golpesDef, folhas, guardado, compras, banca, chance }
-import { ITENS, GOLPES, INIMIGOS, MEMBROS } from './dados.js?v=49';
-import { salvarSave } from './storage.js?v=49';
-import { sorteador, semear, gerarAndar, gerarGrupo, gerarItem, gerarGolpe, gerarInimigo, gerarMuda, gerarNpc, gerarLacrado, abrirLacrado, gerarDono, LACRES, sortearLivros, melhorar, ehChefe, doNivel, SALAS, RARIDADES, REGRAS_ANDAR, LIVROS, NOITE, REGRAS_NOITE, juntarRegras, FORCA } from './gerador.js?v=49';
-import { PROVAS, RELIQUIAS, GOLPES_UNICOS, itemUnico } from './provas.js?v=49';
-import * as GERADOR from './gerador.js?v=49';
-import { SKINS } from './skins.js?v=49';
-import { escolherPremios, prepararEscolha } from './premios.js?v=49';
-import { CAMINHOS, PRATELEIRAS, prateleiraDe, poderesDe } from './builds.js?v=49';
-import { carregarArte } from './imagens.js?v=49';
-import { treinar } from './trancas.js?v=49';
-import * as T from './torre_telas.js?v=49';
-import { retomar, proximoAndar } from './masmorra.js?v=49';
-import { depoisDeLutar, efeitosDaMesa, encher } from './comida.js?v=49';
-import { sortearLugares, temaDo } from './masmorra_mapa.js?v=49';
-import { pagarParcela } from './filipo.js?v=49';
+import { ITENS, GOLPES, INIMIGOS, MEMBROS } from './dados.js?v=51';
+import { salvarSave } from './storage.js?v=51';
+import { sorteador, semear, gerarAndar, gerarGrupo, gerarItem, gerarGolpe, gerarInimigo, gerarMuda, gerarNpc, gerarLacrado, abrirLacrado, gerarDono, LACRES, sortearLivros, melhorar, ehChefe, doNivel, SALAS, RARIDADES, REGRAS_ANDAR, LIVROS, NOITE, REGRAS_NOITE, juntarRegras, FORCA } from './gerador.js?v=51';
+import { PROVAS, RELIQUIAS, GOLPES_UNICOS, itemUnico } from './provas.js?v=51';
+import * as GERADOR from './gerador.js?v=51';
+import { SKINS } from './skins.js?v=51';
+import { escolherPremios, prepararEscolha } from './premios.js?v=51';
+import { CAMINHOS, PRATELEIRAS, prateleiraDe, poderesDe } from './builds.js?v=51';
+import { carregarArte } from './imagens.js?v=51';
+import { treinar } from './trancas.js?v=51';
+import { Papeis } from './papeis.js?v=51';
+import * as T from './torre_telas.js?v=51';
+import { retomar, proximoAndar } from './masmorra.js?v=51';
+import { depoisDeLutar, efeitosDaMesa, encher } from './comida.js?v=51';
+import { sortearLugares, temaDo } from './masmorra_mapa.js?v=51';
+import { pagarParcela } from './filipo.js?v=51';
 
 // Espaços do baú: preço em folhas e o andar que o grupo já precisa ter vencido.
 export const ESPACOS_BAU = [[0, 0], [0, 0], [30, 1], [60, 2], [100, 3], [150, 4], [210, 5], [280, 6], [360, 7], [450, 8], [550, 9], [700, 10]];
@@ -41,7 +42,7 @@ export class Torre {
   constructor(jogo) {
     this.jogo = jogo; this.d = jogo.save.torre = { ...torreNova(), ...(jogo.save.torre || {}) }; jogo.rpg.extra = this;
     for (const [k, v] of Object.entries(torreNova())) if (this.d[k] === null && k !== 'run') this.d[k] = v;
-    this.provando = null; this.limparOrfaos(); this.registrar(); if (!this.run) this.recolherUnicos();
+    this.provando = null; this.papeis = new Papeis(this); this.limparOrfaos(); this.registrar(); if (!this.run) this.recolherUnicos();
     if (this.d.vitorias) this.ganharVisual('rodrigo_verde');
   }
   get run() { return this.d.run; }
@@ -165,8 +166,8 @@ export class Torre {
     return { torre: true, noite: this.deNoite, inimigos: grupo.filter(e => !e.invasor).map(e => e.id), invasor: vemDono ? { id: 't_dono', vida: this.d.dono.vida, rodada: 2, fica: 4 } : null, aoInvasor: vida => this.marcarDono(vida), titulo: chefe ? chefe.nome.toUpperCase() : `${this.deNoite ? '🌙 NOITE • ' : ''}ANDAR ${a}`, boss: chefe?.id, musica: chefe ? 'boss' : MUSICAS[(this.run.semente + a) % MUSICAS.length], regra, eventos: [this.andar().regra, this.andar().regraNoite].filter(Boolean), tinta: TINTAS[a % TINTAS.length],
       palco: chefe?.sprite === 'filipo' && this.jogo.fundos['palcoBatalha:torre_topo'] ? 'palcoBatalha:torre_topo' : null, aoPremiar: (s, nota) => this.premiar(grupo.filter(e => !e.invasor), tipo, nota, s) };
   }
-  // A torre acompanha uma parte do nível do grupo.
-  pesar() { const k = doNivel(this.rpg.d.nivel); for (const id of Object.keys(INIMIGOS)) if (id.startsWith('t_')) INIMIGOS[id] = { ...INIMIGOS[id], hp: Math.round(INIMIGOS[id].hp * k), dano: Math.round(INIMIGOS[id].dano * k) }; }
+  // A torre acompanha uma parte do nível do grupo, e reage a cada papel vestido: ele muda o jeito de jogar, não vira passe livre.
+  pesar() { const n = doNivel(this.rpg.d.nivel), [vida, bate] = this.papeis.peso, k = n * vida, kd = n * bate; for (const id of Object.keys(INIMIGOS)) if (id.startsWith('t_')) INIMIGOS[id] = { ...INIMIGOS[id], hp: Math.round(INIMIGOS[id].hp * k), dano: Math.round(INIMIGOS[id].dano * kd) }; }
   // Guarda quanto o Dono ainda tem de vida. Zerou: prêmio na hora, e ele volta mais forte em outra subida.
   marcarDono(vida) { const d = this.d.dono; d.vistos++; d.vida = vida; if (vida <= 0) { d.vida = 1; d.quedas++; d.caiu = true; } else if (vida < 1) d.apanhou = true; this.run.viuDono = true; }
   // Prêmio de cada luta. Roda uma vez, no instante em que a luta é decidida.
@@ -183,12 +184,13 @@ export class Torre {
     else if (tipo === 'mimico') escolha();
     else { if (rr.chance(0.38 + extra)) { if (rr.chance(0.3)) lacre(1); else item(0); } if (rr.chance(0.42 + extra)) lanche(); }
     if (this.d.dono.caiu) { this.d.dono.caiu = false; item(5, 'lendario'); this.ganhar(150); this.rpg.d.pontos++; avisos.push('O DONO DA TORRE CAIU! Lendário, 150 folhas e 1 ponto de malandragem'); } else if (s.invadiu) avisos.push('Sobreviveram ao Dono: +50% de folhas');
+    if (tipo === 'chefe') this.papeis.venceuChefe(); const pagina = this.papeis.achar(tipo, this.sorteio('papel', tipo)); if (pagina) avisos.push(pagina);
     r.ultima = { rodadas: s.rodada, caidos: s.caidos || 0, nota: nota.letra }; // o Filipo confere as apostas por aqui
     this.d.achados = achou; return { folhas, itens: achou, lanches, extra: avisos.join(' • ') };
   }
   terminarSala() {
     const r = this.run; if (!r) return; r.sala++; if (r.sala < SALAS) { this.salvar(); return; }
-    const venceu = r.andar; r.sala = 0; r.andar++; r.estado = 'biblioteca'; r.chegou = venceu; r.banca = null; r.cha = false;
+    this.papeis.encadernar(); const venceu = r.andar; r.sala = 0; r.andar++; r.estado = 'biblioteca'; r.chegou = venceu; r.banca = null; r.cha = false;
     const m = this.marcas; if (venceu > m.recorde) { m.recorde = venceu; if (ehChefe(venceu)) { this.rpg.d.pontos++; r.pontoNovo = true; } }
     if (venceu % 10 === 0) m.vitorias++; this.acertarUnicos();
     this.rpg.curarGrupo(0.3); this.limparFeitos(); this.salvar();
@@ -196,7 +198,7 @@ export class Torre {
   limparFeitos() { for (const k of Object.keys(this.rpg.d.feitos)) if (k.startsWith('tipo_t_')) delete this.rpg.d.feitos[k]; }
   // Fim da subida. 'queda': perde tudo que não está no baú e metade das folhas da subida. 'descida': o resto vira folhas.
   terminar(como) {
-    const r = this.run; if (!r) return null; this.recolherUnicos(); const itens = this.carregados(), resumo = { como, andar: r.estado === 'biblioteca' ? r.andar - 1 : r.andar, folhas: r.folhas, noite: !!r.noite, perdidas: 0, itens: itens.length, recicladas: 0, vencidos: r.vencidos, nomes: itens.map(i => this.d.itens[i.id].nome) };
+    const r = this.run; if (!r) return null; this.recolherUnicos(); const itens = this.carregados(), resumo = { como, andar: r.estado === 'biblioteca' ? r.andar - 1 : r.andar, folhas: r.folhas, noite: !!r.noite, perdidas: 0, itens: itens.length, recicladas: 0, vencidos: r.vencidos, paginas: this.papeis.desceu(), nomes: itens.map(i => this.d.itens[i.id].nome) };
     if (como === 'queda') { resumo.perdidas = Math.min(this.d.folhas, Math.floor(r.folhas / 2)); this.d.folhas -= resumo.perdidas; for (const { id } of itens) this.destruir(id); for (const id of Object.keys(this.rpg.d.itens)) if (ITENS[id]?.tipo === 'uso') delete this.rpg.d.itens[id]; }
     else for (const { id } of itens) { resumo.recicladas += this.valor(id); this.d.folhas += this.valor(id); this.destruir(id); }
     for (const [id, n] of Object.entries(r.guardado)) this.rpg.dar(id, n);

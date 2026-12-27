@@ -1,12 +1,12 @@
 // Cozinha da torre: escolher, preparar cada ingrediente e fazer o prato no jeito dele (panela, grelha, frigideira ou gelo).
 // Cada etapa dá uma nota de 0 a 1; a média vira de 1 a 3 estrelas. Cozinhar mal nunca deixa o prato pior que uma estrela.
 // O quadro acompanha a tela: as contas usam 480 x 500 no centro, e o cenário enche o que sobra dos lados (mx) e em cima (my).
-import { Base, limita, arred } from './minigames.js?v=49';
-import { ehToque } from './telas.js?v=49';
-import { INGREDIENTES, PRATOS } from './masmorra_falas.js?v=49';
-import { MODOS, modoDe, nomeDe, temperoDe, linhasDe, ehRaro, nivelDe, xpDe, receitasDe } from './comida.js?v=49';
-import { TAU, K, K2, baixa, fixo, oval, forma, acampamento, barraca, lampadas, barril, fogo, pratoFeito } from './comida_arte.js?v=49';
-import { alimento, pedaco, inteiroGrande } from './ingredientes.js?v=49';
+import { Base, limita, arred } from './minigames.js?v=51';
+import { ehToque } from './telas.js?v=51';
+import { INGREDIENTES, PRATOS } from './masmorra_falas.js?v=51';
+import { MODOS, modoDe, nomeDe, temperoDe, linhasDe, ehRaro, nivelDe, xpDe, receitasDe } from './comida.js?v=51';
+import { TAU, K, K2, baixa, fixo, oval, forma, acampamento, barraca, lampadas, barril, fogo, pratoFeito } from './comida_arte.js?v=51';
+import { alimento, pedaco, inteiroGrande } from './ingredientes.js?v=51';
 
 export const estrelasDe = nota => nota >= 0.82 ? 3 : nota >= 0.55 ? 2 : 1;
 export const chaveDo = usa => usa.slice(0, 2).sort().join('+');

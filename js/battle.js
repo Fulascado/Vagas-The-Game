@@ -1,16 +1,17 @@
 // Combate por turnos em grupo. Cada membro ativo age uma vez por rodada; depois os adversários atacam e o jogador desvia.
 // Números de golpes, itens e adversários ficam em dados.js.
-import { conhecer } from './nomes.js?v=49';
-import './manhas.js?v=49';
-import * as clima from './clima.js?v=49';
-import * as mov from './movimento.js?v=49';
-import { musicaDaLuta } from './musicas.js?v=49';
-import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO, ESPECIAIS, ESTADOS, DIFICULDADE, MAX_GRUPO } from './dados.js?v=49';
-import { avisoForca } from './guia.js?v=49';
-import { MODIFICADORES } from './gerador.js?v=49';
-import { SKINS } from './skins.js?v=49';
-import { CANAIS } from './builds.js?v=49';
-import { inventar, desconfiar, reacao } from './mentira.js?v=49';
+import { conhecer } from './nomes.js?v=51';
+import './manhas.js?v=51';
+import * as clima from './clima.js?v=51';
+import * as mov from './movimento.js?v=51';
+import { musicaDaLuta } from './musicas.js?v=51';
+import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO, ESPECIAIS, ESTADOS, DIFICULDADE, MAX_GRUPO } from './dados.js?v=51';
+import { avisoForca } from './guia.js?v=51';
+import { MODIFICADORES } from './gerador.js?v=51';
+import { artePronta } from './papeis_roupas.js?v=51';
+import { CANAIS } from './builds.js?v=51';
+import { inventar, desconfiar, reacao } from './mentira.js?v=51';
+import { JOGOS, jogoDo, ehEspecial, SEM_JOGO } from './jogos.js?v=51';
 
 // Cara de cada um na faixa de golpe forte.
 const EXPRESSAO = { rodrigo: 'convencido', octaviano: 'octaviano_manipulador', danilo: 'danilo_meme', lusga: 'lusga_esperto', muriludo: 'murilo_rindo', pradola: 'pradoca_galante', zelington: 'zel_rindo', cinegrafista: 'camera_focado' };
@@ -242,7 +243,7 @@ export class CombateRua {
     j.controlesVisiveis(false);
     this.tela = j.ui.abrirBatalha(s, {
       golpe: id => this.usarGolpe(id), item: (id, alvo) => this.usarItem(id, alvo), alvo: uid => this.mirar(uid), soltar: d => this.soltar(d), arrastar: x => this.arrastar(x), vez: i => this.escolherVez(i),
-      apertar: () => this.apertar(), seta: d => this.seta(d), fugir: () => this.fugir(), moral: i => this.darMoral(i)
+      apertar: () => this.apertar(), seta: d => this.seta(d), largar: () => this.largar(), fugir: () => this.fugir(), moral: i => this.darMoral(i)
     }, j);
     j.audio?.setCena(musicaDaLuta(cfg, j.cenaId));
     this.loop(); this.desenharTela();
@@ -315,13 +316,15 @@ export class CombateRua {
     const s = this.estado;
     if (!s || s.fase !== 'escolha' || !this.golpesDaVez().some(g => g.id === id) || !this.podeUsar(id)) return;
     const g = GOLPES[id], a = this.atual, e = this.alvoAtual(), ritmo = e?.def.ritmo || 1100;
-    if (g.comando === 'nenhum') { this.executar(id, 'bom'); return; }
+    const jogo = s.cfg.treino ? g.comando !== 'nenhum' && ['barra'] : jogoDo(id, g);
+    if (SEM_JOGO.has(id) || (!jogo && g.comando === 'nenhum')) { this.executar(id, 'bom'); return; }
     s.fase = 'comando';
-    // Cada um tem o próprio jeito de acertar. `facil` vem da árvore de malandragem.
-    const tipo = s.cfg.treino ? 'barra' : g.jogo || MEMBROS[a.id].comando || g.comando, f = 1 + (a.fx?.facil || 0), longo = (g.recarga || 0) >= 3, agora = performance.now();
+    // Cada golpe tem o minijogo que combina com ele (jogos.js). `facil` vem da árvore de malandragem.
+    const [qual, jeito] = jogo || [MEMBROS[a.id].comando || g.comando], tipo = qual === 'cadarco' ? 'corte' : qual, f = 1 + (a.fx?.facil || 0), longo = (g.recarga || 0) >= 3, agora = performance.now();
     // A faixa muda de lugar a cada golpe, para não virar memória muscular.
-    const c = s.comando = { golpe: id, tipo, inicio: agora, pos: 0, zona: 0.24 + Math.random() * 0.52, ritmo, f, faixas: { ouro: REGRAS.faixas.ouro * f, boa: REGRAS.faixas.boa * Math.sqrt(f) } };
-    if (tipo === 'foco') { c.zona = 0.62 + Math.random() * 0.2; c.ritmo = ritmo * 1.1; }
+    const c = s.comando = { golpe: id, tipo, inicio: agora, pos: 0, zona: 0.24 + Math.random() * 0.52, ritmo, f, faixas: { ouro: REGRAS.faixas.ouro * f, boa: REGRAS.faixas.boa * Math.sqrt(f) }, ...jeito, pele: qual };
+    if (JOGOS[tipo]) this.prepararJogo(c, { f, longo, g });
+    else if (tipo === 'foco') { c.zona = 0.62 + Math.random() * 0.2; c.ritmo = ritmo * 1.1; }
     else if (tipo === 'setas') { c.seq = Array.from({ length: longo ? 4 : 3 }, () => sortear(DIRS)); c.feitas = 0; c.ritmo = 2300; }
     else if (tipo === 'memoria') { c.seq = Array.from({ length: longo ? 4 : 3 }, () => sortear(DIRS)); c.feitas = 0; c.mostra = (650 + 230 * c.seq.length) * f; c.ritmo = c.mostra + 2600; if (a.id === 'octaviano') { c.mentira = inventar(id, c.seq.length); c.mostra += 350 * f; c.ritmo += 550 * f; } }
     else if (tipo === 'colarinho') { c.zona = 0.66 + Math.random() * 0.16; c.larg = 0.13 * f; c.nivel = 0; c.servindo = 0; c.ritmo = 4200; }
@@ -330,13 +333,20 @@ export class CombateRua {
     else if (tipo === 'corte') { c.zonas = [0.2 + Math.random() * 0.2, 0.62 + Math.random() * 0.2]; c.cortes = []; c.ritmo = ritmo * 1.25; }
     else if (tipo === 'sintonia') { c.agulha = Math.random() < 0.5 ? 0.15 : 0.85; c.vel = 0; c.zona = 0.5; c.larg = Math.min(0.3, 0.15 * f); c.ima = a.fx?.ima ? 4 : 2.4; c.dir = 0; c.dirAte = 0; c.dentro = 0; c.visto = 0; c.ritmo = 2700; c.fase = Math.random() * 6; }
     else if (tipo === 'bote') { c.sinal = 650 + Math.random() * 1300; c.janela = 420 * f; c.ritmo = c.sinal + c.janela; }
-    s.mensagem = g.dica || {
+    s.mensagem = c.dica || {
       barra: a.id === 'rodrigo' ? 'Solte a marreta quando o peso passar no DOURADO.' : 'Aperte na faixa DOURADA para o crítico.', foco: 'Aperte quando o anel encaixar no alvo.', setas: 'Repita as setas antes que a conversa esfrie!',
       memoria: 'Decore as setas! Elas vão sumir.', colarinho: 'Toque para servir. Toque de novo para parar no colarinho.', ritmo: 'Toque quando cada nota passar pela linha.',
       ...(c.mentira ? { memoria: 'Decore as setas e a mentira. Vão perguntar depois!' } : {}),
-      mastigar: 'MASTIGA! Toque o mais rápido que der.', corte: 'A faca corre pelas duas laranjas: corte em cima de cada linha.', sintonia: 'Leve o ponteiro até o sinal: segure ◀ ▶ ou arraste o dedo no visor.', bote: 'Espere o “!”... e dê o bote.'
+      mastigar: 'MASTIGA! Toque o mais rápido que der.', corte: qual === 'cadarco' ? 'Um cadarço em cada tênis: corte em cima de cada laço.' : 'A faca corre pelas duas laranjas: corte em cima de cada linha.', sintonia: 'Leve o ponteiro até o sinal: segure ◀ ▶ ou arraste o dedo no visor.', bote: 'Espere o “!”... e dê o bote.'
     }[tipo];
     this.desenharTela();
+  }
+
+  // Minijogos de jogos.js. `x` é o que eles podem ver da luta.
+  prepararJogo(c, { f, longo, g }) {
+    const eu = this.atual, amigo = [...this.vivos].sort((x, y) => x.hp / x.max - y.hp / y.max)[0] || eu;
+    c.x = { f, longo, eu, amigo, inimigo: this.alvoAtual(), au: this.jogo.audio, canais: g.canais, vistas: this.conversasVistas ||= {}, rosto: q => q && this.rosto(q.id, q.pessoa) };
+    JOGOS[c.tipo].prepara(c, c.x);
   }
 
   // Toque / E / Espaço. Na vez do grupo, conta para o minijogo; na vez deles, é o desvio.
@@ -344,7 +354,8 @@ export class CombateRua {
     const s = this.estado; if (!s || s.fim) return;
     if (['aviso', 'finta', 'dodge'].includes(s.fase)) { this.desviar(); return; }
     if (s.fase !== 'comando') return;
-    const c = s.comando, t = performance.now() - c.inicio, au = this.jogo.audio;
+    const c = s.comando, t = performance.now() - c.inicio, au = this.jogo.audio, J = JOGOS[c.tipo];
+    if (J) { if (J.toca?.(c, t)) this.resolverComando(false); return; }
     switch (c.tipo) {
       case 'barra': case 'foco': this.resolverComando(false); break;
       case 'colarinho':
@@ -370,6 +381,7 @@ export class CombateRua {
   seta(d) {
     const s = this.estado, c = s?.comando;
     if (!s || s.fase !== 'comando') return;
+    const J = JOGOS[c.tipo]; if (J) { if (J.seta?.(c, d, performance.now() - c.inicio)) this.resolverComando(false); return; }
     if (c.tipo === 'sintonia') { const k = { esquerda: -1, direita: 1 }[d]; if (k) { c.dir = k; c.dirAte = Infinity; c.dedo = null; } return; }
     if (c.tipo === 'pergunta') { if (d !== 'baixo' && performance.now() - c.inicio >= c.espera) { c.resposta = d; this.resolverComando(false); } return; }
     if (c.tipo !== 'setas' && c.tipo !== 'memoria') return;
@@ -389,6 +401,7 @@ export class CombateRua {
     const s = this.estado; if (s.fase !== 'comando') return;
     const c = s.comando, t = performance.now() - c.inicio; let q;
     const nota = (x, ouro, boa) => x >= ouro ? 'critico' : x >= boa ? 'bom' : 'fraco';
+    if (JOGOS[c.tipo]) { this.fecharJogo(c, JOGOS[c.tipo].nota(c, t, falhou), t); return; }
     switch (c.tipo) {
       case 'setas': q = c.feitas < c.seq.length ? 'fraco' : t < c.ritmo * 0.62 ? 'critico' : 'bom'; break;
       case 'memoria': q = c.feitas < c.seq.length ? 'fraco' : t - c.mostra < (c.ritmo - c.mostra) * 0.55 ? 'critico' : 'bom'; break;
@@ -416,19 +429,33 @@ export class CombateRua {
     this.executar(c.golpe, q);
   }
 
+  // O minijogo mostra como acabou antes de o golpe sair.
+  fecharJogo(c, q, t) {
+    const s = this.estado, J = JOGOS[c.tipo], au = this.jogo.audio; c.tFim = Math.min(t, c.ritmo); c.fim = { q, em: performance.now() }; s.fase = 'resolvendo'; s.saiu = c.saiu;
+    if (J.html) { s.mensagem = `${c.quem?.nome || 'Alguém'}: “${c.reacao}”`; if (c.quem) this.flutuar(c.quem, { critico: '😳', bom: '🤨', fraco: '🙄' }[q], '#ffffff', true); this.desenharTela(); }
+    if (q === 'critico') [660, 880, 1175].forEach((n, i) => setTimeout(() => au?.beep(n, 0.07, 'square', 0.06), i * 65)); else if (q === 'fraco') au?.beep(185, 0.14, 'triangle', 0.08); else au?.beep(520, 0.08, 'triangle', 0.07);
+    setTimeout(() => { if (this.estado === s && !s.fim) this.executar(c.golpe, q); }, J.mostra || 540);
+  }
+  // Ensaio dos papéis da torre: a luta só avisa o que aconteceu, quem conta é papeis.js.
+  anotar(evento, n = 1) { if (this.estado.cfg.torre) this.jogo.torre?.papeis?.anotar(evento, n); }
+
   executar(id, qualidade) {
-    const s = this.estado, a = this.atual, base = GOLPES[id], g = base.canais ? { ...base, ...sortear(base.canais) } : base; // Troca de Canal: cada vez passa uma coisa
+    const s = this.estado, a = this.atual, base = GOLPES[id], parou = s.saiu; s.saiu = undefined;
+    // Troca de Canal e Acorde Errado: vale o ponto em que a roleta parou.
+    const g = base.canais ? { ...base, ...(base.canais[parou] || sortear(base.canais)) } : base.sorte && parou !== undefined ? { ...base, sorte: null, pot: base.sorte[parou] } : base;
     s.fase = 'resolvendo'; s.comando = null; this.gastar(a);
     if (s.regra.semRepetir && !a.apoio) a.ultimos = [...(a.ultimos || []), id].slice(-s.regra.semRepetir);
     if (g.recarga) a.recarga[id] = g.recarga + 1 + (s.regra.recarga || 0);
+    if (qualidade === 'critico') this.anotar(`perfeito:${id}`);
     if (qualidade === 'bom' && g.pot && Math.random() < a.st.crit + (g.crit || 0)) qualidade = 'critico';
-    const crit = qualidade === 'critico';
-    if (g.comando !== 'nenhum') { s.combo = qualidade === 'fraco' ? 0 : Math.min(REGRAS.comboMax, s.combo + 1); s.comboMax = Math.max(s.comboMax, s.combo); }
+    const crit = qualidade === 'critico'; if (crit && g.pot) this.anotar(`critico:${a.id}`); if (id === 'zoom') this.anotar('zoom');
+    if (!SEM_JOGO.has(id)) { s.combo = qualidade === 'fraco' ? 0 : Math.min(REGRAS.comboMax, s.combo + 1); s.comboMax = Math.max(s.comboMax, s.combo); }
     if (g.custoZoom) s.zoom = 0; else s.zoom = Math.min(100, s.zoom + Math.round(((g.zoom || 0) * (qualidade === 'fraco' ? 0.5 : 1) + (g.pot ? REGRAS.zoom[qualidade] + (crit ? a.fx?.zoomCrit || 0 : 0) : 0)) * a.st.zoom * (s.regra.zoom || 1)));
     s.mensagem = (crit && g.pot ? 'CRÍTICO! ' : qualidade === 'fraco' ? 'Saiu sem convicção... ' : '') + (g.texto || '');
-    const estilo = mov.estiloDo(id, g), alvos = g.pot ? (g.alvo === 'todos' ? this.deRe : [this.alvoAtual()]) : g.alvo === 'grupo' ? this.vivos : g.alvo === 'si' ? [a] : [[...this.vivos].sort((x, y) => x.hp / x.max - y.hp / y.max)[0]];
-    const forte = !s.cfg.treino && g.pot && (g.recarga >= 3 || g.custoZoom) && qualidade !== 'fraco', au = this.jogo.audio;
-    const espera = mov.golpear(s, a, estilo, alvos, { golpe: id, crit, fraco: qualidade === 'fraco', vezes: g.vezes, pose: g.pose, ...(forte ? { nome: g.nome, icone: g.icone } : {}) });
+    const forte = !s.cfg.treino && g.pot && (g.recarga >= 3 || g.custoZoom) && qualidade !== 'fraco', grita = !s.cfg.treino && qualidade !== 'fraco' && ehEspecial(id, g), au = this.jogo.audio;
+    // Barulho escrito na tela só no crítico e no golpe especial. Em todo golpe, perde a graça.
+    const estilo = { ...mov.estiloDo(id, g), ...(crit || grita ? {} : { grito: null }) }, alvos = g.pot ? (g.alvo === 'todos' ? this.deRe : [this.alvoAtual()]) : g.alvo === 'grupo' ? this.vivos : g.alvo === 'si' ? [a] : [[...this.vivos].sort((x, y) => x.hp / x.max - y.hp / y.max)[0]];
+    const espera = mov.golpear(s, a, estilo, alvos, { golpe: id, crit, fraco: qualidade === 'fraco', vezes: g.vezes, pose: g.pose, ...(grita ? { nome: g.nome, icone: g.icone } : {}) });
     s.contatoEm = performance.now() + espera; s.segura = s.animacao.inicio - performance.now(); if (s.segura > 1) mov.somFaixa(au); setTimeout(() => mov.somCorrida(au, estilo), s.segura);
 
     // Embalo (Gordão Bombado): cada ataque seguido bate mais forte. Fazer outra coisa esfria.
@@ -473,7 +500,7 @@ export class CombateRua {
   interromper(e, porque) {
     const s = this.estado; if (!e.carga) return;
     const nome = ESPECIAIS[e.carga.id].nome; e.carga = null; s.planos = s.planos.filter(p => !(p.e === e && p.especial));
-    s.interrupcoes++; s.zoom = Math.min(100, s.zoom + 10 + (s.regra.corte || 0)); this.flutuar(e, 'CORTOU!', '#c9a2ff', true);
+    this.anotar('corte'); s.interrupcoes++; s.zoom = Math.min(100, s.zoom + 10 + (s.regra.corte || 0)); this.flutuar(e, 'CORTOU!', '#c9a2ff', true);
     s.mensagem += ` ${porque} ${nome}: CANCELADO!`; this.jogo.audio?.deslize?.(1200, 300, 0.25, 'square', 0.1);
   }
 
@@ -573,6 +600,11 @@ export class CombateRua {
   }
 
   ferir(a, e, g, qualidade) {
+    const antes = { ...e.status }, emPe = e.hp > 0; this.ferirMesmo(a, e, g, qualidade); const novo = k => e.status[k] && !antes[k];
+    for (const [k, nome] of [['fraquejo', 'fraquejo'], ['confuso', 'confuso'], ['cego', 'cego'], ['queimado', 'queimado'], ['atordoado', 'tonto']]) if (novo(k)) this.anotar(`${nome}:${a.id}`);
+    if (emPe && e.hp <= 0) this.anotar(`derrubou:${a.id}`);
+  }
+  ferirMesmo(a, e, g, qualidade) {
     const s = this.estado, d = e.def, golpeBase = g.sorte ? sortear(g.sorte) : g.pot;
     let mult = REGRAS.multiplicador[qualidade] * (1 + REGRAS.combo * Math.max(0, s.combo - 1));
     const enjoado = e.enjoo?.tipo === g.tipo, naFraqueza = !enjoado && [].concat(d.fraco).includes(g.tipo), resistiu = enjoado || [].concat(d.resiste).includes(g.tipo);
@@ -644,7 +676,7 @@ export class CombateRua {
     if (a.fx?.encantaCrit && qualidade === 'critico' && e.hp > 0 && Math.random() < a.fx.encantaCrit * chefe) { e.status.confuso = 2; this.flutuar(e, '💘 ENCANTOU!', '#ff9dc4'); }
     if (g.sono && Math.random() < g.sono * pega * chefe && !e.status.imune) e.status.atordoado = 1;
     if (g.confunde && Math.random() < g.confunde * pega * chefe) e.status.confuso = 2;
-    if (g.furta && qualidade !== 'fraco') { const v = g.furta[0] + Math.floor(Math.random() * (g.furta[1] - g.furta[0] + 1)); s.furtado += v; s.mensagem += ` +${v} contos!`; }
+    if (g.furta && qualidade !== 'fraco') { const v = g.furta[0] + Math.floor(Math.random() * (g.furta[1] - g.furta[0] + 1)); s.furtado += v; this.anotar('contos', v); s.mensagem += ` +${v} contos!`; }
     if (e.hp <= 0) { e.caiuEm = this.hora(); if (d.parte) this.quebrarParte(e);
       if (d.pavio && !e.explodiu) { e.explodiu = true; for (const x of this.vivos) { const v = Math.min(x.hp - 1, Math.round(x.max * d.pavio * (1 - x.st.def))); if (v > 0) { x.hp -= v; s.danoRecebido += v; x.apanhouEm = this.hora(); this.flutuar(x, `🧨-${v}`, '#ff9d8f'); } } s.mensagem += ` ${e.nome} EXPLODIU!`; this.jogo.tremerAte = performance.now() + 500; }
       // Na dupla, quem fica sozinha se revolta.
@@ -830,7 +862,7 @@ export class CombateRua {
       if (esp?.som && a.fx?.resisteSom) dano *= 1 - a.fx.resisteSom;
       if (e.furia) dano *= e.def.furia.dano;
       if (e.status.fraquejo > 0) dano *= REGRAS.fraquejo;
-      if (a.status.guarda) dano *= 0.5;
+      if (a.status.guarda) { dano *= 0.5; this.anotar(`guardou:${a.id}`); }
       if (a.status.marcado > 0) dano *= REGRAS.marcado;
       if (a.status.escudo && dano >= 1) { dano *= 0.5; a.status.escudo = 0; }
       dano = parcial ? Math.max(1, Math.round(dano)) : 0; maior = Math.max(maior, dano);
@@ -860,7 +892,7 @@ export class CombateRua {
       cedo: `Cedo demais! “${golpe}”`, enganado: `Caiu na finta! “${golpe}”`, atrasado: `“${golpe}”`
     }[resultado] + (esp ? ` ${esp.texto}` : '') + (caiu.length ? ` ${caiu.join(' e ')} caiu!` : '');
     if (esp && resultado === 'perfeito') s.mensagem = `Esquiva PERFEITA! Mas ${esp.nome} ainda pegou de raspão. ${esp.texto}`;
-    if (resultado === 'perfeito') { s.perfeitas++; this.focar(alvos[0], 1.08, 420); s.zoom = Math.min(100, s.zoom + Math.round(REGRAS.zoom.perfeito * alvos[0].st.zoom)); }
+    if (resultado === 'perfeito') { this.anotar('esquiva'); for (const a of alvos) this.anotar(`esquiva:${a.id}`); s.perfeitas++; this.focar(alvos[0], 1.08, 420); s.zoom = Math.min(100, s.zoom + Math.round(REGRAS.zoom.perfeito * alvos[0].st.zoom)); }
     if (resultado === 'bom') s.zoom = Math.min(100, s.zoom + REGRAS.zoom.desviou);
     this.noImpacto(() => { if (parcial < 1) this.jogo.audio?.esquiva(); else { mov.som(this.jogo.audio, estilo, false); this.jogo.vibrar?.(60); } if (esp) { this.jogo.audio?.impacto?.(); this.jogo.tremerAte = performance.now() + 380; } });
     if (parcial === 1 || esp) { mov.clarao(s, esp ? '#c98bff' : '#ff5a4a', 260, this.hora()); s.clarao.forca = esp ? 0.5 : 0.26; }
@@ -905,7 +937,7 @@ export class CombateRua {
   // Cabeça de TV (Zelington): a tela liga num canal no começo da rodada. Devolve o recado, se ligou.
   sintonizar() {
     const s = this.estado, z = this.vivos.find(a => a.fx?.tela); if (!z) return '';
-    const canal = sortear(CANAIS.filter(c => c !== s.canal)); s.canal = canal; z.canal = canal.icone; this.flutuar(z, `${canal.icone} ${canal.nome}!`, '#8df0ff', true); this.jogo.audio?.ruido?.(0.16, 4200, 0.1);
+    const canal = sortear(CANAIS.filter(c => c !== s.canal)); s.canal = canal; z.canal = canal.icone; z.pessoa = { ...z.pessoa, canal: canal.id }; this.flutuar(z, `${canal.icone} ${canal.nome}!`, '#8df0ff', true); this.jogo.audio?.ruido?.(0.16, 4200, 0.1);
     if (canal.id === 'desenho') for (const x of this.vivos) if (x.hp < x.max) this.recuperar(x, x.max * 0.05);
     if (canal.id === 'futebol') for (const x of this.vivos) x.status.coragem = Math.max(x.status.coragem || 0, 1);
     if (canal.id === 'chuvisco') for (const e of this.deRe) e.status.cego = Math.max(e.status.cego || 0, 1);
@@ -940,7 +972,7 @@ export class CombateRua {
     if (!s.cfg.treino) for (const a of s.aliados) if (!a.apoio) rpg.d.hp[a.id] = Math.max(fim === 'vitoria' ? REGRAS.recuperaCaido : 0.3, a.hp / a.max);
     let premio = null;
     if (fim === 'vitoria') {
-      s.nota = this.avaliar(); premio = this.premiar(); s.cfg.aoVencer?.();
+      s.nota = this.avaliar(); this.anotar(`nota:${s.nota.letra}`); premio = this.premiar(); s.cfg.aoVencer?.();
       s.mensagem = s.boss ? `${(s.inimigos.find(e => e.id === s.cfg.boss) || { nome: 'A dupla' }).nome} não aguenta mais. VITÓRIA!` : 'O caminho está livre. VITÓRIA!';
     } else {
       if (s.cfg.contador) j.flags[s.cfg.contador] = (j.flags[s.cfg.contador] || 0) + 1;
@@ -1011,7 +1043,7 @@ export class CombateRua {
     if (this.opcoes) { const op = /^[1-9]$/.test(tecla) && this.opcoes[Number(tecla) - 1]; if (op) this.escolher(op.acao); return true; }
     const s = this.estado; if (!s) return false;
     if (s.fim) { if (['e', ' ', 'enter'].includes(tecla)) j_avancar(this.jogo); return true; }
-    if (s.fase === 'comando' && ['setas', 'memoria', 'sintonia', 'pergunta'].includes(s.comando.tipo) && SETAS[tecla]) { this.seta(SETAS[tecla]); return true; }
+    if (s.fase === 'comando' && (JOGOS[s.comando.tipo] ? JOGOS[s.comando.tipo].setas?.includes(SETAS[tecla]) : ['setas', 'memoria', 'sintonia', 'pergunta'].includes(s.comando.tipo)) && SETAS[tecla]) { this.seta(SETAS[tecla]); return true; }
     if (['e', ' ', 'enter'].includes(tecla)) { if (['escolha', 'moral'].includes(s.fase)) this.tela?.confirmar(); else this.apertar(); return true; }
     if (s.fase === 'moral') { if (/^[1-9]$/.test(tecla)) this.tela?.atalho(Number(tecla)); return true; }
     if (s.fase === 'escolha') {
@@ -1023,7 +1055,9 @@ export class CombateRua {
     return true;
   }
   // Soltou a tecla ou o botão: a agulha para. Um toque curto ainda dá um empurrãozinho.
-  soltar(tecla) { const c = this.estado?.comando; if (c?.tipo !== 'sintonia') return; const k = { esquerda: -1, direita: 1 }[SETAS[tecla] || tecla]; if (k && c.dir === k) c.dirAte = performance.now() + 60; }
+  soltar(tecla) { const c = this.estado?.comando; if (['e', ' ', 'enter'].includes(tecla)) { this.largar(); return; } if (c?.tipo !== 'sintonia') return; const k = { esquerda: -1, direita: 1 }[SETAS[tecla] || tecla]; if (k && c.dir === k) c.dirAte = performance.now() + 60; }
+  // Tirou o dedo (ou a tecla) nos minijogos de segurar.
+  largar() { const s = this.estado, c = s?.comando, J = c && JOGOS[c.tipo]; if (s?.fase === 'comando' && J?.solta?.(c, performance.now() - c.inicio)) this.resolverComando(false); }
   arrastar(x) { const c = this.estado?.comando; if (this.estado?.fase === 'comando' && c?.tipo === 'sintonia') { c.dedo = x; c.dir = 0; } }
   toque() { if (!this.estado) return false; if (this.estado.fim) j_avancar(this.jogo); else this.apertar(); return true; }
 
@@ -1044,8 +1078,9 @@ export class CombateRua {
         const falta = c.zona - c.agulha, perto = Math.abs(falta) <= c.larg * 1.15; // dentro do sinal, o próprio sinal ajuda a segurar
         c.agulha = Math.max(0, Math.min(1, c.agulha + c.vel * dt + (perto ? falta * c.ima * dt : -Math.sign(falta) * 0.05 * dt))); if (agora - c.inicio > 600) { c.visto++; if (Math.abs(c.agulha - c.zona) <= c.larg) c.dentro++; }
       }
-      const fim = t >= 1 || (c.tipo === 'colarinho' && c.nivel >= 1) || (c.tipo === 'corte' && t >= 1);
-      if (fim) this.resolverComando(!['ritmo', 'mastigar', 'sintonia', 'corte'].includes(c.tipo)); else this.tela?.animarComando(s, agora);
+      const anda = JOGOS[c.tipo]?.passo?.(c, dt, agora - c.inicio); if (anda) { this.resolverComando(false); }
+      const fim = !anda && (t >= 1 || (c.tipo === 'colarinho' && c.nivel >= 1) || (c.tipo === 'corte' && t >= 1));
+      if (anda) { /* o minijogo acabou sozinho */ } else if (fim) this.resolverComando(!['ritmo', 'mastigar', 'sintonia', 'corte'].includes(c.tipo)); else this.tela?.animarComando(s, agora);
     }
     if (s.comando?.fim) this.tela?.animarComando(s, agora);
     if (!(s.parada && agora > s.parada[0] && agora < s.parada[1])) this.desenharPalco(agora);
@@ -1084,7 +1119,6 @@ export class CombateRua {
       if (q.def?.aura && q.hp > 0) { const g = c.createRadialGradient(x, y - tam * 0.35, 2, x, y - tam * 0.35, tam * 0.75); g.addColorStop(0, q.def.aura + '66'); g.addColorStop(1, q.def.aura + '00'); c.globalAlpha *= 0.75 + Math.sin(agora / 350 + q.x * 9) * 0.25; c.fillStyle = g; c.fillRect(x - tam, y - tam * 1.15, tam * 2, tam * 1.4); c.globalAlpha = 1; }
       if (aliado && s.fase === 'escolha' && this.atual === q) { c.strokeStyle = '#ffce66'; c.lineWidth = 3 * u; c.beginPath(); c.ellipse(x, y + 3 * u, tam * 0.42 + Math.sin(agora / 160) * 3 * u, 11 * u, 0, 0, 7); c.stroke(); }
       if (s.ataque && ['aviso', 'finta', 'dodge'].includes(s.fase) && s.ataque.alvos.includes(q)) { c.strokeStyle = s.fase === 'dodge' ? '#6dffa8' : '#ff8a5c'; c.lineWidth = 3 * u; c.beginPath(); c.ellipse(x, y + 3 * u, tam * 0.46, 12 * u, 0, 0, 7); c.stroke(); }
-      if (aliado && q.hp > 0) mov.vapor(c, SKINS[sp.skinDe(q.pessoa)]?.vapor, x, y, tam, agora + (q.semente || 0) * 7);
       mov.boneco(c, sp, q, aliado, x, y + p.dy, tam, p, u, agora, s);
       if (p.caido) { c.font = `${16 * u}px system-ui`; c.textAlign = 'center'; c.fillText('💫', x + Math.sin(agora / 200) * 12 * u, y - 34 * u); }
       else if (aliado && s.animacao?.de !== q) mov.detalhe(c, q, x, y, tam, u, agora);
@@ -1170,13 +1204,13 @@ export class CombateRua {
   }
   // Rosto grande da faixa de golpe forte.
   retratoGrande(q) {
-    const id = q.pessoa?.spriteId || q.id, k = `${id}${this.jogo.sprites.skinDe?.(q.pessoa) || ''}`; this.grandes ||= {}; if (this.grandes[k]) return this.grandes[k];
+    const id = q.pessoa?.spriteId || q.id, roupa = this.jogo.sprites.skinDe?.(q.pessoa) || '', k = `${id}${roupa}${artePronta(roupa)}`; this.grandes ||= {}; if (this.grandes[k]) return this.grandes[k];
     const t = document.createElement('canvas'); t.width = t.height = 256; this.jogo.sprites.retrato(t, q.pessoa || { id }, EXPRESSAO[id] || 'neutro');
     return t.getContext('2d').getImageData(128, 128, 1, 1).data[3] ? this.grandes[k] = t : null;
   }
   // Rostinho de quem está na luta, desenhado uma vez só.
   rosto(id, pessoa) {
-    this.rostos ||= {}; if (id.startsWith('t_')) id = pessoa.spriteId || id; id += this.jogo.sprites.skinDe?.(pessoa) || ''; if (this.rostos[id]) return this.rostos[id];
+    this.rostos ||= {}; if (id.startsWith('t_')) id = pessoa.spriteId || id; const roupa = this.jogo.sprites.skinDe?.(pessoa) || ''; id += roupa + artePronta(roupa); if (this.rostos[id]) return this.rostos[id];
     const t = document.createElement('canvas'); t.width = t.height = 64; this.jogo.sprites.retrato(t, pessoa, 'neutro');
     // Folha ainda baixando: não guarda o quadro vazio.
     if (!t.getContext('2d').getImageData(32, 32, 1, 1).data[3]) return t;

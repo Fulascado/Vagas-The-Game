@@ -554,3 +554,17 @@ em.medio { background: linear-gradient(90deg, #d08a2c, #f2c14e) !important; } em
 @keyframes item-faisca { 0% { transform: translateY(10%); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-46%); opacity: 0; } }
 @keyframes item-raios { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { .com-itens .item-torre, .com-itens .item-torre::before, .com-itens .item-torre::after { animation: none !important; } .com-itens .item-torre::after { opacity: .7; } }
+
+/* v50: minijogos que combinam com o golpe */
+.luta-setas.tres { grid-template-columns: repeat(3, 1fr) !important; }
+.luta-setas.pedido { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 420px; } .luta-setas.pedido button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; font-size: 24px; } .luta-setas.pedido i { font: 900 14px system-ui; color: #ffd34e; }
+.luta-comando.conversa .luta-fala { width: 100%; max-width: 620px; justify-content: flex-start; } .luta-comando.conversa .luta-fala canvas { flex: none; width: 52px; height: 52px; border: 2px solid #54698a; border-radius: 9px; background: #22304a; }
+.luta-comando.conversa .luta-respostas b { grid-column: auto; font-size: 13px; } .luta-comando.conversa .luta-respostas button { grid-template-columns: minmax(0, 1fr); align-content: center; } .luta-respostas .meia { background: #8a6420; }
+.luta-comando.jogo-segurar, .luta-comando.arte canvas { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* v50: ramos da árvore e papéis da torre */
+.caminho.ramo header b { font-size: 17px; } .titulo-papeis { margin: 22px 0 6px; color: #ffe28a; }
+.caminho.papel { align-content: start; gap: 6px; } .caminho.papel > p { margin: 0; font: 500 13px/1.35 system-ui; color: #d5deea; } .caminho.papel > .perde { color: #ffb3a3; } .caminho.papel > .apagado { color: #9ba9ba; } .caminho.papel > .passo { padding: 7px 9px; border-radius: 8px; background: #22304a; color: #e6edf6; }
+.caminho.papel.fora header canvas { filter: brightness(0) opacity(.55); } .caminho.papel > button { min-height: 44px; padding: 8px; font-size: 13px; text-align: center; } .caminho.papel > button.ativa { background: #7a5a12; }
+.caminho.papel > .folhinhas { display: flex; gap: 5px; justify-self: start; width: auto; height: auto; background: none; } .folhinhas u { width: 16px; height: 21px; border: 2px solid #54698a; border-radius: 3px; background: #111826; } .folhinhas u.tem { background: #fffbe8; border-color: #ffce66; } .folhinhas u.solta { background: #8a6420; border-color: #ffce66; border-style: dashed; }
+@media (min-width: 900px) and (min-height: 640px) { .luta-comando.arte canvas { height: 168px; } .luta-comando.arte.jogo-pedido canvas { height: 128px; } .luta-comando.conversa .luta-fala q { font-size: 17px; } .luta-comando.conversa .luta-respostas { max-width: 760px; } .luta-comando.conversa .luta-respostas b { font-size: 15px; } }

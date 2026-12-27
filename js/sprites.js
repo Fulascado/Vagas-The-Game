@@ -1,5 +1,7 @@
-import { carregarArte, reduzir } from './imagens.js?v=49';
-import { vestir, vestirRetrato } from './skins.js?v=49';
+import { carregarArte, reduzir } from './imagens.js?v=51';
+import { vestir, vestirRetrato } from './skins.js?v=51';
+import { vestirPapel, retratoPapel } from './papeis_roupas.js?v=51';
+import { desenharFx } from './papeis_fx.js?v=51';
 
 // Detecta silhuetas e quadros de retrato diretamente das artes do projeto.
 const EXPRESSOES = {
@@ -92,8 +94,8 @@ const PERFIS = {
   }
 };
 
-import { morador } from './ruas.js?v=49';
-import { posesDe } from './poses.js?v=49';
+import { morador } from './ruas.js?v=51';
+import { posesDe } from './poses.js?v=51';
 export class CatalogoSprites {
   constructor() {
     this.folhaAndar = null;
@@ -203,7 +205,7 @@ export class CatalogoSprites {
   retrato(canvas, personagem, expressao = 'neutro') {
     if (!canvas) return;
     if(personagem?.morador){canvas.hidden=false;const c=canvas.getContext('2d'); c.clearRect(0,0,canvas.width,canvas.height);morador(c,personagem.id,canvas.width/2,canvas.height,canvas.width,2);return}
-    this.pintarRetrato(canvas, personagem, expressao); const s = this.skinDe(personagem); if (s && !canvas.hidden) vestirRetrato(canvas, s);
+    this.pintarRetrato(canvas, personagem, expressao); const s = this.skinDe(personagem); if (s && !canvas.hidden && !retratoPapel(canvas, this.idDoPersonagem(personagem), s, expressao)) vestirRetrato(canvas, s);
   }
   pintarRetrato(canvas, personagem, expressao) {
     const id = this.idDoPersonagem(personagem);
@@ -255,7 +257,7 @@ export class CatalogoSprites {
   }
 
   frame(personagem, pose = 'parado', direcao = 'baixo', quadro = 0) {
-    const f = this.quadroLimpo(personagem, pose, direcao, quadro), s = f && this.skinDe(personagem); return s ? vestir(f, s, direcao === 'cima') : f;
+    const f = this.quadroLimpo(personagem, pose, direcao, quadro), s = f && this.skinDe(personagem); return s ? vestirPapel(this, this.idDoPersonagem(personagem), f, s) || vestir(f, s, direcao === 'cima') : f;
   }
   quadroLimpo(personagem, pose, direcao, quadro) {
     const id = this.idDoPersonagem(personagem);
@@ -334,8 +336,10 @@ export class CatalogoSprites {
       // Alinha no pixel real da tela: nítido em qualquer zoom, sem tremer.
       const px = Math.round((x - (sprite.flip ? -ancora : ancora)) * t.a + t.e), py = Math.round(posY * t.d + t.f), w = Math.round(largura * k), h = Math.round(altura * k);
       ctx.setTransform(sprite.flip ? -1 : 1, 0, 0, 1, px, py); ctx.drawImage(arte, 0, 0, w, h);
+      if (sprite.fx) { ctx.scale(w / sprite.largura, h / sprite.altura); desenharFx(ctx, sprite, personagem); }
     } else {
       if (sprite.flip) { ctx.translate(x, 0); ctx.scale(-1, 1); ctx.drawImage(arte, -ancora, posY, largura, altura); } else ctx.drawImage(arte, x - ancora, posY, largura, altura);
+      if (sprite.fx) { ctx.translate(sprite.flip ? -ancora : x - ancora, posY); ctx.scale(escala, escala); desenharFx(ctx, sprite, personagem); }
     }
     ctx.restore();
   }

@@ -1,13 +1,13 @@
 // Depois da panela: o cartão da receita, a turma comendo junta, a rodada na taverna e o Caderno da Confraria.
 // As contas ficam em comida.js e a arte em comida_arte.js.
-import { MEMBROS } from './dados.js?v=49';
-import { esc, ehToque } from './telas.js?v=49';
-import { Base, limita, arred } from './minigames.js?v=49';
-import { INGREDIENTES, PRATOS } from './masmorra_falas.js?v=49';
-import { alimento, pedaco } from './ingredientes.js?v=49';
-import { CAMINHOS } from './builds.js?v=49';
-import { juntar, CERVEJAS, DEGRAUS, DEGRAUS_CONFRARIA, HARMONIA, PALADAR, MODOS, RAROS, ajudaDe, confraria, contraDe, dietaDe, efeitoDoGosto, ehRaro, falasDe, gostoDe, garrafasDe, linhasDe, modoDe, nivelDe, notaDe, pedeCerveja, progresso, receitasDe, temperoDe, xpDe } from './comida.js?v=49';
-import { TAU, K, baixa, fixo, oval, acampamento, barraca, lampadas, taverna, barril, mesona, fogo, pratoServido, retratoPrato, caneca, garrafa } from './comida_arte.js?v=49';
+import { MEMBROS } from './dados.js?v=51';
+import { esc, ehToque } from './telas.js?v=51';
+import { Base, limita, arred } from './minigames.js?v=51';
+import { INGREDIENTES, PRATOS } from './masmorra_falas.js?v=51';
+import { alimento, pedaco } from './ingredientes.js?v=51';
+import { CAMINHOS } from './builds.js?v=51';
+import { juntar, CERVEJAS, DEGRAUS, DEGRAUS_CONFRARIA, HARMONIA, PALADAR, MODOS, RAROS, ajudaDe, confraria, contraDe, dietaDe, efeitoDoGosto, ehRaro, falasDe, gostoDe, garrafasDe, linhasDe, modoDe, nivelDe, notaDe, pedeCerveja, progresso, receitasDe, temperoDe, xpDe } from './comida.js?v=51';
+import { TAU, K, baixa, fixo, oval, acampamento, barraca, lampadas, taverna, barril, mesona, fogo, pratoServido, retratoPrato, caneca, garrafa } from './comida_arte.js?v=51';
 
 const ROSTO = {
   rodrigo: { ama: 'cafe', ok: 'convencido' }, danilo: { ama: 'danilo_sommelier', ok: 'danilo_meme', odeia: 'danilo_medroso', engole: 'danilo_aliviado' }, octaviano: { ama: 'octaviano_manipulador', ok: 'octaviano_rindo', odeia: 'octaviano_nervoso', engole: 'octaviano_inocente' },

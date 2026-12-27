@@ -33,7 +33,11 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 | Compor ou refazer as músicas próprias | `ferramentas/musicas/faixas.py` |
 | Desenho dos ingredientes | `js/ingredientes.js` |
 | Desenho dos pratos | `js/comida_arte.js` (21 primeiros) e `js/pratos_arte.js` (os outros 57) |
-| Caminhos (builds), golpes que eles liberam e prateleiras da torre | `js/builds.js` |
+| Árvore de habilidades: ramos, custos e golpes novos | `js/habilidades.js` |
+| Papéis (builds) da torre, golpes deles e prateleiras | `js/builds.js` |
+| Como se conquista um papel: páginas, ensaio e segunda parte | `js/papeis.js` |
+| Minijogo de cada golpe e quem tem o nome gritado (`GRITA`) | `js/jogos.js` |
+| Frases dos minijogos de conversa, corte e silêncio | `js/jogos_falas.js` |
 | Golpes especiais dos chefes, estados e dificuldade | `js/especiais.js` |
 | Falas, escolhas e cenas de um capítulo | `data/cap1.json` a `data/cap7.json` |
 | Eventos aleatórios, vendedor, fonte, pesca, caramelo | `data/mundo.json` |
@@ -50,7 +54,7 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 
 **Trocou ou criou arte?** Rode `python3 ferramentas/gerar_leve.py`. Ele refaz `assets/leve`, as versões que o celular baixa (26 MB em vez de 166 MB).
 
-**Vai publicar?** Suba o número de `?v=49` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
+**Vai publicar?** Suba o número de `?v=51` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
 
 Roteiro, mapas, personagens, falas, cutscenes e paletas ficam nos arquivos de `data/`. Os sprites do mapa são recortados automaticamente de `assets/personagens.png`; os retratos vêm de `assets/expressoes.png`. O áudio chiptune e os efeitos são sintetizados pela Web Audio API. Para conferir o recorte transparente dos sprites, abra `http://localhost:8000/?debug=sprites`; `?debug=1` mostra colisões (vermelho, com o nome do objeto), piso (azul), porta (amarelo), pés dos personagens (rosa) e áreas de interação (verde). Com `?direto=1` o jogo pula a capa, a claquete e a espera do resumo; `?cenas=todas` libera a galeria de cutscenes inteira.
 
@@ -230,6 +234,23 @@ Cada cena de `data/cinema.json` tem `titulo`, `capitulo`, `icone`, `musica`, `fi
 ## Novo capítulo
 
 Crie `data/cap8.json` e acrescente o 8 em `CAPITULOS`, em `js/main.js`, e em `FOLHAS_CAPITULO`, em `js/sprites.js`. Do 2 em diante, o capítulo herda a cidade: `cap2.json` é a base, `mundo.json` é o comum e cada capítulo seguinte só acrescenta ou troca (NPC ou objeto com o mesmo `id` é atualizado). Veja `cap3.json`: `abertura`, `fimFlag`, `conclusao` e `cenas`.
+
+## Versão 51: roupas dos papéis com arte detalhada e animada
+
+- **28 roupas novas** (`assets/papeis`, `js/papeis_arte.js`). Cada papel da torre tem roupa desenhada em todos os quadros de andar, de lutar e em todas as expressões do retrato. Foram feitas por código, no mesmo tamanho de pixel dos bonecos (`ferramentas/papeis`).
+- **Um detalhe animado por roupa** (`js/papeis_fx.js`): fumaça do Fumante, fogo no boné do Churrasco, notas e raios do Roqueiro, faixa ao vento do Lâminas, lanterna do Técnico, flash do Paparazzi, coruja que pisca no Documentarista e mais.
+- **Cabeça de TV viva.** É a TV do modo história. O rosto na tela pisca, fica bravo ao atacar, feliz na vitória e com X nos olhos ao apanhar. Na luta, a tela mostra o canal da rodada; fora dela, troca de canal sozinha de vez em quando.
+- Os cartões de papel no menu e a tela de papel conquistado também se mexem. Papel ainda não conquistado continua em silhueta.
+- Se a imagem não baixar, a roupa simples da versão anterior entra no lugar. Quem pede menos movimento no aparelho vê as roupas paradas.
+
+## Versão 50: habilidades de volta, papéis na torre e um minijogo para cada golpe
+
+- **Árvore antiga de volta, e maior** (`js/habilidades.js`). Cada pessoa tem três ramos (o Gordão, quatro) com três habilidades que custam 1, 2 e 3 pontos. As antigas voltaram, e há 20 golpes novos. Os ramos se misturam à vontade.
+- **Builds viraram papéis, só na torre** (`js/papeis.js`). Duas habilidades do ramo liberam a busca, cinco páginas completam o roteiro e um ensaio dá o papel. Página solta se perde na queda. Vencer um chefe vestindo o papel abre a segunda parte dele. Fora da torre não há papel nem roupa de papel.
+- **Minijogo por golpe** (`js/jogos.js`). O minijogo era da pessoa e agora é do golpe (`DO_GOLPE`). São 19 tipos novos: conversa, segurar, olhar, silêncio, corta a fala, carimbo, alvos, roleta, pêndulo, batida, cadência, pedido, empilhar, bumerangue, brinde, dividir, frutas, cadarço e fios. Cura também tem minijogo.
+- **Nome gritado só no golpe especial** (`GRITA`). O barulho escrito na tela aparece no crítico e no especial.
+- **Balanceamento.** A história ficou na mesma força de antes das builds. A torre ganhou 6% de vida e de dano, e cresce mais um pouco por papel vestido (`peso`, em `js/papeis.js`).
+- **Save antigo.** Os pontos voltam inteiros. Quem já tinha build começa com duas das cinco páginas dela.
 
 ## Versão 49
 

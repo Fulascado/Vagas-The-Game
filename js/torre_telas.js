@@ -1,11 +1,13 @@
 // Telas da torre. Cada função devolve uma promessa com a escolha do jogador. As regras ficam em torre.js.
-import { ITENS, MEMBROS, ESPACOS, TIPOS, GOLPES } from './dados.js?v=49';
-import { esc, efeitosTexto, iconeItem, ehToque } from './telas.js?v=49';
-import { iconeTorre, carregarItensTorre } from './itens_torre.js?v=49';
-import { RARIDADES, MODIFICADORES, FAMILIAS, PORTAS, REGRAS_ANDAR, LIVROS, LACRES, SALAS, NOITE, REGRAS_NOITE, ehChefe } from './gerador.js?v=49';
-import { RELIQUIAS, GOLPES_UNICOS } from './provas.js?v=49';
-import { SKINS } from './skins.js?v=49';
-import { CAMINHOS, PRATELEIRAS, PARA_PODER, prateleiraDe, contarPrateleira, poderesDe } from './builds.js?v=49';
+import { vitrine } from './papeis_roupas.js?v=51';
+import { ITENS, MEMBROS, ESPACOS, TIPOS, GOLPES } from './dados.js?v=51';
+import { esc, efeitosTexto, iconeItem, ehToque } from './telas.js?v=51';
+import { iconeTorre, carregarItensTorre } from './itens_torre.js?v=51';
+import { RARIDADES, MODIFICADORES, FAMILIAS, PORTAS, REGRAS_ANDAR, LIVROS, LACRES, SALAS, NOITE, REGRAS_NOITE, ehChefe } from './gerador.js?v=51';
+import { RELIQUIAS, GOLPES_UNICOS } from './provas.js?v=51';
+import { SKINS } from './skins.js?v=51';
+import { PAGINAS, papelPor } from './papeis.js?v=51';
+import { CAMINHOS, PRATELEIRAS, PARA_PODER, prateleiraDe, contarPrateleira, poderesDe } from './builds.js?v=51';
 
 const folhas = n => `<span class="folhas">🍃 ${n}</span>`;
 const cor = it => RARIDADES[it.raro]?.cor || LACRES[it.lacre]?.cor || '#c9d1dc';
@@ -161,6 +163,7 @@ export function telaBau(torre) {
     $('[data-menu]')[0].onclick = async () => { await menuGrupo(torre); pintar(); }; $('[data-ok]')[0].onclick = () => fim();
   });
 }
+const papelResumo = t => { const P = papelPor(t.papeis.d.busca), n = Object.keys(t.papeis.d.tem).length; return P ? t.papeis.completo(P.id) ? `${esc(P.nome)}: falta o ensaio. ${esc(P.ensaio[2])} na mesma subida.` : `Procurando ${esc(P.nome)}: ${t.papeis.paginas(P.id)} de ${PAGINAS} páginas.` : `${n ? `${n} ${n > 1 ? 'papéis' : 'papel'} conquistado${n > 1 ? 's' : ''}. ` : ''}${t.papeis.algum ? 'Escolham um roteiro para procurar lá em cima.' : 'Aprendam duas habilidades do mesmo ramo para procurar um papel.'}`; };
 export function telaBalcao(torre, fala) {
   return abrir(torre, () => {
     const d = torre.d, e = torre.proximoEspaco(), m = torre.proximaMarmita(), termica = torre.proximaTermica(), c = torre.proximaCarteirinha(), aula = torre.proximaAula(), run = torre.run;
@@ -168,6 +171,7 @@ export function telaBalcao(torre, fala) {
     const nl = torre.lacrados().length;
     return caixa(torre, 'Cleitovisque', 'bibliotecário, ascensorista e testemunha', `<div class="torre-fala"><canvas data-rosto="cleitovisque" width="96" height="96"></canvas><p>“${esc(fala)}”</p></div>
       <div class="lista-itens"><button type="button" data-lacres ${nl ? '' : 'disabled'}><span class="ic">📦</span><span><b>Abrir item lacrado</b><small>${nl ? `Vocês têm ${nl}.` : 'Eles caem dos guardiões e dos chefes.'}</small></span><em>${nl ? 'ver' : ''}</em></button>${run ? linha('cha', '🍵', 'Chá completo', run.cha ? 'Só um por andar. É regra da chaleira.' : 'Recupera toda a paciência do grupo.', { pode: !run.cha && d.folhas >= torre.precoCha(), preco: torre.precoCha() }) : ''}
+      <button type="button" data-papeis><span class="ic">🎬</span><span><b>Roteiros da turma</b><small>${papelResumo(torre)}</small></span><em>ver</em></button>
       ${linha('aula', '🎓', `Aula de reforço ${d.estudo}/12`, 'Para sempre: +4% de ataque e de paciência dentro da torre.', aula)}
       ${linha('espaco', '🧰', `Baú maior: ${d.espacos} → ${d.espacos + 1}`, e?.falta ? `Precisa vencer o andar ${e.andar}.` : 'Mais um item que não se perde.', e)}
       ${linha('marmita', '🍱', `Marmita: ${torre.cabeNaMarmita()}${m ? ` → ${m.cabe}` : ''}`, 'Quantos lanches da cidade sobem junto.', m)}
@@ -177,7 +181,7 @@ export function telaBalcao(torre, fala) {
       <p class="menu-nota">Subidas: ${d.subidas} • recorde: andar ${d.recorde} • Filipo derrotado: ${d.vitorias}x${d.noite.recorde ? ` • noite: andar ${d.noite.recorde}` : ''} • provas: ${Object.keys(d.provas).length}/8</p>`, '<button type="button" class="primary" data-ok>Tchau, Cleitovisque</button>');
   }, (fim, pintar, $) => {
     const faz = { aula: () => torre.comprarAula(), espaco: () => torre.comprarEspaco(), marmita: () => torre.comprarMarmita(), termica: () => torre.comprarTermica(), carteirinha: () => torre.comprarCarteirinha(), cha: () => torre.tomarCha() };
-    const lc = $('[data-lacres]')[0]; if (lc) lc.onclick = async () => { await telaLacres(torre); pintar(); };
+    $('[data-papeis]')[0].onclick = async () => { await menuGrupo(torre, 'habs'); pintar(); }; const lc = $('[data-lacres]')[0]; if (lc) lc.onclick = async () => { await telaLacres(torre); pintar(); };
     $('[data-c]').forEach(b => { b.onclick = () => { if (faz[b.dataset.c]()) { torre.jogo.audio?.moeda?.(); torre.salvar(); } pintar(); }; }); $('[data-ok]')[0].onclick = () => fim();
   });
 }
@@ -217,12 +221,25 @@ export function telaUnico(torre, n) {
   (fim, _, $) => { const c = $('.prova-roupa')[0]; if (c) j.sprites.desenhar(c.getContext('2d'), { id: n.quem, skin: n.skin }, 130, 226, 'parado', 'baixo', 0, n.quem === 'gato' ? 120 : 172); $('[data-ok]')[0].onclick = () => fim(); const v = $('[data-veste]')[0]; if (v) v.onclick = () => { j.save.visual.usa[n.quem] = n.skin; j.audio?.tocarSomEquipar(); fim(); }; });
 }
 
+// ---------------- papéis: roteiro completo, papel conquistado e segunda parte ----------------
+export function telaPapel(torre, tipo, P) {
+  const j = torre.jogo, fim2 = P.final.golpe ? GOLPES[P.final.golpe] : P.final, pode = tipo === 'papel'; j.audio?.vitoriaBatalha?.();
+  const txt = {
+    roteiro: ['Roteiro encadernado', `O Cleitovisque costura as cinco páginas. Agora falta o ensaio: <b>${esc(P.ensaio[2])}</b>, tudo na mesma subida.`, 'Se caírem antes, o roteiro fica. Só o ensaio recomeça.'],
+    papel: ['Papel conquistado', `${esc(P.resumo)}<br><b>${esc(P.efeito)}</b><br>Golpe novo: ${GOLPES[P.golpe].icone} <b>${esc(GOLPES[P.golpe].nome)}</b>. ${esc(GOLPES[P.golpe].desc)}<br><i>Em troca: ${esc(P.perde)}.</i>`, 'Vale só na torre. Vençam um chefe vestindo este papel para abrir a segunda parte.'],
+    final: ['Segunda parte', `${fim2.icone} <b>${esc(fim2.nome)}</b><br>${esc(fim2.desc)}`, 'O papel está completo.']
+  }[tipo];
+  return abrir(torre, () => `<section class="panel resultado torre"><div class="card carta-item unico" style="--raro:${RARIDADES.unico.cor}"><div class="eyebrow">${txt[0]} • ${esc(P.quem)}</div><canvas class="prova-roupa" width="260" height="240"></canvas><h1>${P.icone} ${esc(P.nome)}</h1><p class="subtitle">${txt[1]}</p><p class="subiu">${txt[2]}</p>
+    <div class="opcoes">${pode ? '<button type="button" data-veste>Vestir agora</button>' : ''}<button type="button" class="primary" data-ok>${pode ? 'Depois eu visto' : 'Continuar'}</button></div></div></section>`,
+  (fim, _, $) => { vitrine($('.prova-roupa')[0], j.sprites, { id: P.m, skin: `b_${P.id}` }, 130, 230, P.m === 'gato' ? 130 : 176); $('[data-ok]')[0].onclick = () => fim(); const v = $('[data-veste]')[0]; if (v) v.onclick = () => { torre.papeis.vestir(P.m, P.k); j.audio?.tocarSomEquipar(); torre.salvar(); fim(); }; });
+}
+
 // ---------------- fim da subida ----------------
 export function telaFim(torre, f) {
   const caiu = f.como === 'queda';
   return abrir(torre, () => `<section class="panel resultado ${caiu ? 'derrota' : 'vitoria'} torre"><div class="card"><div class="eyebrow">${f.noite ? '🌙 Noite • ' : ''}${caiu ? `Queda no andar ${f.andar}` : 'Descida com dignidade'}</div><h1>${caiu ? 'A TORRE GANHOU' : 'VOCÊS DESCERAM'}</h1><p class="subtitle">${caiu ? 'O elevador da biblioteca passou na hora e pescou todo mundo.' : `Andar ${f.andar} vencido. O Cleitovisque carimba a ficha de vocês.`}</p>
     <div class="premios"><div><small>Vencidos</small><b>${f.vencidos}</b></div><div><small>Folhas da subida</small><b>${f.folhas - f.perdidas}</b></div><div><small>Recorde${f.noite ? ' da noite' : ''}</small><b>${f.noite ? torre.d.noite.recorde : torre.d.recorde}</b></div></div>
-    ${f.itens ? `<p class="achados">${caiu ? 'Ficou lá em cima' : `Reciclado por ${f.recicladas} 🍃`}: ${f.nomes.slice(0, 5).map(esc).join(', ')}${f.nomes.length > 5 ? ` e mais ${f.nomes.length - 5}` : ''}</p>` : ''}${caiu && f.perdidas ? `<p class="achados">Metade das folhas da subida voou: -${f.perdidas} 🍃</p>` : ''}${torre.d.bau.length ? `<p class="subiu">🧰 No baú, a salvo: ${torre.d.bau.map(id => esc(ITENS[id].nome)).join(', ')}</p>` : ''}
+    ${f.itens ? `<p class="achados">${caiu ? 'Ficou lá em cima' : `Reciclado por ${f.recicladas} 🍃`}: ${f.nomes.slice(0, 5).map(esc).join(', ')}${f.nomes.length > 5 ? ` e mais ${f.nomes.length - 5}` : ''}</p>` : ''}${caiu && f.perdidas ? `<p class="achados">Metade das folhas da subida voou: -${f.perdidas} 🍃</p>` : ''}${f.paginas ? `<p class="achados">📜 ${f.paginas} página${f.paginas > 1 ? 's soltas ficaram' : ' solta ficou'} no andar. As encadernadas estão a salvo.</p>` : ''}${torre.d.bau.length ? `<p class="subiu">🧰 No baú, a salvo: ${torre.d.bau.map(id => esc(ITENS[id].nome)).join(', ')}</p>` : ''}
     <button class="primary" data-ok>Voltar para a biblioteca</button></div></section>`, (fim, _, $) => { $('[data-ok]')[0].onclick = () => fim(); });
 }
 export { REGRAS_ANDAR, REGRAS_NOITE };

@@ -1,6 +1,6 @@
 // Sons e chiptune gerados na hora. As músicas gravadas ficam em musicas.js.
-import { MUSICAS } from './musicas.js?v=49';
-import { VERSAO } from './imagens.js?v=49';
+import { MUSICAS } from './musicas.js?v=51';
+import { VERSAO } from './imagens.js?v=51';
 
 export class AudioJogo {
   constructor() {

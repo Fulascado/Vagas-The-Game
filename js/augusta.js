@@ -1,7 +1,7 @@
 // Rua Augusta grande. A cena antiga continua nos dados: aqui ela é só reprojetada
 // no piso novo, então a opção "Clássica" do menu volta para ela sem perder nada.
-import { bairro, retratoRua, brilho } from './ruas.js?v=49';
-import { MISSOES } from './dados.js?v=49';
+import { bairro, retratoRua, brilho } from './ruas.js?v=51';
+import { MISSOES } from './dados.js?v=51';
 
 const L = 2540, A = 1060, CALCADA = 512, RUA = 685;
 // A versão antiga tinha uma avenida no meio e outra rua embaixo. As medidas abaixo ainda são as dela:

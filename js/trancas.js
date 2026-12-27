@@ -1,11 +1,11 @@
 // Trancas da torre: o que está trancado em cada andar, a conversa antes de abrir e o que tem nas salas.
 // torre.d.trancas = { abertas, limpas, quebrados, treino: { tipo: 1 } } • run.mapa.trancas[id] = { aberta, sorte, forca, emperrou }
 // O minigame fica em fechadura.js. Falhar nunca fecha um caminho: sempre dá para abrir na força, com prêmio pior.
-import { sorteador, semear, gerarItem } from './gerador.js?v=49';
-import { CERVEJAS, RAROS, beber, cabeGarrafa, garrafasDe } from './comida.js?v=49';
-import { INGREDIENTES } from './masmorra_falas.js?v=49';
-import { FECHADURAS, Fechadura, MAOS, grampos, maoDe } from './fechadura.js?v=49';
-import * as T from './torre_telas.js?v=49';
+import { sorteador, semear, gerarItem } from './gerador.js?v=51';
+import { CERVEJAS, RAROS, beber, cabeGarrafa, garrafasDe } from './comida.js?v=51';
+import { INGREDIENTES } from './masmorra_falas.js?v=51';
+import { FECHADURAS, Fechadura, MAOS, grampos, maoDe } from './fechadura.js?v=51';
+import * as T from './torre_telas.js?v=51';
 
 const um = l => l[Math.floor(Math.random() * l.length)];
 const conta = t => t.d.trancas ||= { abertas: 0, limpas: 0, quebrados: 0, treino: {} };

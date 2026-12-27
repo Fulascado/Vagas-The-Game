@@ -1,6 +1,7 @@
 // Cinema: cenas de tela cheia com câmera, atores, filtros e legenda. Roteiros em data/cinema.json.
 // Funciona dentro do jogo (ação `cinema`) e fora dele (menu > Cenas), por isso não depende do Jogo.
-import { carregarFundo, carregarArte, LEVE } from './imagens.js?v=49';
+import { artePronta } from './papeis_roupas.js?v=51';
+import { carregarFundo, carregarArte, LEVE } from './imagens.js?v=51';
 
 const NARRADOR = '#f6b84b';
 const suave = t => t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
@@ -205,8 +206,8 @@ export class Cinema {
     c.save(); c.beginPath(); c.moveTo(j.x, j.y + j.h * 0.16); c.lineTo(j.x + j.w * e, j.y); c.lineTo(j.x + j.w * e, j.y + j.h * 0.84); c.lineTo(j.x, j.y + j.h); c.clip(); c.fillStyle = cor; c.fillRect(j.x, j.y, j.w, j.h); c.strokeStyle = 'rgba(255,255,255,.09)'; c.lineWidth = 10 * u; for (let i = -6; i < 24; i++) { const x = j.x + ((i * 34 + t * 0.03) % 900) * u; c.beginPath(); c.moveTo(x, j.y + j.h); c.lineTo(x + 130 * u, j.y); c.stroke(); } c.restore();
     const tam = Math.min(j.h * 0.82, j.w * 0.42), quem = [].concat(p.quem), larg = tam * [1, 1, 0.78, 0.5][quem.length];
     quem.forEach((id, i) => {
-      const r = this.rostos ||= {}; if (!r[id]) { const q = document.createElement('canvas'); q.width = q.height = 384; this.sprites.retrato(q, { id, spriteId: id, faceId: id }, 'neutro'); r[id] = q; }
-      const x = j.x + j.w * 0.05 + i * larg * 0.78 - (1 - s) * j.w * 0.5, y = j.y + (j.h - larg) / 2 + i * 10 * u; c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 16 * u; c.shadowOffsetX = 7 * u; c.shadowOffsetY = 8 * u; c.imageSmoothingQuality = 'high'; c.drawImage(r[id], x, y, larg, larg); c.restore(); c.strokeStyle = '#f7efe0'; c.lineWidth = 4 * u; c.strokeRect(x, y, larg, larg);
+      const r = this.rostos ||= {}, v = this.sprites.roupas?.[id] || '', k = id + v + artePronta(v); if (!r[k]) { const q = document.createElement('canvas'); q.width = q.height = 384; this.sprites.retrato(q, { id, spriteId: id, faceId: id }, 'neutro'); r[k] = q; }
+      const x = j.x + j.w * 0.05 + i * larg * 0.78 - (1 - s) * j.w * 0.5, y = j.y + (j.h - larg) / 2 + i * 10 * u; c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 16 * u; c.shadowOffsetX = 7 * u; c.shadowOffsetY = 8 * u; c.imageSmoothingQuality = 'high'; c.drawImage(r[k], x, y, larg, larg); c.restore(); c.strokeStyle = '#f7efe0'; c.lineWidth = 4 * u; c.strokeRect(x, y, larg, larg);
     });
     const x0 = j.x + j.w * 0.05 + larg * (1 + (quem.length - 1) * 0.78) + 18 * u + (1 - s) * j.w * 0.5, max = j.x + j.w - x0 - 12 * u; let f = 40 * u; c.textBaseline = 'middle'; c.fillStyle = '#fff';
     let linhas; do { c.font = `900 ${f}px Nunito, system-ui`; linhas = this.quebrar(c, p.nome, max); f -= 2 * u; } while (f > 13 * u && (linhas.length > 2 || linhas.some(l => c.measureText(l).width > max)));
@@ -216,7 +217,7 @@ export class Cinema {
 
   // Close no rosto, chegando cada vez mais perto.
   pintarRetrato(c, p, j, t) {
-    const r = this.rostos ||= {}, k = `${p.quem}:${p.expressao || 'neutro'}`; if (!r[k]) { const q = document.createElement('canvas'); q.width = q.height = 512; this.sprites.retrato(q, { id: p.quem, spriteId: p.quem, faceId: p.quem }, p.expressao || 'neutro'); r[k] = q; }
+    const r = this.rostos ||= {}, v = this.sprites.roupas?.[p.quem] || '', k = `${p.quem}:${p.expressao || 'neutro'}${v}${artePronta(v)}`; if (!r[k]) { const q = document.createElement('canvas'); q.width = q.height = 512; this.sprites.retrato(q, { id: p.quem, spriteId: p.quem, faceId: p.quem }, p.expressao || 'neutro'); r[k] = q; }
     const f = this.menosMovimento ? 0 : suave(limita(t / (p.camera || 9000), 0, 1)), [a, b] = p.zoom || [1.05, 1.75], lado = Math.min(j.w, j.h * 1.25) * mistura(a, b, f), img = this.arte(p.fundo);
     c.fillStyle = p.cor || '#1b1420'; c.fillRect(j.x, j.y, j.w, j.h); if (img) { const e = Math.max(j.w / img.width, j.h / img.height) * 1.3; c.save(); c.filter = `blur(${5 * this.k}px)`; c.drawImage(img, j.x + (j.w - img.width * e) / 2, j.y + (j.h - img.height * e) / 2, img.width * e, img.height * e); c.restore(); }
     c.save(); c.imageSmoothingQuality = 'high'; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 24 * this.k; c.drawImage(r[k], j.x + (j.w - lado) / 2, j.y + j.h * 0.5 - lado * (p.centro || 0.46), lado, lado); c.restore();

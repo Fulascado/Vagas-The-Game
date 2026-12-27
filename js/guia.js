@@ -1,5 +1,5 @@
 // Explica o que cada coisa da rua faz. Lê as ações da própria cena, então lugar novo já nasce explicado.
-import { MISSOES, INIMIGOS, FORCAS } from './dados.js?v=49';
+import { MISSOES, INIMIGOS, FORCAS } from './dados.js?v=51';
 
 export const GUIA = {
   missao: { nome: 'Missão', icone: '!', cor: '#ffce4a', texto: 'Faz a história ou uma missão andar. Comece por aqui.' },
@@ -12,6 +12,7 @@ export const GUIA = {
   lugar: { nome: 'Lugar', icone: '★', cor: '#f6c75b', texto: 'Leva para outra cena.' }
 };
 export const NA_LUTA = [
+  ['🎮', '#ffe28a', 'Cada golpe, um jeito', 'O minijogo combina com o golpe: cantada é escolher a frase, conselho é escutar o amigo, laranja é faca. A linha em cima do quadro diz o que fazer. Golpe de cura também tem o dele: capriche e ele cura mais.'],
   ['👊', '#fffbe8', 'Balão do adversário', 'Mostra em quem ele vai bater nesta rodada. 💥 pega todo mundo, 🦇 pode rogar praga, 💘 pode encantar, 🔁 repete os mesmos alvos e 🔥 é de quem está furioso.'],
   ['🗿', '#ffce66', 'Dá para responder', 'A Cara de Paisagem puxa os golpes para o Gordão. Atordoar 💫 cancela o ataque. Derrubar quem ia bater também.'],
   ['📣', '#ffd84a', 'Deu Moral!', 'Crítico na fraqueza dá uma ação extra por rodada, e você escolhe quem age.'],
@@ -26,6 +27,7 @@ export const NA_LUTA = [
   ['🏺', '#ffc9a0', 'Colosso', 'Chefe gigante da torre. Toque na cabeça, no braço ou no corpo para mirar. Quebrar o braço-escudo tira a proteção do corpo, quebrar o braço forte acaba com o golpe mais pesado, e quebrar a cabeça deixa ele tonto. Cada parte quebrada rende prêmio.'],
   ['🧾', '#ddd2ff', 'Dono da Torre', 'Invade lutas do andar 3 em diante e fica 4 rodadas. Dá para fugir (85%), aguentar até ele ir embora ou bater: a vida que ele perde não volta, nem em outra subida.'],
   ['🪖', '#cfd6e2', 'Inimigo modificado', 'Na torre, o ícone em cima do inimigo diz o truque dele: 🪖 escudo, 🌵 espinhos, 🍀 se cura (fogo impede), 🧨 explode ao cair, 💎 bate forte e quebra fácil. A porta avisa antes.'],
+  ['🎬', '#ffd34e', 'Papéis da torre', 'As builds de cada um só existem na torre. Aprenda duas habilidades do mesmo ramo, escolha o roteiro na aba Habilidades, junte 5 páginas (guardião, forte, chefe, sala trancada e segredo) e passe no ensaio na mesma subida. Vencer um chefe vestindo o papel abre a segunda parte. Os adversários crescem um pouco para cada papel vestido.'],
   ['📋', '#ff8ad8', 'Provas e noite', 'O quadro da biblioteca tem oito provas com condição e prêmio único: visual, golpe ou relíquia, que nunca se perdem. Depois de vencer o Filipo, dá para subir de noite: duas regras por andar, inimigos mais fortes e itens melhores.']
 ];
 // Nome que cabe na plaquinha do mapa da cidade.
