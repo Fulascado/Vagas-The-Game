@@ -24,6 +24,7 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 | Quero mudar... | Arquivo |
 |---|---|
 | Golpes, itens, preços, habilidades, adversários, lojas, missões | `js/dados.js` |
+| Caminhos (builds), golpes que eles liberam e prateleiras da torre | `js/builds.js` |
 | Golpes especiais dos chefes, estados e dificuldade | `js/especiais.js` |
 | Falas, escolhas e cenas de um capítulo | `data/cap1.json` a `data/cap7.json` |
 | Eventos aleatórios, vendedor, fonte, pesca, caramelo | `data/mundo.json` |
@@ -40,7 +41,7 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 
 **Trocou ou criou arte?** Rode `python3 ferramentas/gerar_leve.py`. Ele refaz `assets/leve`, as versões que o celular baixa (26 MB em vez de 166 MB).
 
-**Vai publicar?** Suba o número de `?v=41` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
+**Vai publicar?** Suba o número de `?v=44` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
 
 Roteiro, mapas, personagens, falas, cutscenes e paletas ficam nos arquivos de `data/`. Os sprites do mapa são recortados automaticamente de `assets/personagens.png`; os retratos vêm de `assets/expressoes.png`. O áudio chiptune e os efeitos são sintetizados pela Web Audio API. Para conferir o recorte transparente dos sprites, abra `http://localhost:8000/?debug=sprites`; `?debug=1` mostra colisões (vermelho, com o nome do objeto), piso (azul), porta (amarelo), pés dos personagens (rosa) e áreas de interação (verde). Com `?direto=1` o jogo pula a capa, a claquete e a espera do resumo; `?cenas=todas` libera a galeria de cutscenes inteira.
 
@@ -220,6 +221,36 @@ Cada cena de `data/cinema.json` tem `titulo`, `capitulo`, `icone`, `musica`, `fi
 ## Novo capítulo
 
 Crie `data/cap8.json` e acrescente o 8 em `CAPITULOS`, em `js/main.js`, e em `FOLHAS_CAPITULO`, em `js/sprites.js`. Do 2 em diante, o capítulo herda a cidade: `cap2.json` é a base, `mundo.json` é o comum e cada capítulo seguinte só acrescenta ou troca (NPC ou objeto com o mesmo `id` é atualizado). Veja `cap3.json`: `abertura`, `fimFlag`, `conclusao` e `cenas`.
+
+## Versão 44
+
+Cozinhar no acampamento virou um minigame (`js/cozinha.js`), aberto pela fogueira de qualquer refúgio da torre.
+
+- **Bancada**: escolha dois ingredientes e, se quiser, um terceiro como tempero.
+- **Preparo**: folha e carne são cortadas na faca, alho e gelo são amassados no martelo, carimbo é ralado e óleo é despejado até a linha.
+- **Panela**: os pedaços são jogados numa panela que balança sobre o fogo. O que cai fora fica para o gato.
+- **Mexer**: girar a colher segura o fogo na faixa verde. Devagar demais queima, rápido demais esfria.
+- **Estrelas**: 1 estrela vale o prato de antes, 2 rendem 25% a mais e 3 rendem 50% a mais. Quem já fez 3 estrelas numa receita pode repetir "de olhos fechados" e levar 2.
+- **Carne**: o Bife sem Crachá aparece depois das lutas da torre e abre seis pratos novos (`PRATOS` em `js/masmorra_falas.js`, 21 no total). As receitas feitas ficam guardadas no save (`torre.receitas`).
+- Tudo funciona no teclado, no mouse e no toque. Saves antigos continuam valendo.
+
+## Versão 43: cada um escolhe o seu caminho
+
+- **Caminhos (`js/builds.js`).** São 28: quatro do Gordão (Fumante, Bombado, Cavaleiro, Galã) e três de cada um dos outros. Cada caminho tem 4 degraus de 1 ponto. Os dois primeiros podem ser misturados; o terceiro escolhe o caminho, fecha o fim dos outros e cobra um preço; o quarto é o golpe final.
+- **Golpe novo entra no lugar de um antigo** (`troca`). São 45 golpes novos, mais 9 que já existiam. Regra ao criar outro: toda mistura precisa deixar a pessoa com um golpe de ataque sem espera.
+- **Minijogo e visual próprios.** `jogo`, `arte` e `dica` no golpe trocam o minijogo. A roupa de cada caminho é a entrada `b_<membro>_<caminho>` em `js/skins.js`, desenhada por código. Dá para desligar na aba Visual.
+- **Cabeça de TV (Zelington).** A cada rodada a tela liga num canal (`CANAIS`), com um efeito diferente. O golpe Troca de Canal sorteia entre seis programas.
+- **Refazer.** Os pontos de uma pessoa voltam por 15 contos cada (`CUSTO_REFAZER`).
+- **Save antigo.** Os pontos gastos na árvore anterior voltam inteiros, com aviso na aba Habilidades.
+- **Torre.** Cada livro é de uma prateleira. O caminho de quem sobe puxa livro da prateleira dele, e três da mesma soltam um poder até o fim da subida (`PRATELEIRAS`).
+
+## Versão 42
+
+- **Vila da Saideira fora do caminho.** A entrada e as missões saíram do jogo. O cenário, os moradores e as animações continuam em `js/vila.js`, `data/vila.json` e na arte, de referência para as próximas ruas. `VILA_ATIVA = true` em `js/vila.js` liga tudo de novo. Quem salvou lá dentro volta para o mapa da cidade.
+- **Nome só depois de conhecer (`js/nomes.js`).** Longe, ninguém tem placa. Perto, quem é desconhecido mostra só um “?”, e o aviso diz “Falar”. O nome aparece depois que a pessoa fala ou briga com vocês, e fica em `save.conhecidos`. Na torre vale a espécie. A placa nova tem cor e símbolo por tipo (conversa, missão, loja, encrenca) e some com a distância.
+- **Manha de cada inimigo comum (`js/manhas.js`).** Os 19 inimigos comuns da história ganharam um golpe especial próprio, avisado uma rodada antes. Para mudar um, edite a linha dele.
+- **Filipo na torre (`js/filipo.js`).** Aparece até duas vezes por andar: zoa conforme o que aconteceu, propõe aposta para a próxima luta e conta a história do narguilé em cinco partes, uma por andar. Só no modo de subir explorando.
+- **Bolsa térmica.** Começar do andar 6 em diante leva no máximo 2 lanches. A melhoria no balcão sobe para 4, 6 e 9 (`TERMICA` em `js/torre.js`).
 
 ## Versão 41: biblioteca nova e mentira com memória
 

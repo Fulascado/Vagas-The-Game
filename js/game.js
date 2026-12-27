@@ -1,21 +1,22 @@
-import { montarMasmorra, entrouMasmorra, interagirMasmorra, objetivoMasmorra } from './masmorra.js?v=41';
-import { cameraRua, desnivel, desenharRua, entrarRua, prepararMoradores, morador, efeitos } from './ruas.js?v=41';
-import { interagirVila, objetivoVila } from './vila.js?v=41';
-import { interagirAugusta, objetivoAugusta } from './augusta.js?v=41';
-import { interagirArena, objetivoArena } from './arena.js?v=41';
-import { musicaDaLuta } from './musicas.js?v=41';
-import { ExecutorCutscene } from './cutscenes.js?v=41';
-import { salvarSave } from './storage.js?v=41';
-import { CombateRua } from './battle.js?v=41';
-import { Grupo } from './rpg.js?v=41';
-import { MEMBROS, ITENS, LOJAS, INIMIGOS } from './dados.js?v=41';
-import { MINIGAMES } from './minigames.js?v=41';
-import { MINIGAMES_NOITE } from './minigames_noite.js?v=41';
-import { ehToque } from './telas.js?v=41';
-import { Eventos } from './eventos.js?v=41';
-import { reduzir } from './imagens.js?v=41';
-import { Torre } from './torre.js?v=41';
-import { GUIA, NOME_CURTO, tipoDe, explicar } from './guia.js?v=41';
+import { montarMasmorra, entrouMasmorra, interagirMasmorra, objetivoMasmorra } from './masmorra.js?v=44';
+import { cameraRua, desnivel, desenharRua, entrarRua, prepararMoradores, morador, efeitos } from './ruas.js?v=44';
+import { interagirVila, objetivoVila } from './vila.js?v=44';
+import { conhecer, desenharNome, desenharAcao, rotuloDaAcao } from './nomes.js?v=44';
+import { interagirAugusta, objetivoAugusta } from './augusta.js?v=44';
+import { interagirArena, objetivoArena } from './arena.js?v=44';
+import { musicaDaLuta } from './musicas.js?v=44';
+import { ExecutorCutscene } from './cutscenes.js?v=44';
+import { salvarSave } from './storage.js?v=44';
+import { CombateRua } from './battle.js?v=44';
+import { Grupo } from './rpg.js?v=44';
+import { MEMBROS, ITENS, LOJAS, INIMIGOS } from './dados.js?v=44';
+import { MINIGAMES } from './minigames.js?v=44';
+import { MINIGAMES_NOITE } from './minigames_noite.js?v=44';
+import { ehToque } from './telas.js?v=44';
+import { Eventos } from './eventos.js?v=44';
+import { reduzir } from './imagens.js?v=44';
+import { Torre } from './torre.js?v=44';
+import { GUIA, NOME_CURTO, tipoDe, explicar } from './guia.js?v=44';
 
 const DIRECOES = {
   arrowup: [0, -1], w: [0, -1],
@@ -69,7 +70,7 @@ export class Jogo {
     this.conversas = { ...(this.progresso.conversas || {}) };
     this.rpg = new Grupo(this.progresso.rpg);
     this.progresso.rpg = this.rpg.d;
-    const v = save.visual ||= { tem: [], usa: {} }; v.tem ||= []; v.usa ||= {}; if (this.sprites) this.sprites.skins = v.usa;
+    const v = save.visual ||= { tem: [], usa: {} }; v.tem ||= []; v.usa ||= {}; if (this.sprites) this.sprites.skins = v.usa; this.vestirCaminhos();
     this.torre = this.capitulo >= 8 ? new Torre(this) : null;
     this.mini = null;
     this.estoques = {};
@@ -112,6 +113,8 @@ export class Jogo {
     this.hud = document.querySelector('#game-hud');
     this.frame = this.frame.bind(this);
     if (!this.debugSprites) {
+      // Quem salvou dentro da Vila, que saiu do jogo na v42, volta para a calçada em frente a ela.
+      if (this.progresso.cena === 'vila' && !dados.cenas.vila && dados.cenas.overworld) { this.progresso.cena = 'overworld'; this.progresso.entrada = { x: 0.244, y: 0.844 }; }
       const retomar = dados.cenas[this.progresso.cena] ? this.progresso.cena : null;
       this.trocarCena(retomar || dados.initialScene || 'casa', retomar ? this.progresso.entrada : null);
     }
@@ -433,8 +436,11 @@ export class Jogo {
     this.posicionarSeguidores(true); this.reiniciarTrilha();
   }
   async jogarMinigame(id, ...args) {
+    return this.abrirMini(new ({ ...MINIGAMES, ...MINIGAMES_NOITE })[id](this, ...args.filter(a => a !== undefined)));
+  }
+  async abrirMini(mini) {
     this.travar(true);
-    this.mini = new ({ ...MINIGAMES, ...MINIGAMES_NOITE })[id](this, ...args.filter(a => a !== undefined));
+    this.mini = mini;
     let r; try { r = await this.mini.rodar(); } finally { this.mini = null; this.travar(false); this.atualizarHUD(); }
     return r;
   }
@@ -799,6 +805,7 @@ export class Jogo {
 
   interagirCom(pessoa, semMissao = false) {
     if (!pessoa) return;
+    if (!pessoa.prop && !pessoa.mob && !pessoa.adversario && !pessoa.porta && !pessoa.node) conhecer(this, pessoa);
     if (this.cenaId === 'masmorra') { interagirMasmorra(this, pessoa); return; }
     if (pessoa.porta) { this.usarPorta(pessoa); return; }
     if (this.cenaId === 'augusta' && semMissao !== true && interagirAugusta(this, pessoa)) return;
@@ -891,6 +898,8 @@ export class Jogo {
     this.cutscene.executar(c.etapa.falas[c.n] || c.etapa.encerrar, () => { this.conversas[c.chave] = c.n + 1; this.salvarProgresso(); this.atualizarHUD(); });
   }
 
+  // Quem escolheu um caminho na árvore anda e luta com a roupa dele.
+  vestirCaminhos() { if (this.sprites) this.sprites.roupas = this.save.visual?.semCaminho ? {} : this.rpg.roupas(); }
   salvarProgresso() {
     if (this.estado === 'encerrado') return; // luta ou cena que sobrou aberta depois de sair não mexe mais no save
     Object.assign(this.progresso, { flags: { ...this.flags }, conversas: { ...this.conversas }, rpg: this.rpg.d });
@@ -1242,7 +1251,7 @@ export class Jogo {
     const altura = this.alturaDe(p);
     if(p.morador) morador(c,p.id,x,y+PES.base,altura,p.expressaoAtual || (efeitos(this) && (agora+x)%5600<830) ? 1 : 0);
     else this.sprites.desenhar(c, p, x, y + PES.base, pose, direcao, quadro, altura);
-    if ((!this.rua || p!==this.jogador) && !this.comodoEscuro(p) && !p.follower && !p.semRotulo && (p !== this.jogador || !this.alvoPerto) && (this.mapa.modo !== 'overworld' || (p !== this.jogador && Math.hypot((p.x - this.jogador.x) * this.worldW, (p.y - this.jogador.y) * this.worldH) < 90))) this.rotulo(p.name, x, y + 12 - altura, '#fff');
+    if ((!this.rua || p!==this.jogador) && !this.comodoEscuro(p) && !p.follower && !p.semRotulo && (p !== this.jogador || !this.alvoPerto) && (this.mapa.modo !== 'overworld' || (p !== this.jogador && Math.hypot((p.x - this.jogador.x) * this.worldW, (p.y - this.jogador.y) * this.worldH) < 90)) && !(p === this.alvoPerto && !this.dialogoAtivo && !this.cutsceneAtiva)) desenharNome(this, p, x, y + 12 - altura);
     if (p.emote) this.desenharEmote(p.emote, x, y - altura - 8);
   }
 
@@ -1271,40 +1280,15 @@ export class Jogo {
     c.textAlign = 'left';
   }
 
-  rotulo(texto, x, y, cor) {
-    const c = this.ctx;
-    c.font = 'bold 10px system-ui';
-    const w = c.measureText(texto || '').width + 12;
-    c.fillStyle = '#101722eb';
-    c.fillRect(x - w / 2, y - 13, w, 16);
-    c.strokeStyle = '#ffffff30';
-    c.strokeRect(x - w / 2, y - 13, w, 16);
-    c.fillStyle = cor;
-    c.textAlign = 'center';
-    c.fillText(texto || '', x, y - 2);
-    c.textAlign = 'left';
-  }
-
   desenharPromptInteracao() {
     const alvo = this.alvoPerto = this.alvoProximo();
-    const nome = alvo ? (alvo.feito && this.flags[alvo.feito[0]] ? alvo.feito[1] : alvo.label) || (alvo.prop ? 'Examinar' : 'Falar') : '';
+    const nome = alvo ? rotuloDaAcao(this, alvo) : '';
     if (this.toque && this.rotuloBotao !== nome) { this.rotuloBotao = nome; const b = this.controlesToque?.querySelector('[data-action="interagir"]'); if (b) { b.classList.toggle('pronto', !!alvo); b.querySelector('span').textContent = nome || 'Interagir'; } }
     if (!alvo || this.dialogoAtivo || this.cutsceneAtiva || this.combate.ativo || this.fotoAte > performance.now()) return;
     // Nas portas e nos objetos no chão, o aviso aparece em cima do Rodrigo.
     const base = alvo.porta ? this.jogador : alvo;
     const y = base.y * this.worldH - 4 - this.alturaDe(base) - (alvo.porta ? 8 : 0) + desnivel(this, base.x * this.worldW);
-    const c = this.ctx;
-    const texto = this.toque ? `👆 ${nome}` : `[E] ${nome}`, sobre = explicar(alvo, this);
-    c.font = 'bold 10px system-ui'; const largura2 = c.measureText(sobre).width;
-    c.font = 'bold 11px monospace';
-    const largura = Math.max(c.measureText(texto).width, largura2) + 14, meiaTela = this.canvas.width / (this.zoomAtual || 1) / 2 - largura / 2 - 4;
-    const x = Math.max(this.camera.x - meiaTela, Math.min(this.camera.x + meiaTela, base.x * this.worldW));
-    const topo = y - (sobre ? 27 : 12) - (alvo.node ? -18 : 0), alto = sobre ? 35 : 20;
-    c.fillStyle = '#111827f2'; c.fillRect(x - largura / 2, topo, largura, alto);
-    c.strokeStyle = GUIA[tipoDe(alvo, this)].cor; c.lineWidth = 1.5; c.strokeRect(x - largura / 2, topo, largura, alto);
-    c.fillStyle = '#fff0bd'; c.textAlign = 'center'; c.fillText(texto, x, topo + 14);
-    if (sobre) { c.font = 'bold 10px system-ui'; c.fillStyle = '#b9d4ea'; c.fillText(sobre, x, topo + 28); }
-    c.textAlign = 'left';
+    desenharAcao(this, alvo, nome, explicar(alvo, this), base.x * this.worldW, y);
   }
 
   // Os lugares são um círculo pequeno no chão e uma plaquinha curta em cima. O nome inteiro aparece ao chegar perto.

@@ -1,6 +1,6 @@
 // Arte da masmorra. Os desenhos definitivos ficam em assets/masmorra: `objetos.webp` (uma prancha com todos) e um quadro de chão e parede por lugar.
 // As peças pintadas em pixels daqui aparecem enquanto as imagens não chegam.
-import { VERSAO } from './imagens.js?v=41';
+import { VERSAO } from './imagens.js?v=44';
 // Tudo é feito em meia resolução e ampliado sem suavizar, para combinar com os bonecos.
 const K = '#101722', cache = {}, azar = n => { const v = Math.sin(n * 78.233 + 3.7) * 43758.5453; return v - Math.floor(v); };
 const novo = (w, h) => { const a = document.createElement('canvas'); a.width = w; a.height = h; return a; };

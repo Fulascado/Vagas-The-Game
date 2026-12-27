@@ -4,13 +4,16 @@
 // run.modo = 'mapa' | 'rapida'. No modo mapa:
 // run.mapa = { tipo: 'andar' | 'refugio', qual, volta, feitos: {}, vistos: [], salas: [], papos, ordem: [], aceita, achados, n, dono }
 // run.fogo = { andar, mapa } • run.voltas • run.dado • run.comida = { familia: n } • run.prato
-import { ITENS, MEMBROS } from './dados.js?v=41';
-import { sorteador, semear, gerarItem, gerarNpc, melhorar, SALAS, REGRAS_ANDAR, REGRAS_NOITE, FAMILIAS } from './gerador.js?v=41';
-import { sortearMapa, mapaRefugio, temaDo, T as LADO } from './masmorra_mapa.js?v=41';
-import { LUGARES, medidaDe, carregarArteMasmorra } from './masmorra_arte.js?v=41';
-import { repintarChao, brilho } from './ruas.js?v=41';
-import { GENTE, PAPOS, MISSOES_ANDAR, ACONTECIMENTOS, SEGREDOS, REFUGIOS, PROSAS, CASOS, INGREDIENTES, PRATOS, DO_COZINHEIRO, DADO } from './masmorra_falas.js?v=41';
-import * as T from './torre_telas.js?v=41';
+import { conhecer } from './nomes.js?v=44';
+import { querVisitar, visitar, depoisDaLuta } from './filipo.js?v=44';
+import { ITENS, MEMBROS } from './dados.js?v=44';
+import { sorteador, semear, gerarItem, gerarNpc, melhorar, SALAS, REGRAS_ANDAR, REGRAS_NOITE } from './gerador.js?v=44';
+import { sortearMapa, mapaRefugio, temaDo, T as LADO } from './masmorra_mapa.js?v=44';
+import { LUGARES, medidaDe, carregarArteMasmorra } from './masmorra_arte.js?v=44';
+import { repintarChao, brilho } from './ruas.js?v=44';
+import { Cozinha, FORCA_ESTRELA } from './cozinha.js?v=44';
+import { GENTE, PAPOS, MISSOES_ANDAR, ACONTECIMENTOS, SEGREDOS, REFUGIOS, PROSAS, CASOS, INGREDIENTES, PRATOS, TEMPEROS, DO_COZINHEIRO, DE_MESTRE, DADO } from './masmorra_falas.js?v=44';
+import * as T from './torre_telas.js?v=44';
 
 const PARADAS = { 2: 'boteco', 5: 'feira', 7: 'acampamento', 0: 'boteco' };
 const refugioDepois = a => PARADAS[a % 10];
@@ -122,7 +125,8 @@ function tick(j, dt, agora) {
   }
   // Sala nova: às vezes a turma tem o que comentar.
   const s = m.salas.find(s => X >= s.x0 * LADO && X < (s.x1 + 1) * LADO && Y >= s.y0 * LADO && Y < (s.y1 + 1) * LADO);
-  if (s && !q.salas.includes(s.c)) { q.salas.push(s.c); if (q.salas.length > 1 && q.papos < 3 && (Math.random() < 0.55 || q.salas.length - q.papos * 3 > 3)) m.papo = agora + 700; }
+  if (s && !q.salas.includes(s.c)) { q.salas.push(s.c); if (querVisitar(t)) m.visita = agora + 800; else if (q.salas.length > 1 && q.papos < 3 && (Math.random() < 0.55 || q.salas.length - q.papos * 3 > 3)) m.papo = agora + 700; }
+  if (m.visita && agora > m.visita && !perto) { m.visita = m.papo = 0; agir(j, () => visitar(t, fale, escolher)); return; }
   if (m.papo && agora > m.papo && !perto) { m.papo = 0; const p = papo(t); if (p) { q.papos++; agir(j, () => fale(t, p.falas)); } }
 }
 function papo(t) {
@@ -135,7 +139,7 @@ function encarar(j, n, surpresa) { j.mapa.tregua = performance.now() + 1e9; agir
 async function encontro(t, n, surpresa) {
   const j = t.jogo, q = t.run.mapa, b = n.mob, g = t.grupoDaPorta(b.porta); q.n++; q.dono = !!b.dono; if (surpresa) for (const e of g) e.hp = Math.round(e.hp * 0.85);
   document.querySelector('#avisos')?.replaceChildren(); // o nome do andar não fica por cima da briga
-  const res = await t.lutar(g, b.tipo); if (t.run) q.dono = false; if (!await sobrou(t, res)) return;
+  conhecer(j, n); const res = await t.lutar(g, b.tipo); if (t.run) q.dono = false; if (!await sobrou(t, res)) return; await depoisDaLuta(t, res, fale);
   if (res === 'fuga') { n.cansou = performance.now() + 7000; n.caca = 0; return; }
   q.feitos[b.parado ? 'guardiao' : b.id] = 1; sumir(j, n.id); colher(t, g); t.salvar(); await achados(t);
   if (t.run.viuDono && !j.flags.falouDono) { j.flags.falouDono = true; await t.cenas('dono'); }
@@ -146,7 +150,7 @@ async function sobrou(t, res) {
   if (t.jogo.estado !== 'jogando') return false; if (res === 'derrota') { await cair(t); return false; }
   if (res === 'fuga') await T.recado(t, { icone: '🏃', titulo: 'Correram na hora certa', texto: 'O bicho fica parado, sem entender. Dá tempo de escolher outro caminho.' }); return true;
 }
-function colher(t, grupo) { const c = t.run.comida ||= {}, l = []; for (const e of grupo) if (INGREDIENTES[e.familia] && Math.random() < 0.7) { c[e.familia] = (c[e.familia] || 0) + 1; l.push(INGREDIENTES[e.familia].slice().reverse().join(' ')); } if (l.length) t.jogo.mostrarAviso(`Para a panela: ${l.join(', ')}`, 3600); }
+function colher(t, grupo) { const c = t.run.comida ||= {}, l = [], junta = f => { c[f] = (c[f] || 0) + 1; l.push(INGREDIENTES[f].slice().reverse().join(' ')); }; for (const e of grupo) if (INGREDIENTES[e.familia] && Math.random() < 0.7) junta(e.familia); if (Math.random() < 0.4) junta('carne'); if (l.length) t.jogo.mostrarAviso(`Para a panela: ${l.join(', ')}`, 3600); }
 
 // ---- mexer nas coisas ----
 export function interagirMasmorra(j, p) {
@@ -232,21 +236,27 @@ async function fogueira(t) {
   for (;;) {
     const acesa = r.fogo?.andar === r.andar, c = r.comida || {}, total = Object.values(c).reduce((a, b) => a + b, 0), op = [];
     if (!acesa) op.push({ id: 'acender', texto: 'Acender e descansar', nota: 'Vira o ponto de volta e recupera toda a paciência' });
-    op.push({ id: 'cozinhar', texto: `Cozinhar (${total} ingrediente${total === 1 ? '' : 's'})`, nota: r.prato ? `Prato atual: ${PRATOS[r.prato][0]}` : 'Dois ingredientes viram um prato que vale até o próximo refúgio', trava: total < 2 }, { id: 'papo', texto: 'Ficar um pouco olhando o fogo', nota: 'A turma conversa' }, { id: 'sair', texto: 'Levantar', nota: '' });
+    op.push({ id: 'cozinhar', texto: `Cozinhar (${total} ingrediente${total === 1 ? '' : 's'})`, nota: r.prato ? `Prato atual: ${PRATOS[r.prato][0]} ${'★'.repeat(r.pratoEst || 1)}` : 'Dois ingredientes viram um prato que vale até o próximo refúgio', trava: total < 2 }, { id: 'papo', texto: 'Ficar um pouco olhando o fogo', nota: 'A turma conversa' }, { id: 'sair', texto: 'Levantar', nota: '' });
     const e = await T.telaNpc(t, { nome: acesa ? 'Fogueira acesa' : 'Fogueira apagada', sprite: cozinheiro, abre: acesa ? 'Se a torre derrubar vocês, o dado pode trazer todo mundo de volta para cá.' : 'Tem lenha seca e lugar para todo mundo sentar.', fala: '' }, op); j.ui.limpar();
     if (e === 'sair') return;
     if (e === 'acender') { r.fogo = { andar: r.andar }; t.rpg.curarGrupo(1); trocarPeca(j.mapa, 'fogueira', 'fogueira'); j.audio?.vitoriaBatalha?.(); t.salvar(); await fale(t, [['narrador', 'O fogo pega de primeira. Todo mundo finge que não estava com frio.'], ['rodrigo', 'Pronto. Se der ruim, a gente regrava a partir daqui.', 'convencido']]); }
     if (e === 'papo') { const p = papo(t); if (p) await fale(t, p.falas); }
-    if (e === 'cozinhar') { const k = await panela(t, cozinheiro); if (k) { r.prato = k; t.salvar(); j.audio?.goleCafe?.(); const [nome, ic, ef, desc] = PRATOS[k]; await T.recado(t, { icone: ic, titulo: nome, texto: `${desc} ${efeitoPrato(ef)} Vale até o próximo refúgio.`, botao: 'Comer' }); await fale(t, [[cozinheiro, DO_COZINHEIRO[Math.floor(Math.random() * DO_COZINHEIRO.length)]]]); } }
+    if (e === 'cozinhar') { const comeu = await panela(t, cozinheiro); if (j.estado !== 'jogando') return; if (comeu) { const l = r.pratoEst === 3 ? DE_MESTRE : DO_COZINHEIRO; await fale(t, [[cozinheiro, l[Math.floor(Math.random() * l.length)]]]); } }
   }
 }
 const NOME_EF = { hpPct: 'de paciência', atkPct: 'de ataque', def: 'de defesa', crit: 'de crítico', janela: 'de tempo para desviar', roubaVida: 'do dano volta como paciência' };
-const efeitoPrato = ef => `${Object.entries(ef).map(([k, v]) => `+${Math.round(v * 100)}% ${NOME_EF[k]}`).join(', ')}, e +2 no dado.`;
+// Efeito de um prato: o de base rende mais com 2 e 3 estrelas, e o tempero soma por cima. Prato de save antigo não tem estrela e vale a base.
+const efeitoFeito = (k, est, tempero) => { const ef = {}; for (const [n, v] of Object.entries(PRATOS[k][2])) ef[n] = v * (FORCA_ESTRELA[est] || 1); for (const [n, v] of Object.entries(TEMPEROS[tempero] || {})) ef[n] = (ef[n] || 0) + v; return ef; };
+const lista = ef => Object.entries(ef).map(([k, v]) => `+${String(Math.round(v * 1000) / 10).replace('.', ',')}% ${NOME_EF[k]}`).join(', ');
+const efeitoPrato = (k, est, tempero) => `${lista(efeitoFeito(k, est, tempero))}, e +2 no dado.`;
 async function panela(t, quem) {
-  const c = t.run.comida, usa = []; for (let i = 0; i < 2; i++) { const l = Object.keys(INGREDIENTES).filter(f => (c[f] || 0) > usa.filter(x => x === f).length), k = await escolher(t, quem, i ? `${INGREDIENTES[usa[0]][0]} com o quê?` : 'O que vai primeiro na panela?', [...l.map(f => `${INGREDIENTES[f][1]} ${INGREDIENTES[f][0]} x${c[f] - usa.filter(x => x === f).length} (${FAMILIAS[f][1]})`), 'Deixa para depois']); if (k >= l.length) return null; usa.push(l[k]); }
-  for (const f of usa) if (!--c[f]) delete c[f]; return usa.sort().join('+');
+  const j = t.jogo, r = t.run, c = r.comida, livro = t.d.receitas ||= {};
+  const p = await j.abrirMini(new Cozinha(j, { comida: c, cozinheiro: quem, livro, ajuda: quem === 'muriludo' ? 0.06 : 0, gato: presente(t, 'gato'), efeito: efeitoPrato, tempero: f => lista(TEMPEROS[f]) }));
+  if (!p || j.estado !== 'jogando') return false;
+  for (const f of p.usa) if (!--c[f]) delete c[f];
+  Object.assign(r, { prato: p.prato, pratoEst: p.est, tempero: p.tempero }); livro[p.prato] = Math.max(livro[p.prato] || 0, p.est); t.salvar(); j.audio?.goleCafe?.(); return true;
 }
-export const efeitoDoPrato = r => r?.prato ? PRATOS[r.prato]?.[2] : null;
+export const efeitoDoPrato = r => PRATOS[r?.prato] ? efeitoFeito(r.prato, r.pratoEst, r.tempero) : null;
 
 // ---- subir, voltar e cair ----
 const missaoAberta = t => !!t.run.mapa.aceita && !t.run.mapa.feitos.missao;

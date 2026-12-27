@@ -1,5 +1,5 @@
 // Explica o que cada coisa da rua faz. Lê as ações da própria cena, então lugar novo já nasce explicado.
-import { MISSOES, INIMIGOS, FORCAS } from './dados.js?v=41';
+import { MISSOES, INIMIGOS, FORCAS } from './dados.js?v=44';
 
 export const GUIA = {
   missao: { nome: 'Missão', icone: '!', cor: '#ffce4a', texto: 'Faz a história ou uma missão andar. Comece por aqui.' },
@@ -17,7 +17,7 @@ export const NA_LUTA = [
   ['📣', '#ffd84a', 'Deu Moral!', 'Crítico na fraqueza dá uma ação extra por rodada, e você escolhe quem age.'],
   ['🙈', '#ff8a5c', 'Pagou Mico', 'Golpe errado em cima de quem resiste dá um ataque a mais para ele.'],
   ['🥱', '#aab4c1', 'Essa eu já ouvi', 'Fortes e chefes enjoam depois de apanhar duas vezes na mesma fraqueza. Troque o tipo de golpe por um tempo.'],
-  ['⚠️', '#e6d2ff', 'Golpe especial', 'Chefe e mini-chefe avisam o especial com balão roxo e uma barra roxa embaixo da vida. Bata forte para esvaziar a barra e cortar o golpe. Atordoar 💫 e Água Benta também cortam, e Chinelo ou Laço equipados ajudam a esvaziar a barra. Na segunda fase eles avisam mais vezes.'],
+  ['⚠️', '#e6d2ff', 'Golpe especial', 'Quase todo adversário tem um especial e avisa antes, com balão roxo e uma barra roxa embaixo da vida. Bata forte para esvaziar a barra e cortar o golpe. Atordoar 💫 e Água Benta também cortam, e Chinelo ou Laço equipados ajudam a esvaziar a barra. Na segunda fase eles avisam mais vezes.'],
   ['🎥', '#ffe28a', 'Câmera', 'O Cinegrafista filma de fora: não ocupa vaga e ninguém acerta ele. O botão da câmera, ao lado do Zoom, dá uma ação de graça por rodada: cegar alguém ou soltar o Zoom Dramático. Se ninguém pedir nada, ele só filma e o Zoom sobe.'],
   ['🎒', '#c9f7d6', 'Item grátis', 'O primeiro item da mochila em cada rodada não gasta a vez. O segundo gasta.'],
   ['🔥', '#ffb08a', 'Estados', '♨️ Queimado perde vida no fim da rodada (Pomada, Babador). 😵 Zonzo tem menos tempo para desviar. 😭 Chorando bate mais fraco. 🐻 Preso perde a vez. Chiclete e o Conselho do Pradola limpam quase tudo.'],

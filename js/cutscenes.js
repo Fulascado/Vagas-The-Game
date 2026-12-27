@@ -1,5 +1,6 @@
 // Executor de eventos roteirizados em JSON, sem cenas codificadas no motor.
-import { ITENS, MEMBROS, MAX_GRUPO } from './dados.js?v=41';
+import { conhecer } from './nomes.js?v=44';
+import { ITENS, MEMBROS, MAX_GRUPO } from './dados.js?v=44';
 
 const SONS = { gole_cafe: 'goleCafe', campainha: 'campainha', nargas: 'nargas', miado: 'miado', chave: 'chaveBanheiro', descarga: 'descarga', latido: 'latido', telefone: 'telefone', moeda: 'moeda', equipar: 'tocarSomEquipar', motor: 'motor', vitoria: 'vitoriaBatalha', violao: 'violao', pum: 'pum', mugido: 'mugido', corneta: 'corneta' };
 
@@ -164,6 +165,7 @@ export class ExecutorCutscene {
   nomeAusente(id) { const n = this.jogo.dados.personagens[id]?.name; return !n ? 'Narrador' : this.jogo.rpg.d.equipe.includes(id) && id !== 'rodrigo' && !this.jogo.cena?.todosPresentes ? `${n} (áudio no grupo)` : n; }
   async falar(acao) {
     const personagem = this.jogo.encontrarPersonagem(acao.personagem);
+    if (!/\?/.test(acao.nome || '')) conhecer(this.jogo, acao.personagem); // quem falou já disse quem é
     const chavePaleta = personagem?.palette || (acao.personagem === 'rodrigo' ? 'rodrigo' : acao.personagem);
     this.jogo.dialogoAtivo = true; this.jogo.bloqueado = true; this.jogo.bloqueadoEntrada = true;
     await new Promise(resolve => {

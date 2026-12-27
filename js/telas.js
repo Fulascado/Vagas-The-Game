@@ -1,12 +1,13 @@
 // Telas do RPG: batalha, menu do grupo, loja, casa (hub), resultado de luta e escolhas.
-import { etiquetas } from './clima.js?v=41';
-import { MEMBROS, GOLPES, ITENS, HABILIDADES, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS, DIFICULDADE, ESTADOS } from './dados.js?v=41';
-import { SKINS } from './skins.js?v=41';
-import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=41';
-import { FREQUENCIAS } from './eventos.js?v=41';
-import { FAMILIAS, RARIDADES, LACRES } from './gerador.js?v=41';
-import { desenharFaca, desenharMarreta } from './golpes_tela.js?v=41';
-import { contada } from './mentira.js?v=41';
+import { etiquetas } from './clima.js?v=44';
+import { HABILIDADES, CAMINHOS, ESCOLHE } from './builds.js?v=44';
+import { MEMBROS, GOLPES, ITENS, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS, DIFICULDADE, ESTADOS } from './dados.js?v=44';
+import { SKINS } from './skins.js?v=44';
+import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=44';
+import { FREQUENCIAS } from './eventos.js?v=44';
+import { FAMILIAS, RARIDADES, LACRES } from './gerador.js?v=44';
+import { desenharFaca, desenharMarreta } from './golpes_tela.js?v=44';
+import { contada } from './mentira.js?v=44';
 
 export const ehToque = () => matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && innerWidth < 1100);
 export function esc(t) { return String(t).replace(/[&<>"']/g, l => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[l])); }
@@ -135,23 +136,24 @@ export class TelaBatalha {
       case 'foco':
         A.innerHTML = `<div class="luta-comando foco"><div class="luta-foco"><i class="alvo" style="--r:${(1 - c.zona) * 100}%"></i><i class="anel" data-anel></i></div><b class="luta-dica">${toque} quando o anel encaixar!</b></div>`; break;
       case 'colarinho':
-        A.innerHTML = `<div class="luta-comando colarinho"><div class="luta-copo"><i class="boa" style="bottom:${c.zona * 100}%;height:${c.larg * 100}%"></i><i class="ouro" style="bottom:${(c.zona + c.larg * 0.3) * 100}%;height:${c.larg * 40}%"></i><em data-liquido></em></div><b class="luta-dica" data-dica>${toque} para servir!</b></div>`; break;
+        A.innerHTML = `<div class="luta-comando colarinho ${this.arte(c)?.[0] === 'fumaca' ? 'fumaca' : ''}"><div class="luta-copo"><i class="boa" style="bottom:${c.zona * 100}%;height:${c.larg * 100}%"></i><i class="ouro" style="bottom:${(c.zona + c.larg * 0.3) * 100}%;height:${c.larg * 40}%"></i><em data-liquido></em></div><b class="luta-dica" data-dica>${toque} para ${this.arte(c)?.[1] || 'servir'}!</b></div>`; break;
       case 'ritmo':
         A.innerHTML = `<div class="luta-comando"><div class="luta-pista"><i class="linha"></i>${c.notas.map((n, k) => `<i class="nota" data-nota="${k}">♪</i>`).join('')}</div><b class="luta-dica">${toque} quando a nota passar na linha!</b></div>`; break;
       case 'mastigar':
-        A.innerHTML = `<div class="luta-comando mastigar"><span class="burger" data-burger>🍔</span><div class="luta-fome"><em data-fome></em><i style="left:${60}%"></i></div><b class="luta-dica"><span data-conta>0</span>/${c.meta} mordidas • ${toque} sem parar!</b>${tempo}</div>`; break;
+        A.innerHTML = `<div class="luta-comando mastigar"><span class="burger" data-burger>${this.arte(c)?.[0] || '🍔'}</span><div class="luta-fome"><em data-fome></em><i style="left:${60}%"></i></div><b class="luta-dica"><span data-conta>0</span>/${c.meta} ${this.arte(c)?.[1] || 'mordidas'} • ${toque} sem parar!</b>${tempo}</div>`; break;
       case 'corte':
         A.innerHTML = `<div class="luta-comando arte"><canvas data-arte></canvas><b class="luta-dica">${toque} em cima de cada linha!</b></div>`; break;
       case 'sintonia':
         A.innerHTML = `<div class="luta-comando"><div class="luta-dial"><i class="sinal" data-sinal style="width:${c.larg * 200}%"></i><b data-agulha></b></div>${tempo}${setas(['esquerda', 'direita'])}<b class="luta-dica">Segure as setas ou arraste no visor</b></div>`; ligarSetas(true);
         { const v = A.querySelector('.luta-dial'), leva = e => { e.preventDefault(); e.stopPropagation(); const r = v.getBoundingClientRect(); this.c.arrastar(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))); }; v.onpointerdown = e => { try { v.setPointerCapture(e.pointerId); } catch { /* sem captura, segue igual */ } leva(e); }; v.onpointermove = e => { if (e.buttons || e.pointerType === 'touch') leva(e); }; } break;
       case 'bote':
-        A.innerHTML = `<div class="luta-comando bote"><div class="luta-toca"><span data-rato>🐭</span><b data-sinal>...</b></div><b class="luta-dica">Só depois do “!”. ${toque}!</b></div>`; break;
+        A.innerHTML = `<div class="luta-comando bote"><div class="luta-toca"><span data-rato>${this.arte(c)?.[0] || '🐭'}</span><b data-sinal>...</b></div><b class="luta-dica">Só depois do “!”. ${toque}!</b></div>`; break;
       default:
         if (c.tipo === 'barra' && this.s.aliados[this.s.vez]?.id === 'rodrigo' && !this.s.cfg.treino) { A.innerHTML = `<div class="luta-comando arte"><canvas data-arte></canvas><b class="luta-dica">${toque} no dourado para tocar o sino!</b></div>`; break; }
         A.innerHTML = `<div class="luta-comando"><div class="luta-barra"><i class="boa" style="left:${z - boa}%;width:${boa * 2}%"></i><i class="ouro" style="left:${z - ouro}%;width:${ouro * 2}%"></i><b data-marca></b></div><b class="luta-dica">${toque} na faixa dourada!</b></div>`;
     }
   }
+  arte(c) { return GOLPES[c.golpe]?.arte; } // golpe de caminho pode ter desenho próprio no minijogo
   // Setas da vez. Na decoreba, depois do tempo de decorar, viram interrogação.
   seq(c, agora) { const some = c.tipo === 'memoria' && agora - c.inicio >= c.mostra; return c.seq.map((d, i) => { const oculto = some && i >= c.feitas; return `<i class="${i < c.feitas ? 'ok' : i === c.feitas ? 'agora' : ''}">${oculto ? '?' : SETA[d]}${c.mentira ? `<u>${oculto ? '' : c.mentira.icones[i]}</u>` : ''}</i>`; }).join(''); }
   animarComando(s, agora = performance.now()) {
@@ -167,7 +169,7 @@ export class TelaBatalha {
         const some = t >= c.mostra, seq = q('[data-seq]'); if (seq && seq.dataset.k !== `${some}${c.feitas}`) { seq.dataset.k = `${some}${c.feitas}`; seq.innerHTML = this.seq(c, agora); }
         if (tempo) tempo.style.width = some ? `${Math.max(0, 1 - (t - c.mostra) / (c.ritmo - c.mostra)) * 100}%` : '100%'; if (tempo) tempo.classList.toggle('decorando', !some); break;
       }
-      case 'colarinho': { const l = q('[data-liquido]'); if (l) l.style.height = `${Math.min(100, c.nivel * 100)}%`; const d = q('[data-dica]'); if (d && c.servindo && !d.dataset.ok) { d.dataset.ok = 1; d.textContent = `${ehToque() ? 'TOQUE' : 'E / ESPAÇO'} para parar no colarinho!`; } break; }
+      case 'colarinho': { const l = q('[data-liquido]'); if (l) l.style.height = `${Math.min(100, c.nivel * 100)}%`; const d = q('[data-dica]'); if (d && c.servindo && !d.dataset.ok) { d.dataset.ok = 1; d.textContent = `${ehToque() ? 'TOQUE' : 'E / ESPAÇO'} para ${this.arte(c)?.[2] || 'parar no colarinho'}!`; } break; }
       case 'ritmo': c.notas.forEach((n, k) => { const el = q(`[data-nota="${k}"]`); if (!el) return; el.style.left = `${14 + (n.t - t) / 1000 * 62}%`; el.className = `nota ${n.nota === 2 ? 'ouro' : n.nota === 1 ? 'ok' : n.nota === 0 ? 'erro' : ''}`; }); break;
       case 'mastigar': { const f = q('[data-fome]'); if (f) f.style.width = `${Math.min(100, c.toques / c.meta * 100)}%`; const n = q('[data-conta]'); if (n) n.textContent = c.toques; const b = q('[data-burger]'); if (b) b.style.transform = `scale(${1 + (c.toques % 2) * 0.12})`; if (tempo) tempo.style.width = `${(1 - c.pos) * 100}%`; break; }
       case 'sintonia': { const g = q('[data-agulha]'), z = q('[data-sinal]'); if (g) g.style.left = `${1 + c.agulha * 98}%`; if (z) { z.style.left = `${(c.zona - c.larg) * 100}%`; z.classList.toggle('dentro', Math.abs(c.agulha - c.zona) <= c.larg); } if (tempo) tempo.style.width = `${(1 - c.pos) * 100}%`; break; }
@@ -213,8 +215,9 @@ export class MenuGrupo {
   constructor(root, jogo, aba = 'grupo', fechar) { this.root = root; this.jogo = jogo; this.aba = aba; this.fecharFn = fechar; this.membro = 'rodrigo'; this.espaco = 'mao'; this.desenhar(); }
   get rpg() { return this.jogo.rpg; }
   desenhar() {
-    const d = this.rpg.d, abas = [['grupo', '👥', 'Grupo'], ['equip', '🧤', 'Equipar'], ['habs', '🧠', 'Habilidades'], ['mochila', '🎒', 'Mochila'], ...(this.jogo.save?.visual?.tem?.length ? [['visual', '👕', 'Visual']] : []), ['missoes', '📌', 'Missões'], ['guia', '❔', 'Guia'], ['opcoes', '⚙️', 'Opções']];
+    const d = this.rpg.d, abas = [['grupo', '👥', 'Grupo'], ['equip', '🧤', 'Equipar'], ['habs', '🧠', 'Habilidades'], ['mochila', '🎒', 'Mochila'], ...(this.jogo.save?.visual?.tem?.length || Object.keys(this.rpg.roupas()).length ? [['visual', '👕', 'Visual']] : []), ['missoes', '📌', 'Missões'], ['guia', '❔', 'Guia'], ['opcoes', '⚙️', 'Opções']];
     const rolagem = this.root.querySelector('.menu-corpo')?.scrollTop || 0, mesma = this.abaAntes === this.aba; this.abaAntes = this.aba;
+    const lado = this.root.querySelector('.caminhos')?.scrollLeft || 0; if (this.certeza && (!mesma || this.membroAntes !== this.membro)) this.certeza = null; const mesmo = mesma && this.membroAntes === this.membro; this.membroAntes = this.membro;
     this.root.innerHTML = `<section class="panel menu-rpg"><div class="menu-caixa"><header><div><b>Nível ${d.nivel}</b><i class="xp"><em style="width:${d.xp / this.rpg.xpParaSubir * 100}%"></em></i><small>${d.xp}/${this.rpg.xpParaSubir} XP</small></div><span class="contos">🪙 ${d.contos} contos</span><button type="button" data-fechar aria-label="Fechar menu">✕</button></header>
       <nav>${abas.map(([id, ic, nome]) => `<button type="button" data-aba="${id}" class="${id === this.aba ? 'ativa' : ''}">${ic}<span>${nome}</span>${id === 'habs' && d.pontos ? `<i>${d.pontos}</i>` : ''}</button>`).join('')}</nav>
       <div class="menu-corpo">${this[this.aba]()}</div></div></section>`;
@@ -222,7 +225,7 @@ export class MenuGrupo {
     this.root.querySelectorAll('[data-aba]').forEach(b => { b.onclick = () => { this.aba = b.dataset.aba; this.desenhar(); }; });
     this.root.querySelectorAll('canvas[data-rosto]').forEach(c => this.jogo.sprites.retrato(c, { id: c.dataset.rosto }, EXPR[c.dataset.rosto] || 'neutro'));
     this.root.querySelectorAll('[data-membro]').forEach(b => { b.onclick = () => { this.membro = b.dataset.membro; this.desenhar(); }; });
-    this.ligar(); if (mesma) this.root.querySelector('.menu-corpo').scrollTop = rolagem;
+    this.ligar(); if (mesma) this.root.querySelector('.menu-corpo').scrollTop = rolagem; const trilho = this.root.querySelector('.caminhos'); if (trilho && mesmo) trilho.scrollLeft = lado;
   }
   fichas() { return `<div class="fichas">${this.rpg.turma.map(id => `<button type="button" data-membro="${id}" class="${id === this.membro ? 'ativa' : ''} ${this.rpg.emCena.includes(id) ? '' : 'reserva'}"><canvas data-rosto="${id}" width="96" height="96"></canvas><b>${esc(MEMBROS[id].nome)}</b></button>`).join('')}</div>`; }
   grupo() {
@@ -236,15 +239,26 @@ export class MenuGrupo {
       <div class="espacos">${Object.entries(ESPACOS).map(([k, nome]) => `<button type="button" data-espaco="${k}" class="${k === this.espaco ? 'ativa' : ''}"><small>${nome}</small>${e[k] ? `<b ${corItem(e[k])}>${iconeItem(e[k])} ${esc(ITENS[e[k]].nome)}</b><em>${esc(efeitosTexto(ITENS[e[k]]))}</em>` : '<b>— vazio —</b>'}</button>`).join('')}</div>
       <div class="lista-itens">${e[this.espaco] ? '<button type="button" data-tirar><span class="ic">✋</span><span><b>Tirar</b><small>Guardar na mochila</small></span></button>' : ''}${cabem.map(i => `<button type="button" data-por="${i}" ${r.podeUsarEquip(this.membro, i) ? '' : 'disabled'}><span class="ic">${iconeItem(i)}</span><span><b ${corItem(i)}>${esc(ITENS[i].nome)}${r.qtd(i) > 1 ? ` x${r.qtd(i)}` : ''}</b><small>${esc(efeitosTexto(ITENS[i]))}</small><small class="bio">${esc(ITENS[i].desc)}</small></span></button>`).join('') || (e[this.espaco] ? '' : '<p class="vazio">Nada para pôr aqui ainda. Lojas, brigas e o canal resolvem isso.</p>')}</div>`;
   }
+  // Árvore: um cartão por caminho, com o boneco já vestido. Os dois primeiros degraus misturam; o terceiro escolhe.
   habs() {
-    const r = this.rpg, m = this.membro, caixa = h => { const tem = r.temHab(h.id), pode = r.podeAprender(m, h); return `<button type="button" data-hab="${h.id}" class="hab ${tem ? 'tem' : pode ? 'pode' : 'presa'} ${h.final ? 'final' : ''}" ${pode ? '' : 'disabled'}><span class="ic">${h.icone}</span><b>${esc(h.nome)}</b><small>${esc(h.desc)}</small><em>${tem ? '✓ aprendida' : pode ? 'Aprender (1 ponto)' : h.final ? 'precisa de 3 anteriores' : h.req && !r.temHab(h.req) ? 'aprenda a de cima' : 'sem pontos'}</em></button>`; };
-    const l = HABILIDADES[m];
-    return `${this.fichas()}<p class="menu-nota"><b>${r.d.pontos}</b> ponto${r.d.pontos === 1 ? '' : 's'} de malandragem. Cada nível dá 1.</p><div class="arvore"><div>${caixa(l[0])}<i></i>${caixa(l[1])}</div><div>${caixa(l[2])}<i></i>${caixa(l[3])}</div><div class="cume">${caixa(l[4])}</div></div>`;
+    const r = this.rpg, m = this.membro, dono = r.caminho(m), pts = r.d.pontos, gastos = r.pontosEm(m), preco = r.custoRefazer(m), lista = HABILIDADES[m];
+    const degrau = h => {
+      const tem = r.temHab(h.id), pode = r.podeAprender(m, h), fechada = !tem && r.fechada(m, h), escolha = h.n === ESCOLHE, certeza = this.certeza === h.id;
+      const fim = tem ? '✓ aprendida' : fechada ? '🔒 fechada' : pode ? certeza ? 'Fecha os outros caminhos. Toque de novo para confirmar' : escolha ? 'Escolher este caminho (1 ponto)' : 'Aprender (1 ponto)' : h.n > 1 && !r.temHab(`${m}_${h.caminho}_${h.n - 1}`) ? 'aprenda a de cima' : 'sem pontos';
+      return `<button type="button" data-hab="${h.id}" class="hab ${tem ? 'tem' : fechada ? 'fechada' : pode ? 'pode' : 'presa'} ${escolha ? 'escolha' : ''} ${certeza ? 'certeza' : ''}" ${pode ? '' : 'disabled'}><span class="ic">${h.icone}</span><b>${esc(h.nome)}</b><small>${esc(h.desc)}${h.ef.troca ? ` <u>Entra no lugar de ${esc(GOLPES[h.ef.troca].nome)}.</u>` : ''}</small><em>${fim}</em></button>`;
+    };
+    const cartao = ([c, x]) => `<section class="caminho ${dono === c ? 'dono' : dono ? 'fora' : ''}"><header><canvas data-caminho="${m}_${c}" width="150" height="150"></canvas><div><b>${x.icone} ${esc(x.nome)}</b><p>${esc(x.resumo)}</p><p class="perde">Preço: ${esc(x.perde)}.</p></div></header>${lista.filter(h => h.caminho === c).map(degrau).join('<i></i>')}</section>`;
+    const golpes = r.golpes(m).map(id => GOLPES[id]).filter(Boolean).map(g => `<span>${g.icone} ${esc(g.nome)}</span>`).join('');
+    return `${this.fichas()}${r.d.devolvidos ? `<p class="menu-nota aviso-arvore">A árvore mudou. Os <b>${r.d.devolvidos}</b> pontos que vocês já tinham gasto voltaram inteiros: escolham um caminho para cada um. <button type="button" data-entendi>Entendi</button></p>` : ''}
+      <p class="menu-nota"><b>${pts}</b> ponto${pts === 1 ? '' : 's'} de malandragem. ${dono ? `Caminho escolhido: <b>${CAMINHOS[m][dono].icone} ${esc(CAMINHOS[m][dono].nome)}</b>.` : 'Os dois primeiros degraus podem ser misturados. O terceiro escolhe o caminho e fecha o fim dos outros.'}</p>
+      <div class="golpes-agora"><b>Golpes agora:</b>${golpes}</div>
+      <div class="caminhos n${Object.keys(CAMINHOS[m]).length}">${Object.entries(CAMINHOS[m]).map(cartao).join('')}</div>
+      ${gastos ? `<div class="refazer"><button type="button" data-refazer ${r.d.contos < preco ? 'disabled' : ''}>${this.certeza === 'refazer' ? `Confirmar: devolver ${gastos} ponto${gastos === 1 ? '' : 's'} por ${preco} contos` : `↩ Refazer ${esc(MEMBROS[m].nome)} (${preco} contos)`}</button><small>${r.d.contos < preco ? `Faltam ${preco - r.d.contos} contos.` : 'Todos os pontos desta pessoa voltam para gastar de novo.'}</small></div>` : ''}`;
   }
   // Roupas ganhas nas provas e na torre. Só mudam a aparência.
   visual() {
     const v = this.jogo.save.visual, linha = id => { const s = SKINS[id], usa = v.usa[s.quem] === id; return `<button type="button" data-skin="${id}" class="${usa ? 'ativa' : ''}"><canvas data-prova="${id}" width="110" height="130"></canvas><span><b>${s.icone} ${esc(s.nome)}</b><small>${esc(MEMBROS[s.quem].nome)}</small><small class="bio">${esc(s.desc)}</small></span><em>${usa ? '✓ usando' : 'vestir'}</em></button>`; };
-    return `<p class="menu-nota">Visual não muda a luta. Toque de novo para voltar à roupa de sempre. <b>${v.tem.length}/${Object.values(SKINS).filter(s => s.quem).length}</b> encontrados.</p><div class="lista-itens visuais">${v.tem.filter(id => SKINS[id]).map(linha).join('')}</div>`;
+    return `<p class="menu-nota">Visual não muda a luta. Toque de novo para voltar à roupa de sempre. <b>${v.tem.length}/${Object.values(SKINS).filter(s => s.quem).length}</b> encontrados.</p><div class="lista-itens"><button type="button" data-caminho-roupa><span class="ic">🧠</span><span><b>Roupa do caminho: ${v.semCaminho ? 'desligada' : 'ligada'}</b><small>Quem escolheu um caminho na árvore se veste conforme ele. Uma roupa escolhida aqui embaixo vale mais.</small></span></button></div><div class="lista-itens visuais">${v.tem.filter(id => SKINS[id]).map(linha).join('')}</div>`;
   }
   mochila() {
     const r = this.rpg, ids = Object.keys(r.d.itens).filter(i => ITENS[i]), ordem = { uso: 0, lacrado: 1, equip: 2, chave: 3 };
@@ -280,7 +294,15 @@ export class MenuGrupo {
     this.root.querySelectorAll('canvas[data-prova]').forEach(c => { const id = c.dataset.prova, x = c.getContext('2d'); j.sprites.desenhar(x, { id: SKINS[id].quem, skin: id }, 55, 122, 'parado', 'baixo', 0, SKINS[id].quem === 'gato' ? 62 : 92); });
     todos('[data-skin]', b => { const id = b.dataset.skin, u = j.save.visual.usa, q = SKINS[id].quem; if (u[q] === id) delete u[q]; else u[q] = id; j.audio?.tocarSomEquipar(); salvar(); });
     todos('[data-tirar]', () => { r.desequipar(this.membro, this.espaco); salvar(); });
-    todos('[data-hab]', b => { if (r.aprender(this.membro, b.dataset.hab)) { j.audio?.tocarSomEquipar(); salvar(); } });
+    // Escolher caminho fecha os outros e refazer custa contos: os dois pedem um segundo toque.
+    todos('[data-hab]', b => {
+      const h = HABILIDADES[this.membro].find(x => x.id === b.dataset.hab); if (h.n === ESCOLHE && this.certeza !== h.id) { this.certeza = h.id; this.desenhar(); return; }
+      this.certeza = null; if (!r.aprender(this.membro, h.id)) return; j.audio?.tocarSomEquipar(); if (h.n === ESCOLHE) { j.audio?.campainha?.(); j.vestirCaminhos(); } salvar();
+    });
+    todos('[data-refazer]', () => { if (this.certeza !== 'refazer') { this.certeza = 'refazer'; this.desenhar(); return; } this.certeza = null; if (r.refazer(this.membro)) { j.audio?.moeda?.(); j.vestirCaminhos(); salvar(); } });
+    todos('[data-entendi]', () => { delete r.d.devolvidos; salvar(); });
+    todos('[data-caminho-roupa]', () => { const v = j.save.visual; v.semCaminho = !v.semCaminho; j.vestirCaminhos(); j.audio?.tocarSomEquipar(); salvar(); });
+    this.root.querySelectorAll('canvas[data-caminho]').forEach(c => { const id = this.membro; j.sprites.desenhar(c.getContext('2d'), { id, skin: `b_${c.dataset.caminho}` }, 75, 146, 'parado', 'baixo', 0, id === 'gato' ? 90 : 118); });
     todos('[data-usar]', b => { const it = ITENS[b.dataset.usar]; if (it.curaGrupo) { r.dar(b.dataset.usar, -1); r.curarGrupo(it.curaGrupo); j.audio?.goleCafe(); salvar(); } else { this.usando = b.dataset.usar; this.desenhar(); } });
     todos('[data-dar]', b => { const it = ITENS[this.usando]; if (it.cura) r.curar(b.dataset.dar, it.cura); if (it.levanta) r.curar(b.dataset.dar, it.levanta * r.stats(b.dataset.dar).hp); r.dar(this.usando, -1); this.usando = null; j.audio?.goleCafe(); salvar(); });
     todos('[data-cancelar]', () => { this.usando = null; this.desenhar(); });
@@ -293,7 +315,7 @@ export class MenuGrupo {
 }
 // Com ARTES_OPCIONAIS.itens preenchido (grade 6x6, na ordem de ITENS), a folha substitui os emojis.
 let folhaItens = null;
-if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=41').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
+if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=44').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
 export function iconeItem(id) {
   if (!ITENS[id]) return '❔'; if (ITENS[id].torre) return ITENS[id].icone;
   const i = Object.keys(ITENS).indexOf(id); if (!folhaItens || i > 32) return ITENS[id].icone; // a folha tem 33 desenhos; os itens novos usam emoji

@@ -2,7 +2,7 @@
 // Tudo que é balanceamento mora aqui. Mexeu num número, salvou, recarregou: já vale.
 
 // Golpes especiais, estados e dificuldade moram em especiais.js (as ferramentas de equilíbrio refazem partes deste arquivo).
-export { ESPECIAIS, ESTADOS, DIFICULDADE } from './especiais.js?v=41';
+export { ESPECIAIS, ESTADOS, DIFICULDADE } from './especiais.js?v=44';
 
 export const MAX_GRUPO = 4;
 export const MOEDA = 'contos';
@@ -128,73 +128,7 @@ export const GOLPES = {
   setevidas: { nome: 'Sete Vidas', icone: '😇', alvo: 'si', cura: 1, recarga: 6, comando: 'nenhum', desc: 'O gato volta com a paciência cheia.', texto: 'Gastou uma. Faltam seis. Ou cinco, ele não conta.' }
 };
 
-// Árvore de malandragem: cada membro tem dois caminhos e um final. Um ponto por nível.
-// Efeitos: hp/atk em fração; def, crit, janela, cura, moedas e xp em fração; libera = golpe novo.
-export const HABILIDADES = {
-  rodrigo: [
-    { id: 'r1', nome: 'Couro Grosso', icone: '🛡️', desc: '+20% de paciência máxima.', ef: { hp: 0.2 } },
-    { id: 'r2', nome: 'Barrigada Diplomática', icone: '🫃', desc: 'Libera o golpe que atordoa.', req: 'r1', ef: { libera: 'barrigada' } },
-    { id: 'r3', nome: 'Mão Pesada', icone: '✊', desc: '+15% de ataque, e a faixa dourada da marretada fica 30% maior.', ef: { atk: 0.15, facil: 0.3 } },
-    { id: 'r4', nome: 'Pulmão de Ferro', icone: '💨', desc: 'O nargas cura 50% a mais.', req: 'r3', ef: { cura: 0.5 } },
-    { id: 'r5', nome: 'Protagonismo', icone: '⭐', desc: 'Uma vez por luta, Gordão aguenta o golpe final com 1 de paciência.', final: true, ef: { teimoso: true } }
-  ],
-  cinegrafista: [
-    { id: 'c1', nome: 'Bateria Extra', icone: '🔋', desc: 'Começa a luta com 35 de Zoom.', ef: { zoomInicial: 35 } },
-    { id: 'c2', nome: 'Replay', icone: '⏪', desc: 'Libera o golpe que zera as esperas.', req: 'c1', ef: { libera: 'replay' } },
-    { id: 'c3', nome: 'Olho de Diretor', icone: '👁️', desc: 'Todo o grupo tem 12% mais tempo para desviar.', ef: { janelaGrupo: 0.12 } },
-    { id: 'c4', nome: 'Foco Manual', icone: '🎯', desc: '+10% de crítico, e o anel do foco fica 40% mais fácil.', req: 'c3', ef: { crit: 0.1, facil: 0.4 } },
-    { id: 'c5', nome: 'Corte do Diretor', icone: '🎬', desc: 'O Zoom Dramático dói 30% a mais.', final: true, ef: { zoomForte: 0.3 } }
-  ],
-  octaviano: [
-    { id: 'o1', nome: 'Cara de Pau', icone: '🪵', desc: '+15% de ataque.', ef: { atk: 0.15 } },
-    { id: 'o2', nome: 'Peruca Voadora', icone: '💇', desc: 'Libera o golpe mais forte (e mais calvo) dele.', req: 'o1', ef: { libera: 'peruca' } },
-    { id: 'o3', nome: 'Decoreba', icone: '💬', desc: 'As setas ficam 60% mais tempo na tela, sobra mais tempo para responder, e +10% de chance de desviar das abordagens na rua.', ef: { desvio: 0.1, facil: 0.6 } },
-    { id: 'o4', nome: 'Receita Controlada', icone: '💊', desc: '+20% de paciência máxima.', req: 'o3', ef: { hp: 0.2 } },
-    { id: 'o5', nome: 'Plano Infalível', icone: '🧠', desc: 'A guarda aberta por ele faz sofrer +50% em vez de +35%.', final: true, ef: { abreForte: true } }
-  ],
-  danilo: [
-    { id: 'd1', nome: 'Paladar Treinado', icone: '👅', desc: 'Curas dele rendem 25% a mais.', ef: { cura: 0.25 } },
-    { id: 'd2', nome: 'Litrinho da Coragem', icone: '🥃', desc: 'Libera o golpe que anima o grupo.', req: 'd1', ef: { libera: 'litrinho' } },
-    { id: 'd3', nome: 'Fuga de Cachorro', icone: '🐕', desc: '+18% de tempo para ele desviar, e o colarinho fica mais largo.', ef: { janela: 0.18, facil: 0.35 } },
-    { id: 'd4', nome: 'Colarinho Perfeito', icone: '🍺', desc: '+18% de ataque.', req: 'd3', ef: { atk: 0.18 } },
-    { id: 'd5', nome: 'Saideira', icone: '🌙', desc: 'Depois de cada vitória, o grupo recupera 15%.', final: true, ef: { saideira: 0.15 } }
-  ],
-  lusga: [
-    { id: 'l1', nome: 'Couvert Artístico', icone: '🎩', desc: '+20% de contos nas vitórias.', ef: { moedas: 0.2 } },
-    { id: 'l2', nome: 'Sofrência em Ré Menor', icone: '💔', desc: 'Libera o golpe em área que faz chorar.', req: 'l1', ef: { libera: 'sofrencia' } },
-    { id: 'l3', nome: 'Palheta da Sorte', icone: '🔺', desc: '+12% de crítico, e as notas têm 35% mais folga.', ef: { crit: 0.12, facil: 0.35 } },
-    { id: 'l4', nome: 'Coração Calejado', icone: '❤️‍🩹', desc: '+20% de paciência máxima. Cada ex ajudou um pouco.', req: 'l3', ef: { hp: 0.2 } },
-    { id: 'l5', nome: 'Cliente Antigo', icone: '🏷️', desc: '15% de desconto em todas as lojas.', final: true, ef: { desconto: 0.15 } }
-  ],
-  muriludo: [
-    { id: 'm1', nome: 'Estômago sem Fundo', icone: '🕳️', desc: '+20% de paciência máxima.', ef: { hp: 0.2 } },
-    { id: 'm2', nome: 'Combo Gigante', icone: '👑', desc: 'Libera o golpe que alimenta e anima o grupo.', req: 'm1', ef: { libera: 'combo' } },
-    { id: 'm3', nome: 'Molho Extra', icone: '🥫', desc: '+18% de ataque, e a mastigada pede 25% menos mordidas.', ef: { atk: 0.18, facil: 0.25 } },
-    { id: 'm4', nome: 'Cupom Vitalício', icone: '🎟️', desc: '10% de desconto em todas as lojas.', req: 'm3', ef: { desconto: 0.1 } },
-    { id: 'm5', nome: 'Sobremesa', icone: '🍦', desc: 'Depois de cada vitória, o grupo recupera 10%.', final: true, ef: { saideira: 0.1 } }
-  ],
-  pradola: [
-    { id: 'p1', nome: 'Perfume Importado', icone: '🧴', desc: '+12% de crítico, e as faixas do corte ficam 30% maiores. Importado de Osasco.', ef: { crit: 0.12, facil: 0.3 } },
-    { id: 'p2', nome: 'Laranja numa Tira Só', icone: '🍊', desc: 'Libera o golpe de quatro cortes.', req: 'p1', ef: { libera: 'laranja' } },
-    { id: 'p3', nome: 'Cabeça no Lugar', icone: '🧘', desc: '+20% de paciência máxima. Ele é o mais ajuizado. Ninguém entende.', ef: { hp: 0.2 } },
-    { id: 'p4', nome: 'Ombro Amigo', icone: '🫂', desc: 'Os conselhos dele curam 35% a mais.', req: 'p3', ef: { cura: 0.35 } },
-    { id: 'p5', nome: 'Coração de Crochê', icone: '🧶', desc: '+18% de ataque e 8% menos dano. Remendado segura melhor.', final: true, ef: { atk: 0.18, def: 0.08 } }
-  ],
-  zelington: [
-    { id: 'z1', nome: 'Palha de Aço na Antena', icone: '📡', desc: 'Começa a luta com 30 de Zoom. O sinal da sintonia fica bem mais largo e puxa o ponteiro sozinho.', ef: { zoomInicial: 30, facil: 0.35, ima: true } },
-    { id: 'z2', nome: 'TV na Cabeça', icone: '🤖', desc: 'Libera o golpe em que ele veste o capacete.', req: 'z1', ef: { libera: 'tvcabeca' } },
-    { id: 'z3', nome: 'Bota de Couro', icone: '🥾', desc: '+20% de paciência máxima.', ef: { hp: 0.2 } },
-    { id: 'z4', nome: 'Grave no Talo', icone: '🔊', desc: '+18% de ataque.', req: 'z3', ef: { atk: 0.18 } },
-    { id: 'z5', nome: 'Controle Remoto', icone: '⏯️', desc: 'Todo o grupo tem 12% mais tempo para desviar. Ele pausa a vida.', final: true, ef: { janelaGrupo: 0.12 } }
-  ],
-  gato: [
-    { id: 'g1', nome: 'Garra Afiada', icone: '🗡️', desc: '+18% de ataque, e o bote tem mais tempo.', ef: { atk: 0.18, facil: 0.35 } },
-    { id: 'g2', nome: 'Reflexo Felino', icone: '⚡', desc: '+20% de tempo para ele desviar.', req: 'g1', ef: { janela: 0.2 } },
-    { id: 'g3', nome: 'Almofadinha', icone: '🐾', desc: '+20% de paciência máxima.', ef: { hp: 0.2 } },
-    { id: 'g4', nome: 'Sete Vidas', icone: '😇', desc: 'Libera o golpe que recupera tudo.', req: 'g3', ef: { libera: 'setevidas' } },
-    { id: 'g5', nome: 'Dono da Casa', icone: '👑', desc: '+15% de chance de crítico.', final: true, ef: { crit: 0.15 } }
-  ]
-};
+// A árvore de habilidades (caminhos de cada um) e os golpes que ela libera ficam em builds.js.
 
 export const ESPACOS = { mao: 'Na mão', corpo: 'No corpo', trambique: 'Trambique' };
 

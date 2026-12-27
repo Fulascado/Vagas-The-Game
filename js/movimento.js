@@ -1,7 +1,7 @@
 // Movimento do combate: pés no chão, jeito de cada um ficar parado, corrida até o alvo, impacto, clarão e som.
 // Só desenha e toca som. Nenhuma conta de dano mora aqui; battle.js diz quem bateu em quem.
-import { TIPOS } from './dados.js?v=41';
-import { temPoses, posesDe, quadroDe } from './poses.js?v=41';
+import { TIPOS } from './dados.js?v=44';
+import { temPoses, posesDe, quadroDe } from './poses.js?v=44';
 
 const TAU = Math.PI * 2, K = '#101722';
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), suave = t => t * t * (3 - 2 * t), sorte = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
@@ -22,7 +22,7 @@ const ESTILO = {
 const DE_PERTO = new Set(['marra', 'gula', 'fofura', 'charme']);
 export function estiloDo(id, g) {
   if (!g.pot) return { modo: 'apoio', icone: g.icone };
-  const e = ESTILO[id] || (g.alvo === 'todos' ? { modo: 'onda' } : DE_PERTO.has(g.tipo) ? { modo: 'corpo' } : { modo: 'longe', icone: TIPOS[g.tipo]?.icone });
+  const e = ESTILO[id] || g.estilo || (g.alvo === 'todos' ? { modo: 'onda' } : DE_PERTO.has(g.tipo) ? { modo: 'corpo' } : { modo: 'longe', icone: TIPOS[g.tipo]?.icone });
   return { marca: g.tipo === 'fofura' ? 'garra' : g.tipo === 'gula' ? 'dente' : 'estrela', grito: GRITO[g.tipo], icone: g.icone, cor: COR[g.tipo], tipo: g.tipo, ...e };
 }
 const CONTATO = { corpo: 270, longe: 340, jato: 260, raio: 220, onda: 280, chuva: 360, flash: 180, apoio: 180 };
@@ -32,7 +32,7 @@ export const ABERTURA = 620; // duração da faixa com o rosto, antes dos golpes
 export function golpear(s, de, estilo, alvos, extra = {}) {
   const abre = extra.nome && !calmo() ? ABERTURA : 0, agora = performance.now(), contato = CONTATO[estilo.modo];
   if (abre) s.faixa = { quem: de, nome: extra.nome, icone: extra.icone, cor: estilo.cor || '#c9a2ff', inicio: agora, aliado: !de.def };
-  s.animacao = { de, inicio: agora + abre, contato, dura: contato + (estilo.modo === 'corpo' ? 430 : 300), estilo, alvos: [...alvos], golpe: extra.golpe, crit: !!extra.crit, fraco: !!extra.fraco, vezes: extra.vezes || 1 };
+  s.animacao = { de, inicio: agora + abre, contato, dura: contato + (estilo.modo === 'corpo' ? 430 : 300), estilo, alvos: [...alvos], golpe: extra.golpe, crit: !!extra.crit, fraco: !!extra.fraco, vezes: extra.vezes || 1, pose: extra.pose };
   return abre + contato;
 }
 export function anunciar(s, e, esp) { if (!calmo()) s.faixa = { quem: e, nome: esp.nome, icone: esp.icone, cor: '#b276ff', inicio: performance.now(), aliado: false }; }
@@ -193,4 +193,11 @@ export function desenharFaixa(c, s, w, h, u, agora, motor) {
   c.strokeStyle = f.cor; c.lineWidth = 4 * u * k; c.beginPath(); c.moveTo(0, cy - m + 12 * u); c.lineTo(w, cy - m - 12 * u); c.moveTo(0, cy + m + 12 * u); c.lineTo(w, cy + m - 12 * u); c.stroke();
   const txt = f.nome.toUpperCase(), larg = w - tam - w * 0.1; let fs = 27; do { c.font = `900 ${fs * u}px 'DM Mono', monospace`; fs -= 1; } while (c.measureText(txt).width > larg && fs > 9);
   c.globalAlpha = k; c.textAlign = 'center'; c.textBaseline = 'middle'; const tx = (f.aliado ? w * 0.17 + tam / 2 + (w - w * 0.17 - tam / 2) / 2 : (w * 0.83 - tam / 2) / 2) + L * (1 - clamp(t * 5)) * 90 * u; c.lineWidth = 5 * u; c.lineJoin = 'round'; c.strokeStyle = '#000'; c.strokeText(txt, tx, cy); c.fillStyle = '#fff'; c.fillText(txt, tx, cy); c.restore();
+}
+
+// Fumacinha subindo em volta de quem escolheu um caminho que solta fumaça (skins.js).
+export function vapor(c, cor, x, y, tam, agora) {
+  if (!cor) return; c.save(); c.fillStyle = cor;
+  for (let i = 0; i < 5; i++) { const k = (agora / 2600 + i * 0.2) % 1, d = Math.sin(agora / 700 + i * 2.1) * tam * 0.12 + (i - 2) * tam * 0.15; c.globalAlpha = 0.34 * Math.sin(k * Math.PI); c.beginPath(); c.arc(x + d, y - tam * (0.35 + k * 0.85), tam * (0.07 + k * 0.11), 0, 7); c.fill(); }
+  c.restore();
 }

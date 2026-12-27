@@ -1,11 +1,12 @@
 // Estado do grupo: nível, XP, contos, itens, equipamentos, habilidades e quem está ativo.
-import { MEMBROS, ITENS, HABILIDADES, MAX_GRUPO, ESPACOS } from './dados.js?v=41';
+import { MEMBROS, ITENS, MAX_GRUPO, ESPACOS } from './dados.js?v=44';
+import { HABILIDADES, CAMINHOS, ESCOLHE, CUSTO_REFAZER } from './builds.js?v=44';
 
 export function rpgInicial() {
   return {
     nivel: 1, xp: 0, pontos: 0, contos: 0,
     habs: [], hp: {}, equipe: ['rodrigo'], ativos: ['rodrigo'],
-    itens: {}, equip: {}, feitos: {}, buffs: {}, vistos: []
+    itens: {}, equip: {}, feitos: {}, buffs: {}, vistos: [], arvore: 2
   };
 }
 
@@ -69,10 +70,18 @@ export class Grupo {
   // ---- habilidades ----
   temHab(id) { return this.d.habs.includes(id); }
   podeAprender(membro, h) {
-    if (this.temHab(h.id) || this.d.pontos < 1) return false;
-    if (h.req && !this.temHab(h.req)) return false;
-    if (h.final && HABILIDADES[membro].filter(x => this.temHab(x.id)).length < 3) return false;
-    return true;
+    return !this.temHab(h.id) && this.d.pontos > 0 && !this.fechada(membro, h) && (h.n === 1 || this.temHab(`${membro}_${h.caminho}_${h.n - 1}`));
+  }
+  // Caminho escolhido: quem tem o terceiro degrau. Ele fecha os degraus 3 e 4 dos outros.
+  caminho(membro) { return Object.keys(CAMINHOS[membro] || {}).find(c => this.temHab(`${membro}_${c}_${ESCOLHE}`)) || null; }
+  fechada(membro, h) { const c = this.caminho(membro); return !!c && c !== h.caminho && h.n >= ESCOLHE; }
+  // Roupa de cada um conforme o caminho (skins.js).
+  roupas() { return Object.fromEntries(this.turma.map(id => [id, this.caminho(id)]).filter(([, c]) => c).map(([id, c]) => [id, `b_${id}_${c}`])); }
+  pontosEm(membro) { return (HABILIDADES[membro] || []).filter(h => this.temHab(h.id)).length; }
+  custoRefazer(membro) { return this.pontosEm(membro) * CUSTO_REFAZER; }
+  refazer(membro) {
+    const n = this.pontosEm(membro), preco = this.custoRefazer(membro); if (!n || this.d.contos < preco) return false;
+    const vida = this.vida(membro); this.d.contos -= preco; this.d.pontos += n; this.d.habs = this.d.habs.filter(id => !HABILIDADES[membro].some(h => h.id === id)); this.d.hp[membro] = vida; return true;
   }
   aprender(membro, idHab) {
     const h = HABILIDADES[membro]?.find(x => x.id === idHab);
@@ -110,15 +119,17 @@ export class Grupo {
       hp: Math.round((m.hp * (1 + 0.08 * n) * (1 + hab('hp')) + eq('hp')) * Math.max(0.4, 1 + eq('hpPct'))),
       atk: (m.atk * (1 + 0.065 * n) + eq('atk')) * (1 + hab('atk')) * (1 + eq('atkPct')),
       def: Math.min(this.extra?.subindo ? 0.6 : 0.45, hab('def') + eq('def')),
-      crit: hab('crit') + eq('crit'),
+      crit: hab('crit') + eq('crit') + this.efeitoGrupo('critGrupo'),
       janela: 1 + hab('janela') + eq('janela') + this.efeitoGrupo('janelaGrupo'),
       cura: 1 + hab('cura') + eq('cura'),
-      zoom: 1 + this.somaEquip('zoom')
+      zoom: Math.max(0.4, 1 + this.somaEquip('zoom') + this.efeitoGrupo('zoomGanho'))
     };
   }
   golpes(id) {
-    const extra = [...this.efeitosHab(id).map(e => e.libera), ...this.itensEquipados(id).map(i => i.libera)].filter(Boolean);
-    return [...MEMBROS[id].golpes, ...extra, ...(this.extra?.golpes(id) || [])];
+    // Golpe de caminho entra no lugar de um dos de sempre. Se o lugar já foi tomado por outro caminho, entra no fim.
+    const base = [...MEMBROS[id].golpes], fim = [];
+    for (const e of this.efeitosHab(id)) if (e.libera) { const i = base.indexOf(e.troca); if (e.troca && i >= 0) base[i] = e.libera; else fim.push(e.libera); }
+    return [...base, ...fim, ...this.itensEquipados(id).map(i => i.libera).filter(Boolean), ...(this.extra?.golpes(id) || [])];
   }
   tem(id, efeito) { return this.efeitosHab(id).some(e => e[efeito]); }
   preco(item) { return Math.max(1, Math.round((ITENS[item]?.preco || 0) * (1 - Math.min(0.3, this.efeitoGrupo('desconto'))))); }
@@ -129,6 +140,8 @@ export class Grupo {
 function completar(d) {
   const base = rpgInicial();
   if (!d || typeof d !== 'object') return base;
+  // Até a versão 42 a árvore era outra: os pontos gastos nela voltam inteiros para escolher um caminho.
+  if (d.arvore !== 2) { const n = Array.isArray(d.habs) ? d.habs.length : 0; d.pontos = (Number(d.pontos) || 0) + n; d.habs = []; d.arvore = 2; if (n) d.devolvidos = n; }
   for (const [k, v] of Object.entries(base)) if (d[k] === undefined || d[k] === null || (typeof v === 'number' && !Number.isFinite(d[k]))) d[k] = v;
   const cabe = id => MEMBROS[id] && (id !== 'cinegrafista' || d.camera); // até a versão 31 ele ocupava uma vaga
   d.equipe = [...new Set(['rodrigo', ...d.equipe])].filter(cabe);

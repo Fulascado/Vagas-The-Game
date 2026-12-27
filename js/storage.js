@@ -1,8 +1,8 @@
 // Save global. Cada capítulo guarda o próprio progresso em `caps[n]`:
 // { flags, conversas, cena, entrada, concluido, rpg }. Recomeçar um capítulo não mexe nos outros.
-import { rpgInicial } from './rpg.js?v=41';
+import { rpgInicial } from './rpg.js?v=44';
 const SAVE_KEY = 'braulios-save-v1';
-const vazio = () => ({ capitulosConcluidos: [], caps: {}, opcoes: {}, ultimo: null, cenas: [], tomadas: 0, torre: null, visual: null });
+const vazio = () => ({ capitulosConcluidos: [], caps: {}, opcoes: {}, ultimo: null, cenas: [], tomadas: 0, torre: null, visual: null, conhecidos: {} });
 
 export function carregarSave() {
   try {
@@ -15,7 +15,8 @@ export function carregarSave() {
       cenas: Array.isArray(dados.cenas) ? dados.cenas : [], // cenas de cinema já vistas
       tomadas: Number(dados.tomadas) || 0,
       torre: dados.torre && typeof dados.torre === 'object' ? dados.torre : null, // baú, folhas e subida (torre.js)
-      visual: dados.visual && typeof dados.visual === 'object' ? dados.visual : null // roupas ganhas e quem usa qual (skins.js)
+      visual: dados.visual && typeof dados.visual === 'object' ? dados.visual : null, // roupas ganhas e quem usa qual (skins.js)
+      conhecidos: dados.conhecidos && typeof dados.conhecidos === 'object' ? dados.conhecidos : {} // quem já se apresentou (nomes.js)
     };
     // O capítulo 3 foi reescrito: quem parou na versão antiga (a da estátua) recomeça ele com o grupo do capítulo 2.
     if (save.caps[3] && save.caps[3].versao !== 2) { delete save.caps[3]; save.capitulosConcluidos = save.capitulosConcluidos.filter(n => n !== 3); }

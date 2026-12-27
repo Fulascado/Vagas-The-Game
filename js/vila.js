@@ -1,6 +1,8 @@
-import { bairro, efeitos } from './ruas.js?v=41';
-import { MISSOES } from './dados.js?v=41';
+import { bairro, efeitos } from './ruas.js?v=44';
+import { MISSOES } from './dados.js?v=44';
 
+// A Vila saiu do caminho do jogador na v42. O cenário e a arte ficam de referência para as outras ruas: com `true`, a entrada e as missões voltam.
+export const VILA_ATIVA = false;
 const flag = (i) => 'vilaFoto' + i;
 const final = 'vilaRevelada';
 const disponivel = (j) => j.dados.vila.requisitos.every((id) => j.rpg.d.equipe.includes(id));

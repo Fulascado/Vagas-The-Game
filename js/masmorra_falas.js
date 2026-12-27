@@ -69,7 +69,7 @@ export const SEGREDOS = {
 
 // ---- refúgios ----
 export const REFUGIOS = {
-  boteco: { nome: 'Boteco da Raiz', musica: 'refugio', sub: 'Descanse, coma alguma coisa e acenda a fogueira.', chegada: [['narrador', 'A escada termina dentro de uma raiz oca do tamanho de um salão. Tem balcão, tem luz e tem cheiro de alho.'], ['tia_raiz', 'Entra, entra! Limpa o pé. O pé, não o chão, que o chão é minha tia.'], [R, 'Catering. Eu sabia que em algum andar tinha catering.', 'convencido']] },
+  boteco: { nome: 'Boteco da Raiz', musica: 'refugio', sub: 'Descanse, coma alguma coisa e acenda a fogueira.', chegada: [['narrador', 'A escada termina dentro de uma raiz oca do tamanho de um salão. Tem balcão, tem luz e tem cheiro de alho.'], ['tia_raiz', 'Entra, entra! Limpa o pé. O pé, não o chão, que o chão é minha tia.'], [R, 'O lanche da equipe! Eu sabia que em algum andar tinha a comida da produção.', 'convencido']] },
   feira: { nome: 'Feira do Rolo', musica: 'refugio', sub: 'Tudo barato e nada com garantia.', chegada: [['narrador', 'Lona roxa, lampião e gente falando baixo. Uma placa diz “NÃO É FEIRA”.'], ['seu_rolo', 'Não olha direto pra mercadoria. Ela fica nervosa e perde valor.'], [O, 'Eu me sinto em casa.', 'octaviano_manipulador']] },
   acampamento: { nome: 'Acampamento dos Alternativos', musica: 'refugio', sub: 'Aqui nada se vende. Tudo se troca.', chegada: [['narrador', 'Barracas remendadas em volta de um tambor de fogo. Na maior, um remendo tem o formato de uma bicicleta.'], ['brisa', 'Vocês são os antigos.'], [R, 'Antigos é forte. Clássicos.', 'convencido'], ['brisa', 'Ele falou que vocês iam dizer isso.']] }
 };
@@ -95,16 +95,21 @@ export const CASOS = {
     opcoes: [['É para o próprio Filipo', 0], ['É para quem mandar no bando', 0], ['É para a gente', 1]], certo: [['brisa', '...É. Sete almofadas. Eu devia ter contado.'], [R, 'Ele guardou cadeira também?', 'confuso'], ['narrador', 'O Gordão fica um tempo olhando para as almofadas. Depois senta em uma, só para amaciar.'], ['brisa', 'O atalho é por ali. E leva isso, que ele esqueceu.']], errado: [['brisa', 'Não. Se fosse, ele sentava. Pensa em quem ainda não chegou.']] }
 };
 
-// ---- comida: um ingrediente por família de bicho ----
-export const INGREDIENTES = { planta: ['Folha Crocante', '🥬'], papelada: ['Carimbo Seco', '🧂'], assombracao: ['Lençol Gelado', '🧊'], vampiro: ['Alho Nervoso', '🧄'], maquina: ['Óleo de Corrente', '🫗'] };
+// ---- comida: um ingrediente por família de bicho, e a carne, que ninguém sabe de onde vem ----
+export const INGREDIENTES = { planta: ['Folha Crocante', '🥬'], papelada: ['Carimbo Seco', '🧂'], assombracao: ['Lençol Gelado', '🧊'], vampiro: ['Alho Nervoso', '🧄'], maquina: ['Óleo de Corrente', '🫗'], carne: ['Bife sem Crachá', '🥩'] };
+// O terceiro ingrediente é tempero: um empurrão pequeno por cima do prato.
+export const TEMPEROS = { planta: { hpPct: 0.03 }, papelada: { def: 0.02 }, assombracao: { janela: 0.03 }, vampiro: { roubaVida: 0.01 }, maquina: { atkPct: 0.02 }, carne: { crit: 0.02 } };
 export const PRATOS = {
   'planta+planta': ['Salada que Revida', '🥗', { hpPct: 0.12 }, 'Estava viva até a segunda garfada. Depois, resignada.'], 'papelada+planta': ['Rúcula Protocolada', '🥙', { def: 0.06 }, 'Vem em três vias.'], 'assombracao+planta': ['Sopa Fria do Além', '🍜', { hpPct: 0.08, janela: 0.08 }, 'A colher atravessa. O gosto fica.'],
   'planta+vampiro': ['Refogado do Conde', '🍲', { roubaVida: 0.05 }, 'O alho não gostou da companhia.'], 'maquina+planta': ['Folha na Graxa', '🫔', { atkPct: 0.08 }, 'Crocante e lubrificado.'], 'papelada+papelada': ['Farofa de Carimbo', '🍚', { def: 0.05, crit: 0.04 }, 'Seca. Muito seca. Deferida.'],
   'assombracao+papelada': ['Picolé de Processo', '🍧', { crit: 0.08 }, 'Derrete em até trinta dias úteis.'], 'papelada+vampiro': ['Torrada Autenticada', '🍞', { crit: 0.05, roubaVida: 0.03 }, 'Reconhecida em cartório e no hálito.'], 'maquina+papelada': ['Arroz de Repartição', '🍛', { atkPct: 0.06, def: 0.03 }, 'Fica pronto às dezessete e não atende depois.'],
   'assombracao+assombracao': ['Raspadinha de Fantasma', '🍨', { janela: 0.14 }, 'Dá para ver através. Dá para ver através de você também.'], 'assombracao+vampiro': ['Alho Glacê', '🍡', { janela: 0.08, hpPct: 0.06 }, 'Chique. Ninguém repetiu.'], 'assombracao+maquina': ['Óleo com Gelo', '🥃', { atkPct: 0.05, janela: 0.06 }, 'Danilo deu nota sete.'],
-  'vampiro+vampiro': ['Pão de Alho Supremo', '🥖', { hpPct: 0.08, atkPct: 0.06 }, 'O melhor prato da torre. Ninguém se fala até amanhã.'], 'maquina+vampiro': ['Alho na Corrente', '🍢', { atkPct: 0.1 }, 'Gira sozinho no espeto.'], 'maquina+maquina': ['Caldo de Engrenagem', '🫕', { atkPct: 0.07, crit: 0.04 }, 'Faz barulho por dentro.']
+  'vampiro+vampiro': ['Pão de Alho Supremo', '🥖', { hpPct: 0.08, atkPct: 0.06 }, 'O melhor prato da torre. Ninguém se fala até amanhã.'], 'maquina+vampiro': ['Alho na Corrente', '🍢', { atkPct: 0.1 }, 'Gira sozinho no espeto.'], 'maquina+maquina': ['Caldo de Engrenagem', '🫕', { atkPct: 0.07, crit: 0.04 }, 'Faz barulho por dentro.'],
+  'carne+carne': ['Churrasco Sem Alvará', '🍖', { atkPct: 0.1, hpPct: 0.04 }, 'O Gordão chorou. Disse que foi a fumaça.'], 'carne+planta': ['Bife com Remorso', '🥓', { hpPct: 0.1, atkPct: 0.04 }, 'A folha entrou só para constar.'], 'carne+papelada': ['Bife à Repartição', '🍱', { def: 0.05, atkPct: 0.05 }, 'Mal passado e bem carimbado.'],
+  'assombracao+carne': ['Carpaccio do Além', '🍣', { crit: 0.05, janela: 0.06 }, 'Tão fino que já estava do outro lado.'], 'carne+vampiro': ['Picanha ao Alho Nervoso', '🥘', { roubaVida: 0.03, atkPct: 0.06 }, 'Sangrou quando viu o alho. Respeito.'], 'carne+maquina': ['Hambúrguer de Oficina', '🍔', { atkPct: 0.08, crit: 0.03 }, 'Vem com garantia de três meses.']
 };
 export const DO_COZINHEIRO = ['Prova. Não pergunta.', 'Eu provei três vezes. Por segurança.', 'Metade é minha. A metade grande.', 'Ficou bom? Ficou bom. Eu sabia. Eu não sabia.'];
+export const DE_MESTRE = ['Corta. Corta! Essa foi a boa. Ninguém mexe na panela.', 'Isso aqui não é comida. Isso é figurino pro estômago.', 'Se a crítica não gostar, a crítica não jantou.'];
 
 // ---- o dado ----
 export const DADO = { chama: ['O elevador da biblioteca pega todo mundo no ar. O Cleitovisque coloca um dado na mesa.', 'Os livros abrem para amortecer. O Cleitovisque já está com o dado na mão.'], passou: ['“Passou. Que raiva. Digo, que bom.”', '“O dado gosta de vocês. Eu ainda estou decidindo.”'], falhou: ['“Não deu. A escada foi recolhida. A torre já está mudando de roupa.”', '“O dado falou. Eu só traduzo.”'], vinte: '“VINTE! Ninguém tira vinte aqui! Eu lixei esse dado!”', um: 'O celular vibra. Mensagem do Filipo: “kkkkkkkkk”. Depois outra: “vocês tão bem?”' };

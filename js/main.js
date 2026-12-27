@@ -1,18 +1,18 @@
-import { instalarVila } from './vila.js?v=41';
-import { augusta } from './augusta.js?v=41';
-import { avenidaArena } from './arena.js?v=41';
-import { instalarMasmorra } from './masmorra.js?v=41';
-import { carregarSave, reiniciarCapitulo, salvarSave, apagarSave, exportarSave, lerSaveExportado, importarSave } from './storage.js?v=41';
-import { InterfaceJogo } from './ui.js?v=41';
-import { Jogo } from './game.js?v=41';
-import { AudioJogo } from './audio.js?v=41';
-import { CatalogoSprites, FOLHAS_CAPITULO } from './sprites.js?v=41';
-import { carregarFundo, carregarArte, LEVE, VERSAO } from './imagens.js?v=41';
-import { ehToque, MEMBROS } from './telas.js?v=41';
-import { DIFICULDADE } from './dados.js?v=41';
-import { Cinema } from './cinema.js?v=41';
-import { TelaInicial, mostrarCarregamento, esperarEntrada, claquete, fraseDeSaida, abrirPausa } from './inicio.js?v=41';
-import { FREQUENCIAS } from './eventos.js?v=41';
+import { instalarVila, VILA_ATIVA } from './vila.js?v=44';
+import { augusta } from './augusta.js?v=44';
+import { avenidaArena } from './arena.js?v=44';
+import { instalarMasmorra } from './masmorra.js?v=44';
+import { carregarSave, reiniciarCapitulo, salvarSave, apagarSave, exportarSave, lerSaveExportado, importarSave } from './storage.js?v=44';
+import { InterfaceJogo } from './ui.js?v=44';
+import { Jogo } from './game.js?v=44';
+import { AudioJogo } from './audio.js?v=44';
+import { CatalogoSprites, FOLHAS_CAPITULO } from './sprites.js?v=44';
+import { carregarFundo, carregarArte, LEVE, VERSAO } from './imagens.js?v=44';
+import { ehToque, MEMBROS } from './telas.js?v=44';
+import { DIFICULDADE } from './dados.js?v=44';
+import { Cinema } from './cinema.js?v=44';
+import { TelaInicial, mostrarCarregamento, esperarEntrada, claquete, fraseDeSaida, abrirPausa } from './inicio.js?v=44';
+import { FREQUENCIAS } from './eventos.js?v=44';
 
 const canvas = document.querySelector('#game');
 const app = document.querySelector('#app');
@@ -165,7 +165,7 @@ async function prepararCapitulo(numero) {
   const dados = await montarDados(numero); dados.cinema = await lerCinema();
   dados.capitulo = numero;
   if (numero >= 3) {
-    instalarVila(dados, await lerJson('vila')); augusta(dados, save); avenidaArena(dados, save);
+    if (VILA_ATIVA) instalarVila(dados, await lerJson('vila')); augusta(dados, save); avenidaArena(dados, save);
     // Trocou de Augusta clássica para grande (ou o contrário): o cenário antigo sai da memória.
     for (const id of ['augusta', 'avenida_arena']) if (dados.cenas[id] && !!dados.cenas[id].mapa.grande !== (fundos[id] === true)) delete fundos[id];
   }

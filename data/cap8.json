@@ -409,13 +409,13 @@
    {
     "acao": "fala",
     "personagem": "octaviano",
-    "texto": "Pera. Esse óculos. Essa pochete. FILIPO? O Filipo do GRUPO?!",
+    "texto": "Filipo. De coroa. Sem fumaça na frente. A pochete é ainda pior de perto.",
     "expressao": "octaviano_nervoso"
    },
    {
     "acao": "fala",
     "personagem": "filipo",
-    "texto": "EX-grupo! Eu saí! Eu não gostava mais de vocês!"
+    "texto": "Eu saí do grupo! Eu não gostava mais de vocês!"
    },
    {
     "acao": "fala",

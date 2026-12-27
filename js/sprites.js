@@ -1,5 +1,5 @@
-import { carregarArte, reduzir } from './imagens.js?v=41';
-import { vestir, vestirRetrato } from './skins.js?v=41';
+import { carregarArte, reduzir } from './imagens.js?v=44';
+import { vestir, vestirRetrato } from './skins.js?v=44';
 
 // Detecta silhuetas e quadros de retrato diretamente das artes do projeto.
 const EXPRESSOES = {
@@ -92,8 +92,8 @@ const PERFIS = {
   }
 };
 
-import { morador } from './ruas.js?v=41';
-import { posesDe } from './poses.js?v=41';
+import { morador } from './ruas.js?v=44';
+import { posesDe } from './poses.js?v=44';
 export class CatalogoSprites {
   constructor() {
     this.folhaAndar = null;
@@ -198,7 +198,8 @@ export class CatalogoSprites {
     return 'neutro';
   }
 
-  skinDe(p) { return p?.skin || this.skins[this.idDoPersonagem(p)]; }
+  // Roupa escolhida no menu vale mais que a do caminho (build).
+  skinDe(p) { const id = this.idDoPersonagem(p); return p?.skin || this.skins[id] || this.roupas?.[id]; }
   retrato(canvas, personagem, expressao = 'neutro') {
     if (!canvas) return;
     if(personagem?.morador){canvas.hidden=false;const c=canvas.getContext('2d'); c.clearRect(0,0,canvas.width,canvas.height);morador(c,personagem.id,canvas.width/2,canvas.height,canvas.width,2);return}

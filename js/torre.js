@@ -4,20 +4,24 @@
 // save.torre = { folhas, espacos, marmita, carteirinha, recorde, subidas, vitorias, prox, bau: [ids], itens: { id: item }, traje, run }
 // run.modo = 'mapa': andares explorados a pé, em masmorra.js. 'rapida' (ou nada): as portas daqui.
 // run (só durante a subida) = { semente, andar, sala, estado: 'andar' | 'biblioteca', livros: [ids], golpes: { membro: [ids] }, golpesDef, folhas, guardado, compras, banca, chance }
-import { ITENS, GOLPES, INIMIGOS, MEMBROS } from './dados.js?v=41';
-import { salvarSave } from './storage.js?v=41';
-import { sorteador, semear, gerarAndar, gerarGrupo, gerarItem, gerarGolpe, gerarInimigo, gerarMuda, gerarNpc, gerarLacrado, abrirLacrado, gerarDono, LACRES, sortearLivros, melhorar, ehChefe, doNivel, SALAS, RARIDADES, REGRAS_ANDAR, LIVROS, NOITE, REGRAS_NOITE, juntarRegras, FORCA } from './gerador.js?v=41';
-import { PROVAS, RELIQUIAS, GOLPES_UNICOS, itemUnico } from './provas.js?v=41';
-import * as GERADOR from './gerador.js?v=41';
-import { SKINS } from './skins.js?v=41';
-import { carregarArte } from './imagens.js?v=41';
-import * as T from './torre_telas.js?v=41';
-import { retomar, proximoAndar, efeitoDoPrato } from './masmorra.js?v=41';
-import { temaDo } from './masmorra_mapa.js?v=41';
+import { ITENS, GOLPES, INIMIGOS, MEMBROS } from './dados.js?v=44';
+import { salvarSave } from './storage.js?v=44';
+import { sorteador, semear, gerarAndar, gerarGrupo, gerarItem, gerarGolpe, gerarInimigo, gerarMuda, gerarNpc, gerarLacrado, abrirLacrado, gerarDono, LACRES, sortearLivros, melhorar, ehChefe, doNivel, SALAS, RARIDADES, REGRAS_ANDAR, LIVROS, NOITE, REGRAS_NOITE, juntarRegras, FORCA } from './gerador.js?v=44';
+import { PROVAS, RELIQUIAS, GOLPES_UNICOS, itemUnico } from './provas.js?v=44';
+import * as GERADOR from './gerador.js?v=44';
+import { SKINS } from './skins.js?v=44';
+import { CAMINHOS, PRATELEIRAS, prateleiraDe, poderesDe } from './builds.js?v=44';
+import { carregarArte } from './imagens.js?v=44';
+import * as T from './torre_telas.js?v=44';
+import { retomar, proximoAndar, efeitoDoPrato } from './masmorra.js?v=44';
+import { temaDo } from './masmorra_mapa.js?v=44';
+import { pagarParcela } from './filipo.js?v=44';
 
 // Espaços do baú: preço em folhas e o andar que o grupo já precisa ter vencido.
 export const ESPACOS_BAU = [[0, 0], [0, 0], [30, 1], [60, 2], [100, 3], [150, 4], [210, 5], [280, 6], [360, 7], [450, 8], [550, 9], [700, 10]];
 export const MARMITA = [[6, 0], [8, 45], [10, 110], [12, 220]];
+// Começar do 6 em diante pula cinco andares de luta, então sobe menos comida. A bolsa térmica aumenta esse limite.
+export const TERMICA = [[2, 0], [4, 50], [6, 120], [9, 240]];
 export const CARTEIRINHA = [[0, 0], [1, 120], [2, 300]];
 // Estudo: melhora permanente, só dentro da torre. Cada aula dá +4% de ataque e de paciência.
 export const ESTUDO = { max: 12, passo: 0.04, preco: n => 25 + 20 * n };
@@ -27,7 +31,7 @@ const MUSICAS = ['luta_torre', 'luta_oz', 'luta_torre', 'luta_casarao', 'luta_to
 const ELEVADOR = ['Ele só leva quem já subiu a pé. A primeira vez é pela escada verde.', 'O elevador busca quem cai e devolve quem descansa. Vocês não fizeram nem uma coisa nem outra.', 'Apertar o botão mais vezes não adianta. Eu já tentei. Por trinta anos.'];
 const LEMBRETES = ['Shhh. Isto é uma biblioteca. Também é um elevador, mas principalmente uma biblioteca.', 'Devolução em quinze dias. Ou em quinze andares.', 'O Filipo nunca devolveu um livro. É daí que vem o caos.', 'Eu leio o final antes. O de vocês está com a página colada.', 'Se ouvirem barulho nas estantes, são só as estantes.'];
 
-export const torreNova = () => ({ folhas: 0, espacos: 2, marmita: 0, carteirinha: 0, estudo: 0, dono: { vida: 1, quedas: 0, vistos: 0 }, recorde: 0, subidas: 0, vitorias: 0, prox: 1, bau: [], itens: {}, traje: {}, run: null, noite: { recorde: 0, vitorias: 0 }, provas: {}, unicos: [], golpesU: [], unicoEm: {} });
+export const torreNova = () => ({ folhas: 0, espacos: 2, marmita: 0, termica: 0, carteirinha: 0, estudo: 0, dono: { vida: 1, quedas: 0, vistos: 0 }, recorde: 0, subidas: 0, vitorias: 0, prox: 1, bau: [], itens: {}, traje: {}, run: null, noite: { recorde: 0, vitorias: 0 }, provas: {}, unicos: [], golpesU: [], unicoEm: {} });
 export const ehDaTorre = id => !!ITENS[id]?.torre;
 
 export class Torre {
@@ -49,7 +53,7 @@ export class Torre {
   get noMeio() { return this.d.run?.estado === 'andar'; }
 
   // ---- o que o Grupo consulta (rpg.js) ----
-  livros() { return !this.subindo ? [] : [...(this.d.estudo ? [{ ef: { atkPct: this.d.estudo * ESTUDO.passo, hpPct: this.d.estudo * ESTUDO.passo } }] : []), ...(this.run?.livros || []).map(k => LIVROS[k]).filter(l => l?.ef), ...(efeitoDoPrato(this.run) ? [{ ef: efeitoDoPrato(this.run) }] : [])]; }
+  livros() { return !this.subindo ? [] : [...(this.d.estudo ? [{ ef: { atkPct: this.d.estudo * ESTUDO.passo, hpPct: this.d.estudo * ESTUDO.passo } }] : []), ...(this.run?.livros || []).map(k => LIVROS[k]).filter(l => l?.ef), ...poderesDe(this.run?.livros).map(p => ({ ef: p.poder.ef })), ...(efeitoDoPrato(this.run) ? [{ ef: efeitoDoPrato(this.run) }] : [])]; }
   golpesDaSubida(id) { return this.run?.golpes?.[id] || []; }
   golpes(id) { return this.subindo ? [...this.golpesDaSubida(id), ...this.d.golpesU.filter(g => GOLPES_UNICOS[g]?.de === id)] : []; }
   // Vestiu item da torre por cima de um da cidade: guarda qual era, para devolver quando a subida acabar.
@@ -105,7 +109,10 @@ export class Torre {
   comprarCarteirinha() { const m = this.proximaCarteirinha(); if (!m?.pode) return false; this.pagar(m.preco); this.d.carteirinha++; return true; }
   proximaAula() { const n = this.d.estudo; return n < ESTUDO.max ? { nivel: n + 1, preco: ESTUDO.preco(n), pode: this.d.folhas >= ESTUDO.preco(n) } : null; }
   comprarAula() { const m = this.proximaAula(); if (!m?.pode) return false; this.pagar(m.preco); this.d.estudo++; return true; }
-  get cabeNaMarmita() { return MARMITA[this.d.marmita][0]; }
+  proximaTermica() { const m = TERMICA[this.d.termica + 1]; return m ? { cabe: m[0], preco: m[1], pode: this.d.folhas >= m[1] } : null; }
+  comprarTermica() { const m = this.proximaTermica(); if (!m?.pode) return false; this.pagar(m.preco); this.d.termica++; return true; }
+  get cabeNaTermica() { return TERMICA[this.d.termica][0]; }
+  cabeNaMarmita(andar = 1) { const m = MARMITA[this.d.marmita][0]; return andar >= 6 ? Math.min(m, this.cabeNaTermica) : m; }
   // Devolve a roupa da cidade a quem ficou com o espaço vazio.
   vestirTraje() {
     for (const [m, e] of Object.entries(this.d.traje)) for (const [s, id] of Object.entries(e)) { const atual = this.rpg.equipDe(m)[s]; if (atual && ehDaTorre(atual)) continue; if (!atual && this.rpg.qtd(id)) this.rpg.equipar(m, id); delete e[s]; }
@@ -122,11 +129,11 @@ export class Torre {
   partidas(noite = false) { const l = [1]; for (let a = 6; a <= (noite ? this.d.noite : this.d).recorde + 1; a += 5) l.push(a); return l; }
   get temNoite() { return this.d.vitorias > 0; }
   comecar({ andar = 1, noite = false, marmita = {}, semente = Math.floor(Math.random() * 4294967296) } = {}) {
-    const r = this.rpg.d, guardado = {}; let levou = 0;
-    for (const id of Object.keys(r.itens)) if (ITENS[id]?.tipo === 'uso') { const leva = Math.min(r.itens[id], marmita[id] || 0); levou += leva; if (r.itens[id] - leva) guardado[id] = r.itens[id] - leva; if (leva) r.itens[id] = leva; else delete r.itens[id]; }
+    const r = this.rpg.d, guardado = {}, cabe = this.cabeNaMarmita(andar); let levou = 0;
+    for (const id of Object.keys(r.itens)) if (ITENS[id]?.tipo === 'uso') { const leva = Math.min(r.itens[id], marmita[id] || 0, cabe - levou); levou += leva; if (r.itens[id] - leva) guardado[id] = r.itens[id] - leva; if (leva) r.itens[id] = leva; else delete r.itens[id]; }
     this.d.subidas++; this.d.run = { semente, noite: noite && this.temNoite, inicio: andar, andar, sala: 0, estado: 'andar', livros: [], golpes: {}, golpesDef: {}, folhas: 0, guardado, vencidos: 0 };
-    // Quem chega de mãos vazias ganha o lanche do bibliotecário.
-    if (levou < 3) { this.rpg.dar('coxinha', 2); this.rpg.dar('guarana', 1); }
+    // Quem chega de mãos vazias ganha o lanche do bibliotecário. No alto, ele só manda uma coxinha.
+    if (andar >= 6) { if (!levou) this.rpg.dar('coxinha', 1); } else if (levou < 3) { this.rpg.dar('coxinha', 2); this.rpg.dar('guarana', 1); }
     // Começou no alto: recebe itens da altura, senão seria só uma queda mais rápida.
     const rr = this.sorteio('partida'), ganhos = []; if (andar > 1 || this.deNoite) for (const espaco of this.deNoite ? ['mao', 'corpo', 'trambique', 'mao', 'corpo'] : ['mao', 'corpo', 'trambique']) ganhos.push(this.criarItem(gerarItem(rr, this.nivel - 1, { raro: andar > 6 || this.deNoite ? 'epico' : 'raro', espaco })));
     this.distribuirUnicos(); this.rpg.descansar(); this._andar = null; this.salvar(); return ganhos;
@@ -135,7 +142,12 @@ export class Torre {
   sorteio(...k) { return sorteador(semear(this.run.semente, this.run.andar, this.run.sala, ...(this.run.mapa ? ['m', this.run.mapa.volta || 0, this.run.mapa.n] : []), ...k)); }
   andar() { const r = this.run; if (this._andar?.n !== r.andar || this._andar.s !== r.semente) this._andar = { n: r.andar, s: r.semente, ...gerarAndar(r.semente, r.andar, r.noite) }; return this._andar; }
   regra() { if (!this.run || this.run.estado !== 'andar') return {}; const a = this.andar(); return juntarRegras(REGRAS_ANDAR[a.regra], REGRAS_NOITE[a.regraNoite]); }
-  opcoesLivro(n = 0) { return sortearLivros(this.sorteio('livros', n, this.run.livros.length), this.run.livros); }
+  // O caminho de quem está na subida puxa livro da prateleira dele: um dos três sempre combina com alguém.
+  prateleirasDaTurma() { return [...new Set(this.rpg.emCena.map(m => CAMINHOS[m]?.[this.rpg.caminho(m)]?.tema).filter(Boolean))]; }
+  opcoesLivro(n = 0) {
+    const r = this.sorteio('livros', n, this.run.livros.length), ops = sortearLivros(r, this.run.livros), temas = this.prateleirasDaTurma(); if (!temas.length || ops.some(k => temas.includes(prateleiraDe(k)))) return ops;
+    const bons = PRATELEIRAS[r.um(temas)].livros.filter(k => !(LIVROS[k].unico && this.run.livros.includes(k))); return [r.um(bons), ...ops.slice(1)];
+  }
   lerLivro(k) { if (LIVROS[k]) this.run.livros.push(k); }
 
   grupoDaPorta(porta) { return ['luta', 'forte', 'guardiao', 'chefe'].includes(porta.tipo) ? gerarGrupo(porta, this.run.andar, this.andar().regra, this.deNoite, this.run.mapa ? temaDo(this.run.andar, this.run.semente) : null) : []; }
@@ -166,6 +178,7 @@ export class Torre {
     else if (tipo === 'mimico') item(3);
     else { if (rr.chance(0.38 + extra)) { if (rr.chance(0.3)) lacre(1); else item(0); } if (rr.chance(0.42 + extra)) lanche(); }
     if (this.d.dono.caiu) { this.d.dono.caiu = false; item(5, 'lendario'); this.ganhar(150); this.rpg.d.pontos++; avisos.push('O DONO DA TORRE CAIU! Lendário, 150 folhas e 1 ponto de malandragem'); } else if (s.invadiu) avisos.push('Sobreviveram ao Dono: +50% de folhas');
+    r.ultima = { rodadas: s.rodada, caidos: s.caidos || 0, nota: nota.letra }; // o Filipo confere as apostas por aqui
     this.d.achados = achou; return { folhas, itens: achou, lanches, extra: avisos.join(' • ') };
   }
   terminarSala() {
@@ -262,7 +275,7 @@ export class Torre {
       const premio = a === 5 ? { skin: 'zelington_cometa', golpe: 'gu_saturno' } : a === 10 ? { skin: 'rodrigo_pijama', item: 'u_contrato' } : null; if (a % 10 === 0) await this.cenas(this.d.noite.vitorias === 1 ? 'noiteVitoria' : 'noiteDeNovo');
       if (premio) for (const n of this.ganharUnicos(premio)) await T.telaUnico(this, n); this.salvar();
     }
-    else if (a % 10 === 0) { const primeira = !this.jogo.flags.filipoVencido; this.jogo.flags.filipoVencido = true; this.salvar(); await this.cenas(primeira ? 'vitoria' : 'vitoriaDeNovo'); for (const n of this.ganharUnicos({ skin: 'rodrigo_verde' })) await T.telaUnico(this, n); }
+    else if (a % 10 === 0) { const primeira = !this.jogo.flags.filipoVencido; this.jogo.flags.filipoVencido = true; this.salvar(); await this.cenas(primeira ? 'vitoria' : 'vitoriaDeNovo'); await pagarParcela(this); for (const n of this.ganharUnicos({ skin: 'rodrigo_verde' })) await T.telaUnico(this, n); }
     else if (a === 1 && this.d.recorde === 1 && r.modo !== 'mapa') await this.cenas('andar1');
     else if (a === 5 && r.pontoNovo) await this.cenas('andar5');
     r.pontoNovo = false; if (!r.leu || r.leu < a) { const k = await T.telaLivros(this, this.opcoesLivro(9), 1, a); this.lerLivro(k); r.leu = a; this.salvar(); }

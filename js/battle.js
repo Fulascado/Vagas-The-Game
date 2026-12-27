@@ -1,12 +1,16 @@
 // Combate por turnos em grupo. Cada membro ativo age uma vez por rodada; depois os adversários atacam e o jogador desvia.
 // Números de golpes, itens e adversários ficam em dados.js.
-import * as clima from './clima.js?v=41';
-import * as mov from './movimento.js?v=41';
-import { musicaDaLuta } from './musicas.js?v=41';
-import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO, ESPECIAIS, ESTADOS, DIFICULDADE, MAX_GRUPO } from './dados.js?v=41';
-import { avisoForca } from './guia.js?v=41';
-import { MODIFICADORES } from './gerador.js?v=41';
-import { inventar, desconfiar, reacao } from './mentira.js?v=41';
+import { conhecer } from './nomes.js?v=44';
+import './manhas.js?v=44';
+import * as clima from './clima.js?v=44';
+import * as mov from './movimento.js?v=44';
+import { musicaDaLuta } from './musicas.js?v=44';
+import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO, ESPECIAIS, ESTADOS, DIFICULDADE, MAX_GRUPO } from './dados.js?v=44';
+import { avisoForca } from './guia.js?v=44';
+import { MODIFICADORES } from './gerador.js?v=44';
+import { SKINS } from './skins.js?v=44';
+import { CANAIS } from './builds.js?v=44';
+import { inventar, desconfiar, reacao } from './mentira.js?v=44';
 
 // Cara de cada um na faixa de golpe forte.
 const EXPRESSAO = { rodrigo: 'convencido', octaviano: 'octaviano_manipulador', danilo: 'danilo_meme', lusga: 'lusga_esperto', muriludo: 'murilo_rindo', pradola: 'pradoca_galante', zelington: 'zel_rindo', cinegrafista: 'camera_focado' };
@@ -38,7 +42,8 @@ const REGRAS = {
 function efeitosDe(rpg, id) {
   const fx = { contra: {}, doTipo: {}, imune: new Set(), facil: 0 };
   if (!rpg) return fx;
-  for (const it of rpg.itensEquipados(id)) for (const [k, v] of Object.entries(it.ef || {})) {
+  // Caminhos (builds.js) usam os mesmos efeitos das peças e dos livros.
+  for (const ef of [...rpg.itensEquipados(id).map(it => it.ef || {}), ...rpg.efeitosHab(id)]) for (const [k, v] of Object.entries(ef)) {
     if (k === 'contra') for (const [f, x] of Object.entries(v)) fx.contra[f] = (fx.contra[f] || 0) + x;
     else if (k === 'doTipo') for (const [f, x] of Object.entries(v)) fx.doTipo[f] = (fx.doTipo[f] || 0) + x;
     else if (k === 'imune') v.forEach(x => fx.imune.add(x));
@@ -47,8 +52,6 @@ function efeitosDe(rpg, id) {
   }
   // Tetos: juntar três itens iguais é bom, mas não deixa ninguém imortal.
   for (const [k, max] of Object.entries({ sorte: 0.4, roubaVida: 0.35, eco: 0.5, reduzArea: 0.6, espinhos: 0.8, folego: 0.4, regen: 0.1 })) if (fx[k] > max) fx[k] = max;
-  fx.ima = rpg.efeitosHab(id).some(e => e.ima);
-  fx.facil += rpg.efeitosHab(id).reduce((t, e) => t + (e.facil || 0), 0);
   return fx;
 }
 const DIRS = ['cima', 'baixo', 'esquerda', 'direita'];
@@ -195,6 +198,7 @@ export class CombateRua {
   // Devolve 'vitoria', 'derrota' ou 'fuga'. Em derrota, o jogo já levou o grupo para casa.
   async lutar(cfg) {
     if (cfg.boss && !cfg.treino) { const j = this.jogo; j.teclas.clear(); j.bloqueado = j.bloqueadoEntrada = true; await j.apresentarChefe(cfg); }
+    if (!cfg.treino) for (const e of cfg.inimigos || []) if (typeof e === 'string') conhecer(this.jogo, e);
     for (;;) {
       const resultado = await new Promise(resolve => this.iniciar({ ...cfg, resolver: resolve }));
       if (resultado !== 'revanche') return resultado;
@@ -242,7 +246,7 @@ export class CombateRua {
     }, j);
     j.audio?.setCena(musicaDaLuta(cfg, j.cenaId));
     this.loop(); this.desenharTela();
-    this.agendar(() => this.novaVez(), cfg.mensagem || cfg.boss ? 1500 : 800);
+    this.agendar(() => this.abrirRodada(), cfg.mensagem || cfg.boss ? 1500 : 800);
   }
 
   // Um adversário pronto para a luta. Chefe com golpe especial solta o primeiro na rodada 2.
@@ -282,6 +286,8 @@ export class CombateRua {
     }
     s.fase = 'escolha'; s.alvo = this.alvoAtual()?.uid;
     if (a.ultimos?.length && !this.golpesDaVez().some(g => g.pode)) a.ultimos = []; // prova do Disco Riscado: ninguém fica sem golpe
+    // Mistura de golpes toda em espera: o que falta menos fica pronto, para a vez não travar.
+    if (!this.golpesDaVez().some(g => g.pode)) { const g = this.golpesDaVez().filter(x => x.espera > 0).sort((x, y) => x.espera - y.espera)[0]; if (g) a.recarga[g.id] = 0; }
     s.mensagem = s.cfg.treino && s.rodada === 1 ? 'Escolha um golpe. Depois aperte quando a marca passar pela faixa DOURADA.' : `Vez de ${a.nome}. O que vai ser?`;
     this.desenharTela();
   }
@@ -312,7 +318,7 @@ export class CombateRua {
     if (g.comando === 'nenhum') { this.executar(id, 'bom'); return; }
     s.fase = 'comando';
     // Cada um tem o próprio jeito de acertar. `facil` vem da árvore de malandragem.
-    const tipo = s.cfg.treino ? 'barra' : MEMBROS[a.id].comando || g.comando, f = 1 + (a.fx?.facil || 0), longo = (g.recarga || 0) >= 3, agora = performance.now();
+    const tipo = s.cfg.treino ? 'barra' : g.jogo || MEMBROS[a.id].comando || g.comando, f = 1 + (a.fx?.facil || 0), longo = (g.recarga || 0) >= 3, agora = performance.now();
     // A faixa muda de lugar a cada golpe, para não virar memória muscular.
     const c = s.comando = { golpe: id, tipo, inicio: agora, pos: 0, zona: 0.24 + Math.random() * 0.52, ritmo, f, faixas: { ouro: REGRAS.faixas.ouro * f, boa: REGRAS.faixas.boa * Math.sqrt(f) } };
     if (tipo === 'foco') { c.zona = 0.62 + Math.random() * 0.2; c.ritmo = ritmo * 1.1; }
@@ -324,7 +330,7 @@ export class CombateRua {
     else if (tipo === 'corte') { c.zonas = [0.2 + Math.random() * 0.2, 0.62 + Math.random() * 0.2]; c.cortes = []; c.ritmo = ritmo * 1.25; }
     else if (tipo === 'sintonia') { c.agulha = Math.random() < 0.5 ? 0.15 : 0.85; c.vel = 0; c.zona = 0.5; c.larg = Math.min(0.3, 0.15 * f); c.ima = a.fx?.ima ? 4 : 2.4; c.dir = 0; c.dirAte = 0; c.dentro = 0; c.visto = 0; c.ritmo = 2700; c.fase = Math.random() * 6; }
     else if (tipo === 'bote') { c.sinal = 650 + Math.random() * 1300; c.janela = 420 * f; c.ritmo = c.sinal + c.janela; }
-    s.mensagem = {
+    s.mensagem = g.dica || {
       barra: a.id === 'rodrigo' ? 'Solte a marreta quando o peso passar no DOURADO.' : 'Aperte na faixa DOURADA para o crítico.', foco: 'Aperte quando o anel encaixar no alvo.', setas: 'Repita as setas antes que a conversa esfrie!',
       memoria: 'Decore as setas! Elas vão sumir.', colarinho: 'Toque para servir. Toque de novo para parar no colarinho.', ritmo: 'Toque quando cada nota passar pela linha.',
       ...(c.mentira ? { memoria: 'Decore as setas e a mentira. Vão perguntar depois!' } : {}),
@@ -411,7 +417,7 @@ export class CombateRua {
   }
 
   executar(id, qualidade) {
-    const s = this.estado, a = this.atual, g = GOLPES[id];
+    const s = this.estado, a = this.atual, base = GOLPES[id], g = base.canais ? { ...base, ...sortear(base.canais) } : base; // Troca de Canal: cada vez passa uma coisa
     s.fase = 'resolvendo'; s.comando = null; this.gastar(a);
     if (s.regra.semRepetir && !a.apoio) a.ultimos = [...(a.ultimos || []), id].slice(-s.regra.semRepetir);
     if (g.recarga) a.recarga[id] = g.recarga + 1 + (s.regra.recarga || 0);
@@ -422,9 +428,11 @@ export class CombateRua {
     s.mensagem = (crit && g.pot ? 'CRÍTICO! ' : qualidade === 'fraco' ? 'Saiu sem convicção... ' : '') + (g.texto || '');
     const estilo = mov.estiloDo(id, g), alvos = g.pot ? (g.alvo === 'todos' ? this.deRe : [this.alvoAtual()]) : g.alvo === 'grupo' ? this.vivos : g.alvo === 'si' ? [a] : [[...this.vivos].sort((x, y) => x.hp / x.max - y.hp / y.max)[0]];
     const forte = !s.cfg.treino && g.pot && (g.recarga >= 3 || g.custoZoom) && qualidade !== 'fraco', au = this.jogo.audio;
-    const espera = mov.golpear(s, a, estilo, alvos, { golpe: id, crit, fraco: qualidade === 'fraco', vezes: g.vezes, ...(forte ? { nome: g.nome, icone: g.icone } : {}) });
+    const espera = mov.golpear(s, a, estilo, alvos, { golpe: id, crit, fraco: qualidade === 'fraco', vezes: g.vezes, pose: g.pose, ...(forte ? { nome: g.nome, icone: g.icone } : {}) });
     s.contatoEm = performance.now() + espera; s.segura = s.animacao.inicio - performance.now(); if (s.segura > 1) mov.somFaixa(au); setTimeout(() => mov.somCorrida(au, estilo), s.segura);
 
+    // Embalo (Gordão Bombado): cada ataque seguido bate mais forte. Fazer outra coisa esfria.
+    if (a.fx?.embalo) { if (!g.pot) a.embalo = 0; else { a.embaloAgora = a.embalo || 0; if (a.embaloAgora) this.flutuar(a, `EMBALO x${a.embaloAgora}`, '#ffb36b', a.embaloAgora >= 5); if (qualidade !== 'fraco') a.embalo = Math.min(5, a.embaloAgora + 1); } }
     if (g.pot) {
       for (const e of alvos) this.ferir(a, e, g, qualidade);
       // Eco (torre): às vezes o golpe acontece de novo, com metade da força.
@@ -437,7 +445,9 @@ export class CombateRua {
       if (crit || forte) { mov.clarao(s, id === 'zoom' ? '#ffffff' : estilo.cor, id === 'zoom' ? 520 : forte ? 380 : 240, this.hora()); s.clarao.riscos = crit; s.clarao.forca = id === 'zoom' ? 0.9 : forte ? 0.6 : 0.42; }
       if (id === 'zoom') this.focar(null, 1.3, 950); else if (crit) this.focar(alvos.length > 1 ? null : alvos[0], 1.16, 620);
     }
+    if (g.custoZoom && a.fx?.zoomVolta) { s.zoom = a.fx.zoomVolta; this.flutuar(a, 'TAKE DOIS!', '#ffd84a', true); }
     const forca = qualidade === 'fraco' ? 0.6 : crit ? 1.35 : 1;
+    if (g.curaGrupo) for (const x of this.vivos) if (x.hp < x.max) this.recuperar(x, Math.round(x.max * g.curaGrupo * a.st.cura * forca));
     if (g.cura) {
       const quem = g.alvo === 'grupo' ? this.vivos : g.alvo === 'si' ? [a] : [[...this.vivos].sort((x, y) => x.hp / x.max - y.hp / y.max)[0]];
       for (const x of quem) this.recuperar(x, Math.round(x.max * g.cura * a.st.cura * forca));
@@ -540,13 +550,13 @@ export class CombateRua {
     return this.vivos.find(a => (r -= peso(a)) <= 0) || this.vivos[0];
   }
   // Quem vai levar de verdade: a Cara de Paisagem puxa tudo, e ninguém bate em quem já caiu.
-  alvoDoPlano(p) { return p.area ? null : this.vivos.find(a => a.status.guarda) || (p.alvo?.hp > 0 ? p.alvo : (p.alvo = this.sortearAlvo())); }
+  alvoDoPlano(p) { return p.area ? null : this.vivos.find(a => a.status.guarda) || this.vivos.find(a => a.fx?.provoca) || (p.alvo?.hp > 0 ? p.alvo : (p.alvo = this.sortearAlvo())); }
   planosDe(e) { return this.estado.planos.filter(p => p.e === e && e.hp > 0); }
   // Quem leva um especial de vários alvos: quem está na Cara de Paisagem entra primeiro.
   alvosDoEspecial(esp, p) {
     if (esp.area) return [...this.vivos];
     if (!esp.alvos || esp.alvos === 1) return [this.alvoDoPlano({ ...p, area: false })];
-    const guarda = this.vivos.filter(a => a.status.guarda), resto = this.vivos.filter(a => !a.status.guarda).sort(() => Math.random() - 0.5);
+    const puxa = a => a.status.guarda || a.fx?.provoca, guarda = this.vivos.filter(puxa), resto = this.vivos.filter(a => !puxa(a)).sort(() => Math.random() - 0.5);
     return [...guarda, ...resto].slice(0, esp.alvos);
   }
   // Ordem da rodada: quem do grupo ainda age e depois quem ataca.
@@ -580,6 +590,7 @@ export class CombateRua {
     if (g.executa && e.hp < e.max * REGRAS.limiar) mult *= 2;
     if (d.parte && g.alvo === 'todos') mult *= 0.55;
     const protegido = d.colosso && this.parteViva('bracoE'); if (protegido) mult *= 0.55;
+    if (a.fx?.embalo) mult *= 1 + a.fx.embalo * (a.embaloAgora || 0);
     if (a.fx?.raiva && a.hp < a.max * REGRAS.limiar) mult *= 1 + a.fx.raiva;
     if (g.custoZoom) mult *= 1 + this.rpg.efeitosHab('cinegrafista').reduce((t, x) => t + (x.zoomForte || 0), 0);
     if (e.burocracia > 0) {
@@ -623,7 +634,7 @@ export class CombateRua {
     // Bater na parte também tira a concentração do colosso.
     const dono = d.parte && this.deRe.find(o => o.def.colosso); if (dono?.carga) { dono.carga.falta -= total * 0.6 * (1 + (a.fx?.interrompe || 0)); if (dono.carga.falta <= 0) this.interromper(dono, `${a.nome} cortou a concentração!`); }
     const pega = qualidade === 'fraco' ? 0.5 : qualidade === 'critico' ? 1.6 : 1, chefe = d.chefe ? 0.6 : 1;
-    if (g.abre) { e.status.aberto = Math.max(e.status.aberto || 0, g.abre + 1); e.status.abertoForte = a.id === 'octaviano' && this.rpg.tem('octaviano', 'abreForte'); }
+    if (g.abre) { e.status.aberto = Math.max(e.status.aberto || 0, g.abre + 1); e.status.abertoForte = !!a.fx?.abreForte; }
     if (g.cega) e.status.cego = g.cega;
     if (g.fraqueja) e.status.fraquejo = g.fraqueja;
     if (g.atordoa && Math.random() < g.atordoa * pega * (g.atordoa >= 1 ? 1 : chefe) && !e.status.imune) { e.status.atordoado = 1; }
@@ -692,7 +703,7 @@ export class CombateRua {
     const gratis = s.itemGratis; s.itemGratis = false;
     this.rpg.dar(id, -1); if (!gratis) this.gastar(a); s.fase = 'resolvendo';
     s.mensagem = `${a.nome} usa ${it.icone} ${it.nome}${inimigo ? ` em ${inimigo.nome}` : alvo !== a && !it.curaGrupo && !it.zoomMais ? ` em ${alvo.nome}` : ''}.`;
-    if (it.cura) this.recuperar(alvo, it.cura);
+    if (it.cura) this.recuperar(alvo, it.cura * (alvo.fx?.meiaCura ? 0.5 : 1)); // Cabeça de TV: a comida bate na tela
     if (it.curaGrupo) for (const x of this.vivos) this.recuperar(x, Math.round(x.max * it.curaGrupo));
     if (it.coragem) alvo.status.coragem = it.coragem + 1;
     if (it.levanta) { alvo.hp = Math.round(alvo.max * it.levanta); alvo.agiu = true; this.flutuar(alvo, 'DE PÉ!', '#8dffb0', true); }
@@ -824,15 +835,15 @@ export class CombateRua {
       if (a.status.escudo && dano >= 1) { dano *= 0.5; a.status.escudo = 0; }
       dano = parcial ? Math.max(1, Math.round(dano)) : 0; maior = Math.max(maior, dano);
       if (dano >= a.hp && a.id === 'rodrigo' && !s.teimosiaUsada && (s.cfg.treino || this.rpg.tem('rodrigo', 'teimoso'))) { dano = a.hp - 1; s.teimosiaUsada = true; this.flutuar(a, 'PROTAGONISMO!', '#ffd84a', true); }
-      if (dano >= a.hp && a.fx?.fenix && !a.renasceu) { a.renasceu = true; s.danoRecebido += a.hp; a.hp = Math.round(a.max * 0.3); a.status = {}; this.flutuar(a, 'GALINHA IMORTAL!', '#ffb36b', true); continue; }
+      if (dano >= a.hp && a.fx?.fenix && !a.renasceu) { a.renasceu = true; s.danoRecebido += a.hp; a.hp = Math.round(a.max * 0.3); a.status = {}; this.flutuar(a, { octaviano: 'MORTE FALSA!', gato: 'SETE VIDAS!' }[a.id] || 'GALINHA IMORTAL!', '#ffb36b', true); continue; }
       a.hp = Math.max(0, a.hp - dano); if (dano) a.apanhouEm = this.hora(); s.danoRecebido += dano;
       if (a.fx?.espinhos && dano > 1 && e.hp > 0) { const v = Math.max(1, Math.round(dano * a.fx.espinhos)); e.hp = Math.max(1, e.hp - v); this.flutuar(e, `-${v}`, '#ffd0b8'); }
       // Estado do especial: a esquiva perfeita escapa; nos de encanto, só quem levou em cheio pega.
       if (esp?.status && a.hp > 0 && (esp.esquiva >= 1 ? parcial === 1 : resultado !== 'perfeito')) for (const [k, n] of Object.entries(esp.status)) this.marcar(a, k, n);
       this.flutuar(a, resultado === 'perfeito' ? 'PERFEITO!' : `-${dano}`, resultado === 'perfeito' ? '#8dffb0' : '#ff9d8f', resultado === 'perfeito');
-      if (e.def.carimba && parcial === 1 && a.hp > 0 && Math.random() < e.def.carimba) { a.status.praga = 1; this.flutuar(a, '🦇 PRAGA!', '#c99bff', true); }
+      if (e.def.carimba && parcial === 1 && a.hp > 0 && !a.fx?.imune?.has('praga') && Math.random() < e.def.carimba) { a.status.praga = 1; this.flutuar(a, '🦇 PRAGA!', '#c99bff', true); }
       const pg = e.def.pega; if (pg && parcial === 1 && !esp && a.hp > 0 && !a.status[pg.k] && Math.random() < pg.chance) this.marcar(a, pg.k, pg.rodadas);
-      const en = e.def.encanto; if (en && parcial === 1 && a.hp > 0 && !en.imunes?.includes(a.id) && Math.random() < en.chance) { a.status.praga = en; this.flutuar(a, en.marca, '#ff9dc4', true); }
+      const en = e.def.encanto; if (en && parcial === 1 && a.hp > 0 && !en.imunes?.includes(a.id) && !a.fx?.imune?.has('encanto') && Math.random() < en.chance) { a.status.praga = en; this.flutuar(a, en.marca, '#ff9dc4', true); }
       // Vampiro recupera parte do que tirou. Desviar corta o lanche dele.
       const suga = esp ? esp.suga : e.def.suga;
       if (suga && dano > 1 && e.hp > 0 && e.hp < e.max) { if (a.fx?.antiSuga) this.flutuar(a, '🧄 NÃO SUGA!', '#e8f0c8', true); else { const v = Math.min(e.max - e.hp, Math.round(dano * suga)); e.hp += v; this.flutuar(e, `+${v}`, '#ff6a7a'); } }
@@ -841,7 +852,7 @@ export class CombateRua {
     // Gastou o fôlego no golpe (Tosse Real): fica de guarda aberta na rodada seguinte.
     if (esp?.abreSi && e.hp > 0) { e.status.aberto = Math.max(e.status.aberto || 0, esp.abreSi + 1); this.flutuar(e, '💥 SEM FÔLEGO!', '#ffd84a', true); }
     // Prova do reflexo: a esquiva perfeita devolve o golpe.
-    if (s.regra.contra && resultado === 'perfeito' && e.hp > 0) { const a = alvos.find(x => x.hp > 0), v = a && Math.round(a.st.atk * s.regra.contra); if (v) { e.hp = Math.max(1, e.hp - v); e.apanhouEm = this.hora(); this.flutuar(e, `-${v} DEVOLVEU!`, '#ffe05a', true); if (e.carga) { e.carga.falta -= v; if (e.carga.falta <= 0) this.interromper(e, `${a.nome} cortou no reflexo!`); } } }
+    if (resultado === 'perfeito' && e.hp > 0 && (s.regra.contra || alvos.some(x => x.fx?.contraPerfeito))) { const a = alvos.find(x => x.hp > 0 && x.fx?.contraPerfeito) || alvos.find(x => x.hp > 0), v = a && Math.round(a.st.atk * ((s.regra.contra || 0) + (a.fx?.contraPerfeito || 0))); if (v) { e.hp = Math.max(1, e.hp - v); e.apanhouEm = this.hora(); this.flutuar(e, `-${v} DEVOLVEU!`, '#ffe05a', true); if (e.carga) { e.carga.falta -= v; if (e.carga.falta <= 0) this.interromper(e, `${a.nome} cortou no reflexo!`); } } }
     const caiu = alvos.filter(a => a.hp <= 0 && a.id !== 'rodrigo').map(a => a.nome);
     s.mensagem = {
       perfeito: `Esquiva PERFEITA! ${sortear(['A câmera pegou tudo.', 'Nem despenteou.', 'Parecia até ensaiado.', 'Octaviano quer repetir a cena.'])}`,
@@ -869,7 +880,8 @@ export class CombateRua {
     }
     if (s.regra.chuva) { clima.pulsar(s, 'chuva'); this.jogo.audio?.impacto?.(); }
     if (s.regra.chuva) for (const x of [...this.vivos, ...this.deRe]) { const v = Math.min(x.hp - 1, Math.round(x.max * s.regra.chuva * (x.def?.chefe ? 0.4 : 1))); if (v > 0) { x.hp -= v; if (!x.def) s.danoRecebido += v; this.flutuar(x, `🌧️-${v}`, '#a9d08a'); } }
-    for (const a of this.vivos) if (a.fx?.regen) this.recuperar(a, a.max * a.fx.regen);
+    const juntos = s.aliados.reduce((t, a) => t + (a.hp > 0 ? a.fx?.regenGrupo || 0 : 0), 0);
+    for (const a of this.vivos) if ((a.fx?.regen || juntos) && a.hp < a.max) this.recuperar(a, a.max * ((a.fx?.regen || 0) + juntos));
     for (const a of s.aliados) { a.agiu = a.hp <= 0; a.extra = 0; a.status.guarda = 0; for (const k of ['coragem', 'queimado', 'zonzo', 'chorando', 'erva', 'raiz', 'mofo', 'marcado']) if (a.status[k] > 0) a.status[k]--; for (const k in a.recarga) if (a.recarga[k] > 0) a.recarga[k]--; }
     for (const e of s.inimigos) for (const k of ['aberto', 'confuso', 'cego', 'fraquejo', 'imune']) if (e.status[k] > 0) e.status[k]--;
     for (const e of s.inimigos) if (e.enjoo && --e.enjoo.rodadas <= 0) e.enjoo = null;
@@ -881,8 +893,25 @@ export class CombateRua {
     if (dono && s.rodada >= dono.sai) { this.tirarInvasor(dono); aviso = 'O Dono olha o relógio, suspira e sai pela parede. Ele volta.'; }
     else if (s.cfg.invasor && !s.invadiu && s.rodada >= s.cfg.invasor.rodada) { this.chegarInvasor(); aviso = `O DONO DA TORRE entrou na sala! Ele fica ${s.cfg.invasor.fica} rodadas. Fujam, aguentem ou batam: a vida que ele perder não volta.`; }
     this.planejar();
-    if (aviso) { s.fase = 'resolvendo'; s.mensagem = aviso; this.desenharTela(); this.agendar(() => this.novaVez(), 2400); return; }
-    this.novaVez();
+    if (aviso) { s.fase = 'resolvendo'; s.mensagem = aviso; this.desenharTela(); this.agendar(() => this.abrirRodada(), 2400); return; }
+    this.abrirRodada();
+  }
+  // Começo da rodada: se alguém tem tela no lugar da cabeça, ela liga antes de o grupo agir.
+  abrirRodada() {
+    const s = this.estado, canal = this.sintonizar(); if (!canal) { this.novaVez(); return; }
+    s.fase = 'resolvendo'; s.mensagem = canal; this.desenharTela(); this.agendar(() => this.novaVez(), 1500);
+  }
+
+  // Cabeça de TV (Zelington): a tela liga num canal no começo da rodada. Devolve o recado, se ligou.
+  sintonizar() {
+    const s = this.estado, z = this.vivos.find(a => a.fx?.tela); if (!z) return '';
+    const canal = sortear(CANAIS.filter(c => c !== s.canal)); s.canal = canal; z.canal = canal.icone; this.flutuar(z, `${canal.icone} ${canal.nome}!`, '#8df0ff', true); this.jogo.audio?.ruido?.(0.16, 4200, 0.1);
+    if (canal.id === 'desenho') for (const x of this.vivos) if (x.hp < x.max) this.recuperar(x, x.max * 0.05);
+    if (canal.id === 'futebol') for (const x of this.vivos) x.status.coragem = Math.max(x.status.coragem || 0, 1);
+    if (canal.id === 'chuvisco') for (const e of this.deRe) e.status.cego = Math.max(e.status.cego || 0, 1);
+    if (canal.id === 'novela') { const e = sortear(this.deRe.filter(o => !o.def.parte)); if (e) e.status.confuso = Math.max(e.status.confuso || 0, 1); }
+    if (canal.id === 'filme') s.zoom = Math.min(100, s.zoom + 18);
+    return `📺 ${canal.texto}`;
   }
 
   // ================= fim da luta =================
@@ -1055,6 +1084,7 @@ export class CombateRua {
       if (q.def?.aura && q.hp > 0) { const g = c.createRadialGradient(x, y - tam * 0.35, 2, x, y - tam * 0.35, tam * 0.75); g.addColorStop(0, q.def.aura + '66'); g.addColorStop(1, q.def.aura + '00'); c.globalAlpha *= 0.75 + Math.sin(agora / 350 + q.x * 9) * 0.25; c.fillStyle = g; c.fillRect(x - tam, y - tam * 1.15, tam * 2, tam * 1.4); c.globalAlpha = 1; }
       if (aliado && s.fase === 'escolha' && this.atual === q) { c.strokeStyle = '#ffce66'; c.lineWidth = 3 * u; c.beginPath(); c.ellipse(x, y + 3 * u, tam * 0.42 + Math.sin(agora / 160) * 3 * u, 11 * u, 0, 0, 7); c.stroke(); }
       if (s.ataque && ['aviso', 'finta', 'dodge'].includes(s.fase) && s.ataque.alvos.includes(q)) { c.strokeStyle = s.fase === 'dodge' ? '#6dffa8' : '#ff8a5c'; c.lineWidth = 3 * u; c.beginPath(); c.ellipse(x, y + 3 * u, tam * 0.46, 12 * u, 0, 0, 7); c.stroke(); }
+      if (aliado && q.hp > 0) mov.vapor(c, SKINS[sp.skinDe(q.pessoa)]?.vapor, x, y, tam, agora + (q.semente || 0) * 7);
       mov.boneco(c, sp, q, aliado, x, y + p.dy, tam, p, u, agora, s);
       if (p.caido) { c.font = `${16 * u}px system-ui`; c.textAlign = 'center'; c.fillText('💫', x + Math.sin(agora / 200) * 12 * u, y - 34 * u); }
       else if (aliado && s.animacao?.de !== q) mov.detalhe(c, q, x, y, tam, u, agora);
@@ -1069,7 +1099,7 @@ export class CombateRua {
         if (q.carga) { const k = Math.max(0, q.carga.falta / q.carga.total), pisca = 0.75 + Math.sin(agora / 110) * 0.25; c.fillStyle = '#0b1018d0'; c.fillRect(x - lw / 2 - 2 * u, alto + 8 * u, lw + 4 * u, 8 * u); c.fillStyle = `rgba(178,118,255,${pisca})`; c.fillRect(x - lw / 2, alto + 10 * u, lw * k, 4 * u); }
         if (q.uid === s.alvo && this.deRe.length > 1 && ['escolha', 'comando'].includes(s.fase)) { c.fillStyle = '#ffce66'; const t = alto - 18 * u + Math.sin(agora / 170) * 3 * u; c.beginPath(); c.moveTo(x - 8 * u, t); c.lineTo(x + 8 * u, t); c.lineTo(x, t + 10 * u); c.fill(); }
       }
-      const marcas = [q.status.guarda && '🗿', q.status.escudo && '📒', q.status.coragem > 0 && '🥃', q.status.praga && (q.status.praga.icone || '🦇'), q.def?.loop && !q.riscado && '🔁', q.status.aberto > 0 && '💥', q.status.cego > 0 && '🔦', q.status.confuso > 0 && '❓', q.status.atordoado && '💫', q.status.fraquejo > 0 && '📋', q.burocracia > 0 && `📄${q.burocracia}`, q.enjoo && `🥱${TIPOS[q.enjoo.tipo].icone}`, q.furia && '🔥', q.status.queimado > 0 && '♨️', q.status.zonzo > 0 && '😵', q.status.chorando > 0 && '😭', q.status.preso && '🐻', q.escudo > 0 && '🛡️', q.status.erva > 0 && '🌿', q.status.raiz > 0 && '🌱', q.status.mofo > 0 && '🍄', q.status.marcado > 0 && '🎯', ...(q.def?.mods || []).map(k => MODIFICADORES[k].icone)].filter(Boolean).join('');
+      const marcas = [q.canal, q.embalo > 0 && `🔥${q.embalo}`, q.fx?.provoca && !q.status.guarda && '🛡️', q.status.guarda && '🗿', q.status.escudo && '📒', q.status.coragem > 0 && '🥃', q.status.praga && (q.status.praga.icone || '🦇'), q.def?.loop && !q.riscado && '🔁', q.status.aberto > 0 && '💥', q.status.cego > 0 && '🔦', q.status.confuso > 0 && '❓', q.status.atordoado && '💫', q.status.fraquejo > 0 && '📋', q.burocracia > 0 && `📄${q.burocracia}`, q.enjoo && `🥱${TIPOS[q.enjoo.tipo].icone}`, q.furia && '🔥', q.status.queimado > 0 && '♨️', q.status.zonzo > 0 && '😵', q.status.chorando > 0 && '😭', q.status.preso && '🐻', q.escudo > 0 && '🛡️', q.status.erva > 0 && '🌿', q.status.raiz > 0 && '🌱', q.status.mofo > 0 && '🍄', q.status.marcado > 0 && '🎯', ...(q.def?.mods || []).map(k => MODIFICADORES[k].icone)].filter(Boolean).join('');
       if (marcas && q.hp > 0) { c.font = `bold ${14 * u}px system-ui`; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText(marcas, x, alto - (aliado ? 2 : 6) * u); }
     }
     clima.desenharFrente(c, s, w, h, u, agora); clima.desenharGolpe(c, s, w, h, u, agora); mov.desenharFx(c, s, w, h, u, agora);
