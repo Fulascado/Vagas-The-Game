@@ -53,4 +53,40 @@ def fugitivo(F):
     if F.v!='c':
         x={'f':0,'t':F.g['of']*.7,'l':w*.5}[F.v];P.elipse(x,b,9,8,r='#c98a4a');P.pt(x-2,b,K);[P.pt(x-7+i*5,b-6,K) for i in range(3)]
     F.fx={'poeira':F.tor.px(-30,140),'suor':P.px(w*.8,-10)}
-S={'mestre':mestre,'viking':viking,'fugitivo':fugitivo}
+NO={'l0':(28,152,12),'l1':(28,152,12),'l2':(19,168,6),'l3':(36,140,30),'l4':(80,158,-10),'l5':(104,146,-62),'l6':(58,180,60),'l7':(24,162,20),'a0':(17,164,4),'a1':(18,164,8),'a2':(20,165,0),'a3':(122,165,-4),'a4':(125,165,0),'a5':(47,170,0),'a6':(70,168,-14),'a7':(76,168,-14)}
+def braco(F):
+    """jaqueta de campeão, com a manga vazia amarrada num laço"""
+    J='#1d6f78';O='#f4c33a';V_='#d8323f';n=tam(F);sapato(F,'#d8323f',sola='#f4efe2')
+    F.tecido(F.camisa,J);F.barra(F.camisa,'#f4c33a',larg=7);F.tecido(F.calca,'#39405c',est=lambda u,v:(np.zeros(len(u)),[(np.abs(np.abs(u)-8)<1,'#f4c33a')]));R=F.rp;u=F.uc if F.v!='c' else 0
+    if F.v=='c':
+        # costas de campeão: braço de ouro entre dois ramos, com o nome bordado
+        R.poli([(-60,-44),(60,-44),(60,-37),(-60,-37)],cor=O,borda=False);R.poli([(-60,-34),(60,-34),(60,-31),(-60,-31)],cor='#f4efe2',borda=False)
+        carimbo(R,0,8,['..g..yyyyyyy..g..','.g..yywyyyyoy..g.','.g..y.wyyyo.y..g.','gg..yywyyyoyy..gg','g.....yyyyo.....g','gg.....yyo.....gg','.g......y......g.','.gg.....y.....gg.','..gg..ooooo..gg..','...g..yyyyy..g...'],{'g':'#9fdc7a','y':'#ffd45a','o':'#b8761e','w':'#fff6d8'})
+        costura(R,[(-34,34),(34,34)],'#f4c33a',6);R.poli([(-22,40),(22,40),(22,43),(-22,43)],cor='#f4efe2',borda=False)
+    else:
+        lapela(F,'#f4efe2',camisa='#8f2a48',ate=6,larg=24);R.traco([(u,8),(u,64)],4,cor='#0f3d44',borda=False)
+        # listras do ombro, bolso com zíper, remendos e barra canelada
+        for s in(-1,1):
+            if F.v=='l' and s>0:continue
+            R.traco([(u+s*30*(.6 if F.v=='l' else 1),-52),(u+s*46*(.7 if F.v=='l' else 1),-30)],4,cor=O,borda=False);R.traco([(u+s*37*(.6 if F.v=='l' else 1),-56),(u+s*52*(.7 if F.v=='l' else 1),-34)],4,cor='#f4efe2',borda=False)
+            if F.v!='l':R.traco([(u+s*17,34),(u+s*31,26)],4,cor='#0f3d44',borda=False);costura(R,[(u+s*17,39),(u+s*31,31)],'#7fd0d2',6)
+        for y in range(8,60,8):R.pt(u,y,hexa('#dfe6f0'))
+        for i in range(-10,11):R.pt(i*6,51,hexa('#0f3d44'),1,2)
+        if F.v!='l' and F.k[0]!='r':
+            q=R.em(u+27,2);q.ret(-7,-7,15,14,r='#8f2a48',luz='liso');carimbo(q,0,0,['.y.','yyy','y.y'],{'y':'#ffe27a'})
+        # medalha de campeão de queda de braço
+        q=F.tor.em(u,-20,0);q.traco([(-16,-34),(-2,8)],6,r='#d8323f',luz='liso');q.traco([(16*(.5 if F.v=='l' else 1),-34),(2,8)],6,r='#d8323f',luz='liso');[q.pt(s*(12-i*3.4)*(.5 if F.v=='l' and s>0 else 1),-26+i*8,hexa('#fbf7ec')) for s in(-1,1) for i in range(4)];q.elipse(0,20,16,16,r='#e0a02a',luz='bola');q.elipse(0,20,11,11,r='#ffd45a',luz='bola',bcor=(150,96,20));carimbo(q,0,20,['.o.','oo.','.o.','.o.','ooo'],{'o':'#7a4a10'});q.pt(-9,11,hexa('#fffbe0'),2,1)
+        F.fx={'brilho':[q.px(6,10),F.cab.px(-24,-F.g['topo']+8)]}
+    # manga vazia, dobrada e com nó
+    if F.k in NO:
+        x,y,a=NO[F.k];p=Pincel(F,F.frente,x,y,a)
+        p.poli([(-14,-20),(14,-20),(9,4),(-8,4)],r=J);p.traco([(-12,-9),(12,-9)],4,cor='#f4c33a',borda=False);p.traco([(-11,-3),(11,-3)],4,cor='#f4efe2',borda=False);p.traco([(-4,-19),(-2,-12)],4,cor=rampa(J)[4],borda=False);p.curva([(-4,8),(-13,14),(-17,27),(-9,25),(-5,29),(0,12)],r=J,n=5);p.curva([(3,8),(11,14),(13,28),(6,25),(1,29),(-1,12)],r=J,n=5);p.traco([(-8,14),(-12,24)],4,cor=rampa(J)[1],borda=False);p.traco([(6,15),(9,25)],4,cor=rampa(J)[1],borda=False);p.elipse(0,8,10,8,r='#f4c33a',luz='bola');p.traco([(-3,4),(-3,12)],4,cor='#a8702a',borda=False)
+    P,w,ab,t=F.cab,F.g['hw'],F.g['aba'],F.g['topo'];b=-ab-4
+    # faixa de pano: acompanha a curva da testa, com dobras e barra bordada
+    x0,x1=(-w-1,w+1) if F.v!='l' else (-w-1,w-6);c=-5 if F.v=='c' else 6;arco=lambda f:b+c*(1-(2*f-1)**2)-(3*f if F.v=='l' else 0);N=9
+    fx=P.poli([(x0+(x1-x0)*i/N,arco(i/N)-8) for i in range(N+1)]+[(x0+(x1-x0)*i/N,arco(i/N)+7) for i in range(N,-1,-1)],r=V_,luz='relevo',textura=lambda X,Y:np.where((X*2+Y)%11==0,-1,0)+np.where((X-Y)%13==0,1,0))
+    P.traco([(x0+(x1-x0)*i/N,arco(i/N)-5) for i in range(N+1)],4,cor=O,borda=False,clip=fx);[P.pt(x0+(x1-x0)*i/22,arco(i/22)+3,hexa('#ffb0a8')) for i in range(1,22,2)]
+    for k in(0,1):P.curva([(-w,b),(-w-14,b+4+k*10),(-w-26,b+2+k*18),(-w-22,b+12+k*18),(-w-8,b+12+k*8)],r='#d8323f',n=4);P.traco([(-w-8,b+8+k*8),(-w-21,b+8+k*17)],4,cor='#8a1626',borda=False);P.pt(-w-25,b+6+k*18,hexa(O),1,2)
+    if F.v!='c':x={'f':0,'t':F.g['of']*.8,'l':w*.5}[F.v];P.elipse(x,b+c*.8,13,12,r='#a8702a');estrela(P,x,b+c*.8,11,r='#ffcf3a',bcor=(110,60,16));P.pt(x-3,b+c*.8-5,hexa('#fffbe0'))
+braco.var='-braco';braco.espelha=('r1','r2','r3')
+S={'mestre':mestre,'viking':viking,'fugitivo':fugitivo,'braco':braco}

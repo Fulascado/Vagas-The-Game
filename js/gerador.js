@@ -161,16 +161,21 @@ const BASES_INIMIGO = [
   // Bichos da masmorra: aparecem mais nos andares que têm a cara deles (ver CASA).
   ['livro', 'papelada', 'rapido', ['Livro Mordedor', 'Volume Único', 'Best-Seller Raivoso'], ['Capítulo um: DOR!', 'Virada de página na testa!', 'Me devolve no prazo!'], 2.2], ['tomate', 'planta', 'rapido', ['Tomate Brigão', 'Tomate Peso-Mosca', 'Tomate Orgânico'], ['Direto de direita!', 'Eu não sou LEGUME!', 'Ketchup é a sua mãe!'], 2.2],
   ['cogumelo', 'planta', 'apoio', ['Cogumelo Coach', 'Cogumelo de Palco'], ['Saia da sua zona de esporo!', 'Pensa grande! Pensa fungo!', 'Bora crescer na sombra!'], 2.2], ['espantalho', 'maquina', 'truqueiro', ['Espantalho Fiscal', 'Espantalho Concursado'], ['Cadê o alvará?', 'Prancheta na moleira!', 'O corvo é testemunha!'], 2.2],
-  ['fantasma', 'assombracao', 'truqueiro', ['Fantasma do Síndico', 'Síndico Vitalício'], ['Barulho depois das dez!', 'Isso vai para a ata!', 'Quem deixou o portão aberto?!'], 2.2], ['slime', 'papelada', 'tanque', ['Slime de Chorume', 'Slime da Lixeira Errada'], ['Blub!', 'Recicla ISTO!', '(cheira a segunda-feira)'], 2.2]
+  ['fantasma', 'assombracao', 'truqueiro', ['Fantasma do Síndico', 'Síndico Vitalício'], ['Barulho depois das dez!', 'Isso vai para a ata!', 'Quem deixou o portão aberto?!'], 2.2], ['slime', 'papelada', 'tanque', ['Slime de Chorume', 'Slime da Lixeira Errada'], ['Blub!', 'Recicla ISTO!', '(cheira a segunda-feira)'], 2.2],
+  // Moradores do templo e do cemitério. Fora de casa aparecem pouco.
+  ['anjo', 'maquina', 'tanque', ['Anjo Beto', 'Querubim de Pochete', 'Anjo de Férias'], ['Asada!', '... (mexeu a auréola!)', 'Milagre é no guichê dois!'], 1.1], ['tenor', 'assombracao', 'apoio', ['Tenor Transparente', 'Contralto do Além', 'Fantasma do Coral'], ['LÁÁÁ! (na orelha)', 'Quem desafinou?!', 'Agudo sem aviso!'], 1.1],
+  ['sino', 'maquina', 'tanque', ['Sino Resmungão', 'Sino das Seis', 'Sino Aposentado'], ['BLÉM! E mais respeito!', 'No meu tempo batia-se certo!', 'BLÉM... digo... BLÉM!'], 1.1], ['pregador', 'planta', 'truqueiro', ['Pregador do Boldo', 'Sacerdote da Folha Amarga'], ['Beba o chá e aceite!', 'O amargo purifica!', 'Uma xícara pela sua alma!'], 1.1],
+  ['zumbi', 'assombracao', 'bruto', ['Zumbi de Plantão', 'Zumbi do Turno da Noite', 'Zumbi Batendo Ponto'], ['Só saio às seis...', 'Miolo... com café...', 'Quem vai cobrir minha folga?'], 1.1], ['lapide', 'papelada', 'tanque', ['Lápide Fofoqueira', 'Lápide Bem Informada'], ['Sabe quem está ali embaixo? Você!', 'Eu não falo nada, mas olha...', 'Aqui jaz a sua dignidade!'], 1.1],
+  ['corvo', 'papelada', 'rapido', ['Corvo Contador', 'Corvo do Imposto', 'Corvo de Gravata'], ['CRÁ! Faltou declarar!', 'Malha fina na testa!', 'Bicada dedutível!'], 1.1], ['viuva', 'vampiro', 'truqueiro', ['Viúva Animada', 'Viúva do Quinto Marido'], ['Você lembra o meu terceiro!', 'Chore no meu ombro. É pontudo!', 'Beijinho de pêsames!'], 1.1]
 ];
 // Que bicho gosta de que lugar. No andar dele, a chance triplica.
-const CASA = { biblioteca: ['livro', 'fantasma', 'duende'], horta: ['tomate', 'cogumelo', 'espantalho', 'capivara', 'muda_brava'], ciclofaixa: ['slime', 'orc', 'minotauro', 'esqueleto'], jardim: ['fantasma', 'cogumelo', 'slime', 'elfo', 'mula'], templo: ['fantasma', 'estatua_viva', 'pombo', 'profeta', 'livro'], cemiterio: ['esqueleto', 'fantasma', 'vampiro', 'morcego', 'mula'] };
+const CASA = { biblioteca: ['livro', 'fantasma', 'duende'], horta: ['tomate', 'cogumelo', 'espantalho', 'capivara', 'muda_brava'], ciclofaixa: ['slime', 'orc', 'minotauro', 'esqueleto'], jardim: ['fantasma', 'cogumelo', 'slime', 'elfo', 'mula'], templo: ['anjo', 'tenor', 'sino', 'pregador', 'fantasma', 'pombo', 'livro'], cemiterio: ['zumbi', 'lapide', 'corvo', 'viuva', 'esqueleto', 'fantasma', 'vampiro', 'morcego', 'mula'] };
 // No templo e no cemitério, os bichos da casa têm nome e fala próprios: [nomes, golpes].
 const NA_CASA = {
-  templo: { fantasma: [['Fantasma do Coral', 'Tenor Transparente', 'Contralto do Além'], ['LÁÁÁ! (na orelha)', 'Quem desafinou?!', 'Agudo sem aviso!']], estatua_viva: [['Anjo de Gesso', 'Querubim Aposentado'], ['Asada!', '... (mexeu a auréola!)']], pombo: [['Pombo da Torre do Sino', 'Pombo Sacristão'], ['PRRRU! (em latim)', 'Bicada na hora do silêncio!']], profeta: [['Pregador do Boldo', 'Sacerdote da Folha Amarga'], ['Beba o chá e aceite!', 'O amargo purifica!']], livro: [['Hinário Mordedor', 'Missal de Bolso Raivoso'], ['Página 38! DE NOVO!', 'Todos de pé! Menos você!']] },
+  templo: { fantasma: [['Fantasma do Último Banco', 'Alma do Dízimo Atrasado'], ['Shhh! É hora do silêncio!', 'Isso vai para a ata do templo!']], pombo: [['Pombo da Torre do Sino', 'Pombo Sacristão'], ['PRRRU! (em latim)', 'Bicada na hora do silêncio!']], livro: [['Hinário Mordedor', 'Missal de Bolso Raivoso'], ['Página 38! DE NOVO!', 'Todos de pé! Menos você!']] },
   cemiterio: { esqueleto: [['Esqueleto Veterano', 'Esqueleto do Turno da Noite', 'Finado Aparecido'], ['Descansei demais!', 'Osso duro!', 'Levantei por SUA causa!']], fantasma: [['Fantasma Inquilino', 'Alma Penada de Aluguel'], ['Aqui já tem gente!', 'Buu. E bom dia.', 'Pisou no meu canteiro!']], vampiro: [['Vampiro Coveiro', 'Conde da Quadra Sete'], ['Vai uma vaga aí?', 'Medida do pescoço, por favor!']], morcego: [['Morcego da Cripta', 'Morcego Zelador'], ['IIIIK! (eco)', 'Rasante na flor!']], mula: [['Mula do Cortejo', 'Mula de Luto'], ['Respeita o cortejo!', 'Coice de pêsames!']] }
 };
-const BICHOS = ['orc', 'elfo', 'mula', 'capivara', 'duende', 'minotauro', 'esqueleto', 'dragao', 'livro', 'tomate', 'cogumelo', 'espantalho', 'fantasma', 'slime'];
+const BICHOS = ['orc', 'elfo', 'mula', 'capivara', 'duende', 'minotauro', 'esqueleto', 'dragao', 'livro', 'tomate', 'cogumelo', 'espantalho', 'fantasma', 'slime', 'anjo', 'tenor', 'sino', 'pregador', 'zumbi', 'lapide', 'corvo', 'viuva'];
 const PAPEIS = { // hp e dano multiplicam a referência do andar
   bruto: { hp: 1.1, dano: 1.12, ataques: 1, janela: 540, icone: '💪' }, rapido: { hp: 0.8, dano: 0.62, ataques: 2, janela: 490, icone: '💨' }, truqueiro: { hp: 0.9, dano: 0.95, ataques: 1, janela: 520, finta: 0.5, icone: '🎭' },
   tanque: { hp: 1.45, dano: 0.8, ataques: 1, janela: 570, icone: '🧱' }, apoio: { hp: 0.95, dano: 0.75, ataques: 1, janela: 540, area: 0.35, icone: '📣' }
@@ -196,8 +201,10 @@ export const MODIFICADORES = {
 const LISTA_MOD = Object.keys(MODIFICADORES);
 const ESPECIAIS_POR = { planta: ['t_jardim', 't_raizes', 't_poda'], papelada: ['reuniao', 't_mofo', 'patada'], assombracao: ['visualizou', 'praga_meia_noite', 't_alvo'], vampiro: ['mordidinha', 'grave_alem', 't_poda'], maquina: ['corneta', 'randandan_ensurdecedor', 't_alvo'] };
 
+// Golpe que é só daquele bicho. Quando ele prepara especial, um dos dois é este.
+const ESPECIAL_DO_BICHO = { sino: 't_badalada', tenor: 't_agudo', corvo: 't_malha', lapide: 't_fofoca', pregador: 't_cha', viuva: 't_sombrinha', zumbi: 't_plantao', orc: 't_bicuda', mula: 't_cuspe' };
 export function gerarInimigo(r, andar, { id, parte = 1, mods = null, elite = false, evitar = [], especial = false, sprite: qual = null, noite = false, lugar = null } = {}) {
-  const livres = BASES_INIMIGO.filter(b => qual ? b[0] === qual : !evitar.includes(b[0])), [sprite, familia, papel, nomes, golpes] = r.peso((livres.length ? livres : BASES_INIMIGO).map(b => [b, (b[5] || 1) * (noite && b[5] ? 2 : 1) * (CASA[lugar]?.includes(b[0]) ? 3 : 1)])), P = PAPEIS[papel], casa = NA_CASA[lugar]?.[sprite];
+  const livres = BASES_INIMIGO.filter(b => qual ? b[0] === qual : !evitar.includes(b[0])), [sprite, familia, papel, nomes, golpes] = r.peso((livres.length ? livres : BASES_INIMIGO).map(b => [b, (b[5] || 1) * (noite && b[5] ? 2 : 1) * (CASA[lugar]?.includes(b[0]) ? (b[5] === 1.1 ? 7 : 3) : 1)])), P = PAPEIS[papel], casa = NA_CASA[lugar]?.[sprite];
   const quantos = mods ?? (r.chance(Math.min(0.95, 0.15 + andar * 0.13)) ? 1 : 0) + (r.chance(Math.max(0, (andar - 4) * 0.12)) ? 1 : 0) + (elite ? 1 : 0), sem = r.varios(TIPOS_GOLPE, 4);
   const d = { id, nome: r.um(casa?.[0] || nomes), sprite, familia, papel, hp: FORCA.hp(andar) * P.hp * parte * r.real(0.94, 1.08), dano: FORCA.dano(andar) * P.dano * Math.pow(parte, 0.62), ataques: P.ataques, janela: P.janela, ritmo: r.entre(960, 1120), golpes: [...(casa?.[1] || golpes)],
     finta: P.finta || 0.12, area: P.area || 0, fraco: sem.slice(0, 2), resiste: sem[2], forca: elite ? 3 : andar >= 6 ? 2 : 1, nivel: 18 + andar * 2, tam: elite ? 104 : 90, xp: Math.round((24 + 5 * andar) * parte * (elite ? 1.6 : 1)), contos: 0, folhas: (3 + andar * 0.8) * parte * (elite ? 2.2 : 1), torre: true };
@@ -205,6 +212,7 @@ export function gerarInimigo(r, andar, { id, parte = 1, mods = null, elite = fal
   d.mods = []; for (const k of r.varios(LISTA_MOD.filter(k => k !== 'ouro' || r.chance(0.35)), quantos)) { MODIFICADORES[k].f(d, r); d.mods.push(k); }
   if (d.mods.length) { const m = MODIFICADORES[d.mods[0]]; d.nome += ` ${m.nome}`; d.aura = m.cor; }
   if (elite || especial) d.especiais = { fase1: r.varios(ESPECIAIS_POR[d.familia] || ESPECIAIS_POR.planta, 2) };
+  if (d.especiais && ESPECIAL_DO_BICHO[sprite]) d.especiais.fase1[0] = ESPECIAL_DO_BICHO[sprite];
   if (noite && r.chance(0.6)) { d.skin = 'sombra'; d.nome += ' Noturn' + (/a$/.test(d.nome.split(' ')[0]) ? 'a' : 'o'); d.aura ||= '#8f6cff'; d.dano *= 1.06; }
   d.hp = Math.round(d.hp); d.dano = Math.round(d.dano); d.folhas = Math.max(1, Math.round(d.folhas));
   d.dica = `${FAMILIAS[d.familia][1]} • ${papel}`;
@@ -212,11 +220,16 @@ export function gerarInimigo(r, andar, { id, parte = 1, mods = null, elite = fal
 }
 
 const CHEFES = [['madame_su', 'Dona Trepadeira', 'planta'], ['rei_five', 'Seu Compostagem', 'planta'], ['conde_loop', 'Barão do Mofo', 'vampiro'], ['leao_chacara', 'Mestre dos Vasos', 'maquina'], ['dona_neide', 'Dona Poda', 'papelada'], ['wallacke', 'Capitão Adubo', 'maquina'], ['profeta', 'Oráculo do Musgo', 'assombracao']];
-export function gerarChefe(r, andar, { id } = {}) {
-  const [sprite, nome, familia] = r.um(CHEFES), sem = r.varios(TIPOS_GOLPE, 4), nat = ESPECIAIS_POR[familia], outros = r.varios(Object.values(ESPECIAIS_POR).flat().filter(x => !nat.includes(x)), 2);
-  const d = { id, nome, sprite, familia, papel: 'chefe', hp: FORCA.hp(andar) * 3.7, dano: FORCA.dano(andar) * 0.98, ataques: 2, janela: 520, ritmo: 1000, finta: 0.22, area: 0.2, golpes: ['Aqui quem poda sou eu!', 'Vira adubo!', 'O Filipo mandou lembranças!'], fraco: sem.slice(0, 2), resiste: sem[2], forca: 4, chefe: true,
+// O templo e o cemitério têm dono próprio: [sprite, nome, família, golpes, especiais dele, fúria, aviso].
+const CHEFE_DA_CASA = {
+  templo: ['boldo', 'Grande Boldo', 'planta', ['Respira. Agora sofre.', 'O amargo é o caminho!', 'Namastê na testa!'], ['t_cha', 't_sermao', 't_jardim'], 'ILUMINAÇÃO FORÇADA!', 'O Grande Boldo tira os óculos escuros. Ele estava dormindo o tempo todo, e acordou mal.'],
+  cemiterio: ['finada', 'Dona Finada', 'assombracao', ['Visita sem flor não entra!', 'Olha os modos!', 'Já para a cova, mocinho!'], ['t_sombrinha', 't_visita', 'praga_meia_noite'], 'HORA DE FECHAR O PORTÃO!', 'Dona Finada abre a sombrinha dentro de casa. Dá azar, e ela sabe para quem.']
+};
+export function gerarChefe(r, andar, { id, lugar = null } = {}) {
+  const casa = r.chance(0.8) ? CHEFE_DA_CASA[lugar] : null, [sprite, nome, familia] = casa || r.um(CHEFES), sem = r.varios(TIPOS_GOLPE, 4), nat = casa?.[4] || ESPECIAIS_POR[familia], outros = r.varios(Object.values(ESPECIAIS_POR).flat().filter(x => !nat.includes(x)), 2);
+  const d = { id, nome, sprite, familia, papel: 'chefe', hp: FORCA.hp(andar) * 3.7, dano: FORCA.dano(andar) * 0.98, ataques: 2, janela: 520, ritmo: 1000, finta: 0.22, area: 0.2, golpes: casa ? [...casa[3]] : ['Aqui quem poda sou eu!', 'Vira adubo!', 'O Filipo mandou lembranças!'], fraco: sem.slice(0, 2), resiste: sem[2], forca: 4, chefe: true,
     nivel: 20 + andar * 2, tam: 124, xp: 160 + andar * 16, contos: 0, folhas: 26 + andar * 3, torre: true, mods: [], especiais: { fase1: r.varios(nat, 2), fase2: [r.um(nat), ...outros, 't_muda'] },
-    furia: { limite: 0.5, dano: 1.15, janela: 0.92, area: 0.4, golpe: 'FLORESCER VIOLENTO!', aviso: `${nome} floresce. É bonito e é um problema.` } };
+    furia: { limite: 0.5, dano: 1.15, janela: 0.92, area: 0.4, golpe: casa?.[5] || 'FLORESCER VIOLENTO!', aviso: casa?.[6] || `${nome} floresce. É bonito e é um problema.` } };
   for (const k of r.varios(['capacete', 'cacto', 'daninha', 'raiz', 'mofo', 'mira', 'brasa'], andar > 10 ? 2 : 1)) { MODIFICADORES[k].f(d, r); d.mods.push(k); d.aura = MODIFICADORES[k].cor; }
   d.hp = Math.round(d.hp); d.dano = Math.round(d.dano); d.folhas = Math.round(d.folhas); d.dica = `Guardião do andar ${andar}`; return d;
 }
@@ -300,7 +313,8 @@ export function sortearLivros(r, jaTem = [], q = 3) { return r.varios(Object.key
 // ================= NPCs =================
 const NOMES_M = ['Jurandir', 'Valdomiro', 'Osvaldo', 'Edinilson', 'Gilberto', 'Wanderley', 'Clodoaldo', 'Seu Neném', 'Ademir', 'Rogerinho'], NOMES_F = ['Cleusa', 'Marlene', 'Dona Zica', 'Rosângela', 'Ivonete', 'Tia Neuza', 'Lurdinha', 'Creuza'];
 const APELIDOS = ['das Chaves', 'do Terceiro Andar', 'da Horta', 'do Elevador Quebrado', 'da Goteira', 'do Balde', 'da Senha Errada', 'do Corredor', 'da Planta Baixa', 'do Subsolo'];
-const POVO = [['bebado', 'm'], ['morador_rua', 'm'], ['tio_amendoim', 'm'], ['dona_cida', 'f'], ['seu_nonato', 'm'], ['filosofo_augusta', 'm'], ['peao', 'm'], ['dona_neide', 'f'], ['genival', 'm'], ['dona_rute', 'f'], ['moca_bombom', 'f'], ['marreteiro', 'm'], ['seu_valvula', 'm'], ['shirley', 'f']];
+const POVO = [['bebado', 'm'], ['morador_rua', 'm'], ['tio_amendoim', 'm'], ['dona_cida', 'f'], ['seu_nonato', 'm'], ['filosofo_augusta', 'm'], ['peao', 'm'], ['dona_neide', 'f'], ['genival', 'm'], ['dona_rute', 'f'], ['moca_bombom', 'f'], ['marreteiro', 'm'], ['seu_valvula', 'm'], ['shirley', 'f'],
+  ['orc_croche', 'm', ['Tonhão do Crochê', 'Orc Abelardo', 'Vovô Orc']], ['cogumelinho', 'm', ['Cogumelinho Perdido', 'Chapeuzinho Fungo']], ['robo_marmita', 'm', ['Robô Marmita', 'Marmitex 3000']], ['bruxa', 'f', ['Bruxa do Condomínio', 'Bruxa do 302']], ['camomilo', 'm', ['Irmão Camomilo']], ['perpetua', 'f', ['Dona Perpétua']], ['alho', 'm', ['Alho, Cozinheiro de Folga']]];
 const JEITOS = {
   apressado: ['Rápido, rápido, que o andar muda às oito!', 'Já foi? Já foi. Tchau.'], sincero: ['Eu vou ser honesto: eu moro aqui e não recomendo.', 'Boa sorte. Eu não apostaria em vocês, mas boa sorte.'], perdido: ['Oi! Vocês sabem onde é a saída? Eu entrei para usar o banheiro.', 'Se acharem um banheiro, me avisem.'],
   mistico: ['Eu sonhei com vocês. Vocês estavam mais magros.', 'O sonho acaba aqui. Literalmente, eu acordei nessa parte.'], fofoqueiro: ['Vocês viram o Filipo? Dizem que a coroa dele é de EVA.', 'Não fui eu que contei, hein!'], cansado: ['(suspira) Mais gente subindo. Todo dia mais gente subindo.', 'Se virem uma cadeira aí em cima, tragam.']
@@ -311,8 +325,8 @@ const OFERTAS = {
   curandeira: 'Senta aí que eu faço um chá. É de graça para um de vocês. Para todos, tem um precinho.', vendedor: 'Tenho uma peça só. Uma. Olha que beleza.', pacto: 'Eu te dou uma coisa muito boa. Só quero um pouquinho da sua paciência em troca.'
 };
 export function gerarNpc(r, andar) {
-  const [sprite, g] = r.um(POVO), jeito = r.um(Object.keys(JEITOS)), oferta = r.um(Object.keys(OFERTAS)), suspeito = r.chance(0.16);
-  return { nome: `${r.um(g === 'f' ? NOMES_F : NOMES_M)} ${r.um(APELIDOS)}`, sprite, jeito, oferta, suspeito, abre: JEITOS[jeito][0] + (suspeito ? ' (tem uma folhinha verde no dente)' : ''), fala: OFERTAS[oferta], fecha: JEITOS[jeito][1] };
+  const [sprite, g, proprios] = r.peso(POVO.map(p => [p, p[2] ? 2.2 : 1])), jeito = r.um(Object.keys(JEITOS)), oferta = r.um(Object.keys(OFERTAS)), suspeito = r.chance(0.16);
+  return { nome: proprios ? r.um(proprios) : `${r.um(g === 'f' ? NOMES_F : NOMES_M)} ${r.um(APELIDOS)}`, sprite, jeito, oferta, suspeito, abre: JEITOS[jeito][0] + (suspeito ? ' (tem uma folhinha verde no dente)' : ''), fala: OFERTAS[oferta], fecha: JEITOS[jeito][1] };
 }
 
 // ================= andar inteiro =================
@@ -340,8 +354,8 @@ export function gerarAndar(semente, andar, noite = false) {
 // `andar` é o que está escrito na porta; `nv`, a força dele (de noite, NOITE a mais).
 export function gerarGrupo(porta, andar, regra = 'jardim', noite = false, lugar = null) {
   const piso = andar; if (noite) andar += NOITE; const r = sorteador(porta.semente), id = i => `t_${porta.semente.toString(36)}_${i}`, especial = !!REGRAS_ANDAR[regra]?.especial;
-  if (porta.tipo === 'chefe' && piso % 10 && r.chance(piso === 5 ? 0.75 : 0.5)) return gerarColosso(r, andar, id);
-  if (porta.tipo === 'chefe') return [piso % 10 === 0 ? (noite ? gerarFilipoNoturno : gerarFilipo)(r, andar, { id: id(0) }) : { ...gerarChefe(r, andar, { id: id(0) }), ...(noite ? { skin: 'sombra', aura: '#8f6cff' } : {}) }];
+  if (porta.tipo === 'chefe' && piso % 10 && r.chance(CHEFE_DA_CASA[lugar] ? 0.3 : piso === 5 ? 0.75 : 0.5)) return gerarColosso(r, andar, id);
+  if (porta.tipo === 'chefe') return [piso % 10 === 0 ? (noite ? gerarFilipoNoturno : gerarFilipo)(r, andar, { id: id(0) }) : { ...gerarChefe(r, andar, { id: id(0), lugar }), ...(noite ? { skin: 'sombra', aura: '#8f6cff' } : {}) }];
   if (porta.tipo === 'guardiao' || porta.tipo === 'forte') { const g = gerarInimigo(r, andar, { id: id(0), elite: true, noite, lugar, parte: porta.tipo === 'guardiao' ? 1.15 : 1 }), ajuda = r.chance(noite ? 0.75 : 0.5) ? [gerarInimigo(r, andar, { id: id(1), parte: noite ? 0.5 : 0.42, mods: 0, noite, lugar, evitar: [g.sprite] })] : []; if (ajuda.length) g.hp = Math.round(g.hp * 0.86); return [g, ...ajuda]; }
   const q = r.peso([[1, 2], [2, 4], [3, 3]]), parte = { 1: 1.45, 2: 0.86, 3: 0.64 }[q], grupo = [];
   for (let i = 0; i < q; i++) grupo.push(gerarInimigo(r, andar, { id: id(i), parte, noite, lugar, evitar: grupo.map(g => g.sprite), especial: especial && i === 0 }));

@@ -1,6 +1,6 @@
 // Desenho dos ingredientes da cozinha: inteiros (alimento) e já preparados (pedaco). Tudo é pintado por código, grande e com volume,
 // e guardado em folhas prontas no tamanho pedido, para o pixel ficar fino em qualquer escala.
-import { TAU, K, oval, caixa, forma } from './comida_arte.js?v=51';
+import { TAU, K, oval, caixa, forma } from './comida_arte.js?v=54';
 
 const P = d => new Path2D(d);
 const acaso = s => { let v = s * 7919 + 13; return () => (v = (v * 16807) % 2147483647) / 2147483647; };

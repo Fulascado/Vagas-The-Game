@@ -1,7 +1,9 @@
 // Poses de luta da turma: assets/luta/<id>.webp, uma tira com oito quadros, todos olhando para a DIREITA.
 // 0 parado • 1 respirando • 2 e 3 manias • 4 preparando • 5 golpe • 6 apanhou • 7 vitória
 // Cada quadro: [x, largura, altura, pé na horizontal, chão, onde fica a cabeça (só quando tem algo mais alto que ela)].
-import { VERSAO } from './imagens.js?v=51';
+// Os bichos da torre têm tira própria (torre_arte.js), com quatro quadros e olhando para a ESQUERDA. O Filipo tem oito.
+import { VERSAO, LEVE } from './imagens.js?v=54';
+import { BICHOS } from './torre_arte.js?v=54';
 const TIRAS = {
   rodrigo: { altura: 318, q: [[0,212,318,88.3,317.5],[214,199,308,83.3,307.5],[415,199,318,86.8,318.0],[616,192,318,97.0,317.5],[810,262,320,164.5,320.5,[0.5,0.9]],[1074,303,293,132.4,293.0],[1379,248,310,124.0,310.5],[1629,310,321,157.2,321.0]] },
   octaviano: { altura: 298, q: [[0,150,298,65.6,298.5],[152,150,298,65.4,298.0],[304,142,296,49.9,296.5],[448,154,294,57.0,294.5],[604,202,292,79.9,292.5],[808,252,288,109.0,288.5],[1062,158,276,79.0,276.5],[1222,140,301,54.1,301.0]] },
@@ -12,14 +14,19 @@ const TIRAS = {
   zelington: { altura: 320, q: [[0,163,320,89.7,319.5],[165,185,307,89.8,307.0],[352,255,316,138.2,315.5],[609,176,319,93.2,319.0],[787,240,306,90.4,306.5],[1029,306,305,88.8,305.0],[1337,245,306,122.5,305.5,[0.4,1]],[1584,201,318,94.1,318.0,[0,0.68]]] },
   gato: { altura: 246, q: [[0,198,246,78.4,245.5],[200,225,240,113.0,240.5],[427,220,214,71.3,214.0,[0.5,1]],[649,251,130,110.3,130.0,[0.55,0.95]],[902,294,156,185.7,156.5,[0.62,1]],[1198,320,198,70.2,198.5,[0.62,1]],[1520,272,246,136.0,245.5,[0.5,1]],[1794,183,246,78.2,245.5]] },
 };
-const abertas = {};
-export const temPoses = id => !!TIRAS[id];
+const abertas = {}, uso = {}; let vez = 0;
+export const temPoses = id => !!TIRAS[id] || !!BICHOS[id];
+export const rostoDe = id => BICHOS[id]?.r;
+// Já vai baixando a tira de quem vai aparecer, para a luta começar com as poses prontas.
+export const pedirPoses = ids => { for (const id of new Set(ids)) if (BICHOS[id]) posesDe(id); };
+// Tira de bicho que faz tempo que não aparece sai da memória. A turma fica.
+function guardarSoAsUltimas() { const l = Object.keys(uso).filter(id => abertas[id]); const cabem = LEVE ? 12 : 36; if (l.length <= cabem) return; l.sort((a, b) => uso[a] - uso[b]); for (const id of l.slice(0, l.length - cabem)) { delete abertas[id]; delete uso[id]; } }
 // Devolve os oito quadros, ou null enquanto a imagem não chega (aí a luta usa o boneco de andar).
 export function posesDe(id) {
-  if (!TIRAS[id]) return null;
+  const T = TIRAS[id] || BICHOS[id]; if (!T) return null; if (BICHOS[id]) uso[id] = ++vez;
   if (!(id in abertas)) {
     abertas[id] = null; const i = new Image(); i.onerror = () => { setTimeout(() => delete abertas[id], 4000); };
-    i.onload = () => { const T = TIRAS[id]; abertas[id] = T.q.map(([x, w, h, ax, chao, cabeca]) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, x, 0, w, h, 0, 0, w, h); return { canvas: c, largura: w, altura: h, alturaRef: T.altura, ancoraX: ax, sobra: h - chao, cabeca }; }); };
+    i.onload = () => { abertas[id] = T.q.map(([x, w, h, ax, chao, cabeca]) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, x, 0, w, h, 0, 0, w, h); return { canvas: c, largura: w, altura: h, alturaRef: T.altura, ancoraX: ax, sobra: h - chao, cabeca, olha: T.olha }; }); guardarSoAsUltimas(); };
     i.src = `./assets/luta/${id}.webp?v=${VERSAO}`;
   }
   return abertas[id];
@@ -46,4 +53,15 @@ export function quadroDe(s, q, p, agora) {
   const v = agora + (q.semente || 0) * 3, volta = 8200 + (q.semente || 0) % 2600, k = v % volta;
   if (k < 1500 && !(s.fase === 'escolha' && s.aliados[s.vez] === q)) return MANIA[q.id][Math.floor(v / volta) % 2];
   return Math.floor(v / 720) % 2;
+}
+
+// Os bichos: 0 parado, 1 preparando, 2 golpe, 3 apanhou. Filipo: 0 e 1 parado, 2 preparando, 3 golpe, 4 preparando especial, 5 especial, 6 apanhou, 7 no chão, pensando na vida.
+export function quadroInimigo(s, q, p, agora, id) {
+  const F = BICHOS[id].q.length > 4, [arma, bate, doi, cai] = F ? [2, 3, 6, 7] : [1, 2, 3, 3], a = s.animacao, t = a?.de === q ? agora - a.inicio : -1e9;
+  if (q.hp <= 0) return cai;
+  if (a?.de === q && t < a.dura) { const m = a.estilo.modo, forte = F && s.ataque?.e === q && s.ataque.especial ? 2 : 0; if (m === 'apoio') return arma + forte; return t < a.contato * (m === 'corpo' ? 0.62 : 0.55) ? arma + forte : t < a.contato + 260 ? bate + forte : 0; }
+  if (q.apanhouEm && agora >= q.apanhouEm && agora - q.apanhouEm < 420) return doi;
+  const at = s.ataque; if (at?.e === q && ['aviso', 'finta', 'dodge'].includes(s.fase)) { const forte = F && at.especial ? 2 : 0; return (s.fase === 'dodge' ? bate : arma) + forte; }
+  if (q.carga) return F ? 4 : arma;
+  return F ? Math.floor((agora + (q.semente || 0) * 3) / 820) % 2 : 0;
 }

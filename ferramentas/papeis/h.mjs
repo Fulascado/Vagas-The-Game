@@ -9,7 +9,7 @@ export async function abrir({ w=960,h=540,cap=4,cena='avenida_arena',entrada=nul
   const c=await b.newContext({viewport:{width:w,height:h},hasTouch:toque,isMobile:toque,userAgent:toque?'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148':undefined}), p=await c.newPage(), erros=[];
   p.on('pageerror',e=>erros.push('ERRO '+e.message)); p.on('console',m=>{if(m.type()==='error')erros.push('CONSOLE '+m.text())}); p.on('response',r=>{if(r.status()>=400)erros.push(r.status()+' '+r.url())});
   await c.route(u=>!u.href.startsWith(url)&&!u.href.startsWith('blob')&&!u.href.startsWith('data'),r=>r.abort()); await p.goto(url+'/?direto=1',{waitUntil:'domcontentloaded'}); await p.waitForFunction(()=>window.__cap,null,{timeout:12000}).catch(e=>{console.log(erros);throw e});
-  if(iniciar){ await p.evaluate(async a=>{const {rpgInicial}=await import('./js/rpg.js?v=51').catch(()=>import('./js/rpg.js'));const s=window.__save,r=rpgInicial();r.equipe=a.equipe;r.ativos=a.ativos;r.nivel=12;r.contos=300;
+  if(iniciar){ await p.evaluate(async a=>{const {rpgInicial}=await import('./js/rpg.js?v=54').catch(()=>import('./js/rpg.js'));const s=window.__save,r=rpgInicial();r.equipe=a.equipe;r.ativos=a.ativos;r.nivel=12;r.contos=300;
     for(let i=1;i<a.cap;i++)s.capitulosConcluidos.push(i); s.caps[a.cap]={flags:{rotaDefinida:true,guiaVisto:true,['abertura_'+a.cap]:true,...a.flags},conversas:{},cena:a.cena,entrada:a.entrada,rpg:r,versao:2,...a.extra}; Object.assign(s.opcoes,a.opcoes); window.__cap(a.cap)},{cap,cena,entrada,flags,opcoes,equipe,ativos,extra});
     await p.waitForFunction(()=>window.__g()?.mapa,null,{timeout:60000}); await p.waitForTimeout(700);}
   const x={p,b,srv,erros,url,

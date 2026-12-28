@@ -2168,6 +2168,63 @@
         "tela": "balcao"
        }
       ]
+     },
+     {
+      "id": "traca",
+      "x": 0.262,
+      "y": 0.425,
+      "interactable": true,
+      "label": "Falar com a Traça",
+      "alcance": 66,
+      "acaoCutscene": [
+       {
+        "acao": "torre",
+        "tela": "prosa:traca"
+       }
+      ]
+     },
+     {
+      "id": "cochilo",
+      "x": 0.375,
+      "y": 0.8,
+      "interactable": true,
+      "label": "Acordar o Seu Cochilo",
+      "alcance": 66,
+      "acaoCutscene": [
+       {
+        "acao": "torre",
+        "tela": "prosa:cochilo"
+       }
+      ]
+     },
+     {
+      "id": "lanca",
+      "x": 0.745,
+      "y": 0.72,
+      "interactable": true,
+      "label": "Falar com a Dona Lança",
+      "alcance": 66,
+      "acaoCutscene": [
+       {
+        "acao": "torre",
+        "tela": "prosa:lanca"
+       }
+      ]
+     },
+     {
+      "id": "ze_elevador",
+      "x": 0.738,
+      "y": 0.425,
+      "prioridade": 2,
+      "interactable": true,
+      "label": "Falar com o Zé do Elevador",
+      "alcance": 66,
+      "acaoCutscene": [
+       {
+        "acao": "torre",
+        "tela": "prosa:ze_elevador"
+       }
+      ]
      }
     ],
     "props": [

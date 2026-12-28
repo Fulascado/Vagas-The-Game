@@ -1,18 +1,18 @@
 // Telas do RPG: batalha, menu do grupo, loja, casa (hub), resultado de luta e escolhas.
-import { vitrine } from './papeis_roupas.js?v=51';
-import { etiquetas } from './clima.js?v=51';
-import { HABILIDADES, RAMOS, PARA_PAPEL } from './habilidades.js?v=51';
-import { CAMINHOS } from './builds.js?v=51';
-import { PAGINAS } from './papeis.js?v=51';
-import { MEMBROS, GOLPES, ITENS, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS, DIFICULDADE, ESTADOS } from './dados.js?v=51';
-import { SKINS } from './skins.js?v=51';
-import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=51';
-import { FREQUENCIAS } from './eventos.js?v=51';
-import { FAMILIAS, RARIDADES, LACRES } from './gerador.js?v=51';
-import { desenharFaca, desenharMarreta } from './golpes_tela.js?v=51';
-import { JOGOS, desenharJogo, desenharCadarco } from './jogos.js?v=51';
-import { contada } from './mentira.js?v=51';
-import { iconeTorre } from './itens_torre.js?v=51';
+import { vitrine } from './papeis_roupas.js?v=54';
+import { etiquetas } from './clima.js?v=54';
+import { HABILIDADES, RAMOS, PARA_PAPEL } from './habilidades.js?v=54';
+import { CAMINHOS } from './builds.js?v=54';
+import { PAGINAS } from './papeis.js?v=54';
+import { MEMBROS, GOLPES, ITENS, ESPACOS, MISSOES, TIPOS, LOJAS, INIMIGOS, MAX_GRUPO, ARTES_OPCIONAIS, FORCAS, DIFICULDADE, ESTADOS } from './dados.js?v=54';
+import { SKINS } from './skins.js?v=54';
+import { GUIA, NA_LUTA, avisoForca } from './guia.js?v=54';
+import { FREQUENCIAS } from './eventos.js?v=54';
+import { FAMILIAS, RARIDADES, LACRES } from './gerador.js?v=54';
+import { desenharFaca, desenharMarreta } from './golpes_tela.js?v=54';
+import { JOGOS, desenharJogo, desenharCadarco } from './jogos.js?v=54';
+import { contada } from './mentira.js?v=54';
+import { iconeTorre } from './itens_torre.js?v=54';
 
 export const ehToque = () => matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && innerWidth < 1100);
 export function esc(t) { return String(t).replace(/[&<>"']/g, l => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[l])); }
@@ -39,7 +39,7 @@ export class TelaBatalha {
   constructor(root, s, controles, jogo) {
     this.root = root; this.c = controles; this.jogo = jogo; this.modo = 'golpes'; this.chave = '';
     root.innerHTML = `<section class="luta ${s.boss ? 'luta-boss' : ''}">
-      <div class="luta-palco"><canvas data-palco></canvas><div class="luta-topo"><b>${esc(s.titulo)}</b><span data-rodada></span>${s.cfg.treino ? '' : avisoForca([...s.inimigos].map(e => e.def).sort((a, b) => (b.forca || 1) - (a.forca || 1) || (a.ajudante ? 1 : 0) - (b.ajudante ? 1 : 0))[0], jogo)}${s.cfg.eventos ? etiquetas(s.cfg.eventos.filter(e => e !== 'jardim')) : ''}</div><div class="luta-rec">REC ●</div><div class="luta-ordem" data-ordem aria-label="Ordem da rodada"></div></div>
+      <div class="luta-palco"><canvas data-palco></canvas><div class="luta-topo"><b>${esc(s.titulo)}</b><span data-rodada></span>${s.cfg.treino ? '' : avisoForca([...s.inimigos].map(e => e.def).sort((a, b) => (b.forca || 1) - (a.forca || 1) || (a.ajudante ? 1 : 0) - (b.ajudante ? 1 : 0))[0], jogo)}${s.cfg.eventos ? etiquetas(s.cfg.eventos.filter(e => e !== 'jardim')) : ''}${s.cfg.mesa || ''}</div><div class="luta-rec">REC ●</div><div class="luta-ordem" data-ordem aria-label="Ordem da rodada"></div></div>
       <div class="luta-lado">
         <div class="luta-zoom"><b>🎬 ZOOM</b><i><em data-zoom></em></i><small data-zoomtxt></small>${s.aliados.some(a => a.apoio) ? '<button type="button" class="luta-cam" data-cam><canvas width="64" height="64"></canvas><span></span></button>' : ''}</div>
         <div class="luta-grupo">${s.aliados.filter(a => !a.apoio).map((a, i) => `<button type="button" class="luta-card" data-vez="${i}"><canvas width="96" height="96"></canvas><span><b>${esc(a.nome)}</b><i><em></em></i><small></small></span></button>`).join('')}</div>
@@ -80,7 +80,7 @@ export class TelaBatalha {
       if (n) card.dataset.mira = n > 1 ? `👊${n}` : '👊'; else delete card.dataset.mira; card.classList.toggle('extra', a.hp > 0 && a.extra > 0);
     });
     const ordem = s.fase === 'fim' ? [] : motor.ordem(), chaveO = ordem.map(o => o.id).join();
-    if (chaveO !== this.chaveO) { this.chaveO = chaveO; const el = this.root.querySelector('[data-ordem]'); el.replaceChildren(...ordem.slice(0, 9).map((o, i) => { const c = document.createElement('canvas'); c.width = c.height = 48; c.className = (o.inimigo ? 'deles' : '') + (i ? '' : ' agora'); const r = motor.rosto(o.id, o.pessoa); c.getContext('2d').drawImage(r, 0, 0, 48, 48); return c; })); }
+    if (chaveO !== this.chaveO) { this.chaveO = chaveO; const el = this.root.querySelector('[data-ordem]'); el.replaceChildren(...ordem.slice(0, 9).map((o, i) => { const c = document.createElement('canvas'); c.width = c.height = 48; c.className = (o.inimigo ? 'deles' : '') + (i ? '' : ' agora'); const r = motor.rosto(o.id, o.pessoa); if (!Object.values(motor.rostos).includes(r)) this.chaveO = null; c.getContext('2d').drawImage(r, 0, 0, 48, 48); return c; })); }
     this.log.textContent = s.mensagem;
     if (s.fase !== 'escolha') this.modo = 'golpes';
     this.desenharAcoes();
@@ -347,7 +347,7 @@ export class MenuGrupo {
 }
 // Com ARTES_OPCIONAIS.itens preenchido (grade 6x6, na ordem de ITENS), a folha substitui os emojis.
 let folhaItens = null;
-if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=51').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
+if (ARTES_OPCIONAIS.itens && typeof Image !== 'undefined') import('./imagens.js?v=54').then(m => m.carregarArte(ARTES_OPCIONAIS.itens)).then(img => { folhaItens = img.src; }).catch(() => {});
 export function iconeItem(id) {
   if (!ITENS[id]) return '❔'; if (ITENS[id].torre) return iconeTorre(ITENS[id]);
   const i = Object.keys(ITENS).indexOf(id); if (!folhaItens || i > 32) return ITENS[id].icone; // a folha tem 33 desenhos; os itens novos usam emoji

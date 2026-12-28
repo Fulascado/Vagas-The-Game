@@ -1,9 +1,9 @@
 // Minigame da fechadura. Um grampo procura o ponto certo e o canivete gira o tambor.
 // Quanto mais perto do ponto, mais o tambor gira. Forçar no lugar errado gasta o grampo até ele quebrar.
 // O quadro acompanha a tela: as contas usam 480 x 500 no centro, e o cenário enche o que sobra dos lados (mx) e em cima (my).
-import { Base, CONFIRMA, limita, arred } from './minigames.js?v=51';
-import { ehToque } from './telas.js?v=51';
-import { TAU, K, baixa, fixo, oval, forma, caixa, traco, em } from './comida_arte.js?v=51';
+import { Base, CONFIRMA, limita, arred } from './minigames.js?v=54';
+import { ehToque } from './telas.js?v=54';
+import { TAU, K, baixa, fixo, oval, forma, caixa, traco, em } from './comida_arte.js?v=54';
 
 // `certo` é a meia largura do ponto que abre e `perto` a distância em que o tambor ainda mexe, em radianos. `dura` é quantos segundos o grampo aguenta torto.
 export const FECHADURAS = {

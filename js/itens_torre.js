@@ -1,6 +1,6 @@
 // Desenho animado dos itens da torre. A folha assets/itens_torre.webp tem uma linha por item e 8 quadros por linha (ferramentas/arte/itens.js).
 // A chave é o emoji que já vai no item: os itens guardados em saves antigos ganham o desenho sem mudar nada.
-import { VERSAO } from './imagens.js?v=51';
+import { VERSAO } from './imagens.js?v=54';
 
 export const ITENS_TORRE = ['🍳', '☂️', '🍢', '🔨', '🔧', '🧹', '🏸', '🎸', '🪏', '🔌', '🎬', '🥼', '🧥', '🦺', '🧣', '👘', '👕', '🛡️', '🧻', '🥋', '🦓', '🗝️', '🧿', '🧢', '📿', '🪙', '🕶️', '🪴', '🔔', '🧦', '🪪', '🍱', '⏱️', '📜', '📦', '🎁', '🧳'];
 let pediu = false;

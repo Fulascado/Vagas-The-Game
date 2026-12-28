@@ -3,7 +3,7 @@
 // Cada pessoa tem três ramos (o Gordão, quatro). Cada ramo tem três habilidades, em ordem, que custam 1, 2 e 3 pontos.
 // Dá para misturar os ramos à vontade. Os papéis da torre (builds.js) usam as mesmas chaves dos ramos: quem aprende duas do mesmo ramo pode ir atrás do papel dele.
 // Efeitos: hp/atk/cura/moedas em fração; def, crit, janela somam; `libera` = golpe novo. O resto usa os mesmos nomes dos equipamentos.
-import { GOLPES } from './dados.js?v=51';
+import { GOLPES } from './dados.js?v=54';
 
 export const CUSTO = [1, 2, 3];
 export const CUSTO_REFAZER = 15; // contos por ponto devolvido
@@ -27,7 +27,11 @@ export const RAMOS = {
     gala: { nome: 'Estrela', icone: '⭐', lista: [
       h('🕶️', 'Lado Bom do Rosto', '+8% de crítico. Os dois lados são o lado bom.', { crit: 0.08 }),
       h('🫃', 'Barrigada Diplomática', 'Golpe novo: dano e boa chance de atordoar.', { libera: 'barrigada' }),
-      h('🎖️', 'Protagonismo', 'Uma vez por luta, aguenta o golpe final com 1 de paciência.', { teimoso: true })] }
+      h('🎖️', 'Protagonismo', 'Uma vez por luta, aguenta o golpe final com 1 de paciência.', { teimoso: true })] },
+    bochecha: { nome: 'Birra', icone: '🧢', lista: [
+      h('🍭', 'Mamãe Mandou Comer', '+20% de paciência máxima.', { hp: 0.2 }),
+      h('😤', 'Bochecha de Balão', 'Golpe novo: enche, segura e estoura no ouvido de todos.', { libera: 'bochechada' }),
+      h('🧱', 'Não Me Misturo', '+8% de defesa, e bate 25% mais forte com menos de 35% da paciência.', { def: 0.08, raiva: 0.25 })] }
   },
   cinegrafista: {
     diretor: { nome: 'Direção', icone: '🎬', lista: [
@@ -55,7 +59,11 @@ export const RAMOS = {
     ator: { nome: 'Teatro', icone: '🎭', lista: [
       h('💬', 'Decoreba', 'As setas ficam 60% mais tempo na tela, e +10% de chance de desviar das abordagens na rua.', { desvio: 0.1, facil: 0.6 }),
       h('😭', 'Choro Falso', 'Golpe novo: em todos. Eles ficam com pena e batem mais fraco.', { libera: 'choro' }),
-      h('🎪', 'Improviso', '12% de chance de desviar sozinho, e +6% de crítico.', { sorte: 0.12, crit: 0.06 })] }
+      h('🎪', 'Improviso', '12% de chance de desviar sozinho, e +6% de crítico.', { sorte: 0.12, crit: 0.06 })] },
+    peruano: { nome: 'Altitude', icone: '🦙', lista: [
+      h('⛰️', 'Fôlego de Altitude', '+20% de paciência máxima. Ele nasceu em Osasco.', { hp: 0.2 }),
+      h('🦙', 'Lhama de Estimação', 'Golpe novo: ela cospe. Dano, e cega por 2 rodadas.', { libera: 'lhama' }),
+      h('🧣', 'Poncho de Família', '+8% de defesa, e o grupo recupera 1,5% por rodada.', { def: 0.08, regenGrupo: 0.015 })] }
   },
   danilo: {
     mestre: { nome: 'Torneira', icone: '🍺', lista: [
@@ -69,7 +77,11 @@ export const RAMOS = {
     fugitivo: { nome: 'Correria', icone: '🐕', lista: [
       h('👟', 'Fuga de Cachorro', '+18% de tempo para ele desviar, e os alvos dos minijogos dele ficam 35% maiores.', { janela: 0.18, facil: 0.35 }),
       h('👉', 'Olha o Cachorro!', 'Golpe novo: não tem cachorro. Confunde e abre a guarda.', { libera: 'olha_cachorro' }),
-      h('🦵', 'Perna de Corredor', '15% de chance de desviar sozinho.', { sorte: 0.15 })] }
+      h('🦵', 'Perna de Corredor', '15% de chance de desviar sozinho.', { sorte: 0.15 })] },
+    braco: { nome: 'Braço Forte', icone: '💪', lista: [
+      h('✊', 'Punho de Campeão', '+15% de ataque.', { atk: 0.15 }),
+      h('🍽️', 'Bandeja numa Mão Só', 'Golpe novo: serve o grupo todo sem derramar.', { libera: 'bandeja' }),
+      h('🏅', 'Mão Boa', '+10% de crítico, e os alvos dos minijogos dele ficam 30% maiores.', { crit: 0.1, facil: 0.3 })] }
   },
   lusga: {
     sofrencia: { nome: 'Sofrência', icone: '💔', lista: [
@@ -83,7 +95,11 @@ export const RAMOS = {
     artista: { nome: 'Calçada', icone: '🎩', lista: [
       h('🎩', 'Couvert Artístico', '+20% de contos nas vitórias.', { moedas: 0.2 }),
       h('🗯️', 'Repente', 'Golpe novo: rima na cara. Enfraquece e abre a guarda.', { libera: 'repente' }),
-      h('🏷️', 'Cliente Antigo', '15% de desconto nas lojas, e 8% de chance de desviar sozinho.', { desconto: 0.15, sorte: 0.08 })] }
+      h('🏷️', 'Cliente Antigo', '15% de desconto nas lojas, e 8% de chance de desviar sozinho.', { desconto: 0.15, sorte: 0.08 })] },
+    palhaco: { nome: 'Picadeiro', icone: '🤡', lista: [
+      h('🎈', 'Rir para Não Chorar', '+15% de paciência máxima, e +5% de crítico.', { hp: 0.15, crit: 0.05 }),
+      h('🍮', 'Piada do Pavê', 'Golpe novo: todos já conhecem, e mesmo assim dói. Confunde.', { libera: 'piada' }),
+      h('👞', 'Sapato 58', '12% de chance de desviar sozinho, tropeçando.', { sorte: 0.12 })] }
   },
   muriludo: {
     competidor: { nome: 'Fome', icone: '🏆', lista: [
@@ -97,7 +113,11 @@ export const RAMOS = {
     churrasco: { nome: 'Brasa', icone: '🔥', lista: [
       h('🕳️', 'Estômago sem Fundo', '+20% de paciência máxima.', { hp: 0.2 }),
       h('🌶️', 'Molho de Pimenta', 'Golpe novo: dano, e quase sempre queima.', { libera: 'pimenta' }),
-      h('♨️', 'Mão de Carvão', 'Todo golpe dele tem 18% de chance de queimar.', { queima: 0.18 })] }
+      h('♨️', 'Mão de Carvão', 'Todo golpe dele tem 18% de chance de queimar.', { queima: 0.18 })] },
+    pirata: { nome: 'Pirataria', icone: '🏴‍☠️', lista: [
+      h('🗺️', 'Mapa do Rodízio', '+20% de contos nas vitórias.', { moedas: 0.2 }),
+      h('🦜', 'Papagaio Fofoqueiro', 'Golpe novo: conta o segredo do adversário. Abre a guarda e enfraquece.', { libera: 'papagaio' }),
+      h('⚓', 'Pé no Convés', '+12% de ataque, e recupera 6% do dano que causa.', { atk: 0.12, roubaVida: 0.06 })] }
   },
   pradola: {
     gala: { nome: 'Charme', icone: '😘', lista: [
@@ -111,7 +131,11 @@ export const RAMOS = {
     terapeuta: { nome: 'Juízo', icone: '🧘', lista: [
       h('🧘', 'Cabeça no Lugar', '+20% de paciência máxima. Ele é o mais ajuizado. Ninguém entende.', { hp: 0.2 }),
       h('🤗', 'Abraço de Urso', 'Golpe novo: cura o grupo todo e segura metade do próximo golpe.', { libera: 'abraco' }),
-      h('🫂', 'Ombro Amigo', 'As curas dele rendem 35% a mais.', { cura: 0.35 })] }
+      h('🫂', 'Ombro Amigo', 'As curas dele rendem 35% a mais.', { cura: 0.35 })] },
+    grego: { nome: 'Olimpo', icone: '🏛️', lista: [
+      h('🗿', 'Postura de Estátua', '+10% de defesa, e +10% de paciência máxima.', { def: 0.1, hp: 0.1 }),
+      h('🎵', 'Lira de Orfeu', 'Golpe novo: em todos, e às vezes dormem.', { libera: 'lira' }),
+      h('🌿', 'Coroa de Louros', '+8% de crítico, e o grupo recupera 1% por rodada.', { crit: 0.08, regenGrupo: 0.01 })] }
   },
   zelington: {
     tv: { nome: 'Antena', icone: '📺', lista: [
@@ -125,7 +149,11 @@ export const RAMOS = {
     tecnico: { nome: 'Oficina', icone: '🔧', lista: [
       h('🥾', 'Bota de Couro', '+20% de paciência máxima.', { hp: 0.2 }),
       h('🔥', 'Ponto de Solda', 'Golpe novo: dano, queima e enfraquece.', { libera: 'solda' }),
-      h('⏯️', 'Controle Remoto', 'Todo o grupo tem 12% mais tempo para desviar. Ele pausa a vida.', { janelaGrupo: 0.12 })] }
+      h('⏯️', 'Controle Remoto', 'Todo o grupo tem 12% mais tempo para desviar. Ele pausa a vida.', { janelaGrupo: 0.12 })] },
+    vampiro: { nome: 'Meia-Noite', icone: '🧛', lista: [
+      h('💅', 'Beleza Eterna', '+20% de paciência máxima. Trezentos anos e nenhuma ruga.', { hp: 0.2 }),
+      h('✨', 'Nuvem de Purpurina', 'Golpe novo: em todos. Cega por 2 rodadas e não sai nunca mais da roupa.', { libera: 'purpurina' }),
+      h('🌹', 'Sede Elegante', 'Recupera 8% do dano que causa, e +6% de crítico.', { roubaVida: 0.08, crit: 0.06 })] }
   },
   gato: {
     ninja: { nome: 'Garra', icone: '🥷', lista: [
@@ -147,6 +175,13 @@ export const HABILIDADES = Object.fromEntries(Object.entries(RAMOS).map(([m, rs]
 
 // ---- golpes que a árvore libera. O minijogo de cada um está em jogos.js ----
 Object.assign(GOLPES, {
+  bochechada: { nome: 'Bochecha de Balão', icone: '😤', alvo: 'todos', pot: 1.25, tipo: 'marra', atordoa: 0.25, recarga: 3, comando: 'barra', estilo: { modo: 'onda', grito: 'PRRRRR!' }, pose: 3, desc: 'Dano em todos, com 25% de chance de atordoar.', fala: '“Isso foi a BOCA?”', texto: 'Ele enche as duas, segura, fica roxo. Quando solta, três chapéus voam.' },
+  lhama: { nome: 'Lhama de Estimação', icone: '🦙', alvo: 'um', pot: 1.6, tipo: 'labia', cega: 2, recarga: 2, comando: 'barra', estilo: { modo: 'jato', grito: 'PTUUU!', cor: '#c9e08a' }, pose: 3, desc: 'Dano, e cega por 2 rodadas.', fala: '“Ela mirou no OLHO!”', texto: 'A lhama se chama Doutora Sônia. Ela não erra, não perdoa e não pede desculpa.' },
+  bandeja: { nome: 'Bandeja numa Mão Só', icone: '🍽️', alvo: 'grupo', cura: 0.16, coragem: 1, recarga: 3, comando: 'setas', desc: 'Cura 16% do grupo, e todos batem 30% mais forte por 1 rodada.', texto: 'Oito copos, uma porção e a conta. Nenhuma gota no chão. O garçom do bar tira o chapéu.' },
+  piada: { nome: 'Piada do Pavê', icone: '🍮', alvo: 'um', pot: 1.3, tipo: 'zoeira', confunde: 0.55, fraqueja: 1, recarga: 2, comando: 'setas', estilo: { modo: 'longe', icone: '🍮', grito: 'É PRA COMÊ!' }, pose: 3, desc: 'Dano, 55% de chance de confundir, e bate mais fraco por 1 rodada.', fala: '“Não. Não. NÃO.”', texto: 'O adversário tenta segurar o riso e a raiva ao mesmo tempo. Não tem mão para os dois.' },
+  papagaio: { nome: 'Papagaio Fofoqueiro', icone: '🦜', alvo: 'um', pot: 1.2, tipo: 'gula', abre: 2, fraqueja: 1, recarga: 2, comando: 'barra', estilo: { modo: 'longe', icone: '🦜', grito: 'CURRUPACO!', marca: 'estrela' }, desc: 'Dano, abre a guarda por 2 rodadas e enfraquece por 1.', fala: '“QUEM contou pra esse bicho?!”', texto: '“Ele dorme de meia! Ele dorme de meia!” O adversário perde a pose. O papagaio ganha um biscoito.' },
+  lira: { nome: 'Lira de Orfeu', icone: '🎵', alvo: 'todos', pot: 0.85, tipo: 'charme', sono: 0.4, recarga: 3, comando: 'foco', estilo: { modo: 'onda', grito: 'PLIIIM!', cor: '#ffe27a' }, pose: 3, desc: 'Dano leve em todos, com 40% de chance de perderem a vez.', fala: '“Que coisa mais... zzz...”', texto: 'Ele só sabe uma música, e é de propaganda de margarina. Na lira, parece sagrada.' },
+  purpurina: { nome: 'Nuvem de Purpurina', icone: '✨', alvo: 'todos', pot: 1.15, tipo: 'chiado', cega: 2, recarga: 3, comando: 'foco', estilo: { modo: 'chuva', icone: '✨', grito: 'BRILHA!', cor: '#ff6ac8' }, pose: 7, desc: 'Dano em todos, e cega por 2 rodadas.', fala: '“Nunca mais vou ficar SEM BRILHO!”', texto: 'Purpurina é para sempre. Daqui a dez anos eles ainda vão achar uma no sapato e lembrar do Zelington.' },
   baforada: { nome: 'Baforada na Cara', icone: '😮‍💨', alvo: 'um', pot: 1.3, tipo: 'marra', cega: 2, recarga: 2, comando: 'barra', estilo: { modo: 'onda', grito: 'FUUU!', cor: '#cfe0ea' }, pose: 3, desc: 'Dano, e cega por 2 rodadas: fica mais fácil desviar dele.', fala: '“Isso é MENTA?”', texto: 'Uma nuvem só, com sabor. O adversário tosse e pede o nome da essência.' },
   murro: { nome: 'Murro na Mesa', icone: '🔨', alvo: 'um', pot: 2.7, tipo: 'marra', recarga: 2, comando: 'barra', estilo: { modo: 'corpo', grito: 'TÁ BOM!' }, desc: 'Dano alto. Fim da conversa.', fala: '“A mesa era minha!”', texto: 'Não tinha mesa. Gordão bate no ar, e o ar passa o recado adiante.' },
   deixa_comigo: { nome: 'Deixa Comigo', icone: '🙋', alvo: 'grupo', guarda: true, escudo: 0.5, recarga: 4, comando: 'barra', desc: 'Puxa os ataques e leva metade nesta rodada. O próximo golpe em cada um dói metade.', texto: '“Relaxa que eu resolvo.” Ele não tem plano. Tem tamanho.' },

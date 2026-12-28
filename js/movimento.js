@@ -1,7 +1,7 @@
 // Movimento do combate: pés no chão, jeito de cada um ficar parado, corrida até o alvo, impacto, clarão e som.
 // Só desenha e toca som. Nenhuma conta de dano mora aqui; battle.js diz quem bateu em quem.
-import { TIPOS } from './dados.js?v=51';
-import { temPoses, posesDe, quadroDe } from './poses.js?v=51';
+import { TIPOS } from './dados.js?v=54';
+import { temPoses, posesDe, quadroDe, quadroInimigo } from './poses.js?v=54';
 
 const TAU = Math.PI * 2, K = '#101722';
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), suave = t => t * t * (3 - 2 * t), sorte = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
@@ -82,6 +82,7 @@ export function pose(s, q, aliado, x, y, tam, w, h, u, agora) {
   const caiu = q.hp <= 0 ? clamp((agora - (q.apanhouEm || q.caiuEm || 0)) / 420, -1) : -1;
   if (caiu >= 0) {
     if (aliado) { const k = clamp(caiu), quica = Math.abs(Math.sin(k * Math.PI * 1.5)) * (1 - k); p.rot = -Math.PI / 2 * suave(k); p.dy = -quica * 26 * u - k * tam * 0.12; p.dx = -k * tam * 0.1; p.caido = true; }
+    else if (sentaNoFim(q)) { const k = agora - q.caiuEm; p.dx = clamp(k / 260) * 16 * u; p.dy = -Math.sin(clamp(k / 260) * Math.PI) * 14 * u; p.alfa = 1 - suave(clamp((k - 1500) / 600)); }
     else { const k = clamp((agora - q.caiuEm) / 700); p.dx = k * 74 * u; p.dy = -Math.sin(k * Math.PI) * 40 * u; p.rot = k * 1.25; p.alfa = 1 - suave(k); }
     return p;
   }
@@ -122,8 +123,11 @@ export function pose(s, q, aliado, x, y, tam, w, h, u, agora) {
 
 // Desenha o boneco com os pés presos no ponto (x, y) e a sombra que encolhe quando ele pula.
 export function sombra(c, x, y, tam, p, u) { const alto = clamp(-p.dy / (70 * u)); c.save(); c.globalAlpha *= p.alfa; c.fillStyle = `rgba(0,0,0,${0.5 - alto * 0.22})`; const r = tam * (0.33 - alto * 0.1); c.beginPath(); c.ellipse(x, y + u, r, r * 0.23, 0, 0, TAU); c.fill(); c.fillStyle = `rgba(0,0,0,${0.35 * (1 - alto)})`; c.beginPath(); c.ellipse(x, y, r * 0.6, r * 0.13, 0, 0, TAU); c.fill(); c.restore(); }
+// O Filipo não voa longe quando perde: ele senta. Os outros bichos dão a cambalhota de sempre.
+const sentaNoFim = q => q.pessoa?.spriteId === 'filipo' && !!posesDe('filipo');
+export const TEMPO_CAIDO = q => sentaNoFim(q) ? 2100 : 700;
 export function boneco(c, sp, q, aliado, x, y, tam, p, u, agora, s) {
-  const n = aliado && s && temPoses(q.id) && posesDe(q.id) ? quadroDe(s, q, p, agora) : null; if (n !== null) p.vira = false; // as poses já olham para onde precisam
+  const id = aliado ? q.id : q.pessoa?.spriteId, n = s && temPoses(id) && posesDe(id) ? (aliado ? quadroDe(s, q, p, agora) : quadroInimigo(s, q, p, agora, id)) : null; if (n !== null) p.vira = false; // as poses já olham para onde precisam
   const olha = (aliado ? 'direita' : 'esquerda'), dir = p.vira ? (aliado ? 'esquerda' : 'direita') : olha, modo = p.corre ? 'andar' : p.bate ? (aliado ? 'andar' : 'atacar') : 'parado', quadro = p.corre ? Math.floor(agora / 55) % 4 : p.bate ? 1 : 0;
   const um = (dx, alfa) => { c.save(); c.globalAlpha *= alfa * p.alfa * (p.pisca ? 0.4 : 1); c.translate(x + dx, y); c.rotate(p.rot || 0); c.scale(p.sx || 1, p.sy || 1); sp.desenhar(c, q.pessoa, 0, 0, n ?? modo, dir, quadro, tam); c.restore(); };
   if (p.rastro && !calmo()) for (const [d, a] of [[34, 0.16], [17, 0.3]]) um((aliado ? -1 : 1) * d * u, a);

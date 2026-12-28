@@ -1,7 +1,7 @@
 // O que se vê na luta: o evento do andar (chuva, névoa, teatro...), os estados no corpo de cada um e os golpes especiais da torre.
 // Nada aqui muda conta nenhuma. Tudo é desenhado a partir do relógio, sem guardar partícula, para não pesar no celular.
 // Para um evento novo: uma linha em REGRAS_ANDAR ou REGRAS_NOITE (gerador.js) e uma função com o mesmo nome em FUNDO e/ou FRENTE.
-import { REGRAS_ANDAR, REGRAS_NOITE } from './gerador.js?v=51';
+import { REGRAS_ANDAR, REGRAS_NOITE } from './gerador.js?v=54';
 
 const TAU = Math.PI * 2, K = '#1c1018';
 const desce = (w, h, u) => h > w * 0.8 ? 58 * u : 0; // celular em pé: a faixa do topo ocupa mais linhas
@@ -140,6 +140,7 @@ const GOLPE = {
   t_caos(c, w, h, u, t, agora) { c.font = `${20 * u}px system-ui`; c.textAlign = 'center'; c.globalAlpha = Math.sin(t * Math.PI); for (let i = 0; i < 34; i++) { const k = i / 34, a = agora / 170 + i * 0.9, r = (14 + k * 150) * u, x = w * (0.7 - t * 0.5) + Math.cos(a) * r, y = h * (0.95 - k * 0.85) + Math.sin(a) * r * 0.24; if (i % 3) { c.strokeStyle = i % 2 ? '#7fd95a' : '#cfe8b0'; c.lineWidth = 3 * u; c.beginPath(); c.ellipse(w * (0.7 - t * 0.5), h * (0.95 - k * 0.85), r, r * 0.24, 0, a, a + 1.5); c.stroke(); } else c.fillText(['🍃', '🪴', '🪑', '🚲'][(i / 3 | 0) % 4], x, y); } }
 };
 GOLPE.t_bafo = GOLPE.t_mofo;
+Object.assign(GOLPE, { t_agudo: chuvaDe('🎵', 18), t_malha: chuvaDe('🧾', 14), t_cha: chuvaDe('🍵', 14), t_visita: chuvaDe('💐', 16), t_fofoca: chuvaDe('💬', 16), t_badalada: chuvaDe('🔔', 10), t_sermao: chuvaDe('🍃', 20) });
 export const temGolpe = s => !!s.golpeFx;
 export const lancar = (s, id) => { if (GOLPE[id]) s.golpeFx = { id, inicio: performance.now() }; };
 export function desenharGolpe(c, s, w, h, u, agora) { const g = s.golpeFx; if (!g) return; const t = (agora - g.inicio) / 1300; if (t >= 1) { s.golpeFx = null; return; } c.save(); GOLPE[g.id](c, w, h, u, Math.max(0, t), agora); c.restore(); }

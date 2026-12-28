@@ -1,7 +1,7 @@
 // Avenida da Arena grande. Igual à Augusta: a cena antiga continua nos dados e aqui ela é só
 // reprojetada no piso novo, então a opção "Clássica" do menu volta para ela sem perder nada.
-import { bairro, efeitos } from './ruas.js?v=51';
-import { MISSOES } from './dados.js?v=51';
+import { bairro, efeitos } from './ruas.js?v=54';
+import { MISSOES } from './dados.js?v=54';
 
 const L = 3360, A = 1620, PORTA = 512;
 const FIM = 'ar10', passo = i => `ar10_${i}`;

@@ -1,5 +1,5 @@
 // Explica o que cada coisa da rua faz. Lê as ações da própria cena, então lugar novo já nasce explicado.
-import { MISSOES, INIMIGOS, FORCAS } from './dados.js?v=51';
+import { MISSOES, INIMIGOS, FORCAS } from './dados.js?v=54';
 
 export const GUIA = {
   missao: { nome: 'Missão', icone: '!', cor: '#ffce4a', texto: 'Faz a história ou uma missão andar. Comece por aqui.' },
@@ -25,6 +25,7 @@ export const NA_LUTA = [
   ['🧄', '#fff3c4', 'Vampiro tem medo', 'Alho equipado aumenta o dano em vampiros e impede que eles suguem a sua vida. Água Benta arremessada queima vampiro e corta o especial dele.'],
   ['🌿', '#b4f58a', 'Estados da torre', '🌿 Erva-daninha dói mais a cada rodada. 🌱 Enraizado não faz esquiva perfeita. 🍄 Mofado se cura pela metade. 🎯 Marcado leva 30% a mais. Pomada tira os 🌿 e 🍄, Chiclete tira os 🌱 e 🎯, e o Conselho do Pradoca tira todos.'],
   ['🏺', '#ffc9a0', 'Colosso', 'Chefe gigante da torre. Toque na cabeça, no braço ou no corpo para mirar. Quebrar o braço-escudo tira a proteção do corpo, quebrar o braço forte acaba com o golpe mais pesado, e quebrar a cabeça deixa ele tonto. Cada parte quebrada rende prêmio.'],
+  ['🎥', '#ffd9a0', 'Se o Gordão cair', 'Na torre, o resto do grupo segue lutando, e a queda só vem quando ninguém fica de pé. O Guaraná Ressuscita-Defunto levanta quem caiu. Na história, sem o Gordão a luta acaba.'],
   ['🧾', '#ddd2ff', 'Dono da Torre', 'Invade lutas do andar 3 em diante e fica 4 rodadas. Dá para fugir (85%), aguentar até ele ir embora ou bater: a vida que ele perde não volta, nem em outra subida.'],
   ['🪖', '#cfd6e2', 'Inimigo modificado', 'Na torre, o ícone em cima do inimigo diz o truque dele: 🪖 escudo, 🌵 espinhos, 🍀 se cura (fogo impede), 🧨 explode ao cair, 💎 bate forte e quebra fácil. A porta avisa antes.'],
   ['🎬', '#ffd34e', 'Papéis da torre', 'As builds de cada um só existem na torre. Aprenda duas habilidades do mesmo ramo, escolha o roteiro na aba Habilidades, junte 5 páginas (guardião, forte, chefe, sala trancada e segredo) e passe no ensaio na mesma subida. Vencer um chefe vestindo o papel abre a segunda parte. Os adversários crescem um pouco para cada papel vestido.'],

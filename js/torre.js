@@ -4,22 +4,23 @@
 // save.torre = { folhas, espacos, marmita, carteirinha, recorde, subidas, vitorias, prox, bau: [ids], itens: { id: item }, traje, run }
 // run.modo = 'mapa': andares explorados a pé, em masmorra.js. 'rapida' (ou nada): as portas daqui.
 // run (só durante a subida) = { semente, andar, sala, estado: 'andar' | 'biblioteca', livros: [ids], golpes: { membro: [ids] }, golpesDef, folhas, guardado, compras, banca, chance }
-import { ITENS, GOLPES, INIMIGOS, MEMBROS } from './dados.js?v=51';
-import { salvarSave } from './storage.js?v=51';
-import { sorteador, semear, gerarAndar, gerarGrupo, gerarItem, gerarGolpe, gerarInimigo, gerarMuda, gerarNpc, gerarLacrado, abrirLacrado, gerarDono, LACRES, sortearLivros, melhorar, ehChefe, doNivel, SALAS, RARIDADES, REGRAS_ANDAR, LIVROS, NOITE, REGRAS_NOITE, juntarRegras, FORCA } from './gerador.js?v=51';
-import { PROVAS, RELIQUIAS, GOLPES_UNICOS, itemUnico } from './provas.js?v=51';
-import * as GERADOR from './gerador.js?v=51';
-import { SKINS } from './skins.js?v=51';
-import { escolherPremios, prepararEscolha } from './premios.js?v=51';
-import { CAMINHOS, PRATELEIRAS, prateleiraDe, poderesDe } from './builds.js?v=51';
-import { carregarArte } from './imagens.js?v=51';
-import { treinar } from './trancas.js?v=51';
-import { Papeis } from './papeis.js?v=51';
-import * as T from './torre_telas.js?v=51';
-import { retomar, proximoAndar } from './masmorra.js?v=51';
-import { depoisDeLutar, efeitosDaMesa, encher } from './comida.js?v=51';
-import { sortearLugares, temaDo } from './masmorra_mapa.js?v=51';
-import { pagarParcela } from './filipo.js?v=51';
+import { ITENS, GOLPES, INIMIGOS, MEMBROS } from './dados.js?v=54';
+import { salvarSave } from './storage.js?v=54';
+import { pedirPoses } from './poses.js?v=54';
+import { sorteador, semear, gerarAndar, gerarGrupo, gerarItem, gerarGolpe, gerarInimigo, gerarMuda, gerarNpc, gerarLacrado, abrirLacrado, gerarDono, LACRES, sortearLivros, melhorar, ehChefe, doNivel, SALAS, RARIDADES, REGRAS_ANDAR, LIVROS, NOITE, REGRAS_NOITE, juntarRegras, FORCA } from './gerador.js?v=54';
+import { PROVAS, RELIQUIAS, GOLPES_UNICOS, itemUnico } from './provas.js?v=54';
+import * as GERADOR from './gerador.js?v=54';
+import { SKINS } from './skins.js?v=54';
+import { escolherPremios, prepararEscolha } from './premios.js?v=54';
+import { CAMINHOS, PRATELEIRAS, prateleiraDe, poderesDe } from './builds.js?v=54';
+import { carregarArte } from './imagens.js?v=54';
+import { treinar } from './trancas.js?v=54';
+import { Papeis } from './papeis.js?v=54';
+import * as T from './torre_telas.js?v=54';
+import { retomar, proximoAndar, prosa } from './masmorra.js?v=54';
+import { depoisDeLutar, efeitosDaMesa, encher, etiquetasDaMesa } from './comida.js?v=54';
+import { sortearLugares, temaDo } from './masmorra_mapa.js?v=54';
+import { pagarParcela } from './filipo.js?v=54';
 
 // Espaços do baú: preço em folhas e o andar que o grupo já precisa ter vencido.
 export const ESPACOS_BAU = [[0, 0], [0, 0], [30, 1], [60, 2], [100, 3], [150, 4], [210, 5], [280, 6], [360, 7], [450, 8], [550, 9], [700, 10]];
@@ -161,9 +162,10 @@ export class Torre {
     const a = this.run.andar, regra = this.regra(), chefe = grupo.find(e => e.chefe);
     for (const id of Object.keys(INIMIGOS)) if (id.startsWith('t_')) delete INIMIGOS[id];
     for (const e of grupo) INIMIGOS[e.id] = e;
+    pedirPoses([...grupo.map(e => e.sprite), ...(chefe ? ['muda_brava'] : [])]);
     for (const id of ['t_muda_brava', 't_muda_brava_2']) INIMIGOS[id] = gerarMuda(this.nivel, id);
     this.pesar();
-    return { torre: true, noite: this.deNoite, inimigos: grupo.filter(e => !e.invasor).map(e => e.id), invasor: vemDono ? { id: 't_dono', vida: this.d.dono.vida, rodada: 2, fica: 4 } : null, aoInvasor: vida => this.marcarDono(vida), titulo: chefe ? chefe.nome.toUpperCase() : `${this.deNoite ? '🌙 NOITE • ' : ''}ANDAR ${a}`, boss: chefe?.id, musica: chefe ? 'boss' : MUSICAS[(this.run.semente + a) % MUSICAS.length], regra, eventos: [this.andar().regra, this.andar().regraNoite].filter(Boolean), tinta: TINTAS[a % TINTAS.length],
+    return { torre: true, noite: this.deNoite, inimigos: grupo.filter(e => !e.invasor).map(e => e.id), invasor: vemDono ? { id: 't_dono', vida: this.d.dono.vida, rodada: 2, fica: 4 } : null, aoInvasor: vida => this.marcarDono(vida), titulo: chefe ? chefe.nome.toUpperCase() : `${this.deNoite ? '🌙 NOITE • ' : ''}ANDAR ${a}`, boss: chefe?.id, musica: chefe ? 'boss' : MUSICAS[(this.run.semente + a) % MUSICAS.length], regra, eventos: [this.andar().regra, this.andar().regraNoite].filter(Boolean), mesa: this.provando ? '' : etiquetasDaMesa(this.run), tinta: TINTAS[a % TINTAS.length],
       palco: chefe?.sprite === 'filipo' && this.jogo.fundos['palcoBatalha:torre_topo'] ? 'palcoBatalha:torre_topo' : null, aoPremiar: (s, nota) => this.premiar(grupo.filter(e => !e.invasor), tipo, nota, s) };
   }
   // A torre acompanha uma parte do nível do grupo, e reage a cada papel vestido: ele muda o jeito de jogar, não vira passe livre.
@@ -237,6 +239,7 @@ export class Torre {
       else if (tela === 'escada') await this.escada();
       else if (tela === 'elevador') { if (this.run) await this.escada(); else await this.contar('cleitovisque', ELEVADOR[Math.floor(Math.random() * ELEVADOR.length)]); }
       else if (tela === 'provas') { if (this.run) await this.contar('cleitovisque', 'Prova é para quem está descansado. Terminem a subida ou desçam.'); else await this.quadro(); }
+      else if (tela.startsWith('prosa:')) await prosa(this, tela.slice(6));
       else if (tela === 'rua') await this.sairParaRua();
     } finally { if (j.estado === 'jogando') { j.ui.limpar(); j.dialogoAtivo = false; j.controlesVisiveis(true); this.salvar(); j.atualizarHUD(); } }
   }

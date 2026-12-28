@@ -6,10 +6,10 @@
 // 4. Vencer um chefe vestindo o papel abre a segunda parte dele.
 //
 // torre.d.papeis = { tem: { 'm_papel': 1 | 2 }, usa: { m: 'papel' }, busca, paginas: { 'm_papel': n }, soltas, ensaio, fila: [['roteiro' | 'papel' | 'final', 'm_papel']] }
-import { MEMBROS } from './dados.js?v=51';
-import { CAMINHOS } from './builds.js?v=51';
-import { RAMOS, PARA_PAPEL } from './habilidades.js?v=51';
-import * as T from './torre_telas.js?v=51';
+import { MEMBROS } from './dados.js?v=54';
+import { CAMINHOS } from './builds.js?v=54';
+import { RAMOS, PARA_PAPEL } from './habilidades.js?v=54';
+import * as T from './torre_telas.js?v=54';
 
 export const PAGINAS = 5;
 // Quantas páginas cada coisa rende. Fração é chance.

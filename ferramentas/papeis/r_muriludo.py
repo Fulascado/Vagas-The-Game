@@ -56,4 +56,55 @@ def churrasco(F):
         x={'f':0,'t':16,'l':w*.62}[F.v];P.curva([(x-w*.7,b-2),(x+w*.8,b-2),(x+w*.86,b+8),(x,b+13),(x-w*.66,b+7)],r='#7e1c2a',n=5) if F.v!='l' else P.poli([(w*.5,b-4),(w*1.5,b+3),(w*1.46,b+9),(w*.5,b+6)],r='#7e1c2a')
         if F.v!='l':x+=0
     F.fx={'fogo':P.px(0,b-50),'brasas':P.px(0,b-60)}
-S={'competidor':competidor,'chef':chef,'churrasco':churrasco}
+def pirata(F):
+    """capitão Coxinha: tricórnio, tapa-olho, casacão e papagaio no ombro"""
+    V='#8f2233';n=tam(F);sapato(F,'#6a4024',sola='#2a1810');F.tecido(F.camisa,V,contraste=1.1,est=lambda u,v:(np.where((u%5==0)&(v%4==0),.9,0),));F.barra(F.camisa,'#e0a83a',larg=5);F.tecido(F.calca,'#2f2a3a');saia(F,V,comp=96,abre=9);lapela(F,'#b8303f',camisa='#fbf3e4',ate=26,larg=26);R=F.rp;T=F.tor;u=F.uc if F.v!='c' else 0
+    e={'l':.55}.get(F.v,1)
+    if F.v!='c':
+        for y in(-8,10,28):R.pt(u-20*e,y,hexa('#ffcf3a'),2,2);R.pt(u+18*e,y,hexa('#ffcf3a'),2,2)
+        
+        # talabarte cruzado, dragonas e galões do peito
+        R.traco([(u-34*e,-50),(u+30*e,40)],9,r='#5a3420',luz='liso');costura(R,[(u-34*e,-46),(u+30*e,44)],'#d9a452',7)
+        for y in(-9,9,27):R.traco([(u-26*e,y+3),(u-15*e,y+3)],4,cor='#e0a83a',borda=False);R.traco([(u+16*e,y+3),(u+27*e,y+3)],4,cor='#e0a83a',borda=False)
+        q=R.em(u+4*e,2);q.ret(-8,-8,17,17,r='#ffcf3a');carimbo(q,0,0,['k.k','.k.','k.k'],{'k':'#5a3420'})
+        cinto(F,'#5a3420',None,y=44,h=12);costura(T,[(F.m0,50),(F.m1,50)],'#d9a452',8);T.curva([(F.m0+6,54),(F.m0+18,56),(F.m0+20,84),(F.m0+12,79),(F.m0+4,86)],r='#e0a83a',n=4)
+        T.poli([(u-9,41),(u+9,41),(u+9,59),(u-9,59)],r='#ffcf3a');T.ret(u-4,46,8,8,cor=K,borda=False)
+        # bainha com garfo de churrasco no lugar da espada
+        if F.k[0]!='r':
+            q=T.em(F.m1-6,56,-14 if F.v!='l' else 24);q.poli([(-5,0),(5,0),(4,38),(0,44),(-4,38)],r='#5a3420');q.traco([(0,6),(0,34)],4,cor='#8a5a30',borda=False);q.ret(-5,-1,10,5,r='#ffcf3a',luz='liso');q.traco([(0,-2),(0,-12)],4,cor='#c9d2de');q.elipse(0,-16,5,5,r='#ffcf3a',luz='bola')
+    else:
+        R.traco([(0,-20),(0,56)],4,cor='#5c1420',borda=False);R.poli([(-44,-58),(44,-58),(38,-38),(0,-30),(-38,-38)],r='#a82a3c',luz='relevo');costura(R,[(-36,-41),(0,-34),(36,-41)],'#e0a83a',5)
+        R.traco([(-34,-34),(30,40)],8,r='#5a3420',luz='liso');cinto(F,'#5a3420',None,y=44,h=12);costura(T,[(F.m0,50),(F.m1,50)],'#d9a452',8)
+        for s in(-1,1):R.pt(s*14-2,34,hexa('#ffcf3a'),2,2);costura(T,[(s*20,62),(s*24,90)],'#e0a83a',7)
+        carimbo(T,0,72,['w...w','.w.w.','..w..','.w.w.','w...w'],{'w':'#e0a83a'})
+    if F.v!='l' and F.k[0]!='r':
+        for s in(-1,1):ombreira(T,s*(38 if F.v!='t' else 34),-50,s)
+    # papagaio
+    if F.k!='r0' or True:
+        q=T.em((-46 if F.v!='l' else -24)*(1 if F.k[0]!='r' else .95),-66,0)
+        q.curva([(-6,10),(-14,26),(-9,40),(-1,26)],r='#2f86d8',n=4);q.curva([(-10,12),(-13,-6),(-6,-20),(6,-22),(13,-12),(10,8),(0,16)],r='#2f9a4a',luz='bola',n=6);q.curva([(-9,2),(-3,-6),(3,4),(-3,14)],r='#e8c02c',n=4);q.curva([(10,-17),(19,-12),(14,-4),(9,-8)],r='#f28a2c',n=4);[q.pt(x,y,hexa('#8ff0a0')) for x,y in((-6,-8),(-8,-1),(-3,-15),(1,-19))];q.traco([(-7,4),(-2,6)],4,cor='#a8841a',borda=False);q.traco([(-10,18),(-9,34)],4,cor='#7fc4ff',borda=False);q.elipse(5,-13,4,4,cor='#ffffff',borda=False);q.pt(5,-14,K);q.pt(12,-14,hexa('#ffd08a'))
+    P,w,ab,t=F.cab,F.g['hw'],F.g['aba'],F.g['topo'];b=-ab-4;w=w*1.02;H='#2a2634'
+    # a coroa de papelão do Murilo não aparece por trás do chapéu
+    hx,hy=F.xx-F.cx,F.yy-F.ey;ca=math.radians(F.ang);ly=(-hx*math.sin(ca)+hy*math.cos(ca))/F.re;lx=(hx*math.cos(ca)+hy*math.sin(ca))/F.re;z=F.op&(ly<-t+2)&(np.abs(lx)<w*1.1)&(F.H>8)&(F.H<60)&(F.S>.35)&(F.k not in('l7','l6','l3','l4'));z=nd.binary_dilation(z,iterations=5)&(ly<-t+4)&(np.abs(lx)<w*1.2)
+    if n>1:F.b[z]=F.b[F.oy0+12,F.ox0+300]
+    elif F.k in('l0','l1','l2','l5'):F.b[z]=0
+    # tricórnio: copa e abas viradas, com debrum
+    P.curva([(-w*.78,b+2),(-w*.76,-t-16),(-w*.4,-t-32),(w*.4,-t-32),(w*.76,-t-16),(w*.78,b+2)],r=H,luz='bola',n=6)
+    if F.v=='l':ab_=[(-w*1.25,b-10),(-w*.6,-t-12),(w*.2,-t-6),(w*1.5,b-2),(w*.9,b+10),(-w*.6,b+9)]
+    elif F.v=='c':ab_=[(-w*1.36,b-16),(-w*.7,-t-18),(0,-t-34),(w*.7,-t-18),(w*1.36,b-16),(w*.7,b+8),(-w*.7,b+8)]
+    else:ab_=[(-w*1.36,b-18),(-w*.8,-t-10),(0,-t-24),(w*.8,-t-10),(w*1.36,b-18),(w*.8,b+6),(0,b+13),(-w*.8,b+6)]
+    m=P.curva(ab_,r='#39334a',luz='relevo',n=7);P.traco(ab_+[ab_[0]],5,True,cor='#e0a83a',borda=False,clip=m);[P.pt(x_*w,b-1-(6 if F.v!='c' else 0)-abs(x_)*10,hexa('#7a7094')) for x_ in(-.7,-.5,.5,.7)];P.traco([(-w*.55,-t-18),(-w*.2,-t-27)],4,cor='#6a6284',borda=False)
+    if F.v=='c':q=P.em(w*.2,(b-t)/2-6);q.elipse(0,0,12,12,r='#e8304a');q.elipse(0,0,8,8,r='#fbf7ec');q.elipse(0,0,4,4,r='#ffcf3a',borda=False)
+    if F.v!='c':
+        x={'f':0,'t':8,'l':w*.25}[F.v];q=P.em(x,(b-t)/2-4)
+        # caveira com coroa, e dois garfos cruzados
+        for s in(-1,1):q.traco([(s*20,13),(-s*20,-11)],4,cor='#dfe6f0',borda=False);[q.pt(-s*20+d*4-2,-15,hexa('#dfe6f0')) for d in(-1,1)]
+        q.elipse(0,-3,13,11,r='#fbf7ec',luz='bola');carimbo(q,0,1,['.......','.kk.kk.','.kk.kk.','...k...','.w.w.w.','.wkwkw.'] if n<2 else ['.kk...kk.','.kk...kk.','.kk...kk.','....k....','...k.k...','.........','..wkwkw..','..wkwkw..'],{'k':'#2a2634','w':'#fbf7ec'});q.poli([(-9,-13),(-9,-22),(-4,-17),(0,-24),(4,-17),(9,-22),(9,-13)],r='#ffcf3a',luz='liso')
+    # pena
+    q=P.em(-w*.86,-t-8,-34);q.curva([(0,6),(-13,-10),(-12,-36),(0,-52),(9,-34),(8,-10)],r='#e8304a',n=6,textura=lambda X,Y:((X+Y*2)%4==0)*-1.3);q.traco([(-1,4),(-2,-42)],4,cor='#ffb0a8',borda=False);q.poli([(-4,4),(4,4),(3,-3),(-3,-3)],r='#ffcf3a')
+    if F.v in'ft':
+        o=F.g['of'] if F.v=='t' else 0;x=o+(22 if F.v=='f' else 20);P.traco([(-w*.86,-20),(x,-6)],4,cor=K,borda=False);P.traco([(x,-6),(w*.92,-18)],4,cor=K,borda=False);P.curva([(x-13,-13),(x+12,-13),(x+11,6),(x,14),(x-11,6)],r='#2a2634',n=4)
+    if F.v=='l':P.curva([(w*.5,-13),(w*.92,-13),(w*.88,8),(w*.62,10)],r='#2a2634',n=4);P.traco([(-w*.7,-18),(w*.5,-8)],4,cor=K,borda=False)
+    if F.v in'tl':P.elipse(-w*.3 if F.v=='t' else 0,26,6,7,so=True);P.traco([(-w*.42,20),(-w*.5,28),(-w*.42,34),(-w*.34,28),(-w*.42,20)] if F.v=='t' else [(-6,22),(-12,29),(-6,35),(1,29),(-6,22)],4,cor='#ffcf3a',borda=False)
+    F.fx={'brilho':[P.px(w*1.2,b-22),T.px(u,50)]}
+S={'competidor':competidor,'chef':chef,'churrasco':churrasco,'pirata':pirata}

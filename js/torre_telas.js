@@ -1,13 +1,13 @@
 // Telas da torre. Cada função devolve uma promessa com a escolha do jogador. As regras ficam em torre.js.
-import { vitrine } from './papeis_roupas.js?v=51';
-import { ITENS, MEMBROS, ESPACOS, TIPOS, GOLPES } from './dados.js?v=51';
-import { esc, efeitosTexto, iconeItem, ehToque } from './telas.js?v=51';
-import { iconeTorre, carregarItensTorre } from './itens_torre.js?v=51';
-import { RARIDADES, MODIFICADORES, FAMILIAS, PORTAS, REGRAS_ANDAR, LIVROS, LACRES, SALAS, NOITE, REGRAS_NOITE, ehChefe } from './gerador.js?v=51';
-import { RELIQUIAS, GOLPES_UNICOS } from './provas.js?v=51';
-import { SKINS } from './skins.js?v=51';
-import { PAGINAS, papelPor } from './papeis.js?v=51';
-import { CAMINHOS, PRATELEIRAS, PARA_PODER, prateleiraDe, contarPrateleira, poderesDe } from './builds.js?v=51';
+import { vitrine } from './papeis_roupas.js?v=54';
+import { ITENS, MEMBROS, ESPACOS, TIPOS, GOLPES } from './dados.js?v=54';
+import { esc, efeitosTexto, iconeItem, ehToque } from './telas.js?v=54';
+import { iconeTorre, carregarItensTorre } from './itens_torre.js?v=54';
+import { RARIDADES, MODIFICADORES, FAMILIAS, PORTAS, REGRAS_ANDAR, LIVROS, LACRES, SALAS, NOITE, REGRAS_NOITE, ehChefe } from './gerador.js?v=54';
+import { RELIQUIAS, GOLPES_UNICOS } from './provas.js?v=54';
+import { SKINS } from './skins.js?v=54';
+import { PAGINAS, papelPor } from './papeis.js?v=54';
+import { CAMINHOS, PRATELEIRAS, PARA_PODER, prateleiraDe, contarPrateleira, poderesDe } from './builds.js?v=54';
 
 const folhas = n => `<span class="folhas">🍃 ${n}</span>`;
 const cor = it => RARIDADES[it.raro]?.cor || LACRES[it.lacre]?.cor || '#c9d1dc';

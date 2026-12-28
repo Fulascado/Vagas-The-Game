@@ -54,7 +54,7 @@ Abra `http://localhost:8000`. Como o capítulo é carregado com `fetch`, use um 
 
 **Trocou ou criou arte?** Rode `python3 ferramentas/gerar_leve.py`. Ele refaz `assets/leve`, as versões que o celular baixa (26 MB em vez de 166 MB).
 
-**Vai publicar?** Suba o número de `?v=51` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
+**Vai publicar?** Suba o número de `?v=54` em `index.html` e `js/*.js` e a `VERSAO` em `js/imagens.js`, todos iguais. Sem isso, quem já jogou pode continuar com a versão antiga guardada no navegador.
 
 Roteiro, mapas, personagens, falas, cutscenes e paletas ficam nos arquivos de `data/`. Os sprites do mapa são recortados automaticamente de `assets/personagens.png`; os retratos vêm de `assets/expressoes.png`. O áudio chiptune e os efeitos são sintetizados pela Web Audio API. Para conferir o recorte transparente dos sprites, abra `http://localhost:8000/?debug=sprites`; `?debug=1` mostra colisões (vermelho, com o nome do objeto), piso (azul), porta (amarelo), pés dos personagens (rosa) e áreas de interação (verde). Com `?direto=1` o jogo pula a capa, a claquete e a espera do resumo; `?cenas=todas` libera a galeria de cutscenes inteira.
 
@@ -234,6 +234,25 @@ Cada cena de `data/cinema.json` tem `titulo`, `capitulo`, `icone`, `musica`, `fi
 ## Novo capítulo
 
 Crie `data/cap8.json` e acrescente o 8 em `CAPITULOS`, em `js/main.js`, e em `FOLHAS_CAPITULO`, em `js/sprites.js`. Do 2 em diante, o capítulo herda a cidade: `cap2.json` é a base, `mundo.json` é o comum e cada capítulo seguinte só acrescenta ou troca (NPC ou objeto com o mesmo `id` é atualizado). Veja `cap3.json`: `abertura`, `fimFlag`, `conclusao` e `cenas`.
+
+## Versão 54: na torre, a luta segue sem o Gordão
+
+- Se o Gordão cair numa luta da torre ou das provas dela, o resto do grupo continua lutando. A derrota só vem quando ninguém fica de pé, ou quando acaba o tempo de uma prova.
+- Na história a regra continua: sem o Gordão, a luta acaba.
+
+## Versão 53: roupas novas com mais detalhe
+
+- **Pradoca, Deus Grego** foi redesenhado: sem capuz, cabelo à mostra, braços de fora, toga de cetim presa num ombro só, faixa dourada larga, barrado grego, sandália e coroa de louros dourados.
+- **As outras seis roupas da versão 52 ganharam detalhe**: Danilo Sem Braço (faixa de pano, medalha gravada, taça nas costas), Octaviano Peruano (poncho de tear completo, zampoña legível, lhamas no gorro), Bochecha da Vila (âncora, pirulito no bolso, laço de bolinha), Lusga Palhaço (cachos em caracol, babado duplo, flor, remendo e sapato vermelho), Capitão Murilo (dragonas, talabarte, garfo na bainha, botas) e Vampiro Zelington (jabô de renda, morcego bordado na capa, faixa com nó, sola vermelha).
+- Só desenho: golpes, árvores e gravações continuam iguais.
+
+## Versão 52: a torre com arte nova, sete papéis da turma e fome que pesa
+
+- **Inimigos da torre animados** (`assets/luta`, `js/torre_arte.js`, recortados por `ferramentas/torre/recorta.py`): 29, com pose de preparar, bater e apanhar. Filipo tem oito poses e senta no chão quando perde.
+- **Oito inimigos e dois chefes novos**: anjo, tenor, sino, pregador, zumbi, lápide, corvo e viúva moram no templo e no cemitério. O Grande Boldo e a Dona Finada mandam em cada um.
+- **Gente nova** (`assets/gente`): moradores nos refúgios, na biblioteca e de visita nos andares, com conversa própria.
+- **Sete papéis novos**: Bochecha da Vila, Octaviano Peruano, Danilo Sem Braço, Lusga Palhaço, Capitão Murilo, Pradoca Deus Grego e Vampiro Zelington. Cada um tem roupa em todos os quadros, um ramo próprio de habilidades e três golpes com minijogo.
+- **Fome que faz diferença** (`FAIXAS` e `depoisDeLutar` em `js/comida.js`): cada luta gasta 6 da barriga (9 na forte e no guardião, 13 no chefe) e subir gasta 8. Barriga cheia dá +8% de força; com fome cai 12%, roncando 22% e vendo pastel 30%. No zero, cada luta ainda cansa a turma. Os números aparecem no canto da tela e no alto da luta. Tocar no medidor deixa comer um ingrediente cru.
 
 ## Versão 51: roupas dos papéis com arte detalhada e animada
 

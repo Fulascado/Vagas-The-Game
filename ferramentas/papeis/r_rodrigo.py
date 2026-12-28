@@ -101,4 +101,39 @@ def gala(F):
         estrela(P,x,y,25*e,.52,r=cor);estrela(P,x,y+1,15*e,.55,r=lente,borda=False);P.pt(x-6*e,y-5*e,hexa('#ffffff'),2,1)
     oculos(F,est,'#ffcf3a','#c2307a',dist=23,y=1)
     F.fx={'brilho':[F.tor.px(-26,-30),F.tor.px(20,20),F.tor.px(34,-20),P.px(-w*.5,-t),P.px(w*.8,-8)]}
-S={'fumante':fumante,'bombado':bombado,'cavaleiro':cavaleiro,'gala':gala}
+def bochecha(F):
+    """menino mimado da vila: roupa de marinheiro, bermuda, bonezinho colorido e bochecha de balão"""
+    A='#2b3f9a';n=tam(F);sapato(F,'#2b3f9a',sola='#fbf7ec');F.tecido(F.camisa,A,est=lambda u,v:(np.where((u+v)%9==0,.5,0),));F.barra(F.camisa,'#fbf7ec',larg=6)
+    F.tecido(F.calca,'#f2b53a',est=lambda u,v:(np.zeros(len(u)),[((v>23)&(v%4<2),'#d8323f'),((v>23)&(v%4>=2),'#fbf7ec'),((v>20)&(v<=23),'#c98a1e')]));R=F.rp;u=F.uc if F.v!='c' else 0;e={'l':.55}.get(F.v,1);T=F.tor
+    if F.v=='c':
+        R.poli([(-44,-60),(44,-60),(42,-14),(-42,-14)],r='#fbf7ec',luz='liso');R.traco([(-37,-24),(37,-24)],4,cor=A,borda=False);R.traco([(-37,-32),(37,-32)],4,cor=A,borda=False);R.traco([(-37,-54),(-37,-24)],4,cor=A,borda=False);R.traco([(37,-54),(37,-24)],4,cor=A,borda=False);carimbo(R,0,-43,['..r..','.r.r.','..r..','r.r.r','.rrr.'],{'r':'#d8323f'});R.traco([(0,-8),(0,54)],4,cor='#1a2766',borda=False);costura(R,[(4,-8),(4,54)],'#8fa4f0',8);R.ret(-13,36,26,7,r=A);R.pt(-10,37,hexa('#ffcf3a'),2,1);R.pt(6,37,hexa('#ffcf3a'),2,1)
+    else:
+        for s,k in((-1,e),(1,e*(.8 if F.v=='t' else 1))):
+            R.poli([(u+s*4,-64),(u+s*46*k,-64),(u+s*48*k,-34),(u+s*1,4)],r='#fbf7ec',luz='liso');R.traco([(u+s*41*k,-58),(u+s*41*k,-37),(u+s*4,-7)],4,cor=A,borda=False)
+        q=T.em(u,4);q.curva([(0,0),(-20,-12),(-24,2),(-18,12)],r='#d8323f',n=4);q.curva([(0,0),(20,-12),(24,2),(18,12)],r='#d8323f',n=4);q.poli([(-5,2),(5,2),(12,30),(5,26),(0,20),(-4,27),(-11,31)],r='#b8202e');[q.pt(x,y,hexa('#ffd9d0')) for x,y in((-18,-4),(-13,3),(14,-5),(18,4),(-6,20),(6,19))];q.traco([(-7,-2),(-15,1)],4,cor='#8a1626',borda=False);q.traco([(7,-2),(15,1)],4,cor='#8a1626',borda=False);q.elipse(0,1,7,7,r='#ff6a70',luz='bola')
+        R.traco([(u,34),(u,62)],4,cor='#1a2766',borda=False)
+        for y in(36,50):R.pt(u-2,y,hexa('#ffcf3a'),2,2);R.pt(u-2,y,hexa('#fff6c8'))
+        # âncora bordada no peito e pirulito no bolso
+        carimbo(R,u-32*e,8,['..y..','.y.y.','..y..','yyyyy','..y..','y.y.y','.yyy.'],{'y':'#ffd45a'})
+        x=u+33*e*(.86 if F.v=='t' else 1);R.poli([(x-11,20),(x+11,20),(x+10,40),(x,44),(x-10,40)],r=A);costura(R,[(x-8,25),(x+8,25)],'#8fa4f0',5)
+        R.traco([(x,18),(x+2,4)],4,cor='#fbf7ec',borda=False);z=R.em(x+2,-4);z.elipse(0,0,11,11,r='#ff7ab0',luz='bola');z.traco([(-5,2),(-3,-5),(4,-5),(5,3),(-1,4),(0,-1)],4,cor='#fff0f6',borda=False)
+    P,w,ab,t=F.cab,F.g['hw'],F.g['aba'],F.g['topo'];b=-ab-2
+    # bochechas de balão, por cima da barba
+    if F.v in'ftl':
+        o=F.g['of'];L={'f':((-31,14),(31,14)),'t':((o-26,14),(o+27,13)),'l':((w*.42,15),)}[F.v]
+        for i,(x,r) in enumerate(L):
+            P.elipse(x,25,r,r-1,r=[tuple(c) for c in((178,92,66),(222,136,98),(243,172,126),(252,196,152),(255,220,184))],luz='bola',bcor=(122,58,44));P.elipse(x,27,r*.62,r*.5,cor='#ee7f76',borda=False);P.elipse(x+1,28,r*.34,r*.26,cor='#e25a5c',borda=False);P.pt(x-r*.55,18,hexa('#fff4e4'),n,n)
+    # bonezinho de gomos com hélice
+    cs=['#d8323f','#f2b53a','#2f9a58','#2f86d8','#8a4fb0'];h=[(-w,b+5),(-w*.95,-t+2),(-w*.55,-t-18),(0,-t-25),(w*.55,-t-18),(w*.95,-t+2),(w,b+5)];m=P.curva(h+[(0,b+9)],r=cs[1],luz='bola',n=6)
+    for i in range(5):
+        x0,x1=-w*1.05+i*w*.42,-w*1.05+(i+1)*w*.42;P.poli([(x0,b+12),(x1,b+12),(x1*.25,-t-28),(x0*.25,-t-28)],r=cs[i],luz='bola',borda=False,clip=m);P.traco([(x1,b+10),(x1*.25,-t-26)],4,cor=rampa(cs[i])[0],borda=False,clip=m) if i<4 else None
+    if F.v=='c':P.curva([(-w*.3,b+8),(-w*.2,b-3),(w*.2,b-3),(w*.3,b+8)],r='#5a3220',n=4);P.traco([(-w*.3,b+6),(w*.3,b+6)],4,cor='#ffcf3a',borda=False)
+    costura(P,[(-w*.9,b),(w*.9,b)],'#fff0b8',8)
+    if F.v=='f':P.curva([(-w*.8,b+3),(-w*.4,b-2),(w*.4,b-2),(w*.8,b+3),(w*.55,b+13),(-w*.55,b+13)],r='#d8323f',n=5)
+    if F.v=='t':P.curva([(-w*.2,b+2),(w*.6,b-3),(w*1.4,b+4),(w*1.32,b+11),(w*.3,b+11)],r='#d8323f',n=5)
+    if F.v=='l':P.curva([(w*.3,b),(w*.9,b-2),(w*1.6,b+5),(w*1.5,b+11),(w*.4,b+9)],r='#d8323f',n=5)
+    x=(0,-1) if F.v=='f' else (w*.6,b) if F.v=='t' else (w*.9,b);x0={'f':-w*.5,'t':w*.1,'l':w*.5}.get(F.v)
+    if F.v!='c':costura(P,[(x0,b+7),(x0+w*(1 if F.v!='l' else .9),b+7)],'#ffb0a8',7);carimbo(P,{'f':0,'t':10,'l':w*.35}[F.v],b-16,['..w..','wwwww','.www.','.w.w.'],{'w':'#fff6c8'},1)
+    P.ret(-2,-t-36,5,11,r='#8a94a8',luz='liso');P.curva([(0,-t-38),(-20,-t-46),(-27,-t-39),(-18,-t-33)],r='#f2b53a',n=4);P.curva([(0,-t-38),(20,-t-44),(27,-t-36),(18,-t-31)],r='#2f86d8',n=4);P.elipse(0,-t-38,5,5,r='#d8323f')
+    F.fx={'suor':P.px(w*.9,-18)}
+S={'fumante':fumante,'bombado':bombado,'cavaleiro':cavaleiro,'gala':gala,'bochecha':bochecha}

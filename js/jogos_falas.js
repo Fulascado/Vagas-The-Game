@@ -3,6 +3,18 @@
 // Cada cena é [situação, melhor resposta, resposta mais ou menos, resposta ruim]. Na tela as três saem embaralhadas.
 // `reage` tem o que a outra pessoa responde: [melhor, mais ou menos, ruim, deixou no vácuo].
 export const CONVERSAS = {
+  piada: { quem: 'inimigo', dica: 'Escolha o final mais infame. Quanto pior, melhor.', icone: '🎤', cenas: [
+    ['“É pavê...”', '“...ou é pra comê?”', '“...de chocolate.”', '“...com morango. Fim.”'],
+    ['“O que o tomate foi fazer no banco?”', '“Tirar extrato.”', '“Abrir uma conta.”', '“Tomate não vai ao banco.”'],
+    ['“Por que o livro de matemática vive triste?”', '“Porque tem muitos problemas.”', '“Porque ninguém lê.”', '“Livro não tem sentimento.”'],
+    ['“O que o zero disse para o oito?”', '“Bonito cinto.”', '“Oi, oito.”', '“Nada. É um número.”'],
+    ['“Qual é o doce preferido do átomo?”', '“Pé de molécula.”', '“Brigadeiro.”', '“Átomo não come.”'],
+    ['“O que o pato disse para a pata?”', '“Vem quá.”', '“Bom dia, pata.”', '“Quack. Em inglês.”'],
+    ['“Qual é o cúmulo da rapidez?”', '“Trancar a gaveta com a chave dentro.”', '“Correr bastante.”', '“Não sei. Alguém sabe?”'],
+    ['“Por que a planta não vai ao médico?”', '“Porque lá só tem médico de plantão.”', '“Porque ela não anda.”', '“Porque é cara a consulta.”'],
+    ['“O que é um pontinho amarelo no céu?”', '“Um yellowcóptero.”', '“O sol.”', '“Um defeito na sua vista.”'],
+    ['“Qual é o rei dos queijos?”', '“O reiqueijão.”', '“O parmesão.”', '“Queijo não tem monarquia.”']
+  ], reage: [['Não... NÃO... HAHAHA!', 'Eu odeio que eu ri.', 'Vou contar no trabalho. Droga.'], ['Heh. Médio.', 'Essa eu esperava.'], ['...', 'Isso nem é piada.', 'Alguém tossiu lá no fundo.'], ['E o final? Cadê o FINAL?']] },
   cantada: { quem: 'inimigo', dica: 'Repare no jeito dele e mande a cantada certa.', icone: '👀', cenas: [
     ['Ele ajeita o cabelo no reflexo do vidro.', 'Esse cabelo tem agenda?', 'Você vem sempre aqui?', 'Tem um negócio no seu dente.'],
     ['Está agarrado numa prancheta, todo sério.', 'Me inclui nessa lista?', 'Bonita prancheta.', 'Isso aí é golpe, né?'],
@@ -91,6 +103,7 @@ export const CONVERSAS = {
 
 // Frases que o jogador interrompe. A palavra com * é a hora certa de apertar.
 export const CORTES = {
+  papagaio: ['Currupaco! Ele falou que não tem medo de nada, mas ele *DORME de luz acesa e...', 'Louro quer biscoito! Louro sabe onde ele *ESCONDEU o dinheiro do lanche e...', 'Currupaco! Ontem ele disse para a mãe que *CHOROU no filme do cachorro e...', 'Louro ouviu tudo! No banho ele canta *AXÉ e faz a coreografia...'],
   venda: ['Patrão, um minutinho só, é uma pesquisa e o senhor ganha um *CURSO grátis de...', 'Olha, eu não vendo nada, eu só ofereço uma *PROMOÇÃO única que...', 'Amigão, conhece a palavra do *CONSÓRCIO contemplado em...', 'Fica tranquilo que é rápido, assina aqui a *TAXA simbólica de...', 'Chefia, é só hoje, três pelo preço de *CINCO e ainda leva...', 'Moço, com todo respeito, o senhor já pensou em *INVESTIR no meu...', 'Meu querido, você foi sorteado para *PAGAR apenas o frete...', 'Oi, tudo bem? Posso falar um pouco da *RIFA que eu mesmo...'],
   pausa: ['Agora vocês vão ver o que acontece com quem mexe *COMIGO e com a minha...', 'Eu treinei a vida inteira para dizer uma *FRASE de efeito que...', 'O meu plano é muito simples, primeiro eu *VOU até ali e...', 'Prestem atenção que eu só vou explicar *UMA vez, então...'],
   acao: ['Silêncio no estúdio... luz... câmera... *AÇÃO! Corta! Não, pera...', 'Todo mundo no lugar? Som? Gravando? *AÇÃO! Quem riu?', 'Cena doze, take quarenta. Atenção... *AÇÃO! De novo!'],
@@ -100,6 +113,7 @@ export const CORTES = {
 
 // O que aparece tentando enganar enquanto o certo é ficar quieto. O último é o sinal de verdade.
 export const SILENCIOS = {
+  licenca: { sinal: 'PODE!', icone: '🧛', falsos: ['OI?', 'QUEM É VOCÊ?', 'QUE CAPA LINDA', 'ESPERA AÍ', 'DEIXA EU PENSAR', 'DÓI?'], dica: 'Vampiro educado espera o convite. Só morda no “PODE!”.', falhou: 'Sem licença, não. Que vergonha.' },
   documentario: { sinal: 'CORTA!', icone: '🎬', falsos: ['PODE FALAR!', 'APERTA!', 'AGORA?', 'ATENDE O CELULAR', 'ESPIRRA!', 'PERGUNTA A HORA'], dica: 'Documentário sobre silêncio: não aperte NADA até o “CORTA!”.', falhou: 'SHHH! Estragou a cena.' },
   paisagem: { sinal: 'DESISTO!', icone: '🗿', falsos: ['EI, GORDÃO!', 'OLHA PRA MIM!', 'TÁ ME OUVINDO?', 'SEU CADARÇO!', 'TEM COXINHA AQUI!', 'CÊ É SURDO?'], dica: 'Não reaja a nada. Só aperte quando ele falar “DESISTO!”.', falhou: 'Você olhou. Era tudo que ele queria.' },
   escondida: { sinal: 'FLAGRA!', icone: '🪴', falsos: ['QUEM ESTÁ AÍ?', 'QUE VASO FEIO', 'ELE OLHOU...', 'QUASE...', 'AINDA NÃO'], dica: 'Fique parado dentro do vaso. Só dispare no “FLAGRA!”.', falhou: 'O vaso espirrou.' },

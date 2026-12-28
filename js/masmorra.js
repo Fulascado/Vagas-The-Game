@@ -4,21 +4,22 @@
 // run.modo = 'mapa' | 'rapida'. No modo mapa:
 // run.mapa = { tipo: 'andar' | 'refugio', trancas: veja trancas.js, qual, volta, feitos: {}, vistos: [], salas: [], papos, ordem: [], aceita, achados, n, dono }
 // run.fogo = { andar, mapa } • run.voltas • run.dado • run.comida = { ingrediente: n } • barriga, sede, prato, chope e garrafas: veja comida.js
-import { conhecer } from './nomes.js?v=51';
-import { querVisitar, visitar, depoisDaLuta } from './filipo.js?v=51';
-import { ITENS, MEMBROS } from './dados.js?v=51';
-import { sorteador, semear, gerarItem, gerarNpc, melhorar, SALAS, REGRAS_ANDAR, REGRAS_NOITE } from './gerador.js?v=51';
-import { carregarItensTorre } from './itens_torre.js?v=51';
-import { sortearMapa, mapaRefugio, temaDo, T as LADO } from './masmorra_mapa.js?v=51';
-import { LUGARES, medidaDe, carregarArteMasmorra } from './masmorra_arte.js?v=51';
-import { repintarChao, brilho } from './ruas.js?v=51';
-import { Cozinha } from './cozinha.js?v=51';
-import { Mesa, Chope, cartaoReceita, caderno } from './banquete.js?v=51';
-import { escolherPremios } from './premios.js?v=51';
-import { BRINDES, CERVEJAS, DETALHES, RAROS, ajudaDe, andou, beber, cabeGarrafa, confraria, efeitoDoChope, encher, garrafasDe, juntar, linhasDe, nivelDe, receitasDe, servir, temperoDe, xpDe } from './comida.js?v=51';
-import { GENTE, PAPOS, MISSOES_ANDAR, ACONTECIMENTOS, SEGREDOS, REFUGIOS, PROSAS, CASOS, INGREDIENTES, TAMBEM_CAI, PRATOS, DO_COZINHEIRO, DE_MESTRE, DADO } from './masmorra_falas.js?v=51';
-import { SALAS_TRANCADAS, destrancar, premiarSala } from './trancas.js?v=51';
-import * as T from './torre_telas.js?v=51';
+import { conhecer } from './nomes.js?v=54';
+import { querVisitar, visitar, depoisDaLuta } from './filipo.js?v=54';
+import { ITENS, MEMBROS } from './dados.js?v=54';
+import { pedirPoses } from './poses.js?v=54';
+import { sorteador, semear, gerarItem, gerarNpc, melhorar, SALAS, REGRAS_ANDAR, REGRAS_NOITE } from './gerador.js?v=54';
+import { carregarItensTorre } from './itens_torre.js?v=54';
+import { sortearMapa, mapaRefugio, temaDo, T as LADO } from './masmorra_mapa.js?v=54';
+import { LUGARES, medidaDe, carregarArteMasmorra } from './masmorra_arte.js?v=54';
+import { repintarChao, brilho } from './ruas.js?v=54';
+import { Cozinha } from './cozinha.js?v=54';
+import { Mesa, Chope, cartaoReceita, caderno } from './banquete.js?v=54';
+import { escolherPremios } from './premios.js?v=54';
+import { BRINDES, CERVEJAS, CRU, DETALHES, RAROS, ajudaDe, andou, barrigaDe, beber, cabeGarrafa, comerCru, confraria, efeitoDoChope, encher, estadoBarriga, estadoSede, garrafasDe, juntar, linhasDe, nivelDe, nomeDe, receitasDe, roncar, sedeDe, servir, temperoDe, xpDe } from './comida.js?v=54';
+import { GENTE, PAPOS, MISSOES_ANDAR, ACONTECIMENTOS, SEGREDOS, REFUGIOS, PROSAS, CASOS, INGREDIENTES, TAMBEM_CAI, PRATOS, DO_COZINHEIRO, DE_MESTRE, DADO } from './masmorra_falas.js?v=54';
+import { SALAS_TRANCADAS, destrancar, premiarSala } from './trancas.js?v=54';
+import * as T from './torre_telas.js?v=54';
 
 const PARADAS = { 2: 'boteco', 5: 'feira', 7: 'acampamento', 0: 'boteco' };
 const refugioDepois = a => PARADAS[a % 10];
@@ -48,7 +49,7 @@ export function montarMasmorra(j) {
     m.missao = missao; m.acontecimento = eventoDo(t, m.tema); cena.titulo = `Andar ${r.andar} • ${m.nomeDoAndar}`; cena.musica = LUGARES[m.tema].musica;
     if (m.evento) porEvento(t, m);
     for (const n of m.npcs) if (n.id === 'morador') { const g = gerarNpc(sorteador(n.porta.semente + 1), t.nivel); Object.assign(n, { name: g.nome.split(' ')[0], spriteId: g.sprite, faceId: g.sprite, palette: g.sprite }); }
-    m.npcs = m.npcs.filter(n => !(n.tipo === 'porta' && q.feitos[n.id])); porMobs(t, m);
+    m.npcs = m.npcs.filter(n => n.tipo !== 'prosa' || !m.npcs.some(o => o.id === 'morador' && o.spriteId === GENTE[n.id][1])); m.npcs = m.npcs.filter(n => !(n.tipo === 'porta' && q.feitos[n.id])); porMobs(t, m);
     m.folhas = m.folhas.filter(f => !q.feitos[f.id]); if (q.feitos.segredo) abrirPassagem(m); if (q.feitos.sala) abrirSala(m, q.feitos.sala_fundo);
     for (const o of m.objetos) if (o.id === 'bau' && q.feitos.bau) o.pinta = 'bau_aberto'; else if (/^achar_/.test(o.id) && q.feitos[o.id]) o.some = true;
     if (q.feitos.guardiao) trocarPeca(m, 'escada', 'escada');
@@ -65,6 +66,7 @@ function porEvento(t, m) {
   const id = PECA_EVENTO[e.id] || 'pedestal'; if (id === 'orelhao') m.objetos.push({ id: 'orelhao', x, y, l: 46, a: 86, nome: '', base: y, alpha: 1 }); else { const [l, a] = medidaDe(id); m.objetos.push({ id: 'evento', pinta: id, x, y, l, a, nome: '', base: y, alpha: 1 }); } m.luzes.push([x, y - 30, 120]); m.props.push({ ...base, y: (y + 4) / m.h });
 }
 function porMobs(t, m) {
+  pedirPoses(m.mobs.flatMap(b => t.run.mapa.feitos[b.parado ? 'guardiao' : b.id] ? [] : t.grupoDaPorta(b.porta).map(e => e.sprite)));
   for (const b of m.mobs) {
     if (t.run.mapa.feitos[b.parado ? 'guardiao' : b.id]) continue; const g = t.grupoDaPorta(b.porta), e = g[0];
     m.npcs.push({ id: b.id, mob: b, tipo: 'mob', name: b.dono ? 'Tem alguém seguindo este aqui' : g.length > 1 && !b.parado ? `${e.nome} +${g.length - 1}` : e.nome, spriteId: e.sprite, faceId: e.sprite, palette: 'vaso', skin: e.skin, altura: e.chefe ? 104 : b.tipo === 'guardiao' ? 82 : b.tipo === 'forte' ? 74 : 60, corpo: 22, x: b.x / m.w, y: b.y / m.h, interactable: true, label: 'Encarar', alcance: 58, guia: 'briga', sobre: b.parado ? '👹 Guarda a escada' : '⚔ De costas, dá para pegar de surpresa' });
@@ -90,7 +92,7 @@ export function entrouMasmorra(j) {
     await achados(t); if (q.chegou) return; q.chegou = true;
     if (nome) await fale(t, nome.chegada);
     else if (!j.flags.viuMasmorra) { j.flags.viuMasmorra = true; await fale(t, [['rodrigo', 'Ué. Cadê as portas?', 'confuso'], ['narrador', 'O corredor se abre. Tem teto, tem canto escuro, tem barulho de folha andando. E a escada está em algum lugar lá na frente.'], ['rodrigo', 'Olha o tamanho desse estúdio.', 'convencido']]); }
-    if (!nome && !j.flags.viuFome) { j.flags.viuFome = true; await fale(t, [['rodrigo', 'Gente. Tá batendo uma fome.', 'arrepio'], ['danilo', 'E uma sede. Não de água. De água eu nunca tive.', 'danilo_sommelier'], ['narrador', 'Lutar e subir esvazia a barriga e aumenta a sede. Barriga se resolve cozinhando na fogueira ou na panela de um andar. A sede, só na taverna.'], ['rodrigo', 'Bicho que cair a gente cozinha. É assim que as produtoras grandes fazem.', 'convencido']]); }
+    if (!nome && !j.flags.viuFome) { j.flags.viuFome = true; await fale(t, [['rodrigo', 'Gente. Tá batendo uma fome.', 'arrepio'], ['danilo', 'E uma sede. Não de água. De água eu nunca tive.', 'danilo_sommelier'], ['narrador', 'Lutar e subir esvazia a barriga e aumenta a sede. Barriga cheia dá força. Barriga vazia tira, e tira muito. Barriga se resolve cozinhando na fogueira ou na panela de um andar. A sede, só na taverna.'], ['rodrigo', 'Bicho que cair a gente cozinha. É assim que as produtoras grandes fazem.', 'convencido']]); }
     t.salvar();
   });
   j.mostrarAviso(nome ? `${nome.nome}: ${nome.sub}` : `ANDAR ${r.andar} • ${m.nomeDoAndar}`, 4200); if (!nome) for (const x of [regra, extra]) if (x) j.mostrarAviso(`${x.icone || '📜'} ${x.nome}: ${x.desc}`, 5200);
@@ -123,7 +125,7 @@ function portaDoElevador(j, m, X, Y) {
 // `m.q` é o andar que está na tela. `run.mapa` já pode ser o próximo enquanto a troca de cena não acontece.
 function tick(j, dt, agora) {
   const t = j.torre, m = j.mapa, q = m.q; if (!t?.run || t.run.mapa !== q || !j.livre) return;
-  const X = j.jogador.x * m.w, Y = j.jogador.y * m.h; revelar(j); if (q.tipo === 'refugio') { portaDoElevador(j, m, X, Y); return; } let perto = false;
+  const X = j.jogador.x * m.w, Y = j.jogador.y * m.h; revelar(j); roncar(j, agora); if (q.tipo === 'refugio') { portaDoElevador(j, m, X, Y); return; } let perto = false;
   for (const f of m.folhas) if (!f.foi && Math.hypot(f.x - X, f.y - Y) < 30) { f.foi = true; q.feitos[f.id] = 1; const v = t.ganhar(f.v); j.audio?.moeda?.(); j.textoFlutuante = { texto: `+${v} 🍃`, inicio: agora }; }
   m.folhas = m.folhas.filter(f => !f.foi);
   for (const n of j.npcs) {
@@ -250,7 +252,7 @@ function efeitoDe(t, e) {
   else if (e === 'cansa') { for (const m of t.rpg.d.ativos) t.rpg.d.hp[m] = Math.max(0.1, t.rpg.vida(m) - 0.12); aviso('O grupo perde 12% da paciência.'); } else if (e === 'item') t.d.achados = [t.criarItem(gerarItem(t.sorteio('evento'), t.nivel, { sorte: 1 + t.sorte() })).id];
   else if (e === 'comida') { const c = r.comida ||= {}, rr = t.sorteio('comida'); for (let i = 0; i < 2; i++) { const f = rr.um(Object.keys(INGREDIENTES)); c[f] = (c[f] || 0) + 1; } aviso('Dois ingredientes para a panela.'); }
 }
-async function prosa(t, id) { const l = PROSAS[id]; if (!l) return; const n = (t.d.prosas ||= {})[id] || 0; t.d.prosas[id] = n + 1; await fale(t, l[n % l.length]); }
+export async function prosa(t, id) { const l = PROSAS[id]; if (!l) return; const n = (t.d.prosas ||= {})[id] || 0; t.d.prosas[id] = n + 1; await fale(t, l[n % l.length]); }
 async function caso(t, C) {
   const q = t.run.mapa; if (!q.feitos.casoAberto) { await fale(t, C.abre); guardarFeito(t, 'casoAberto'); return true; }
   const i = await escolher(t, C.quem, C.nome, C.opcoes.map(o => o[0])); if (!C.opcoes[i][1]) { await fale(t, C.errado); return true; } if (C.quem === 'seu_rolo') { desmascarar(t.jogo.npcs); desmascarar(t.jogo.mapa.npcs); } await fale(t, C.certo); guardarFeito(t, 'caso'); await premiarMissao(t, C.quem); return true;
@@ -305,6 +307,19 @@ async function cozinhaDoAndar(t) {
     if (e === 'sair') return false; if (e === 'cozinhar') { if (!await cozinhar(t)) return false; t.rpg.curarGrupo(0.35); return true; }
   }
   await t.entrar({ tipo: 'cozinha', semente: semear(t.run.semente, 'beliscar', t.run.andar) }); return true;
+}
+
+// Tocar no medidor da barriga: comer um ingrediente cru engana a fome no meio do andar.
+export function beliscar(j) {
+  if (!j.livre || !j.torre?.run) return; agir(j, async () => {
+    const t = j.torre, r = t.run;
+    for (;;) {
+      const c = Object.entries(r.comida || {}).filter(([, n]) => n > 0), b = estadoBarriga(r), s = estadoSede(r);
+      const e = await T.telaNpc(t, { nome: `${b.nome} • ${s.nome}`, sprite: presente(t, 'muriludo') ? 'muriludo' : 'rodrigo', abre: `Barriga em ${Math.round(barrigaDe(r))}%${b.curto ? ` (${b.curto})` : ''}, sede em ${Math.round(sedeDe(r))}%${s.curto ? ` (${s.curto})` : ''}.`, fala: c.length ? `Cru, cada ingrediente enche só ${CRU}%. Na panela ou na fogueira rende de 45% a 80%, e ainda ajuda na luta.` : 'A mochila está sem comida. Bicho vencido deixa ingrediente, e todo andar tem uma panela.' },
+        [...c.sort((a, b) => b[1] - a[1]).slice(0, 5).map(([f, n]) => ({ id: f, texto: `Comer cru: ${nomeDe(f)} (${n})`, nota: `Barriga +${CRU}%`, trava: barrigaDe(r) >= 99 })), { id: 'sair', texto: 'Fechar', nota: '' }]);
+      j.ui.limpar(); if (e === 'sair') return; comerCru(r, e); j.audio?.goleCafe?.(); t.salvar();
+    }
+  });
 }
 
 // ---- subir, voltar e cair ----

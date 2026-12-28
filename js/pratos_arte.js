@@ -1,6 +1,6 @@
 // Pratos da versão 46: montados com as peças grandes de comida_arte.js e com os próprios ingredientes. Centrados em (0, 0), cabem em 210 x 150.
-import { TAU, K, oval, forma, caixa, louca, tabua, tigela, taca, bifao, folha, dente, gelo, porca, fantasminha, carimbada, montinho, palito, pao, molho, graos, traco, em } from './comida_arte.js?v=51';
-import { alimento as I, pedaco as D } from './ingredientes.js?v=51';
+import { TAU, K, oval, forma, caixa, louca, tabua, tigela, taca, bifao, folha, dente, gelo, porca, fantasminha, carimbada, montinho, palito, pao, molho, graos, traco, em } from './comida_arte.js?v=54';
+import { alimento as I, pedaco as D } from './ingredientes.js?v=54';
 
 const VERDE = ['#5aa63e', '#8fd65a', '#2f7a34'], risca = (c, d, cor, l) => { const p = new Path2D(d); c.lineCap = c.lineJoin = 'round'; if (l > 3) { c.strokeStyle = K; c.lineWidth = l + 6; c.stroke(p); } c.strokeStyle = cor; c.lineWidth = l; c.stroke(p); };
 const massa = (c, d, claro, escuro, dentro) => { const p = new Path2D(d), g = c.createLinearGradient(0, -50, 0, 45); g.addColorStop(0, claro); g.addColorStop(1, escuro); c.lineJoin = 'round'; c.strokeStyle = K; c.lineWidth = 8; c.stroke(p); c.fillStyle = g; c.fill(p); c.save(); c.clip(p); dentro?.(c); c.restore(); };

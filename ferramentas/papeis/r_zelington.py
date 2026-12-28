@@ -1,5 +1,5 @@
 from pecas import *
-_S=Image.open('../../assets/hotline_turma.png').convert('RGBA')
+_S=Image.open('/home/user/jogo/assets/hotline_turma.png').convert('RGBA')
 def _tv(x0,y0,x1,y1):
     k=_S.width/2000;i=_S.crop((int(x0*k),int(y0*k),int(x1*k),int(y1*k)));a=np.asarray(i).copy();r,g,b=[a[...,j].astype(int) for j in range(3)]
     a[((r>140)&(b>140)&(g<120))|((r-g>60)&(b-g>60))]=0
@@ -83,4 +83,57 @@ def tecnico(F):
         # óculos de proteção
         def pr(P,x,y,e,c,l):P.elipse(x,y,17*e,14,r='#8a94a8');P.elipse(x,y,12*e,9,r='#7fe0c8',luz='bola',bcor=(60,70,90));P.pt(x-5*e,y-5,hexa('#ffffff'),2,1)
         oculos(F,pr,'#3a3f52',None,dist=19,y=0)
-S={'tv':tv,'dj':dj,'tecnico':tecnico}
+def vampiro(F):
+    """vampiro glamouroso: capa de cetim, gola alta, jabô, broche arco-íris e purpurina"""
+    A=['#e8304a','#f28a2c','#ffd23f','#2f9a58','#2f86d8','#8a4fb0']
+    O='#ffcf3a';n=tam(F);sapato(F,'#2a2238',sola='#e8304a');capa(F,'#1d1830',comp=116,larg=62)
+    if F.v=='c':
+        # morcego bordado, costura de ouro e barra de cetim na capa
+        T=F.tor;carimbo(T,0,24,['p.......p.......p','pp.....ppp.....pp','ppp.p.ppppp.p.ppp','pppppppyppyppppppp','.pppppppppppppppp','..pppppppppppppp.','..pp.pppppp.ppp..','......pppp.......','.......pp........'],{'p':'#e0246e','y':'#fff0a0'})
+        for s in(-1,1):costura(T,[(s*40,-26),(s*56,100)],O,8)
+        for i in range(-6,7):T.pt(i*9,100-(i%2)*3,hexa('#e0246e'),2,1);T.pt(i*9,94-(i%2)*3,hexa(O))
+    if F.v!='c':
+        P2=F.torT;P2.poli([(-42,-50),(42 if F.v!='l' else 14,-50),(50 if F.v!='l' else 10,100),(-54,100)],r='#d6246e',luz='relevo');[P2.traco([(x*.8,-40),(x,94)],4,cor='#8f1248',borda=False) for x in(-36,-18,20,38) if F.v!='l' or x<10]
+    F.tecido(F.camisa,'#5a2a96',contraste=1.1,est=lambda u,v:(np.where((u*5+v*11)%23==0,2,0),[((u*5+v*11)%47==0,'#ffb8ec')]));F.tecido(F.calca,'#241f38',est=lambda u,v:(np.where((u*7+v*5)%41==0,2.4,0),));R=F.rp;T=F.tor;u=F.uc if F.v!='c' else 0;e={'l':.5}.get(F.v,1)
+    if F.v!='c':
+        lapela(F,'#1d1830',ate=30,larg=24,camisa='#3a1866')
+        # colete de brocado com botão de rubi, debrum na lapela, corrente e rosa
+        for s in(-1,1):costura(R,[(u+s*28*e,-32),(u+s*4*e,26)],O,6)
+        for y in(4,18):R.pt(u-2,y,hexa(O),2,2);R.pt(u-2,y,hexa('#ff6a8a'))
+        if F.k[0]!='r':
+            T.traco([(u+6,24),(u+16*e,33),(u+28*e,28)],4,cor=O,borda=False)
+            q=T.em(u-30*e,-24);q.traco([(0,6),(4,15)],4,cor='#2f9a58',borda=False);q.elipse(0,0,9,8,r='#e8304a',luz='bola');q.traco([(-3,1),(0,-4),(4,0),(0,3)],4,cor='#8a1230',borda=False)
+        # faixa arco-íris na cintura
+        a,b=F.m0-3,F.m1+3;fx=T.com(clip=reduz(nd.binary_dilation((F.op&~F.pele) if F.k!='l6' else F.camisa|F.calca,iterations=2)))
+        for i,c in enumerate(A):fx.ret(a,40+i*4,b-a,4.2,cor=c,borda=False)
+        for i in range(5):x=a+(b-a)*(i+.6)/5;fx.traco([(x,41),(x-3,63)],4,cor=(255,255,255),borda=False,clip=np.indices((F.ch,F.cw)).sum(0)%2==0) if i%2 else None
+        # nó da faixa com as duas pontas caindo
+        if F.k[0]!='r' and F.k!='l6':
+            for j,(x1,y1) in enumerate(((a+3,96),(a+17,90))):
+                for i,c in enumerate(A[::2] if j else A[1::2]):T.traco([(a+8+i*4,62),(x1+i*4-3,y1)],4,cor=c,borda=False)
+            T.elipse(a+12,53,9,10,r='#ffd23f',luz='bola')
+        fx.traco([(a,39),(b,39)],4,cor=K,borda=False);fx.traco([(a,65),(b,65)],4,cor=K,borda=False)
+        q=T.em(u,-46 if n>1 else -37,0,1 if n>1 else .92);LV=[(168,150,210),(218,206,240),(246,241,255),(255,255,255),(255,255,255)]
+        # jabô em três camadas de renda
+        for y,l_ in((27,17),(15,14),(4,11)):q.poli([(-l_*.6,y-6),(l_*.6,y-6)]+[(l_-2*l_*i/6,y+(14 if i%2 else 10)) for i in range(7)],r=LV,luz='relevo',bcor=(96,78,140));[q.pt(l_*(-.6+i*.6)-1,y+6,hexa('#a894cc')) for i in range(3)]
+        q.elipse(0,0,10,9,r=O,luz='bola');coracao(q,0,1,6,r='#e8304a',bcor=(120,16,40))
+    # gola alta da capa
+    d={'l':.62}.get(F.v,1)
+    if F.v=='c':T.curva([(-50,-44),(-58,-84),(-30,-72),(0,-66),(30,-72),(58,-84),(50,-44),(0,-36)],r='#1d1830',n=5);T.curva([(-44,-46),(-49,-70),(-28,-63),(0,-58),(28,-63),(49,-70),(44,-46),(0,-40)],r='#a81a58',n=5,borda=False);T.traco([(-55,-80),(-30,-69),(0,-63),(30,-69),(55,-80)],4,cor=O,borda=False)
+    else:
+        for s in((-1,1) if F.v!='l' else (-1,)):
+            G_=T if F.v!='l' else T;G_.poli([(s*24*d,-46),(s*46*d,-54),(s*76*d,-88),(s*60*d,-46),(s*38*d,-34)],r='#d6246e');G_.traco([(s*46*d,-54),(s*76*d,-88),(s*60*d,-46),(s*38*d,-36)],5,cor='#1d1830',borda=False);G_.traco([(s*43*d,-49),(s*70*d,-80)],4,cor='#ff7ab0',borda=False);G_.traco([(s*32*d,-42),(s*54*d,-49)],4,cor='#8f1248',borda=False);G_.elipse(s*30*d,-40,5,5,r=O,luz='bola')
+    P,w,ab,t=F.cab,F.g['hw'],F.g['aba'],F.g['topo'];b=-ab
+    # mecha platinada e coroa de morceguinhos
+    # tiara fina de ouro com um morcego de rubi no meio
+    P.poli([(-w*.74,b-1),(w*.74,b-1),(w*.75,b+4),(-w*.75,b+4)],r='#ffcf3a',luz='cil');[P.pt(w*x_,b+4,hexa(c_),n,n) for x_,c_ in((-.62,'#5ad0ff'),(-.42,'#ff6ac8'),(-.22,'#8affb0'),(.2,'#8affb0'),(.4,'#ff6ac8'),(.6,'#5ad0ff'))]
+    if F.v!='c':
+        q=P.em({'f':0,'t':F.g['of']*.6,'l':w*.5}[F.v],b-4,0,1.25);q.poli([(0,-3),(-5,-13),(-9,-6),(-21,-13),(-18,2),(-10,-1),(-5,7),(0,3),(5,7),(10,-1),(18,2),(21,-13),(9,-6),(5,-13)],r='#e0246e');q.traco([(-17,-7),(-11,-3)],4,cor='#ff8ab8',borda=False);q.traco([(12,-3),(17,-7)],4,cor='#8f1248',borda=False);q.pt(-5,-3,hexa('#fff0a0'));q.pt(2,-3,hexa('#fff0a0'))
+    if F.v!='c':
+        o={'f':0,'t':F.g['of'],'l':w*.74}[F.v]
+        # presinhas e sombra nos olhos
+        for s in(-1,1):
+            if F.v=='l' and s>0:continue
+            y=33 if F.k[0]=='r' else 25;P.poli([(o+s*7-3,y),(o+s*7+3,y),(o+s*7,y+8)],cor='#ffffff',borda=False);P.traco([(o+s*22-6,-14),(o+s*22+5,-15)],4,cor='#d85ab0',borda=False) if F.v!='l' and s<0 else None
+        F.fx={'brilho':[P.px(-w*.7,b-34),T.px(u+30*e,-20),T.px(-46*d,70)],'coracoes':P.px(w*.9,-t+6)}
+S={'tv':tv,'dj':dj,'tecnico':tecnico,'vampiro':vampiro}

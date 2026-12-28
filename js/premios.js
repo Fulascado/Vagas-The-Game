@@ -1,12 +1,12 @@
 // Prêmio com escolha: depois de luta forte, guardião, baú que morde e chefe, a turma vê três prêmios e leva um.
 // run.escolhas = [{ tipo, sorte, min, andar, chave, trocas, ops }]. A fila fica no save: fechar o jogo no meio não perde nem troca o prêmio.
 // Um dos três sempre combina com alguém do grupo: com o caminho (build) da pessoa ou, sem caminho, com o tipo de golpe dela.
-import { sorteador, semear, gerarItem, gerarGolpe, gerarLacrado, melhorar, sortearRaridade, RARIDADES } from './gerador.js?v=51';
-import { ITENS, MEMBROS } from './dados.js?v=51';
-import { CAMINHOS } from './builds.js?v=51';
-import { CERVEJAS, RAROS, cabeGarrafa, garrafasDe } from './comida.js?v=51';
-import { INGREDIENTES } from './masmorra_falas.js?v=51';
-import * as T from './torre_telas.js?v=51';
+import { sorteador, semear, gerarItem, gerarGolpe, gerarLacrado, melhorar, sortearRaridade, RARIDADES } from './gerador.js?v=54';
+import { ITENS, MEMBROS } from './dados.js?v=54';
+import { CAMINHOS } from './builds.js?v=54';
+import { CERVEJAS, RAROS, cabeGarrafa, garrafasDe } from './comida.js?v=54';
+import { INGREDIENTES } from './masmorra_falas.js?v=54';
+import * as T from './torre_telas.js?v=54';
 
 const TIPOS_COM_ESCOLHA = { forte: 1.2, guardiao: 0.8, mimico: 2.6, chefe: 3 };
 export const temEscolha = tipo => tipo in TIPOS_COM_ESCOLHA;

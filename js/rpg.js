@@ -1,7 +1,7 @@
 // Estado do grupo: nível, XP, contos, itens, equipamentos, habilidades e quem está ativo.
-import { MEMBROS, ITENS, MAX_GRUPO, ESPACOS } from './dados.js?v=51';
-import { HABILIDADES, CUSTO_REFAZER } from './habilidades.js?v=51';
-import { CAMINHOS } from './builds.js?v=51';
+import { MEMBROS, ITENS, MAX_GRUPO, ESPACOS } from './dados.js?v=54';
+import { HABILIDADES, CUSTO_REFAZER } from './habilidades.js?v=54';
+import { CAMINHOS } from './builds.js?v=54';
 
 export function rpgInicial() {
   return {

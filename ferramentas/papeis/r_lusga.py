@@ -71,4 +71,50 @@ def artista(F):
         P.elipse(-2,b-5,10,10,r='#ffcf3a',luz='bola');P.traco([(-2,b-10),(-2,b+1)],4,cor='#8a5a10',borda=False)
     if F.v in'tf':
         x=F.g['of'] if F.v=='t' else 0;P.curva([(x,17),(x-12,15),(x-26,18),(x-34,6),(x-30,22),(x-10,24),(x+6,24),(x+24,22),(x+30,6),(x+22,18),(x+8,15)],r='#2f2018',n=5)
-S={'sofrencia':sofrencia,'roqueiro':roqueiro,'artista':artista}
+def palhaco(F):
+    """palhaço triste: peruca de cachos, gola de babado, bolinhas e uma lágrima pintada"""
+    def bola(u,v): 
+        x=(u+60)%9-4;y=(v+60+((u+60)//9%2)*4)%9-4;d=x*x+y*y<=5;lado=u<0 if F.v!='l' else u<-99
+        return (np.zeros(len(u)),[(lado,'#6a3fb0'),(d&lado,'#ffcf3a'),(d&~lado,'#e8304a')])
+    n=tam(F);sp=sapato(F,'#e8304a',sola='#fbf7ec')
+    F.tecido(F.camisa,'#ffcf3a',est=bola)
+    rem=lambda u,v:((u>-10)&(u<-3)&(v>24)&(v<31)) if F.v!='l' else ((u>-4)&(u<3)&(v>24)&(v<31))
+    F.tecido(F.calca,'#2f86d8',est=lambda u,v:(np.zeros(len(u)),[((u%6)<2,'#fbf7ec'),((u%6)==2,'#ff9ccf'),(rem(u,v),'#f28a2c'),(rem(u,v)&((u+v)%3==0),'#ffd45a'),((v>39)&(v<42),'#ffcf3a')]));R=F.rp;u=F.uc if F.v!='c' else 0;T=F.tor;e={'l':.6}.get(F.v,1)
+    if F.v!='c':
+        for i,y in enumerate((-16,8,32)):T.elipse(u,y,9,9,r=['#e8304a','#2f9a58','#2f86d8'][i],luz='bola',textura=ruido(i,.9));T.pt(u-4,y-5,hexa('#fffbe8'),n,n);T.traco([(u-8,y+9),(u+8,y+9)],4,cor=K,borda=False,clip=np.zeros((F.ch,F.cw),bool))
+        # suspensório e flor que espirra água na lapela
+        if F.k[0]!='r':
+            for s in((-1,1) if F.v!='l' else (-1,)):R.traco([(u+s*24*e,-50),(u+s*22*e,60)],5,cor='#2f9a58',borda=False);R.pt(u+s*22*e-3,34,hexa('#ffe27a'),2,2)
+            q=T.em(u+(30 if F.v!='l' else -12)*(.85 if F.v=='t' else 1),-22);flor(q,0,0,'#ff9ccf',10);q.traco([(-3,10),(-6,17)],4,cor='#2f9a58',borda=False)
+    # gola de babado
+    nb=9;L=52*e;pts=[]
+    for i in range(nb*2+1):
+        x=-L+2*L*i/(nb*2);c=(1-(x/L)**2) if F.v!='c' else .2;pts.append((x,-56+c*13+(13 if i%2 else 5)))
+    T.poli([(-L*.86,-58),(L*.86,-58)]+[(x*1.1,y+8) for x,y in pts[::-1]],r='#ff9ccf',luz='relevo');T.poli([(-L*.8,-61),(L*.8,-61)]+pts[::-1],r='#fbf7ec',luz='relevo')
+    for i in range(1,nb*2,2):T.traco([(pts[i][0]*.75,-57+(6 if F.v!='c' else 0)),(pts[i][0],pts[i][1]-3)],4,cor='#c9c0d6' if i%4==1 else '#ff9ccf',borda=False)
+    P,w,ab,t=F.cab,F.g['hw'],F.g['aba'],F.g['topo'];cs=['#e8304a','#f28a2c','#ffcf3a','#2f9a58','#2f86d8','#8a4fb0']
+    def cacho(x,y,r,c,i):
+        # voltinha do cacho: um caracol escuro e um fio claro
+        g=i*1.3;P.traco([(x+r*.62*(1-k*.11)*math.cos(g+k*.85),y+r*.62*(1-k*.11)*math.sin(g+k*.85)) for k in range(7)],4,cor=rampa(c)[0 if n>1 else 1],borda=False);P.traco([(x-r*.45,y-r*.5),(x-r*.05,y-r*.7)],4,cor=rampa(c)[4],borda=False)
+    # cachos: atrás e dos lados do rosto; na testa, só a beirada
+    N=13;ini,fim=(150,390) if F.v!='l' else (120,330)
+    for volta_,(ra,rb,r) in enumerate(((w*.98,t*.98,20),(w*.78,t*.8,17))):
+        for i in range(N):
+            a=math.radians(ini+(fim-ini)*i/(N-1));x,y=ra*math.cos(a),rb*math.sin(a)-4
+            if volta_ and F.v!='c' and y>-ab-6:continue
+            P.elipse(x,y,r,r,r=cs[int(i/N*6)%6],luz='bola',textura=ruido(i,.45));cacho(x,y,r,cs[int(i/N*6)%6],i)
+    if F.v=='c':
+        for j in range(4):
+            for i in range(5):P.elipse(-w*.7+i*w*.35,-t*.5+j*24,18,18,r=cs[(i+j)%6],luz='bola',textura=ruido(i+j*5,.45));cacho(-w*.7+i*w*.35,-t*.5+j*24,18,cs[(i+j)%6],i+j)
+    # chapeuzinho de lado
+    q=P.em(w*.34,-t-14,16);q.elipse(0,6,27,8,r='#23202c');q.poli([(-15,5),(-13,-24),(13,-24),(15,5)],r='#33303f',luz='cil');q.traco([(-9,-20),(-10,-8)],4,cor='#6a667c',borda=False);q.traco([(-22,8),(20,9)],4,cor='#4a465a',borda=False);q.ret(-15,-5,30,8,r='#e8304a',luz='liso');flor(q,12,-6,'#ffcf3a',8)
+    if F.v!='c':
+        x={'f':0,'t':F.g['of']*1.25,'l':w*.93}[F.v];o=F.g['of'] if F.v=='t' else 0
+        P.elipse(x,9,11,11,r='#e8202e',luz='bola');P.pt(x-5,3,hexa('#ffffff'),n,n);P.pt(x+3,14,hexa('#ff8a80'))
+        for s in((-1,1) if F.v!='l' else (.68*w/22,)):
+            X=o+s*22;P.poli([(X,-30),(X+4,-21),(X,-14),(X-4,-21)],cor='#2f86d8',borda=False);P.pt(X-1,-22,hexa('#a8d8ff'))
+            # maçã do rosto rosada; de um lado, a lágrima pintada
+            if F.v!='t' or s<0:P.elipse(X+s*7*(1 if F.v!='l' else 0),20,7,5,cor='#f0808a',borda=False)
+            if s<0 or F.v=='l':P.curva([(X,10),(X+4,18),(X,23),(X-4,18)],cor='#2f86d8',borda=False,n=3);P.pt(X-1,17,hexa('#a8d8ff'))
+        F.fx={'lagrima':P.px(o-22 if F.v!='l' else w*.6,22),'confete':P.px(0,-t-40)}
+S={'sofrencia':sofrencia,'roqueiro':roqueiro,'artista':artista,'palhaco':palhaco}

@@ -1,7 +1,7 @@
 // A manha de cada inimigo comum: um golpe especial próprio, avisado uma rodada antes, como o dos chefes, só que mais leve.
 // Fica fora de dados.js porque parte de dados.js é refeita pelas ferramentas de equilíbrio. `quebradoPor: 'fraco'` usa a fraqueza do dono.
-import { INIMIGOS } from './dados.js?v=51';
-import { ESPECIAIS } from './especiais.js?v=51';
+import { INIMIGOS } from './dados.js?v=54';
+import { ESPECIAIS } from './especiais.js?v=54';
 
 const MANHAS = {
   // Capítulo 2

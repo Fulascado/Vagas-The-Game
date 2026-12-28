@@ -1,17 +1,17 @@
 // Combate por turnos em grupo. Cada membro ativo age uma vez por rodada; depois os adversários atacam e o jogador desvia.
 // Números de golpes, itens e adversários ficam em dados.js.
-import { conhecer } from './nomes.js?v=51';
-import './manhas.js?v=51';
-import * as clima from './clima.js?v=51';
-import * as mov from './movimento.js?v=51';
-import { musicaDaLuta } from './musicas.js?v=51';
-import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO, ESPECIAIS, ESTADOS, DIFICULDADE, MAX_GRUPO } from './dados.js?v=51';
-import { avisoForca } from './guia.js?v=51';
-import { MODIFICADORES } from './gerador.js?v=51';
-import { artePronta } from './papeis_roupas.js?v=51';
-import { CANAIS } from './builds.js?v=51';
-import { inventar, desconfiar, reacao } from './mentira.js?v=51';
-import { JOGOS, jogoDo, ehEspecial, SEM_JOGO } from './jogos.js?v=51';
+import { conhecer } from './nomes.js?v=54';
+import './manhas.js?v=54';
+import * as clima from './clima.js?v=54';
+import * as mov from './movimento.js?v=54';
+import { musicaDaLuta } from './musicas.js?v=54';
+import { MEMBROS, GOLPES, INIMIGOS, ITENS, TIPOS, TURMAS, FORCA_CAPITULO, ESPECIAIS, ESTADOS, DIFICULDADE, MAX_GRUPO } from './dados.js?v=54';
+import { avisoForca } from './guia.js?v=54';
+import { MODIFICADORES } from './gerador.js?v=54';
+import { artePronta } from './papeis_roupas.js?v=54';
+import { CANAIS } from './builds.js?v=54';
+import { inventar, desconfiar, reacao } from './mentira.js?v=54';
+import { JOGOS, jogoDo, ehEspecial, SEM_JOGO } from './jogos.js?v=54';
 
 // Cara de cada um na faixa de golpe forte.
 const EXPRESSAO = { rodrigo: 'convencido', octaviano: 'octaviano_manipulador', danilo: 'danilo_meme', lusga: 'lusga_esperto', muriludo: 'murilo_rindo', pradola: 'pradoca_galante', zelington: 'zel_rindo', cinegrafista: 'camera_focado' };
@@ -885,12 +885,12 @@ export class CombateRua {
     if (esp?.abreSi && e.hp > 0) { e.status.aberto = Math.max(e.status.aberto || 0, esp.abreSi + 1); this.flutuar(e, '💥 SEM FÔLEGO!', '#ffd84a', true); }
     // Prova do reflexo: a esquiva perfeita devolve o golpe.
     if (resultado === 'perfeito' && e.hp > 0 && (s.regra.contra || alvos.some(x => x.fx?.contraPerfeito))) { const a = alvos.find(x => x.hp > 0 && x.fx?.contraPerfeito) || alvos.find(x => x.hp > 0), v = a && Math.round(a.st.atk * ((s.regra.contra || 0) + (a.fx?.contraPerfeito || 0))); if (v) { e.hp = Math.max(1, e.hp - v); e.apanhouEm = this.hora(); this.flutuar(e, `-${v} DEVOLVEU!`, '#ffe05a', true); if (e.carga) { e.carga.falta -= v; if (e.carga.falta <= 0) this.interromper(e, `${a.nome} cortou no reflexo!`); } } }
-    const caiu = alvos.filter(a => a.hp <= 0 && a.id !== 'rodrigo').map(a => a.nome);
+    const caiu = alvos.filter(a => a.hp <= 0 && (s.cfg.torre || a.id !== 'rodrigo')).map(a => a.nome);
     s.mensagem = {
       perfeito: `Esquiva PERFEITA! ${sortear(['A câmera pegou tudo.', 'Nem despenteou.', 'Parecia até ensaiado.', 'Octaviano quer repetir a cena.'])}`,
       bom: `Desviou em cima da hora. Só ${maior} de dano.`,
       cedo: `Cedo demais! “${golpe}”`, enganado: `Caiu na finta! “${golpe}”`, atrasado: `“${golpe}”`
-    }[resultado] + (esp ? ` ${esp.texto}` : '') + (caiu.length ? ` ${caiu.join(' e ')} caiu!` : '');
+    }[resultado] + (esp ? ` ${esp.texto}` : '') + (caiu.length ? ` ${caiu.join(' e ')} ${caiu.length > 1 ? 'caíram' : 'caiu'}!` : '');
     if (esp && resultado === 'perfeito') s.mensagem = `Esquiva PERFEITA! Mas ${esp.nome} ainda pegou de raspão. ${esp.texto}`;
     if (resultado === 'perfeito') { this.anotar('esquiva'); for (const a of alvos) this.anotar(`esquiva:${a.id}`); s.perfeitas++; this.focar(alvos[0], 1.08, 420); s.zoom = Math.min(100, s.zoom + Math.round(REGRAS.zoom.perfeito * alvos[0].st.zoom)); }
     if (resultado === 'bom') s.zoom = Math.min(100, s.zoom + REGRAS.zoom.desviou);
@@ -953,7 +953,8 @@ export class CombateRua {
     const chefe = s.boss && s.inimigos.find(e => e.id === s.cfg.boss);
     if (chefe && chefe.hp <= 0 && chefe.def.forma2 && !chefe.segunda) { this.levantarDeNovo(chefe); return true; }
     if (chefe ? chefe.hp <= 0 : !this.deRe.some(e => !e.def.invasor)) this.decidir('vitoria');
-    else if (s.aliados.find(a => a.id === 'rodrigo').hp <= 0) this.decidir('derrota');
+    // Na história, sem o Gordão não tem filme. Na torre, a luta só acaba quando não sobra ninguém de pé.
+    else if (s.cfg.torre ? !this.vivos.length : s.aliados.find(a => a.id === 'rodrigo').hp <= 0) this.decidir('derrota');
     return !!s.fim;
   }
 
@@ -976,7 +977,7 @@ export class CombateRua {
       s.mensagem = s.boss ? `${(s.inimigos.find(e => e.id === s.cfg.boss) || { nome: 'A dupla' }).nome} não aguenta mais. VITÓRIA!` : 'O caminho está livre. VITÓRIA!';
     } else {
       if (s.cfg.contador) j.flags[s.cfg.contador] = (j.flags[s.cfg.contador] || 0) + 1;
-      s.mensagem = s.semTempo ? 'A luz apaga. A biblioteca fechou com vocês dentro.' : 'Gordão caiu! Sem protagonista, não tem filme...';
+      s.mensagem = s.semTempo ? 'A luz apaga. A biblioteca fechou com vocês dentro.' : s.cfg.torre ? 'Ninguém ficou de pé. A torre agradece a visita.' : 'Gordão caiu! Sem protagonista, não tem filme...';
     }
     j.salvarProgresso(); this.desenharTela();
     const luta = s;
@@ -1107,7 +1108,7 @@ export class CombateRua {
     clima.desenharFundo(c, s, w, h, u, agora);
 
     const gigante = s.inimigos.find(e => e.def.colosso); if (gigante) this.desenharColosso(c, gigante, w, h, u, agora); // antes de tudo: as etiquetas das partes ficam por cima
-    const bonecos = [...s.aliados.map(a => ({ q: a, aliado: true })), ...s.inimigos.filter(e => e.hp > 0 || agora - (e.caiuEm || 0) < 700).map(e => ({ q: e }))].sort((a, b) => a.q.y - b.q.y);
+    const bonecos = [...s.aliados.map(a => ({ q: a, aliado: true })), ...s.inimigos.filter(e => e.hp > 0 || agora - (e.caiuEm || 0) < mov.TEMPO_CAIDO(e)).map(e => ({ q: e }))].sort((a, b) => a.q.y - b.q.y);
     const corre = bonecos.findIndex(b => b.q === s.animacao?.de && s.animacao.estilo.modo === 'corpo' && agora < s.animacao.inicio + s.animacao.dura); if (corre >= 0) bonecos.push(...bonecos.splice(corre, 1)); // quem ataca passa na frente
     for (const { q, aliado } of bonecos) {
       const borda = (aliado ? 30 : 46) * u, x0 = Math.max(borda, Math.min(w - borda, q.x * w)), y0 = q.y * h, tam = (aliado ? (q.id === 'rodrigo' ? 96 : q.id === 'gato' ? 52 : 88) : q.tam) * u;

@@ -100,8 +100,8 @@ def ruido(sem=0,f=.9):
     def g(x,y): v=np.sin((x*12.9898+y*78.233+sem)*1.0)*43758.5453;return ((v-np.floor(v))-.5)*2*f
     return g
 class Quadro:
-    def __init__(s,id,k):
-        s.id,s.k=id,k;k=s.k=k if k!='r' else 'r0';i=Image.open(f'./base/{id}_{k}.png').convert('RGBA');w,h,ref,ax=meta[id][k] if k[0]!='r' else (320,320,320,None);s.g=G[id]
+    def __init__(s,id,k,var=''):
+        s.id,s.k=id,k;k=s.k=k if k!='r' else 'r0';i=Image.open(f'./base/{id}{var if k[0]!="r" else ""}_{k}.png').convert('RGBA');w,h,ref,ax=meta[id][k] if k[0]!='r' else (320,320,320,None);s.g=G[id]
         base=ref if k[0]!='a' else meta[id]['a0'][1];R=246 if id=='gato' else 320;e=1 if k[0]!='a' else R/base
         if e!=1:i=i.resize((round(w*e),round(h*e)),Image.LANCZOS)
         s.ax=(ax if ax is not None else w/2)*e;s.ref=base*e;w,h=i.size;s.w0,s.h0=w,h
@@ -203,3 +203,7 @@ RP=dict(rodrigo=[('f',1,160,152,0,1.6),('t',-1,178,155,0,1.6),('f',1,182,168,-13
  zelington=[('f',1,150,134,0,1.45),('f',1,140,133,-3,1.45),('f',1,142,130,-2,1.45),('f',1,147,136,0,1.45)],gato=[('f',1,172,158,0,2.1)])
 import os
 if not os.path.exists('./base/gato_r0.png'): raise SystemExit('falta retrato')
+
+def vira(im):
+    """espelha só o miolo do retrato (a sobra em volta fica no lugar)"""
+    x,y=M[0]*C,M[1]*C;m=im.crop((x,y,x+320,y+320)).transpose(Image.FLIP_LEFT_RIGHT);im=im.copy();im.paste(m,(x,y));return im

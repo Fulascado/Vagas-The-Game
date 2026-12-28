@@ -1,8 +1,8 @@
 // Roupas dos papéis da torre: arte pronta em tiras (assets/papeis), com pontos marcados para as animações (papeis_fx.js).
 // Enquanto a tira não chega, quem chama usa a roupa simples de skins.js.
-import { VERSAO } from './imagens.js?v=51';
-import { PAPEIS_ARTE } from './papeis_arte.js?v=51';
-import { posesDe } from './poses.js?v=51';
+import { VERSAO } from './imagens.js?v=54';
+import { PAPEIS_ARTE } from './papeis_arte.js?v=54';
+import { posesDe } from './poses.js?v=54';
 
 const TIRAS = {}, chaves = new WeakMap(), avisar = new Set();
 // Expressões na ordem em que os retratos foram gravados na tira.

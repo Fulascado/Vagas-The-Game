@@ -1,7 +1,7 @@
-import { carregarArte, reduzir } from './imagens.js?v=51';
-import { vestir, vestirRetrato } from './skins.js?v=51';
-import { vestirPapel, retratoPapel } from './papeis_roupas.js?v=51';
-import { desenharFx } from './papeis_fx.js?v=51';
+import { carregarArte, reduzir } from './imagens.js?v=54';
+import { vestir, vestirRetrato } from './skins.js?v=54';
+import { vestirPapel, retratoPapel } from './papeis_roupas.js?v=54';
+import { desenharFx } from './papeis_fx.js?v=54';
 
 // Detecta silhuetas e quadros de retrato diretamente das artes do projeto.
 const EXPRESSOES = {
@@ -94,8 +94,15 @@ const PERFIS = {
   }
 };
 
-import { morador } from './ruas.js?v=51';
-import { posesDe } from './poses.js?v=51';
+import { morador } from './ruas.js?v=54';
+import { posesDe, rostoDe } from './poses.js?v=54';
+import { GENTE_ARTE } from './torre_arte.js?v=54';
+// Gente nova da torre: tira já recortada, com dois bonecos por pessoa e um retrato. `mania`: de vez em quando a pessoa faz o gesto dela.
+for (const [folha, G] of Object.entries(GENTE_ARTE)) {
+  const nome = `gente_${folha}`, alto = Math.max(...G.q.slice(0, 8).map(q => q[2])); FOLHAS[nome] = { arquivo: `gente/${folha}.webp`, tira: G.q, quem: {} };
+  G.ids.forEach((id, i) => { const d = { q: [i * 2, i * 2 + 1], r: i, porte: G.q[i * 2][2] / alto, mania: 1700 + i * 1900 }; FOLHAS[nome].quem[id] = d; DONO[id] = { folha: nome, ...d }; });
+  FOLHAS_CAPITULO[8].push(nome);
+}
 export class CatalogoSprites {
   constructor() {
     this.folhaAndar = null;
@@ -136,7 +143,7 @@ export class CatalogoSprites {
     for (const n of nomes) {
       if (this.folhas[n] || !FOLHAS[n]) continue;
       const img = await carregarArte(`./assets/${FOLHAS[n].arquivo}`);
-      this.folhas[n] = cortarFolhaExtra(img, FOLHAS[n].quadros, FOLHAS[n].retratos); img.src = '';
+      this.folhas[n] = FOLHAS[n].tira ? cortarTira(img, FOLHAS[n].tira) : cortarFolhaExtra(img, FOLHAS[n].quadros, FOLHAS[n].retratos); img.src = '';
     }
     return this;
   }
@@ -209,7 +216,7 @@ export class CatalogoSprites {
   }
   pintarRetrato(canvas, personagem, expressao) {
     const id = this.idDoPersonagem(personagem);
-    this._expressaoAtual = expressao;
+    this._expressaoAtual = expressao; canvas._bicho = null;
     const folhaExtra = this.folhaExtra(id);
     if (folhaExtra?.retratos?.length) {
       const retrato = folhaExtra.retratos[this.indiceRetratoExtra(id)] || folhaExtra.retratos[0];
@@ -230,6 +237,7 @@ export class CatalogoSprites {
       }
       return;
     }
+    if (rostoDe(id)) return this.retratoDeBicho(canvas, id);
     if (!this.folhaExpressoes) return;
     const chave = EXPRESSOES[expressao] ? expressao : 'neutro';
     const linhaAtor = id === 'rodrigo' ? 0 : id === 'esposa' ? 1 : id === 'medico' ? 2 : id === 'cinegrafista' ? 3 : -1;
@@ -256,14 +264,26 @@ export class CatalogoSprites {
     );
   }
 
+  // Bicho novo não tem folha de retrato: o rosto sai do quadro parado. Se a tira ainda está baixando, pinta quando chegar.
+  retratoDeBicho(canvas, id, marca = canvas._bicho = {}, tentativa = 0) {
+    const f = posesDe(id)?.[0], c = canvas.getContext('2d'); canvas.hidden = false;
+    if (!f) { c.clearRect(0, 0, canvas.width, canvas.height); if (tentativa < 40) setTimeout(() => { if (canvas._bicho === marca) this.retratoDeBicho(canvas, id, marca, tentativa + 1); }, 150); return; }
+    const [x, y, l] = rostoDe(id), k = canvas.width / l; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.fillStyle = '#1f2136'; c.fillRect(0, 0, canvas.width, canvas.height);
+    c.drawImage(f.canvas, -x * k, -y * k, f.largura * k, f.altura * k);
+  }
+
   frame(personagem, pose = 'parado', direcao = 'baixo', quadro = 0) {
     const f = this.quadroLimpo(personagem, pose, direcao, quadro), s = f && this.skinDe(personagem); return s ? vestirPapel(this, this.idDoPersonagem(personagem), f, s) || vestir(f, s, direcao === 'cima') : f;
   }
   quadroLimpo(personagem, pose, direcao, quadro) {
     const id = this.idDoPersonagem(personagem);
     if (id === 'narrador') return null;
-    if (typeof pose === 'number') { const l = posesDe(id)?.[pose]; if (l) return { ...l, flip: direcao === 'esquerda', bobY: 0 }; pose = 'parado'; }
+    if (typeof pose === 'number') { const l = posesDe(id)?.[pose]; if (l) return { ...l, flip: (direcao === 'esquerda') !== (l.olha === 'e'), bobY: 0 }; pose = 'parado'; }
     const folhaExtra = this.folhaExtra(id);
+    if (!DONO[id] && rostoDe(id)) { // bicho que só existe em tira de luta
+      const T = posesDe(id), mexe = pose !== 'parado' && Math.abs(quadro) % 2 === 1; if (!T) return null;
+      return { ...T[mexe ? 1 : 0], flip: direcao === 'direita', bobY: pose === 'andar' && Math.abs(quadro) % 4 === 2 ? -1.5 : 0 };
+    }
     if (folhaExtra?.sprites?.length) return frameExtra(folhaExtra.sprites, id, pose, direcao, quadro);
     if (id === 'octaviano' && this.octaviano?.sprites?.length) return frameOctaviano(this.octaviano.sprites, pose, direcao, quadro);
     const perfil = id === 'esposa'
@@ -328,7 +348,7 @@ export class CatalogoSprites {
 
     // Usa a mesma escala em todos os quadros da linha para não esticar/encolher ao andar.
     const escala = alturaVisual / (sprite.alturaRef || sprite.altura), largura = sprite.largura * escala, altura = sprite.altura * escala;
-    const ancora = (sprite.ancoraX ?? sprite.largura / 2) * escala, posY = y - altura + (sprite.bobY || 0), t = ctx.getTransform();
+    const ancora = (sprite.ancoraX ?? sprite.largura / 2) * escala, posY = y - altura + (sprite.sobra || 0) * escala + (sprite.bobY || 0), t = ctx.getTransform();
     const k = Math.hypot(t.a, t.b), arte = versaoReduzida(sprite, altura * k);
     ctx.save();
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -493,10 +513,16 @@ function frameExtra(sprites, id, pose, direcao, quadro) {
     parado = par[0]; idx = pose === 'atacar' || (pose === 'andar' && impar) ? par[1] : par[0];
     if (d.anda && pose === 'andar') idx = d.anda[impar ? 1 : 0];
   }
+  if (d.mania && pose === 'parado' && (performance.now() + d.mania) % 6800 < 1700) idx = d.q[1];
   // Mesma escala do quadro parado: levantar o braço não encolhe o corpo.
   return sprites[idx] ? { ...sprites[idx], alturaRef: sprites[parado] && sprites[parado].altura / (d.porte || 1), flip: lado && (dir === 'esquerda') !== !!d.olhamEsquerda?.includes(idx), bobY: mexendo && fase === 2 ? -1 : 0 } : null;
 }
 
+// Tira de assets/gente: o recorte já veio pronto, é só separar.
+function cortarTira(img, q) {
+  const corta = ([x, l, a, ancoraX, chao]) => ({ ...extrairSprite(img, x, 0, l, a), ancoraX, ...(chao ? { sobra: a - chao } : {}) });
+  return { sprites: q.slice(0, 8).map(corta), retratos: q.slice(8).map(corta) };
+}
 function cortarFolhaExtra(imagem, quadrosEsperados, retratosEsperados) {
   const folha = novoCanvas(imagem.width, imagem.height), ctx = folha.getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingEnabled = false; ctx.drawImage(imagem, 0, 0);

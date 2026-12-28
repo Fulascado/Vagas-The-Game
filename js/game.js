@@ -1,24 +1,24 @@
-import { pedirArte } from './papeis_roupas.js?v=51';
-import { hudDaMesa } from './comida.js?v=51';
-import { montarMasmorra, entrouMasmorra, interagirMasmorra, objetivoMasmorra } from './masmorra.js?v=51';
-import { cameraRua, desnivel, desenharRua, entrarRua, prepararMoradores, morador, efeitos } from './ruas.js?v=51';
-import { interagirVila, objetivoVila } from './vila.js?v=51';
-import { conhecer, desenharNome, desenharAcao, rotuloDaAcao } from './nomes.js?v=51';
-import { interagirAugusta, objetivoAugusta } from './augusta.js?v=51';
-import { interagirArena, objetivoArena } from './arena.js?v=51';
-import { musicaDaLuta } from './musicas.js?v=51';
-import { ExecutorCutscene } from './cutscenes.js?v=51';
-import { salvarSave } from './storage.js?v=51';
-import { CombateRua } from './battle.js?v=51';
-import { Grupo } from './rpg.js?v=51';
-import { MEMBROS, ITENS, LOJAS, INIMIGOS } from './dados.js?v=51';
-import { MINIGAMES } from './minigames.js?v=51';
-import { MINIGAMES_NOITE } from './minigames_noite.js?v=51';
-import { ehToque } from './telas.js?v=51';
-import { Eventos } from './eventos.js?v=51';
-import { reduzir } from './imagens.js?v=51';
-import { Torre } from './torre.js?v=51';
-import { GUIA, NOME_CURTO, tipoDe, explicar } from './guia.js?v=51';
+import { pedirArte } from './papeis_roupas.js?v=54';
+import { hudDaMesa } from './comida.js?v=54';
+import { beliscar, montarMasmorra, entrouMasmorra, interagirMasmorra, objetivoMasmorra } from './masmorra.js?v=54';
+import { cameraRua, desnivel, desenharRua, entrarRua, prepararMoradores, morador, efeitos } from './ruas.js?v=54';
+import { interagirVila, objetivoVila } from './vila.js?v=54';
+import { conhecer, desenharNome, desenharAcao, rotuloDaAcao } from './nomes.js?v=54';
+import { interagirAugusta, objetivoAugusta } from './augusta.js?v=54';
+import { interagirArena, objetivoArena } from './arena.js?v=54';
+import { musicaDaLuta } from './musicas.js?v=54';
+import { ExecutorCutscene } from './cutscenes.js?v=54';
+import { salvarSave } from './storage.js?v=54';
+import { CombateRua } from './battle.js?v=54';
+import { Grupo } from './rpg.js?v=54';
+import { MEMBROS, ITENS, LOJAS, INIMIGOS } from './dados.js?v=54';
+import { MINIGAMES } from './minigames.js?v=54';
+import { MINIGAMES_NOITE } from './minigames_noite.js?v=54';
+import { ehToque } from './telas.js?v=54';
+import { Eventos } from './eventos.js?v=54';
+import { reduzir } from './imagens.js?v=54';
+import { Torre } from './torre.js?v=54';
+import { GUIA, NOME_CURTO, tipoDe, explicar } from './guia.js?v=54';
 
 const DIRECOES = {
   arrowup: [0, -1], w: [0, -1],
@@ -390,6 +390,7 @@ export class Jogo {
       ${this.cenaId === 'masmorra' && this.torre?.run ? hudDaMesa(this.torre.run) : ''}
       ${this.cafeinado ? '<div class="hud-buff">☕ Cafeinado</div>' : ''}
       <div class="hud-controls">WASD / SETAS: andar &nbsp;•&nbsp; E: interagir &nbsp;•&nbsp; I: menu</div>`;
+    const mesa = this.hud.querySelector('[data-mesa]'); if (mesa) mesa.onclick = e => { e.stopPropagation(); beliscar(this); };
     this.hud.querySelector('[data-menu]').onclick = e => { e.stopPropagation(); this.abrirMenu(); };
     if (mudou) this.audio?.beep?.(660, 0.05, 'triangle', 0.04);
   }

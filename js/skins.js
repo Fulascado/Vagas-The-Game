@@ -43,6 +43,13 @@ export const SKINS = {
   b_zelington_tv: { de: 'zelington', cores: [[0.4, 0.98, PRETO, 262, 0.3, 1.2, 0.06]], cabeca: 'tv', atras: 'tvCostas', retrato: [1.04, 0.5, 0.86] },
   b_zelington_dj: { de: 'zelington', cores: [[0.4, 0.98, PRETO, 312, 0.45, 1.3, 0.1]], cabeca: 'boneFone' },
   b_zelington_tecnico: { de: 'zelington', cores: [[0.4, 0.98, PRETO, 24, 0.6, 1.3, 0.16]], cabeca: 'capacete', corpo: ['ferramentas', 0, 0.64, 0.24] },
+  b_rodrigo_bochecha: { de: 'rodrigo', cores: [[0.38, 0.69, ESCURO, 228, 0.5, 1.4, 0.14]], cabeca: 'boina' },
+  b_octaviano_peruano: { de: 'octaviano', cores: [[0.4, 0.72, CREME, 354, 0.6, 0.6, 0]], cabeca: 'gorro' },
+  b_danilo_braco: { de: 'danilo', cores: [[0.38, 0.74, VINHO, 186, 0.5, 1.1, 0.04]], cabeca: 'testeira' },
+  b_lusga_palhaco: { de: 'lusga', cores: [[0.3, 0.76, RUBRO, 46, 0.8, 1.2, 0.1]], cabeca: 'moicano' },
+  b_muriludo_pirata: { de: 'muriludo', cores: [[0.4, 0.72, MOSTARDA, 352, 0.6, 0.6, 0]], cabeca: 'bandana' },
+  b_pradola_grego: { de: 'pradola', cores: [[0, 0.74, CINZA, 42, 0.3, 0.8, 0.4]], cabeca: 'coroaFolha' },
+  b_zelington_vampiro: { de: 'zelington', cores: [[0.4, 0.98, PRETO, 276, 0.5, 1.3, 0.12]], cabeca: 'coroa', capa: '#1d1830' },
   b_gato_ninja: { de: 'gato', cores: [[0, 1, PELO, 236, 0.2, 0.62, 0]], cabeca: 'faixaNinja', ladoCabeca: true },
   b_gato_rei: { de: 'gato', cores: [], cabeca: 'coroa', ladoCabeca: true, capa: '#7a1f8f' },
   b_gato_colo: { de: 'gato', cores: [[0, 1, PELO, 336, 0.35, 1, 0.12]], cabeca: 'novelo', ladoCabeca: true },
@@ -127,7 +134,7 @@ export function vestir(sprite, chave, costas = false) {
     const de = sprite.cabeca ? Math.floor(w * sprite.cabeca[0]) : S.ladoCabeca ? Math.floor(w * (w > h * 1.15 ? 0.7 : 0.52)) : 0, ate = sprite.cabeca ? Math.ceil(w * sprite.cabeca[1]) : w, linha = y => { let a = -1, b = -1, n = 0; for (let x = de; x < ate; x++) if (cheio(x, y)) { if (a < 0) a = x; b = x; n++; } return { a, b, n }; };
     let topo = 0; while (topo < h - 1 && linha(topo).n < w * 0.05) topo++; let A = w, B = 0; for (let y = topo; y < Math.min(h, topo + h * (S.ladoCabeca ? 0.2 : 0.13)); y++) { const l = linha(y); if (l.n) { A = Math.min(A, l.a); B = Math.max(B, l.b); } }
     tingir(cc, w, h, S.cores); const out = tela(w + lado * 2, h + up), c = out.getContext('2d'), e = Math.max(2, h / 74); c.imageSmoothingEnabled = false;
-    const capa = () => { if (!S.capa) return; const cx = lado + w / 2, y0 = up + h * 0.4, y1 = up + h * 0.9, m = Math.min(w * 0.42, h * 0.24), M = Math.min(w * 0.62, h * 0.36); for (let y = y0; y < y1; y += e) { const f = (y - y0) / (y1 - y0), l = m + (M - m) * f + (Math.round(f * 14) % 3 ? 0 : e), a = Math.round((cx - l) / e) * e, b = Math.round((cx + l) / e) * e; c.fillStyle = K; c.fillRect(a - e, y, b - a + 2 * e, e + 1); c.fillStyle = S.capa; c.fillRect(a, y, b - a, e + 1); c.fillStyle = 'rgba(0,0,0,.22)'; for (const q of [0.22, 0.52, 0.8]) c.fillRect(a + (b - a) * q, y, e, e + 1); } c.fillStyle = K; c.fillRect(cx - M, y1, M * 2, e); };
+    const capa = () => { if (!S.capa || (chave === 'socio' && sprite.olha)) return; /* a tira nova já tem capa */ const cx = lado + w / 2, y0 = up + h * 0.4, y1 = up + h * 0.9, m = Math.min(w * 0.42, h * 0.24), M = Math.min(w * 0.62, h * 0.36); for (let y = y0; y < y1; y += e) { const f = (y - y0) / (y1 - y0), l = m + (M - m) * f + (Math.round(f * 14) % 3 ? 0 : e), a = Math.round((cx - l) / e) * e, b = Math.round((cx + l) / e) * e; c.fillStyle = K; c.fillRect(a - e, y, b - a + 2 * e, e + 1); c.fillStyle = S.capa; c.fillRect(a, y, b - a, e + 1); c.fillStyle = 'rgba(0,0,0,.22)'; for (const q of [0.22, 0.52, 0.8]) c.fillRect(a + (b - a) * q, y, e, e + 1); } c.fillStyle = K; c.fillRect(cx - M, y1, M * 2, e); };
     const asas = () => { if (!S.asas) return; for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const x = lado + w / 2 + s * w * (0.42 + i * 0.09), y = up + h * (0.34 + (i ? 0.012 * i * i : 0.05)), l = h * (0.34 - i * 0.035); c.fillStyle = K; c.fillRect(x - w * 0.06 - e, y - e, w * 0.12 + 2 * e, l + 2 * e); c.fillStyle = i % 2 ? S.asas : '#d9d6ee'; c.fillRect(x - w * 0.06, y, w * 0.12, l); } };
     if (!costas) { capa(); asas(); }
     // Peito largo (Gordão Bombado): cada linha do tronco estica a partir do meio.

@@ -8,8 +8,8 @@
 //   nota(c, t, fim)   'critico' | 'bom' | 'fraco'. `fim` é true quando o tempo acabou
 //   desenha(g, c, agora, t)  numa tela de 360 x 112
 // `setas`: quais direções o jogo usa. Sem setas, a tela inteira é o botão.
-import { preparar, faca } from './golpes_tela.js?v=51';
-import { CONVERSAS, CORTES, SILENCIOS } from './jogos_falas.js?v=51';
+import { preparar, faca } from './golpes_tela.js?v=54';
+import { CONVERSAS, CORTES, SILENCIOS } from './jogos_falas.js?v=54';
 
 export const DO_GOLPE = {
   // Gordão
@@ -17,25 +17,32 @@ export const DO_GOLPE = {
   baforada: ['segurar', { cena: 'nargas' }], murro: ['barra'], deixa_comigo: ['olhar', { cena: 'chamar' }], cortina: ['colarinho', { arte: ['fumaca', 'puxar', 'soltar no ponto'], dica: 'Toque para puxar. Toque de novo para soltar a fumaça no ponto.' }],
   aneis: ['pendulo', { cena: 'anel' }], supino: ['mastigar', { arte: ['🏋️', 'repetições'], dica: 'BORA! Toque o mais rápido que der!' }], serie: ['mastigar', { arte: ['💪', 'repetições'], dica: 'Só mais uma! E mais uma! Toque sem parar!' }],
   tampa: ['bote', { arte: ['🥊'], dica: 'Espere o “!”... e meta a tampa na frente.' }], justa: ['segurar', { cena: 'carrinho' }], autografo: ['carimbo', { cena: 'autografo' }], gu_barriga: ['segurar', { cena: 'barriga' }],
+  birra: ['mastigar', { arte: ['😭', 'berros'], dica: 'Esperneia! Toque sem parar até alguém ceder!' }], bola_quadrada: ['brinde', { cena: 'cubo' }], bochechada: ['segurar', { cena: 'bochecha' }],
   // Cinegrafista
   filmar: ['foco'], luz: ['olhar', { cena: 'luz' }], zoom: ['segurar', { cena: 'lente' }], replay: ['mastigar', { arte: ['⏪', 'voltas'], dica: 'Rebobina! Toque o mais rápido que der!' }], camera_escondida: ['silencio', { cena: 'escondida' }],
   legenda: ['conversa', { cena: 'legenda' }], acao: ['cortafala', { texto: 'acao' }], flagra: ['olhar', { cena: 'luz' }], capa: ['conversa', { cena: 'manchete' }], lenta: ['pendulo', { cena: 'lenta' }], narracao: ['silencio', { cena: 'narracao' }], gu_corte: ['foco'],
   // Octaviano
   historia: ['memoria'], novela: ['memoria'], gu_cartola: ['memoria'], documentario: ['silencio', { cena: 'documentario' }], laudo: ['carimbo', { cena: 'laudo' }], peruca: ['bumerangue'], atestado: ['conversa', { cena: 'consulta' }], placebo: ['conversa', { cena: 'consulta' }],
   choro: ['segurar', { cena: 'lagrima' }], cirurgia: ['sintonia', { dica: 'Mão firme! Segure o bisturi dentro do risco.', arte: ['🔪'] }], piramide: ['empilhar'], ultimo: ['conversa', { cena: 'final' }],
+  zampona: ['ritmo'], ceviche: ['pedido', { cena: 'ceviche' }], lhama: ['bote', { arte: ['🦙'], dica: 'Espere a lhama mirar... e solte no “!”.' }],
   // Danilo
   espuma: ['cadencia', { cena: 'garrafa' }], harmonizar: ['conversa', { cena: 'harmonizar' }], palestra: ['pendulo', { cena: 'slide' }], litrinho: ['brinde', { cena: 'copo' }], barril_rolando: ['alvos', { cena: 'boliche' }], olha_cachorro: ['cortafala', { texto: 'cachorro' }],
   barril: ['colarinho', { dica: 'Toque para servir. Toque de novo para parar no colarinho.' }], canecada: ['brinde', { cena: 'caneca' }], saque: ['alvos', { cena: 'saque' }], caramelo: ['bote', { arte: ['🐕'], dica: 'Espere o cachorro olhar... e assobie no “!”.' }], matilha: ['alvos', { cena: 'matilha' }],
+  queda_braco: ['mastigar', { arte: ['💪', 'empurrões'], dica: 'Cotovelo na mesa! Toque o mais rápido que der!' }], cade_braco: ['alvos', { cena: 'braco' }], bandeja: ['sintonia', { arte: ['🍽️'], dica: 'Uma mão só! Mantenha a bandeja no meio e não derrame.' }],
   // Lusga
   dedilhado: ['ritmo'], acorde: ['roleta', { cena: 'acorde' }], serenata: ['segurar', { cena: 'nota' }], sofrencia: ['pendulo', { cena: 'isqueiro' }], riff: ['ritmo'], repente: ['conversa', { cena: 'repente' }], solo: ['ritmo'], gu_solo: ['ritmo'], quebra: ['barra'], chapeu: ['alvos', { cena: 'chapeu' }], karaoke: ['ritmo'],
+  torta: ['olhar', { cena: 'torta' }], fusca: ['alvos', { cena: 'fusca' }], piada: ['conversa', { cena: 'piada' }],
   // Murilo
   mordida: ['mastigar'], batata: ['alvos', { cena: 'batata' }], lanche: ['dividir'], combo: ['pedido', { cena: 'lanche' }], arroto: ['segurar', { cena: 'arroto' }], pimenta: ['cadencia', { cena: 'pimenta' }], engole: ['mastigar', { arte: ['😮', 'goles'] }], rodizio: ['mastigar', { arte: ['🍖', 'mordidas'] }],
   podrao: ['pedido', { cena: 'lanche' }], espeto: ['alvos', { cena: 'espeto' }], alcool: ['segurar', { cena: 'fogo' }],
+  abordagem: ['bote', { arte: ['⚔️'], dica: 'Espere o navio encostar... e pule no “!”.' }], canhao: ['segurar', { cena: 'canhao' }], papagaio: ['cortafala', { texto: 'papagaio' }],
   // Pradoca
   canivete: ['cadarco'], piscada: ['olhar', { cena: 'piscada' }], conselho: ['conversa', { cena: 'conselho' }], laranja: ['corte'], telefone: ['pedido', { cena: 'telefone' }], abraco: ['brinde', { cena: 'abraco' }], cantada: ['conversa', { cena: 'cantada' }], beijo: ['alvos', { cena: 'beijo' }],
   salada: ['frutas'], sessao: ['conversa', { cena: 'conselho' }], cobertor: ['cadencia', { cena: 'croche' }], gu_rasante: ['bumerangue', { cena: 'voo' }],
+  raio_olimpo: ['sintonia', { arte: ['⚡'], dica: 'Aponte para o céu! Segure o raio dentro da faixa.' }], ambrosia: ['brinde', { cena: 'ambrosia' }], lira: ['ritmo'],
   // Zelington
   tubo: ['segurar', { cena: 'volts' }], chiadao: ['sintonia'], faixa: ['batida'], tvcabeca: ['sintonia'], gu_saturno: ['sintonia'], scratch: ['cadencia', { cena: 'disco' }], solda: ['fios'], canal: ['roleta', { cena: 'canal' }], drop: ['batida'], baile: ['batida'], gambiarra: ['fios'], pausa: ['cortafala', { texto: 'pausa' }],
+  mordidinha: ['silencio', { cena: 'licenca' }], desfile: ['cadencia', { cena: 'passarela' }], purpurina: ['alvos', { cena: 'purpurina' }],
   // Gato
   arranhao: ['bote'], gu_furia: ['bote'], julgar: ['olhar', { cena: 'gato' }], ronrom: ['cadencia', { cena: 'carinho' }], rasteira: ['pendulo', { cena: 'passo' }], cinco_manha: ['silencio', { cena: 'relogio' }], presente: ['olhar', { cena: 'presente' }], bolapelo: ['alvos', { cena: 'pelo' }], telhado: ['silencio', { cena: 'telhado' }],
   copo: ['segurar', { cena: 'copo' }], paozinho: ['cadencia', { cena: 'pao' }], dormiu: ['pendulo', { cena: 'sono' }]
@@ -80,6 +87,13 @@ JOGOS.conversa = {
 // ================= segurar: aperta, segura e solta no ponto =================
 const MEDIDOR = [128, 214]; // onde começa e quanto mede a régua
 const CENAS_SEGURAR = {
+  bochecha: { dica: 'Segure para encher as bochechas. Solte antes de ficar roxo.', ms: 1350, passou: 'MURCHOU...', certo: 'PRRRRR!', desenha(g, c, n, agora) {
+    const t = n > 0.8 ? Math.sin(agora / 16) * 2 : 0, k = c.fim ? 1 - clamp((agora - c.fim.em) / 220) : 1, r = 8 + n * 21 * k; rosto(g, c.x.rosto(c.x.eu), 30 + t, 26, 60, '#ff8fa0'); for (const s of [-1, 1]) { bola(g, 60 + t + s * (17 + r * 0.55), 68, r, '#f0a878', 2.5); bola(g, 60 + t + s * (17 + r * 0.6), 71, r * 0.58, `hsl(${350 - n * 70} 75% 66%)`); }
+    if (c.fim && !c.passou) for (let i = 0; i < 6; i++) { const v = clamp((agora - c.fim.em) / 480 - i * 0.05); g.globalAlpha = 1 - v; bola(g, 66 + v * 52, 80 + Math.sin(i * 2) * 14 * v, 4 + v * 5, '#dff3ff'); g.globalAlpha = 1; } } },
+  canhao: { dica: 'Segure o fósforo no pavio. Solte quando o fogo chegar no dourado.', ms: 1300, passou: 'ESTOUROU AQUI!', certo: 'FOGO!', desenha(g, c, n, agora) {
+    g.save(); g.translate(48, 72); g.rotate(-0.42); caixa(g, -24, -15, 66, 30, 13, '#3a4154', 3.5); caixa(g, 34, -18, 12, 36, 4, '#54607a', 3); g.restore(); bola(g, 46, 92, 15, '#7a4a24', 3.5); bola(g, 46, 92, 5, '#c9973a', 2);
+    const x = 8 + n * 22, y = 34 + n * 22; if (!c.fim) { g.strokeStyle = '#e8d9b0'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(x, y); g.lineTo(31, 57); g.stroke(); if (c.segurando) for (let i = 0; i < 5; i++) bola(g, x + (Math.random() - 0.5) * 14, y + (Math.random() - 0.5) * 14, 2.6, i % 2 ? OURO : '#ff7b3a'); else figura(g, '🔥', x, y - 6, 18); }
+    else if (!c.passou) { const v = clamp((agora - c.fim.em) / 380); figura(g, '🍗', 84 + v * 60, 50 - v * 40, 30, v * 5); g.globalAlpha = 1 - v; bola(g, 94, 46, 12 + v * 16, '#dfe6f0'); g.globalAlpha = 1; } } },
   nargas: { dica: 'Segure para puxar e solte no dourado. Passou, tosse.', ms: 1500, passou: 'COF COF!', certo: 'AAAH...', desenha(g, c, n, agora) {
     caixa(g, 40, 78, 38, 26, 10, '#3f7fae', 3); g.fillStyle = '#8fd0ff'; g.fillRect(46, 84 - 0, 26, 6); caixa(g, 54, 34, 10, 44, 4, '#c9973a', 3); caixa(g, 46, 24, 26, 12, 5, '#5b3a1c', 3); bola(g, 59, 22, 4 + n * 3, n > 0 ? '#ff7b3a' : '#7a3a1c');
     g.strokeStyle = K; g.lineWidth = 8; g.beginPath(); g.moveTo(76, 88); g.bezierCurveTo(100, 96, 96, 58, 112, 60); g.stroke(); g.strokeStyle = '#8f2430'; g.lineWidth = 4; g.stroke();
@@ -128,7 +142,8 @@ JOGOS.segurar = {
 // ================= olhar: o alvo olha para todo lado. A hora é quando ele olha para VOCÊ =================
 const CENAS_OLHAR = {
   piscada: { dica: 'Pisque só quando ele olhar para você.', critico: '“É... é comigo?”', bom: '“Hein?”', fraco: 'Piscou para o poste.' }, luz: { dica: 'Acenda a luz bem na hora em que ele olhar para a câmera.', critico: 'MINHA VISTA!', bom: 'AI!', fraco: 'Iluminou a parede.' },
-  chamar: { dica: 'Bata no peito quando ele olhar para você.', critico: 'VEM NI MIM!', bom: 'AQUI, Ó!', fraco: 'Ele nem viu.' }, gato: { dica: 'Encare quando ele olhar. Não antes. Gato não tem pressa.', critico: '...', bom: 'HUM.', fraco: 'Ele estava olhando o celular.' }, presente: { dica: 'Solte o presente quando ele estiver olhando. Sem plateia não vale.', critico: '“Isso é PRA MIM?”', bom: '“O que é isso?”', fraco: 'Ninguém viu. Que desperdício.' }
+  chamar: { dica: 'Bata no peito quando ele olhar para você.', critico: 'VEM NI MIM!', bom: 'AQUI, Ó!', fraco: 'Ele nem viu.' }, gato: { dica: 'Encare quando ele olhar. Não antes. Gato não tem pressa.', critico: '...', bom: 'HUM.', fraco: 'Ele estava olhando o celular.' }, presente: { dica: 'Solte o presente quando ele estiver olhando. Sem plateia não vale.', critico: '“Isso é PRA MIM?”', bom: '“O que é isso?”', fraco: 'Ninguém viu. Que desperdício.' },
+  torta: { dica: 'Jogue a torta quando ele olhar bem para você.', critico: 'SPLOFT!', bom: 'PLAF!', fraco: 'Acertou a parede. Era de limão.' }
 };
 JOGOS.olhar = {
   prepara(c, x) {
@@ -196,7 +211,8 @@ JOGOS.carimbo = {
 // ================= alvos: três lugares, e só um está pronto =================
 const CENAS_ALVOS = {
   batata: { bom: '😮', ruim: '😐', tiro: '🍟', dica: 'Jogue a batata em quem estiver de boca aberta.' }, beijo: { bom: '😍', ruim: '🙄', tiro: '💋', dica: 'Mande o beijo para quem está apaixonado.' }, boliche: { bom: '🎳', ruim: '🧹', tiro: '🛢️', dica: 'Role o barril onde estiverem os pinos.' }, saque: { bom: '💰', ruim: '🧾', tiro: '🪓', dica: 'Leve o dinheiro. Deixe as contas.' },
-  matilha: { bom: '🦴', ruim: '🧼', tiro: '🐕', dica: 'Solte o cachorro onde tem osso. Banho, não.' }, chapeu: { bom: '🤑', ruim: '😴', tiro: '🎩', dica: 'Passe o chapéu para quem está com a carteira aberta.' }, espeto: { bom: '😋', ruim: '🥗', tiro: '🍢', dica: 'Sirva quem está com fome. O da salada, não.' }, pelo: { bom: '😲', ruim: '😎', tiro: '🧶', dica: 'Mire em quem está de olho aberto. Óculos protege.' }
+  matilha: { bom: '🦴', ruim: '🧼', tiro: '🐕', dica: 'Solte o cachorro onde tem osso. Banho, não.' }, chapeu: { bom: '🤑', ruim: '😴', tiro: '🎩', dica: 'Passe o chapéu para quem está com a carteira aberta.' }, espeto: { bom: '😋', ruim: '🥗', tiro: '🍢', dica: 'Sirva quem está com fome. O da salada, não.' }, pelo: { bom: '😲', ruim: '😎', tiro: '🧶', dica: 'Mire em quem está de olho aberto. Óculos protege.' },
+  braco: { bom: '💪', ruim: '🍗', tiro: '👀', dica: 'Procure o braço! Aquilo ali é só uma coxa de frango.' }, fusca: { bom: '🤡', ruim: '🧳', tiro: '🚗', dica: 'Abra a porta que tem palhaço. Mala não luta.' }, purpurina: { bom: '😍', ruim: '🧄', tiro: '✨', dica: 'Purpurina em quem quer brilhar. No alho, jamais.' }
 };
 const LADOS3 = ['esquerda', 'cima', 'direita'];
 JOGOS.alvos = {
@@ -258,7 +274,8 @@ JOGOS.batida = {
 // ================= cadência: vai e volta no ritmo certo. Nem devagar, nem correndo =================
 const CENAS_CADENCIA = {
   garrafa: { passo: 170, n: 10, e: '🍾', dica: 'Sacode! ◀ ▶ bem rápido, sem perder o ritmo.', pressa: 'MAIS DEVAGAR!', calma: 'MAIS FORÇA!', certo: 'POC!' }, pimenta: { passo: 210, n: 8, e: '🌶️', dica: 'Bata no fundo do vidro: ◀ ▶ num ritmo só.', pressa: 'VAI CAIR TUDO!', calma: 'NÃO SAIU NADA', certo: 'ARDEU!' }, disco: { passo: 230, n: 8, e: '💿', dica: 'Para frente e para trás: ◀ ▶ no ritmo do disco.', pressa: 'VAI RISCAR!', calma: 'PERDEU O TEMPO', certo: 'WIKI WIKI!' },
-  carinho: { passo: 400, n: 6, e: '🐱', dica: 'Carinho com calma: ◀ ▶ devagar. Se apressar, ele morde.', pressa: 'ELE VAI MORDER!', calma: 'ELE QUER MAIS', certo: 'RONRON...' }, pao: { passo: 360, n: 6, e: '🐾', dica: 'Amasse o pãozinho: uma pata ◀, outra pata ▶. Com calma.', pressa: 'TÁ RASGANDO!', calma: 'ACORDA!', certo: 'FOFINHO!' }, croche: { passo: 320, n: 8, e: '🧶', dica: 'Um ponto para cá ◀, um ponto para lá ▶. Sem pular.', pressa: 'DEU NÓ!', calma: 'SOLTOU O PONTO', certo: 'QUE PONTO!' }, faxina: { passo: 240, n: 8, e: '🧽', dica: 'Esfregue: ◀ ▶ no ritmo.', pressa: 'TÁ ESPIRRANDO!', calma: 'AINDA TEM MANCHA', certo: 'BRILHOU!' }
+  carinho: { passo: 400, n: 6, e: '🐱', dica: 'Carinho com calma: ◀ ▶ devagar. Se apressar, ele morde.', pressa: 'ELE VAI MORDER!', calma: 'ELE QUER MAIS', certo: 'RONRON...' }, pao: { passo: 360, n: 6, e: '🐾', dica: 'Amasse o pãozinho: uma pata ◀, outra pata ▶. Com calma.', pressa: 'TÁ RASGANDO!', calma: 'ACORDA!', certo: 'FOFINHO!' }, croche: { passo: 320, n: 8, e: '🧶', dica: 'Um ponto para cá ◀, um ponto para lá ▶. Sem pular.', pressa: 'DEU NÓ!', calma: 'SOLTOU O PONTO', certo: 'QUE PONTO!' }, faxina: { passo: 240, n: 8, e: '🧽', dica: 'Esfregue: ◀ ▶ no ritmo.', pressa: 'TÁ ESPIRRANDO!', calma: 'AINDA TEM MANCHA', certo: 'BRILHOU!' },
+  passarela: { passo: 330, n: 8, e: '👠', dica: 'Um pé ◀, outro pé ▶, no ritmo da passarela. Queixo erguido.', pressa: 'SEM CORRER, DIVA!', calma: 'A MÚSICA NÃO ESPERA', certo: 'ARRASOU!' }
 };
 JOGOS.cadencia = {
   setas: ['esquerda', 'direita'],
@@ -274,7 +291,7 @@ JOGOS.cadencia = {
 };
 
 // ================= pedido: decorar o que foi pedido, com uma mudança em cima da hora =================
-const CENAS_PEDIDO = { lanche: { itens: ['🥩', '🧀', '🥬', '🥓'], dica: 'Monte na ordem do pedido. Cuidado: o cliente sempre muda de ideia.', certo: 'SAIU UM!', errou: 'NÃO ERA ESSE' }, telefone: { itens: ['2', '5', '7', '9'], dica: 'Decore o número e dite de volta. Um dígito errado e já era.', certo: 'ANOTADO!', errou: 'CAIU NA PIZZARIA' } };
+const CENAS_PEDIDO = { lanche: { itens: ['🥩', '🧀', '🥬', '🥓'], dica: 'Monte na ordem do pedido. Cuidado: o cliente sempre muda de ideia.', certo: 'SAIU UM!', errou: 'NÃO ERA ESSE' }, telefone: { itens: ['2', '5', '7', '9'], dica: 'Decore o número e dite de volta. Um dígito errado e já era.', certo: 'ANOTADO!', errou: 'CAIU NA PIZZARIA' }, ceviche: { itens: ['🐟', '🍋', '🧅', '🌶️'], dica: 'Decore a receita da vovó e repita na ordem.', certo: 'RIQUÍSIMO!', errou: 'A VOVÓ VIU ISSO' } };
 const ORDEM4 = ['esquerda', 'cima', 'baixo', 'direita'];
 JOGOS.pedido = {
   setas: ORDEM4, rotulos: c => CENAS_PEDIDO[c.cena].itens,
@@ -315,7 +332,7 @@ JOGOS.bumerangue = {
 };
 
 // ================= brinde: duas coisas se aproximam. Apertar quando encostarem =================
-const CENAS_BRINDE = { copo: { a: '🥃', b: '🥃', dica: 'Aperte quando os copos se encostarem. Dois brindes!', certo: 'TIM-TIM!', errou: 'DERRAMOU' }, caneca: { a: '🍺', b: null, dica: 'Desça a caneca bem na hora em que ele chegar perto. Duas vezes!', certo: 'CLONC!', errou: 'ACERTOU O AR' }, abraco: { a: '🫲', b: '🫱', dica: 'Feche o abraço quando os braços se encontrarem. Duas vezes!', certo: 'APERTADO!', errou: 'ABRAÇOU O NADA' } };
+const CENAS_BRINDE = { copo: { a: '🥃', b: '🥃', dica: 'Aperte quando os copos se encostarem. Dois brindes!', certo: 'TIM-TIM!', errou: 'DERRAMOU' }, caneca: { a: '🍺', b: null, dica: 'Desça a caneca bem na hora em que ele chegar perto. Duas vezes!', certo: 'CLONC!', errou: 'ACERTOU O AR' }, abraco: { a: '🫲', b: '🫱', dica: 'Feche o abraço quando os braços se encontrarem. Duas vezes!', certo: 'APERTADO!', errou: 'ABRAÇOU O NADA' }, ambrosia: { a: '🍷', b: '🍷', dica: 'Brinde com os deuses quando as taças se encostarem. Duas vezes!', certo: 'EVOÉ!', errou: 'MOLHOU A TOGA' }, cubo: { a: '🧊', b: null, dica: 'Solte a bola quadrada quando ele chegar perto. Duas vezes!', certo: 'TÓC!', errou: 'ELA NÃO ROLA' } };
 JOGOS.brinde = {
   prepara(c, x) { c.f = x.f; c.vezes = []; let t = 520; for (let i = 0; i < 2; i++) { const d = sorte(620, 1050); c.vezes.push({ t0: t, t: t + d, d, v: null }); t += d + 480; } c.ritmo = t; c.dica = CENAS_BRINDE[c.cena].dica; },
   toca(c, t) { const v = c.vezes.find(v => v.v === null); if (!v) return false; const e = Math.abs(t - v.t); if (t < v.t0) return false; v.v = e <= 62 * c.f ? 2 : e <= 160 * c.f ? 1 : 0; v.em = performance.now(); if (v.v) { c.x.au?.beep?.(1320, 0.22, 'triangle', 0.12); c.x.au?.beep?.(1760, 0.3, 'triangle', 0.07); } else c.x.au?.beep?.(150, 0.1, 'square', 0.07); return c.vezes.every(v => v.v !== null); },
@@ -377,5 +394,5 @@ export function desenharJogo(cv, c, agora) { const J = JOGOS[c.tipo], g = prepar
 
 // ================= quem merece ter o nome gritado =================
 // A faixa com o rosto e o nome é só para o golpe especial de cada um: a assinatura da história, os da torre no segundo grau e as relíquias. O resto sai sem anúncio.
-const GRITA = new Set(['zoom', 'randandan', 'peruca', 'barril_rolando', 'sofrencia', 'combo', 'laranja', 'tvcabeca', 'cinco_manha', 'aneis', 'serie', 'justa', 'capa', 'narracao', 'cirurgia', 'ultimo', 'saque', 'matilha', 'quebra', 'bis', 'rodizio', 'alcool', 'beijo', 'cobertor', 'baile', 'pausa', 'telhado', 'dormiu']);
+const GRITA = new Set(['zoom', 'randandan', 'peruca', 'barril_rolando', 'sofrencia', 'combo', 'laranja', 'tvcabeca', 'cinco_manha', 'aneis', 'serie', 'justa', 'capa', 'narracao', 'cirurgia', 'ultimo', 'saque', 'matilha', 'quebra', 'bis', 'rodizio', 'alcool', 'beijo', 'cobertor', 'baile', 'bola_quadrada', 'ceviche', 'cade_braco', 'fusca', 'canhao', 'ambrosia', 'desfile', 'pausa', 'telhado', 'dormiu']);
 export const ehEspecial = (id, g) => GRITA.has(id) || id.startsWith('gu_') || g?.raro === 'lendario';

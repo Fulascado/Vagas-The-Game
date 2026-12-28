@@ -67,3 +67,34 @@ def saia(F,cor,comp=104,abre=7,larg=None):
 def flor(P,x,y,c='#ff5a7a',tm=8):
     for a in range(5):P.elipse(x+tm*.7*math.cos(a*1.257),y+tm*.7*math.sin(a*1.257),tm*.55,tm*.55,r=c)
     P.elipse(x,y,tm*.4,tm*.4,cor='#ffe27a',borda=False)
+# ---- detalhes finos (v53) ----
+def carimbo(P,x,y,linhas,cores,n=1):
+    """desenho pequeno feito ponto a ponto; cada letra de `linhas` é uma cor de `cores`. (x,y) é o meio"""
+    A=P.cam.a;X,Y=P.cel(x,y);h=len(linhas);w=max(map(len,linhas));X=int(round(X-w*n/2));Y=int(round(Y-h*n/2))
+    for j,l in enumerate(linhas):
+        for i,c in enumerate(l if P.vira>0 else l.ljust(w)[::-1]):
+            if c not in cores:continue
+            for b in range(n):
+                for a in range(n):
+                    yy,xx=Y+j*n+b,X+i*n+a
+                    if 0<=yy<A.shape[0] and 0<=xx<A.shape[1] and (P.clip is None or P.clip[yy,xx]):A[yy,xx]=(*hexa(cores[c]),255)
+def tam(F): return 2 if F.k[0]=='r' else 1
+def costura(P,pts,cor,passo=7):
+    """pesponto: tracinhos de linha ao longo do caminho"""
+    d=0
+    for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+        L_=math.hypot(x1-x0,y1-y0);k=0
+        while k<L_:P.pt(x0+(x1-x0)*k/L_,y0+(y1-y0)*k/L_,hexa(cor));k+=passo
+def sapato(F,cor,sola=None,bico=None):
+    """repinta o calçado, guardando o desenho; a sola fica com a cor de `sola`"""
+    m=F.op&~F.pele&~F.calca&~F.camisa&((F.yy>F.h0-27) if F.k!='l6' else (F.vv>74)&(np.abs(F.u)<130)&(F.yy>F.h0*.7))&(np.abs(F.u)<118)
+    if F.k!='l6':m|=F.op&~F.pele&~F.calca&~F.camisa&(F.yy>F.h0-54)&(F.S<.3)&(F.L>.3)&(np.abs(F.u)<118)
+    if F.k[0]=='r' or not m.any():return m
+    F.tecido(m&(F.L>.1),cor,contraste=1.1)
+    if sola and F.k!='l6':
+        z=m&(F.yy>F.h0-9)&(F.L>.1);F.b[...,:3][z]=hexa(sola)
+    return m
+def ombreira(P,x,y,s=1,cor='#e0a83a',e=1):
+    """dragona com franja"""
+    for i in range(5):P.traco([(x+s*(-9+i*5)*e,y+3),(x+s*(-9+i*5.6)*e,y+13+(i%2)*2)],4,cor=rampa(cor)[1 if i%2 else 3],borda=False)
+    P.curva([(x-14*e,y+4),(x-9*e,y-6),(x+4*s,y-8),(x+13*e,y-2),(x+14*e,y+5)],r=cor,n=4)

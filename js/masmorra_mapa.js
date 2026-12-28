@@ -1,9 +1,9 @@
 // O sorteio do mapa de cada andar explorável. Aqui só tem forma: salas, corredores, móveis e onde cada coisa fica.
 // O que acontece quando alguém mexe nas coisas está em masmorra.js. Mesma semente, mesmo mapa.
-import { salaDoAndar, trancaDaSala, trancaDoBau } from './trancas.js?v=51';
-import { bairro } from './ruas.js?v=51';
-import { semear, sorteador } from './gerador.js?v=51';
-import { medidaDe, ladrilho, luzDe, pedaco, LUGARES } from './masmorra_arte.js?v=51';
+import { salaDoAndar, trancaDaSala, trancaDoBau } from './trancas.js?v=54';
+import { bairro } from './ruas.js?v=54';
+import { semear, sorteador } from './gerador.js?v=54';
+import { medidaDe, ladrilho, luzDe, pedaco, LUGARES } from './masmorra_arte.js?v=54';
 
 export const T = 48; // lado do ladrilho, em pixels do mundo
 const CW = 15, CH = 11, COL = 4, LIN = 3, TOPO = 6, G = 24;
@@ -187,6 +187,8 @@ function tentar(chave, andar, semente, { portas, chefe, dono, noite, missao, lug
   M.alcance(); const chega = (x, y, d) => { for (let v = 0; v < M.ny; v++) for (let u = 0; u < M.nx; u++) if (M.visto[v * M.nx + u] && Math.hypot(u * G + 12 - x, v * G - 2 - y) < d) return true; return false; };
   if ([...m.props, ...m.npcs].some(o => o.id !== 'segredo' && !chega(o.x * M.w, o.y * M.h, (o.alcance || 78) - 14)) || (m.evento && !chega(m.evento.x, m.evento.y, 60)) || mobs.some(b => !chega(b.x, b.y, 26))) return null;
   trancar(M, r => chega(...r, 62), salas, chave, andar);
+  // Uma pessoa que só está ali passando. Entra por último: não mexe na planta.
+  { const rv = sorteador(semear(chave, 'visita')), quem = { templo: ['camomilo'], cemiterio: ['perpetua'] }[tema] || ['orc_croche', 'cogumelinho', 'robo_marmita', 'bruxa']; if (['templo', 'cemiterio'].includes(tema) || rv.chance(0.6)) for (const s of rv.varios(Object.values(salas).filter(s => s.c !== fim), 6)) { const q = M.ponto(s, 80, true); if (q && chega(...q, 60) && mobs.every(b => Math.hypot(b.x - q[0], b.y - q[1]) > 110)) { gente(rv.um(quem), ...q, { tipo: 'prosa' }); break; } } }
   const rr = sorteador(semear(chave, 'nome')); fechar(M, tema, [S0.cx * T + 24, S0.cy * T + 24]); Object.assign(m, { salas: Object.values(salas), mobs, nomeDoAndar: rr.um(NOMES[tema]), inicioSala: ini }); return m;
 }
 
@@ -217,6 +219,7 @@ export function mapaRefugio(qual, amigos) {
   if (qual === 'boteco') { M.peca('balcao', 13.5 * T, 8.6 * T); gente(quem[0], 13.5 * T, 9.15 * T, 'vendedor', { guia: 'loja' }); for (const [x, y] of [[6.6, 11], [21, 11.2], [8.2, 14.4]]) { M.peca('mesinha', x * T, y * T); M.luz(x * T, y * T - 20, 110); } M.peca('barril', 17 * T, 7.7 * T); M.peca('barril', 10 * T, 7.7 * T); for (const [id, x, y] of [['mesinha', 19.6, 14.4], ['barril', 5.7, 9.6], ['barril', 22.1, 9.6], ['placa', 16.6, 8.7], ['sofa', 11, 14.9], ['cogumelo', 16.9, 14.9]]) M.peca(id, x * T, y * T); m.lugares = [[6.6, 11.8], [21, 12], [8.2, 15.1]]; }
   if (qual === 'feira') { M.peca('tenda', 13.5 * T, 8.8 * T); gente(quem[0], 13.5 * T, 9.35 * T, 'vendedor', { guia: 'loja' }); for (const [x, y] of [[6.6, 11.2], [21.1, 11.4], [8.6, 14.2]]) { M.peca('mala', x * T, y * T); M.luz(x * T, y * T - 20, 110); } M.peca('barril', 17 * T, 7.8 * T); M.peca('mala', 10.3 * T, 8 * T); for (const [id, x, y] of [['tenda', 19.2, 14.6], ['gaiola', 5.8, 9.6], ['mimico', 22, 9.6], ['tapete', 16.6, 8.9], ['cavalete', 11.4, 15], ['bicicleta2', 16.6, 15.1], ['lanterna', 11, 11.4], ['lanterna', 17.4, 11.4]]) { M.peca(id, x * T, y * T); if (id === 'lanterna') M.luz(x * T, y * T - 40, 170); } m.lugares = [[6.6, 12], [21.1, 12.2], [8.6, 14.9]]; }
   if (qual === 'acampamento') { M.peca('barraca', 12.4 * T, 8.8 * T); M.peca('barraca', 6.3 * T, 11.6 * T); M.peca('barraca', 21.7 * T, 11.6 * T); M.peca('tambor', 18.2 * T, 14.6 * T); M.luz(18.2 * T, 14.2 * T, 190); M.peca('sofa', 9.4 * T, 14.8 * T); for (const [id, x, y] of [['bicicleta', 20.6, 14.4], ['bicicleta2', 6.8, 14], ['cogumelo_azul', 11.2, 11], ['cogumelo_azul', 17.3, 11.2], ['mesinha', 16, 15.2], ['varal', 16.6, 8.9]]) { M.peca(id, x * T, y * T); if (id === 'cogumelo_azul') M.luz(x * T, y * T - 40, 150); } gente(quem[0], 15.4 * T, 9.2 * T, 'vendedor', { guia: 'loja' }); m.lugares = [[8.6, 12.2], [19.4, 12.4], [11.6, 14.9]]; }
+  { const [id, x, y] = { boteco: ['alho', 11.6, 9.9], feira: ['tampinha', 18.6, 10.4], acampamento: ['cuica', 17, 13.5] }[qual]; gente(id, x * T, y * T, 'prosa'); }
   quem[1].forEach((id, i) => gente(id, m.lugares[i][0] * T, m.lugares[i][1] * T, 'pista'));
   // Quem vocês ajudaram lá embaixo aparece para tomar alguma coisa.
   amigos.slice(0, 3).forEach((id, i) => gente(id, [18.2, 10.2, 15.6][i] * T, [10, 10.2, 13.8][i] * T, 'prosa'));

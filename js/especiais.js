@@ -56,6 +56,17 @@ export const ESPECIAIS = {
   t_livrada: { nome: 'Avalanche de Livros', icone: '📚', area: true, dano: 0.95, esquiva: 0.5, status: { zonzo: 1 }, quebra: 0.09, texto: 'Capa dura. Quebrar o braço que arremessa acaba com este golpe.' },
   t_silencio: { nome: 'SHHHH Definitivo', icone: '🤫', recarga: 2, quebra: 0.08, texto: 'Golpe com espera fica proibido por 2 rodadas. Quebrar a cabeça acaba com este golpe.' },
   t_decreto: { nome: 'Decreto Verde nº 1', icone: '📜', recarga: 2, quebra: 0.11, texto: 'Fica proibido golpe com espera por 2 rodadas. Revogam-se as disposições em contrário.' },
+  t_badalada: { nome: 'Badalada na Orelha', icone: '🔔', area: true, dano: 0.95, esquiva: 0.5, som: true, status: { zonzo: 1 }, quebra: 0.12, texto: 'BLÉÉÉM. O dente de todo mundo vibra na mesma nota.' },
+  t_agudo: { nome: 'Agudo Final', icone: '🎶', area: true, dano: 0.8, esquiva: 0.5, som: true, status: { chorando: 2 }, quebra: 0.12, texto: 'Ele segura a nota até alguém chorar. Demora pouco.' },
+  t_malha: { nome: 'Malha Fina', icone: '🧮', alvos: 2, dano: 0.95, esquiva: 0.6, status: { marcado: 3 }, quebra: 0.11, texto: 'Ele achou uma coxinha não declarada. Quem caiu na malha fica marcado.' },
+  t_fofoca: { nome: 'Fofoca de Mármore', icone: '🪦', area: true, dano: 0.7, esquiva: 0.55, status: { chorando: 2 }, quebra: 0.11, texto: 'Ela contou tudo. De todo mundo. Em ordem alfabética.' },
+  t_cha: { nome: 'Chá de Boldo Compulsório', icone: '🍵', area: true, dano: 0.75, esquiva: 0.5, status: { mofo: 2 }, quebra: 0.11, texto: 'Desce amargo e fica: toda cura vale metade.' },
+  t_sermao: { nome: 'Sermão de Três Horas', icone: '🧘', recarga: 2, quebra: 0.1, texto: 'Ninguém pode levantar. Golpe com espera fica travado por 2 rodadas.' },
+  t_sombrinha: { nome: 'Sombrinhada Fúnebre', icone: '☂️', dano: 1.7, esquiva: 0.65, status: { zonzo: 1 }, quebra: 0.12, texto: 'A ponta é de ferro. Os modos também.' },
+  t_visita: { nome: 'Dia de Visita', icone: '💐', area: true, dano: 0.8, esquiva: 0.5, status: { raiz: 2 }, quebra: 0.12, texto: 'Uma mão sai da terra para cada um e segura o tornozelo. Sem esquiva perfeita por 2 rodadas.' },
+  t_plantao: { nome: 'Dobra de Plantão', icone: '🕕', cura: 0.12, quebra: 0.09, texto: 'Ele emenda um turno no outro e volta com mais disposição que antes.' },
+  t_bicuda: { nome: 'Bicuda no Ângulo', icone: '⚽', dano: 1.7, esquiva: 0.65, quebra: 0.12, texto: 'Pegou na veia. A bola ainda não voltou.' },
+  t_cuspe: { nome: 'Labareda de Coice', icone: '🔥', alvos: 2, dano: 1, esquiva: 0.6, status: { queimado: 2 }, quebra: 0.12, texto: 'Sai fogo pela cabeça que ela TEM.' },
   t_caos: { nome: 'CAOS TOTAL', icone: '🌪️', area: true, dano: 1.25, esquiva: 0.55, status: { erva: 2, marcado: 1 }, quebra: 0.14, texto: 'Folha, terra, vaso e móvel. Tudo voando.' }
 };
 
